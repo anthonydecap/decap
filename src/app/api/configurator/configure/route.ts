@@ -1,0 +1,54 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { ConfiguratorUnavailable, fetchConfigure } from "@/modules/configurator/api";
+
+/** POST /api/configurator/configure: a chest + ranks choice -> placement, 3D model id and a price estimate. */
+
+const Body = z.object({
+  chest: z.object({
+    size: z.string().regex(/^\d{3,4}x\d{3,4}$/).optional(),
+    x: z.number().min(200).max(4000).optional(),
+    y: z.number().min(200).max(2000).optional(),
+  }),
+  ranks: z
+    .array(
+      z.object({
+        template: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+        from: z.number().int().min(0).max(127),
+        to: z.number().int().min(0).max(127),
+      }),
+    )
+    .min(1)
+    .max(8),
+  together: z.number().int().min(1).max(500).optional(),
+});
+
+const WINDOW_MS = 60 * 1000;
+const MAX_PER_WINDOW = 30;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > MAX_PER_WINDOW;
+}
+
+export async function POST(req: Request) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (rateLimited(ip)) return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 });
+
+  const parsed = Body.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ error: "Please check the configuration." }, { status: 400 });
+
+  try {
+    const result = await fetchConfigure(parsed.data);
+    // the browser loads the model through our own proxy, never from the API host
+    const { glbUrl: _ignored, ...rest } = result;
+    return NextResponse.json({ ...rest, modelUrl: result.ok ? `/api/configurator/model/${result.id}` : undefined });
+  } catch (err) {
+    const status = err instanceof ConfiguratorUnavailable ? 503 : 502;
+    return NextResponse.json({ error: err instanceof Error ? err.message : "Configurator unavailable" }, { status });
+  }
+}
