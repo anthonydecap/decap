@@ -78,8 +78,8 @@ export function fetchConfigure(body: ConfigureRequest): Promise<ConfigureRespons
   });
 }
 
-export function fetchOrder(body: { id: string; customer: { name: string; email: string; phone: string; message: string } }) {
-  return call<{ ok: boolean; orderNr: string }>("/v0/order", {
+export function fetchEnquiry(body: { id: string; customer: { name: string; email: string; phone: string; message: string } }) {
+  return call<{ ok: boolean; enquiryNr: string }>("/v0/enquiry", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),

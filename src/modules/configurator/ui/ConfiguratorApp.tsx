@@ -40,8 +40,8 @@ export function ConfiguratorApp() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
-  const [orderState, setOrderState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [orderNr, setOrderNr] = useState("");
+  const [enquiryState, setEnquiryState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [enquiryNr, setEnquiryNr] = useState("");
 
   useEffect(() => {
     fetch("/api/configurator/catalog")
@@ -78,7 +78,7 @@ export function ConfiguratorApp() {
   async function calculate() {
     setBusy(true);
     setError("");
-    setOrderState("idle");
+    setEnquiryState("idle");
     try {
       const body = {
         chest: useCustom ? { x: customChest.x, y: customChest.y } : { size: chestSize },
@@ -106,13 +106,13 @@ export function ConfiguratorApp() {
     return [`Chest ${chest}`, ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`].join("\n");
   }, [result, ranks, byTemplate]);
 
-  async function sendOrder(e: React.FormEvent<HTMLFormElement>) {
+  async function sendEnquiry(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!result) return;
     const form = new FormData(e.currentTarget);
-    setOrderState("sending");
+    setEnquiryState("sending");
     try {
-      const res = await fetch("/api/configurator/order", {
+      const res = await fetch("/api/configurator/enquiry", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -126,12 +126,12 @@ export function ConfiguratorApp() {
           page: window.location.pathname,
         }),
       });
-      const data = (await res.json()) as { ok?: boolean; orderNr?: string; error?: string };
+      const data = (await res.json()) as { ok?: boolean; enquiryNr?: string; error?: string };
       if (!res.ok) throw new Error(data.error ?? "Could not send your request.");
-      setOrderNr(data.orderNr ?? "");
-      setOrderState("sent");
+      setEnquiryNr(data.enquiryNr ?? "");
+      setEnquiryState("sent");
     } catch {
-      setOrderState("error");
+      setEnquiryState("error");
     }
   }
 
@@ -334,9 +334,9 @@ export function ConfiguratorApp() {
           </section>
         )}
 
-        {result?.ok && orderState !== "sent" && (
-          <form onSubmit={sendOrder} className="space-y-4 rounded-2xl border border-line bg-surface p-6">
-            <h3 className="font-display text-lg font-semibold text-ink">4. Ask for a quote</h3>
+        {result?.ok && enquiryState !== "sent" && (
+          <form onSubmit={sendEnquiry} className="space-y-4 rounded-2xl border border-line bg-surface p-6">
+            <h3 className="font-display text-lg font-semibold text-ink">4. Ask for more information about this configuration</h3>
             <input tabIndex={-1} autoComplete="off" name="website" className="hidden" />
             <label className="block text-sm text-ink">
               Name
@@ -356,19 +356,19 @@ export function ConfiguratorApp() {
             </label>
             <button
               type="submit"
-              disabled={orderState === "sending"}
+              disabled={enquiryState === "sending"}
               className="inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-contrast transition hover:opacity-90 disabled:opacity-40"
             >
-              {orderState === "sending" ? "Sending…" : "Send my configuration"}
+              {enquiryState === "sending" ? "Sending…" : "Ask for more information"}
             </button>
-            {orderState === "error" && <p className="text-sm text-red-500">Could not send your request. Please try again or mail info@decap.be.</p>}
+            {enquiryState === "error" && <p className="text-sm text-red-500">Could not send your request. Please try again or mail info@decap.be.</p>}
           </form>
         )}
-        {orderState === "sent" && (
+        {enquiryState === "sent" && (
           <div className="rounded-2xl border border-line bg-surface p-6 text-ink">
             <h3 className="font-display text-lg font-semibold">Thank you</h3>
             <p className="mt-1 text-sm text-ink-muted">
-              We received your configuration{orderNr ? ` (${orderNr})` : ""}. Decap will come back to you with a quote.
+              We received your question about this configuration{enquiryNr ? ` (${enquiryNr})` : ""}. Decap will come back to you with more information.
             </p>
           </div>
         )}

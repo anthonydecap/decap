@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendEnquiry } from "@/lib/contact-mail";
-import { ConfiguratorUnavailable, fetchOrder } from "@/modules/configurator/api";
+import { ConfiguratorUnavailable, fetchEnquiry } from "@/modules/configurator/api";
 
 /**
- * POST /api/configurator/order: a customer asks for a quote on a configuration. The configurator API stores the
+ * POST /api/configurator/enquiry: a customer asks for more information about a configuration. The configurator API stores the
  * request next to the organ file; the e-mail to Decap goes through the site's own enquiry mail (Resend), like the
  * contact forms. Honeypot field `website` must stay empty.
  */
@@ -41,9 +41,9 @@ export async function POST(req: Request) {
   const b = parsed.data;
 
   try {
-    const stored = await fetchOrder({ id: b.id, customer: { name: b.name, email: b.email, phone: b.phone, message: b.message } });
+    const stored = await fetchEnquiry({ id: b.id, customer: { name: b.name, email: b.email, phone: b.phone, message: b.message } });
     const text = [
-      `Configurator request ${stored.orderNr}`,
+      `Configurator enquiry ${stored.enquiryNr}`,
       "",
       `Name: ${b.name}`,
       `Email: ${b.email}`,
@@ -58,8 +58,8 @@ export async function POST(req: Request) {
     ]
       .filter((l): l is string => l !== null)
       .join("\n");
-    await sendEnquiry({ to: "decap", subject: `Configurator request ${stored.orderNr} from ${b.name}`, replyTo: b.email, text });
-    return NextResponse.json({ ok: true, orderNr: stored.orderNr });
+    await sendEnquiry({ to: "decap", subject: `Configurator enquiry ${stored.enquiryNr} from ${b.name}`, replyTo: b.email, text });
+    return NextResponse.json({ ok: true, enquiryNr: stored.enquiryNr });
   } catch (err) {
     const status = err instanceof ConfiguratorUnavailable ? 503 : 502;
     return NextResponse.json({ error: err instanceof Error ? err.message : "Could not send the request" }, { status });
