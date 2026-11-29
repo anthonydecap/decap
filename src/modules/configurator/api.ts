@@ -25,13 +25,34 @@ export type Catalog = {
   version: string;
 };
 
+/** Row shapes as the API names them (PipeCreator: CaratShape, VShape, SlashShape+side, EqualSpacedShape, CustomShape, FreeShape). */
+export type RowShape = "carat" | "v" | "slashRight" | "slashLeft" | "equal" | "custom" | "free";
+export type RowAlign = "back" | "front" | "center";
+
+/** One row (group) of a rank as the user sets it; same fields as the 3D panel "Place rank" in PipeCreator. */
+export type RowSpec = {
+  firstPipe: number; // first pipe number of the row (row 1 = 1)
+  shape: RowShape;
+  align: RowAlign;
+  back?: number; // mm from the back wall to the back of the row
+  left?: number; // mm from the left edge to the first pipe
+  right?: number; // mm from the right edge to the last pipe
+  order?: number[]; // custom: pipe numbers from left to right
+};
+
+export type RankPlacement = { y?: number; rows?: RowSpec[] };
+
 export type ConfigureRequest = {
   chest: { size?: string; x?: number; y?: number };
-  ranks: { template: string; from: number; to: number }[];
+  ranks: { template: string; from: number; to: number; placement?: RankPlacement }[];
   together?: number;
 };
 
 export type QuoteLine = { item: string; qty: number; unit: number; total: number };
+
+export type PlacedPipe = { nr: number; note: string; midi: number; row: number; x: number; z: number; top: number; w: number; d: number };
+export type PlacedRow = Required<Pick<RowSpec, "firstPipe" | "shape" | "align" | "back" | "left" | "right" | "order">>;
+export type PlacedRank = { rankNr: number; name: string; template?: string; yFrom: number; yTo: number; rows: PlacedRow[]; pipes: PlacedPipe[] };
 
 export type ConfigureResponse = {
   id: string;
@@ -39,6 +60,7 @@ export type ConfigureResponse = {
   warnings: string[];
   placement: { pipes: number; smv: number; chests: number; blowers: number; depthNeeded: number; chest: { x: number; y: number } };
   glbUrl?: string;
+  ranks: PlacedRank[];
   quote: { lines: QuoteLine[]; totalExcl: number; vat: number; totalIncl: number; currency: string; vatPct: number };
 };
 

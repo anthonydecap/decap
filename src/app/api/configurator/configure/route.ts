@@ -2,7 +2,20 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ConfiguratorUnavailable, fetchConfigure } from "@/modules/configurator/api";
 
-/** POST /api/configurator/configure: a chest + ranks choice -> placement, 3D model id and a price estimate. */
+/**
+ * POST /api/configurator/configure: a chest + ranks choice (optionally with the placement per rank: rows, shape,
+ * alignment, distances, custom order) -> placement, 3D model id, per-rank rows/pipes and a price estimate.
+ */
+
+const Row = z.object({
+  firstPipe: z.number().int().min(1).max(200),
+  shape: z.enum(["carat", "v", "slashRight", "slashLeft", "equal", "custom", "free"]),
+  align: z.enum(["back", "front", "center"]),
+  back: z.number().min(0).max(5000).optional(),
+  left: z.number().min(0).max(5000).optional(),
+  right: z.number().min(0).max(5000).optional(),
+  order: z.array(z.number().int().min(1).max(200)).max(200).optional(),
+});
 
 const Body = z.object({
   chest: z.object({
@@ -16,6 +29,7 @@ const Body = z.object({
         template: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
         from: z.number().int().min(0).max(127),
         to: z.number().int().min(0).max(127),
+        placement: z.object({ y: z.number().min(0).max(5000).optional(), rows: z.array(Row).min(1).max(8).optional() }).optional(),
       }),
     )
     .min(1)
@@ -24,7 +38,7 @@ const Body = z.object({
 });
 
 const WINDOW_MS = 60 * 1000;
-const MAX_PER_WINDOW = 30;
+const MAX_PER_WINDOW = 120; // live placement changes call this often
 const hits = new Map<string, number[]>();
 
 function rateLimited(ip: string) {
@@ -45,7 +59,8 @@ export async function POST(req: Request) {
   try {
     const result = await fetchConfigure(parsed.data);
     // the browser loads the model through our own proxy, never from the API host
-    const { glbUrl: _ignored, ...rest } = result;
+    const { glbUrl, ...rest } = result;
+    void glbUrl;
     return NextResponse.json({ ...rest, modelUrl: result.ok ? `/api/configurator/model/${result.id}` : undefined });
   } catch (err) {
     const status = err instanceof ConfiguratorUnavailable ? 503 : 502;

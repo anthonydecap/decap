@@ -1,20 +1,23 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import clsx from "clsx";
 import { fieldClass } from "@/components/EnquiryForm";
-import type { Catalog, CatalogRank, ConfigureResponse } from "@/modules/configurator/api";
+import type { Catalog, CatalogRank, ConfigureResponse, RowSpec } from "@/modules/configurator/api";
+import type { ViewerLabel } from "./OrganViewer";
+import { PlacementPanel } from "./PlacementPanel";
 
 /**
  * The smARTvalve chest configurator: pick ranks from the library and a note range per rank, a chest size, see the
- * 3D and a price estimate, and ask for a quote. All calculation happens in the Decap configurator API (Delphi), via
- * the route handlers under /api/configurator; this component only shows and collects.
+ * 3D and a price estimate, place the pipes of a rank (rows, shapes, order) and ask for more information. All
+ * calculation happens in the Decap configurator API (Delphi), via the route handlers under /api/configurator; this
+ * component only shows and collects.
  */
 
 const OrganViewer = dynamic(() => import("./OrganViewer"), { ssr: false, loading: () => <ViewerPlaceholder /> });
 
-type RankChoice = { template: string; from: number; to: number };
+type RankChoice = { template: string; from: number; to: number; rows?: RowSpec[] };
 type Result = Omit<ConfigureResponse, "glbUrl"> & { modelUrl?: string };
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -40,8 +43,12 @@ export function ConfiguratorApp() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
+  const [placing, setPlacing] = useState<number | null>(null); // index in ranks of the rank being placed
+  const [showNumbers, setShowNumbers] = useState(true);
   const [enquiryState, setEnquiryState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [enquiryNr, setEnquiryNr] = useState("");
+  const liveTimer = useRef<number | null>(null);
+  const lastBody = useRef("");
 
   useEffect(() => {
     fetch("/api/configurator/catalog")
@@ -62,48 +69,95 @@ export function ConfiguratorApp() {
     return m;
   }, [catalog]);
 
+  const buildBody = useCallback(
+    (rs: RankChoice[]) => ({
+      chest: useCustom ? { x: customChest.x, y: customChest.y } : { size: chestSize },
+      ranks: rs.map((r) => ({
+        template: r.template,
+        from: Math.min(r.from, r.to),
+        to: Math.max(r.from, r.to),
+        ...(r.rows && r.rows.length > 0 ? { placement: { rows: r.rows } } : {}),
+      })),
+    }),
+    [useCustom, customChest, chestSize],
+  );
+
+  const calculate = useCallback(
+    async (rs: RankChoice[]) => {
+      if (rs.length === 0) return;
+      const body = JSON.stringify(buildBody(rs));
+      lastBody.current = body;
+      setBusy(true);
+      setError("");
+      try {
+        const res = await fetch("/api/configurator/configure", { method: "POST", headers: { "content-type": "application/json" }, body });
+        const data = (await res.json()) as Result & { error?: string };
+        if (!res.ok) throw new Error(data.error ?? "The configurator could not calculate this chest.");
+        if (lastBody.current === body) setResult(data); // a newer request may already be on its way
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Something went wrong.");
+      } finally {
+        if (lastBody.current === body) setBusy(false);
+      }
+    },
+    [buildBody],
+  );
+
+  /** A placement change: place again at once (short debounce so typing in a number field does not fire per keystroke). */
+  const liveCalculate = useCallback(
+    (rs: RankChoice[]) => {
+      if (liveTimer.current) window.clearTimeout(liveTimer.current);
+      liveTimer.current = window.setTimeout(() => void calculate(rs), 250);
+    },
+    [calculate],
+  );
+
   function addRank(r: CatalogRank) {
     setRanks((xs) => [...xs, { template: r.template, from: r.noteLow, to: r.noteHigh }]);
     setResult(null);
+    setPlacing(null);
   }
   function updateRank(i: number, patch: Partial<RankChoice>) {
-    setRanks((xs) => xs.map((x, k) => (k === i ? { ...x, ...patch } : x)));
+    setRanks((xs) => xs.map((x, k) => (k === i ? { ...x, ...patch, rows: undefined } : x)));
     setResult(null);
+    setPlacing(null);
   }
   function removeRank(i: number) {
     setRanks((xs) => xs.filter((_, k) => k !== i));
     setResult(null);
+    setPlacing(null);
+  }
+  function changeRows(i: number, rows: RowSpec[]) {
+    const next = ranks.map((x, k) => (k === i ? { ...x, rows: rows.length > 0 ? rows : undefined } : x));
+    setRanks(next);
+    liveCalculate(next);
   }
 
-  async function calculate() {
-    setBusy(true);
-    setError("");
-    setEnquiryState("idle");
-    try {
-      const body = {
-        chest: useCustom ? { x: customChest.x, y: customChest.y } : { size: chestSize },
-        ranks: ranks.map((r) => ({ template: r.template, from: Math.min(r.from, r.to), to: Math.max(r.from, r.to) })),
-      };
-      const res = await fetch("/api/configurator/configure", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = (await res.json()) as Result & { error?: string };
-      if (!res.ok) throw new Error(data.error ?? "The configurator could not calculate this chest.");
-      setResult(data);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong.");
-    } finally {
-      setBusy(false);
-    }
-  }
+  /** The rows of the rank being placed: what the user set, else what the API placed (so the panel starts from reality). */
+  const placingRows: RowSpec[] = useMemo(() => {
+    if (placing === null || !result) return [];
+    const own = ranks[placing]?.rows;
+    if (own && own.length > 0) return own;
+    const placed = result.ranks?.[placing];
+    return placed ? placed.rows.map((r) => ({ firstPipe: r.firstPipe, shape: r.shape, align: r.align, back: r.back, left: r.left, right: r.right, order: r.shape === "custom" ? r.order : undefined })) : [];
+  }, [placing, ranks, result]);
+
+  const labels: ViewerLabel[] = useMemo(() => {
+    if (!result?.ranks) return [];
+    const out: ViewerLabel[] = [];
+    result.ranks.forEach((rk, i) => {
+      const tallest = rk.pipes.reduce<(typeof rk.pipes)[number] | null>((a, p) => (a === null || p.top > a.top ? p : a), null);
+      if (tallest && placing === null) out.push({ text: rk.name, x: tallest.x, y: tallest.top, z: tallest.z, accent: true });
+      if (placing === i && showNumbers) rk.pipes.forEach((p) => out.push({ text: String(p.nr), x: p.x, y: p.top, z: p.z }));
+    });
+    return out;
+  }, [result, placing, showNumbers]);
 
   const summary = useMemo(() => {
     if (!result) return "";
     const chest = `${result.placement.chest.x} x ${result.placement.chest.y} mm`;
     const lines = ranks.map((r) => `${byTemplate.get(r.template)?.name ?? r.template}: ${noteName(r.from)}..${noteName(r.to)} (MIDI ${r.from}-${r.to})`);
-    return [`Chest ${chest}`, ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`].join("\n");
+    return [`Chest ${chest}`, ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`, `Configuration ${result.id}`].join("\n");
   }, [result, ranks, byTemplate]);
 
   async function sendEnquiry(e: React.FormEvent<HTMLFormElement>) {
@@ -142,6 +196,9 @@ export function ConfiguratorApp() {
     return <p className="text-ink-muted">Loading the rank library…</p>;
   }
 
+  const pill = (active: boolean) =>
+    clsx("rounded-full border px-3 py-1.5 text-sm transition", active ? "border-accent bg-accent text-accent-contrast" : "border-line text-ink hover:border-accent");
+
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       {/* left: the choices */}
@@ -151,12 +208,7 @@ export function ConfiguratorApp() {
           <p className="mt-1 text-sm text-ink-muted">Add a rank from the library and choose which notes you want.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {catalog.ranks.map((r) => (
-              <button
-                key={r.template}
-                type="button"
-                onClick={() => addRank(r)}
-                className="rounded-full border border-line px-3 py-1.5 text-sm text-ink transition hover:border-accent hover:text-accent"
-              >
+              <button key={r.template} type="button" onClick={() => addRank(r)} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink transition hover:border-accent hover:text-accent">
                 + {r.name} <span className="text-ink-muted">({noteName(r.noteLow)}–{noteName(r.noteHigh)})</span>
               </button>
             ))}
@@ -172,35 +224,28 @@ export function ConfiguratorApp() {
                     <div>
                       <div className="font-semibold text-ink">{cat.name}</div>
                       <div className="text-xs text-ink-muted">
-                        {noteName(r.from)} – {noteName(r.to)} · {count} pipes
+                        {noteName(r.from)} – {noteName(r.to)} · {count} pipes{r.rows ? " · placed by you" : ""}
                       </div>
                     </div>
-                    <button type="button" onClick={() => removeRank(i)} className="text-sm text-ink-muted hover:text-ink">
-                      Remove
-                    </button>
+                    <div className="flex gap-3 text-sm">
+                      {result?.ok && result.ranks?.[i] && (
+                        <button type="button" onClick={() => setPlacing(placing === i ? null : i)} className={clsx("hover:text-ink", placing === i ? "text-ink" : "text-ink-muted")}>
+                          {placing === i ? "Placing…" : "Place pipes"}
+                        </button>
+                      )}
+                      <button type="button" onClick={() => removeRank(i)} className="text-ink-muted hover:text-ink">
+                        Remove
+                      </button>
+                    </div>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     <label className="text-xs text-ink-muted">
                       Lowest note
-                      <input
-                        type="range"
-                        min={cat.noteLow}
-                        max={cat.noteHigh}
-                        value={r.from}
-                        onChange={(e) => updateRank(i, { from: Number(e.target.value) })}
-                        className="mt-1 w-full accent-[var(--page-accent)]"
-                      />
+                      <input type="range" min={cat.noteLow} max={cat.noteHigh} value={r.from} onChange={(e) => updateRank(i, { from: Number(e.target.value) })} className="mt-1 w-full accent-[var(--page-accent)]" />
                     </label>
                     <label className="text-xs text-ink-muted">
                       Highest note
-                      <input
-                        type="range"
-                        min={cat.noteLow}
-                        max={cat.noteHigh}
-                        value={r.to}
-                        onChange={(e) => updateRank(i, { to: Number(e.target.value) })}
-                        className="mt-1 w-full accent-[var(--page-accent)]"
-                      />
+                      <input type="range" min={cat.noteLow} max={cat.noteHigh} value={r.to} onChange={(e) => updateRank(i, { to: Number(e.target.value) })} className="mt-1 w-full accent-[var(--page-accent)]" />
                     </label>
                   </div>
                 </li>
@@ -221,11 +266,9 @@ export function ConfiguratorApp() {
                   setChestSize(s);
                   setUseCustom(false);
                   setResult(null);
+                  setPlacing(null);
                 }}
-                className={clsx(
-                  "rounded-full border px-3 py-1.5 text-sm transition",
-                  !useCustom && chestSize === s ? "border-accent bg-accent text-accent-contrast" : "border-line text-ink hover:border-accent",
-                )}
+                className={pill(!useCustom && chestSize === s)}
               >
                 {s.replace("x", " x ")}
               </button>
@@ -235,11 +278,9 @@ export function ConfiguratorApp() {
               onClick={() => {
                 setUseCustom(true);
                 setResult(null);
+                setPlacing(null);
               }}
-              className={clsx(
-                "rounded-full border px-3 py-1.5 text-sm transition",
-                useCustom ? "border-accent bg-accent text-accent-contrast" : "border-line text-ink hover:border-accent",
-              )}
+              className={pill(useCustom)}
             >
               Custom
             </button>
@@ -248,25 +289,11 @@ export function ConfiguratorApp() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <label className="text-xs text-ink-muted">
                 Width (mm)
-                <input
-                  type="number"
-                  min={200}
-                  max={4000}
-                  value={customChest.x}
-                  onChange={(e) => setCustomChest((c) => ({ ...c, x: Number(e.target.value) }))}
-                  className={fieldClass}
-                />
+                <input type="number" min={200} max={4000} value={customChest.x} onChange={(e) => setCustomChest((c) => ({ ...c, x: Number(e.target.value) }))} className={fieldClass} />
               </label>
               <label className="text-xs text-ink-muted">
                 Depth (mm)
-                <input
-                  type="number"
-                  min={200}
-                  max={2000}
-                  value={customChest.y}
-                  onChange={(e) => setCustomChest((c) => ({ ...c, y: Number(e.target.value) }))}
-                  className={fieldClass}
-                />
+                <input type="number" min={200} max={2000} value={customChest.y} onChange={(e) => setCustomChest((c) => ({ ...c, y: Number(e.target.value) }))} className={fieldClass} />
               </label>
             </div>
           )}
@@ -275,7 +302,10 @@ export function ConfiguratorApp() {
         <button
           type="button"
           disabled={busy || ranks.length === 0}
-          onClick={calculate}
+          onClick={() => {
+            setEnquiryState("idle");
+            void calculate(ranks);
+          }}
           className="inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-contrast transition hover:opacity-90 disabled:opacity-40"
         >
           {busy ? "Calculating…" : "Show my chest"}
@@ -283,11 +313,24 @@ export function ConfiguratorApp() {
         {error && <p className="text-sm text-red-500">{error}</p>}
       </div>
 
-      {/* right: 3D, warnings, estimate, request */}
+      {/* right: 3D, placement, warnings, estimate, request */}
       <div className="space-y-6">
-        {result?.modelUrl ? <OrganViewer url={result.modelUrl} /> : <ViewerPlaceholder />}
+        {result?.modelUrl ? <OrganViewer url={result.modelUrl} labels={labels} /> : <ViewerPlaceholder />}
 
-        {result && result.warnings.length > 0 && (
+        {result && placing !== null && result.ranks?.[placing] && (
+          <PlacementPanel
+            rank={result.ranks[placing]}
+            rows={placingRows}
+            showNumbers={showNumbers}
+            onToggleNumbers={setShowNumbers}
+            onChange={(rows) => changeRows(placing, rows)}
+            onClose={() => setPlacing(null)}
+            busy={busy}
+            info={result.warnings.filter((w) => w.startsWith(result.ranks[placing].name)).join(" ")}
+          />
+        )}
+
+        {result && result.warnings.length > 0 && placing === null && (
           <ul className="space-y-1 rounded-2xl border border-line bg-surface p-4 text-sm text-ink-muted">
             {result.warnings.map((w, i) => (
               <li key={i}>• {w}</li>
@@ -354,11 +397,7 @@ export function ConfiguratorApp() {
               Message
               <textarea name="message" rows={4} className={fieldClass} placeholder="Where will the chest go, what will it play, any special wishes?" />
             </label>
-            <button
-              type="submit"
-              disabled={enquiryState === "sending"}
-              className="inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-contrast transition hover:opacity-90 disabled:opacity-40"
-            >
+            <button type="submit" disabled={enquiryState === "sending"} className="inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-contrast transition hover:opacity-90 disabled:opacity-40">
               {enquiryState === "sending" ? "Sending…" : "Ask for more information"}
             </button>
             {enquiryState === "error" && <p className="text-sm text-red-500">Could not send your request. Please try again or mail info@decap.be.</p>}
