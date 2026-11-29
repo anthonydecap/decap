@@ -68,6 +68,7 @@ type SceneInfo = {
  *  the front of the chest and facing the same way as the organ (the front = the side the start camera looks at). */
 const FIGURE_URL = "/configurator/person.glb";
 const FIGURE_GAP = 300; // mm between the chest and the person
+const FIGURE_HEIGHT = 1780; // mm: the person is always scaled to this height (Tony 2026-11-29: the scan was 1888)
 const FIGURE_YAW = 0; // degrees around the vertical: turns the figure to face the same way as the organ front
 type FigureInfo = { object: THREE.Object3D; size: THREE.Vector3 };
 
@@ -84,8 +85,8 @@ function useFigure(): FigureInfo | null {
         s.updateMatrixWorld(true);
         const raw = new THREE.Box3().setFromObject(s);
         const rawSize = raw.getSize(new THREE.Vector3());
-        if (raw.isEmpty() || Math.max(rawSize.x, rawSize.y, rawSize.z) <= 0) return;
-        s.scale.setScalar(Math.max(rawSize.x, rawSize.y, rawSize.z) < 50 ? 1000 : 1); // metres -> mm (as the organ)
+        if (raw.isEmpty() || rawSize.y <= 0) return;
+        s.scale.setScalar(FIGURE_HEIGHT / rawSize.y); // a standard person, whatever the size/units in the file
         s.updateMatrixWorld(true);
         const b = new THREE.Box3().setFromObject(s);
         // feet on y = 0, centred on x/z: the group around it is placed beside the chest
