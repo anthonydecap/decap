@@ -315,7 +315,7 @@ export function ConfiguratorApp() {
 
       {/* right: 3D, placement, warnings, estimate, request */}
       <div className="space-y-6">
-        {result?.modelUrl ? <OrganViewer url={result.modelUrl} labels={labels} /> : <ViewerPlaceholder />}
+        {result?.modelUrl ? <OrganViewer url={result.modelUrl} labels={labels} chest={result.placement.chest} /> : <ViewerPlaceholder />}
 
         {result && placing !== null && result.ranks?.[placing] && (
           <PlacementPanel
