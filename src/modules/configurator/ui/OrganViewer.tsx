@@ -39,11 +39,11 @@ export type ViewerLook = {
 };
 
 export const DEFAULT_LOOK: ViewerLook = {
-  env: 0.25,
-  key: 2.8,
-  keySide: 60,
-  keyElev: 40,
-  fill: 0.25,
+  env: 0.16,
+  key: 3.2,
+  keySide: 50,
+  keyElev: 32,
+  fill: 0.3,
   exposure: 0.85,
   tone: "neutral",
   tint: [0.7, 0.58, 0.4],
@@ -189,39 +189,62 @@ function PanLimit({ info }: { info: SceneInfo }) {
   return null;
 }
 
-/** Key light front-left-above relative to the start view (fixed in the room: turning the organ shows the light moving
- *  over it, like a studio), a soft fill from the back-right, a floor that only shows shadows. */
+/** Key light ATTACHED TO THE CAMERA, as in PipeCreator (the organ turns under a fixed light) and PipeRender (--side/--elev
+ *  relative to the camera): from front-left-above as seen by the viewer, whatever the angle. A world-fixed light made the
+ *  far side flat and the shadow turned along with the organ (Tony). The pipes in front cast their shadows on the pipes
+ *  behind; little diffuse light so those shadows read. A soft fill from the back-right (also camera-relative) and a floor
+ *  that only shows shadows. */
 function Lights({ info, look }: { info: SceneInfo; look: ViewerLook }) {
+  const get = useThree((s) => s.get);
+  const key = useRef<THREE.DirectionalLight>(null);
+  const fill = useRef<THREE.DirectionalLight>(null);
   const centre = info.box.getCenter(new THREE.Vector3());
   const size = info.box.getSize(new THREE.Vector3());
   const r = Math.max(size.x, size.y, size.z);
-  const view = info.viewDir ? info.viewDir.clone().setY(0).normalize() : new THREE.Vector3(0, 0, 1);
-  const left = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), view).normalize(); // left as seen from the camera
-  const side = THREE.MathUtils.degToRad(look.keySide);
-  const elev = THREE.MathUtils.degToRad(look.keyElev);
-  const keyDir = view.clone().multiplyScalar(Math.cos(side)).add(left.clone().multiplyScalar(Math.sin(side))).normalize().multiplyScalar(Math.cos(elev)).setY(Math.sin(elev));
-  const key = centre.clone().add(keyDir.normalize().multiplyScalar(r * 2));
-  const fill = centre.clone().add(view.clone().multiplyScalar(-1).add(left.clone().multiplyScalar(-0.6)).normalize().multiplyScalar(r * 2).setY(centre.y + r));
   const floorY = info.box.min.y;
+  const up = useMemo(() => new THREE.Vector3(0, 1, 0), []);
+  useFrame(() => {
+    const { camera, controls } = get();
+    const target = (controls as OrbitControlsImpl | null)?.target ?? centre;
+    const view = camera.position.clone().sub(target).setY(0);
+    if (view.lengthSq() < 1e-9) view.set(0, 0, 1);
+    view.normalize();
+    const left = new THREE.Vector3().crossVectors(view, up).normalize(); // left as seen from the camera (view points to the camera)
+    const side = THREE.MathUtils.degToRad(look.keySide);
+    const elev = THREE.MathUtils.degToRad(look.keyElev);
+    const k = key.current;
+    if (k) {
+      const dir = view.clone().multiplyScalar(Math.cos(side)).add(left.clone().multiplyScalar(Math.sin(side))).normalize();
+      dir.multiplyScalar(Math.cos(elev)).setY(Math.sin(elev)).normalize();
+      k.position.copy(target).addScaledVector(dir, r * 2);
+      k.target.position.copy(target);
+      k.target.updateMatrixWorld();
+    }
+    const f = fill.current;
+    if (f) {
+      const dir = view.clone().multiplyScalar(-0.6).addScaledVector(left, -0.8).normalize().setY(0.6).normalize();
+      f.position.copy(target).addScaledVector(dir, r * 2);
+      f.target.position.copy(target);
+      f.target.updateMatrixWorld();
+    }
+  });
   return (
     <>
       <directionalLight
-        position={key.toArray()}
+        ref={key}
         intensity={look.key}
         castShadow
         shadow-mapSize={[4096, 4096]}
-        shadow-bias={-0.00015}
-        shadow-normalBias={r * 0.00002}
-        shadow-radius={3}
+        shadow-bias={-0.0004}
+        shadow-normalBias={r * 0.0004}
+        shadow-radius={2.5}
       >
         <orthographicCamera attach="shadow-camera" args={[-r * 1.3, r * 1.3, r * 1.3, -r * 1.3, r * 0.2, r * 5]} />
-        <object3D attach="target" position={centre.toArray()} />
       </directionalLight>
-      <directionalLight position={fill.toArray()} intensity={look.fill} />
-      <hemisphereLight args={["#ffffff", "#6b6a66", look.env * 0.6]} />
+      <directionalLight ref={fill} intensity={look.fill} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[centre.x, floorY - 0.5, centre.z]} receiveShadow>
         <planeGeometry args={[r * 14, r * 14]} />
-        <shadowMaterial transparent opacity={0.28} />
+        <shadowMaterial transparent opacity={0.3} />
       </mesh>
       <ContactShadows position={[centre.x, floorY - 0.2, centre.z]} scale={r * 3} blur={2.2} opacity={0.55} far={r * 0.35} resolution={1024} />
     </>
