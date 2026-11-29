@@ -59,10 +59,15 @@ export async function POST(req: Request) {
   try {
     const result = await fetchConfigure(parsed.data);
     // the browser loads the model through our own proxy, never from the API host
-    const { glbUrl, ...rest } = result;
+    const { glbUrl, photoUrl, ...rest } = result;
     void glbUrl;
-    // ?v= makes every answer a fresh model URL: the same id gets a new .glb when the API changes, and browsers cache the old one
-    return NextResponse.json({ ...rest, modelUrl: result.ok ? `/api/configurator/model/${result.id}?v=${Date.now()}` : undefined });
+    // ?v= makes every answer a fresh URL: the same id gets a new .glb/photo when the API changes, and browsers cache the old one
+    const v = Date.now();
+    return NextResponse.json({
+      ...rest,
+      modelUrl: result.ok ? `/api/configurator/model/${result.id}?v=${v}` : undefined,
+      photoUrl: result.ok && photoUrl ? `/api/configurator/photo/${result.id}?v=${v}` : undefined,
+    });
   } catch (err) {
     const status = err instanceof ConfiguratorUnavailable ? 503 : 502;
     return NextResponse.json({ error: err instanceof Error ? err.message : "Configurator unavailable" }, { status });

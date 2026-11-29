@@ -60,6 +60,7 @@ export type ConfigureResponse = {
   warnings: string[];
   placement: { pipes: number; smv: number; chests: number; blowers: number; depthNeeded: number; chest: { x: number; y: number } };
   glbUrl?: string;
+  photoUrl?: string; // present when the API host has PipeRender
   ranks: PlacedRank[];
   quote: { lines: QuoteLine[]; totalExcl: number; vat: number; totalIncl: number; currency: string; vatPct: number };
 };
@@ -114,4 +115,12 @@ export async function fetchModel(id: string): Promise<Response> {
   if (!base) throw new ConfiguratorUnavailable("CONFIGURATOR_API_URL is not set");
   if (!/^[a-f0-9]{32}$/i.test(id)) throw new Error("Invalid model id");
   return fetch(`${base}/v0/model/${id}.glb`, { cache: "no-store" });
+}
+
+/** The photo-realistic render (PNG) of a configuration (proxied by /api/configurator/photo/[id]); may take seconds. */
+export async function fetchPhoto(id: string): Promise<Response> {
+  const base = baseUrl();
+  if (!base) throw new ConfiguratorUnavailable("CONFIGURATOR_API_URL is not set");
+  if (!/^[a-f0-9]{32}$/i.test(id)) throw new Error("Invalid photo id");
+  return fetch(`${base}/v0/photo/${id}.png`, { cache: "no-store", signal: AbortSignal.timeout(170000) });
 }

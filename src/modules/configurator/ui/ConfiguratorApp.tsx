@@ -18,7 +18,7 @@ import { PlacementPanel } from "./PlacementPanel";
 const OrganViewer = dynamic(() => import("./OrganViewer"), { ssr: false, loading: () => <ViewerPlaceholder /> });
 
 type RankChoice = { template: string; from: number; to: number; rows?: RowSpec[] };
-type Result = Omit<ConfigureResponse, "glbUrl"> & { modelUrl?: string };
+type Result = Omit<ConfigureResponse, "glbUrl" | "photoUrl"> & { modelUrl?: string; photoUrl?: string };
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 function noteName(n: number) {
@@ -45,6 +45,8 @@ export function ConfiguratorApp() {
   const [result, setResult] = useState<Result | null>(null);
   const [placing, setPlacing] = useState<number | null>(null); // index in ranks of the rank being placed
   const [showNumbers, setShowNumbers] = useState(true);
+  const [view, setView] = useState<"photo" | "3d">("photo"); // the photo-realistic render is the main picture; 3D for turning and placing
+  const [photoState, setPhotoState] = useState<"loading" | "ok" | "error">("loading");
   const [enquiryState, setEnquiryState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [enquiryNr, setEnquiryNr] = useState("");
   const liveTimer = useRef<number | null>(null);
@@ -93,7 +95,10 @@ export function ConfiguratorApp() {
         const res = await fetch("/api/configurator/configure", { method: "POST", headers: { "content-type": "application/json" }, body });
         const data = (await res.json()) as Result & { error?: string };
         if (!res.ok) throw new Error(data.error ?? "The configurator could not calculate this chest.");
-        if (lastBody.current === body) setResult(data); // a newer request may already be on its way
+        if (lastBody.current === body) {
+          setResult(data); // a newer request may already be on its way
+          setPhotoState("loading");
+        }
       } catch (e) {
         setError(e instanceof Error ? e.message : "Something went wrong.");
       } finally {
@@ -229,7 +234,14 @@ export function ConfiguratorApp() {
                     </div>
                     <div className="flex gap-3 text-sm">
                       {result?.ok && result.ranks?.[i] && (
-                        <button type="button" onClick={() => setPlacing(placing === i ? null : i)} className={clsx("hover:text-ink", placing === i ? "text-ink" : "text-ink-muted")}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPlacing(placing === i ? null : i);
+                            if (placing !== i) setView("3d");
+                          }}
+                          className={clsx("hover:text-ink", placing === i ? "text-ink" : "text-ink-muted")}
+                        >
                           {placing === i ? "Placing…" : "Place pipes"}
                         </button>
                       )}
@@ -315,7 +327,44 @@ export function ConfiguratorApp() {
 
       {/* right: 3D, placement, warnings, estimate, request */}
       <div className="space-y-6">
-        {result?.modelUrl ? <OrganViewer url={result.modelUrl} labels={labels} chest={result.placement.chest} /> : <ViewerPlaceholder />}
+        {result?.modelUrl ? (
+          <div className="space-y-2">
+            {result.photoUrl && (
+              <div className="flex gap-2 text-sm">
+                <button type="button" onClick={() => setView("photo")} className={pill(view === "photo")}>
+                  Photo
+                </button>
+                <button type="button" onClick={() => setView("3d")} className={pill(view === "3d")}>
+                  3D (turn, place pipes)
+                </button>
+              </div>
+            )}
+            {result.photoUrl && view === "photo" ? (
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-neutral-900">
+                {/* key = url: a new configuration starts a new load (and a new "rendering" state); a plain img: private, uncacheable render */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  key={result.photoUrl}
+                  src={result.photoUrl}
+                  alt="Photo-realistic render of your chest"
+                  className={clsx("h-full w-full object-cover transition-opacity duration-500", photoState === "ok" ? "opacity-100" : "opacity-0")}
+                  onLoadStart={() => setPhotoState("loading")}
+                  onLoad={() => setPhotoState("ok")}
+                  onError={() => setPhotoState("error")}
+                />
+                {photoState !== "ok" && (
+                  <div className="absolute inset-0 flex items-center justify-center text-sm text-white/70">
+                    {photoState === "error" ? "The photo could not be rendered right now; use the 3D view." : "Rendering your photo… (a few seconds)"}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <OrganViewer url={result.modelUrl} labels={labels} chest={result.placement.chest} />
+            )}
+          </div>
+        ) : (
+          <ViewerPlaceholder />
+        )}
 
         {result && placing !== null && result.ranks?.[placing] && (
           <PlacementPanel
