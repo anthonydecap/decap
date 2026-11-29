@@ -118,9 +118,11 @@ export async function fetchModel(id: string): Promise<Response> {
 }
 
 /** The photo-realistic render (PNG) of a configuration (proxied by /api/configurator/photo/[id]); may take seconds. */
-export async function fetchPhoto(id: string): Promise<Response> {
+export async function fetchPhoto(id: string, angle = 0): Promise<Response> {
   const base = baseUrl();
   if (!base) throw new ConfiguratorUnavailable("CONFIGURATOR_API_URL is not set");
   if (!/^[a-f0-9]{32}$/i.test(id)) throw new Error("Invalid photo id");
-  return fetch(`${base}/v0/photo/${id}.png`, { cache: "no-store", signal: AbortSignal.timeout(170000) });
+  const a = ((Math.round(angle / 15) * 15) % 360 + 360) % 360; // the API renders 24 views, 15 degrees apart
+  const path = a === 0 ? `/v0/photo/${id}.png` : `/v0/photo/${id}/${a}.png`;
+  return fetch(`${base}${path}`, { cache: "no-store", signal: AbortSignal.timeout(170000) });
 }

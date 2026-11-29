@@ -7,6 +7,7 @@ import { fieldClass } from "@/components/EnquiryForm";
 import type { Catalog, CatalogRank, ConfigureResponse, RowSpec } from "@/modules/configurator/api";
 import type { ViewerLabel } from "./OrganViewer";
 import { PlacementPanel } from "./PlacementPanel";
+import { PhotoViewer } from "./PhotoViewer";
 
 /**
  * The smARTvalve chest configurator: pick ranks from the library and a note range per rank, a chest size, see the
@@ -46,7 +47,6 @@ export function ConfiguratorApp() {
   const [placing, setPlacing] = useState<number | null>(null); // index in ranks of the rank being placed
   const [showNumbers, setShowNumbers] = useState(true);
   const [view, setView] = useState<"photo" | "3d">("photo"); // the photo-realistic render is the main picture; 3D for turning and placing
-  const [photoState, setPhotoState] = useState<"loading" | "ok" | "error">("loading");
   const [enquiryState, setEnquiryState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [enquiryNr, setEnquiryNr] = useState("");
   const liveTimer = useRef<number | null>(null);
@@ -95,10 +95,7 @@ export function ConfiguratorApp() {
         const res = await fetch("/api/configurator/configure", { method: "POST", headers: { "content-type": "application/json" }, body });
         const data = (await res.json()) as Result & { error?: string };
         if (!res.ok) throw new Error(data.error ?? "The configurator could not calculate this chest.");
-        if (lastBody.current === body) {
-          setResult(data); // a newer request may already be on its way
-          setPhotoState("loading");
-        }
+        if (lastBody.current === body) setResult(data); // a newer request may already be on its way
       } catch (e) {
         setError(e instanceof Error ? e.message : "Something went wrong.");
       } finally {
@@ -340,24 +337,7 @@ export function ConfiguratorApp() {
               </div>
             )}
             {result.photoUrl && view === "photo" ? (
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-neutral-900">
-                {/* key = url: a new configuration starts a new load (and a new "rendering" state); a plain img: private, uncacheable render */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  key={result.photoUrl}
-                  src={result.photoUrl}
-                  alt="Photo-realistic render of your chest"
-                  className={clsx("h-full w-full object-cover transition-opacity duration-500", photoState === "ok" ? "opacity-100" : "opacity-0")}
-                  onLoadStart={() => setPhotoState("loading")}
-                  onLoad={() => setPhotoState("ok")}
-                  onError={() => setPhotoState("error")}
-                />
-                {photoState !== "ok" && (
-                  <div className="absolute inset-0 flex items-center justify-center text-sm text-white/70">
-                    {photoState === "error" ? "The photo could not be rendered right now; use the 3D view." : "Rendering your photo… (a few seconds)"}
-                  </div>
-                )}
-              </div>
+              <PhotoViewer key={result.photoUrl} photoUrl={result.photoUrl} />
             ) : (
               <OrganViewer url={result.modelUrl} labels={labels} chest={result.placement.chest} />
             )}

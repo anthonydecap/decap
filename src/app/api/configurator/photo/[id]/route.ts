@@ -7,10 +7,11 @@ import { ConfiguratorUnavailable, fetchPhoto } from "@/modules/configurator/api"
  */
 export const maxDuration = 120;
 
-export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
+  const a = Number(new URL(req.url).searchParams.get("a") ?? "0"); // turntable angle, 0..345 in steps of 15
   try {
-    const upstream = await fetchPhoto(id);
+    const upstream = await fetchPhoto(id, Number.isFinite(a) ? a : 0);
     if (!upstream.ok) {
       let message = "Photo not available";
       try {
