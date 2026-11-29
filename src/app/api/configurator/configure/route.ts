@@ -61,7 +61,8 @@ export async function POST(req: Request) {
     // the browser loads the model through our own proxy, never from the API host
     const { glbUrl, ...rest } = result;
     void glbUrl;
-    return NextResponse.json({ ...rest, modelUrl: result.ok ? `/api/configurator/model/${result.id}` : undefined });
+    // ?v= makes every answer a fresh model URL: the same id gets a new .glb when the API changes, and browsers cache the old one
+    return NextResponse.json({ ...rest, modelUrl: result.ok ? `/api/configurator/model/${result.id}?v=${Date.now()}` : undefined });
   } catch (err) {
     const status = err instanceof ConfiguratorUnavailable ? 503 : 502;
     return NextResponse.json({ error: err instanceof Error ? err.message : "Configurator unavailable" }, { status });

@@ -13,7 +13,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       headers: {
         "content-type": "model/gltf-binary",
         "content-length": String(bytes.byteLength),
-        "cache-control": "public, max-age=86400, immutable",
+        "cache-control": "private, max-age=300",
       },
     });
   } catch (err) {
