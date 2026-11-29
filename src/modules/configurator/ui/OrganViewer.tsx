@@ -68,6 +68,7 @@ type SceneInfo = {
  *  the front of the chest and facing the same way as the organ (the front = the side the start camera looks at). */
 const FIGURE_URL = "/configurator/person.glb";
 const FIGURE_GAP = 300; // mm between the chest and the person
+const FIGURE_BACK = 300; // mm: the person stands this far behind the front of the chest (Tony 2026-11-29)
 const FIGURE_HEIGHT = 1780; // mm: the person is always scaled to this height (Tony 2026-11-29: the scan was 1888)
 const FIGURE_YAW = 0; // degrees around the vertical: turns the figure to face the same way as the organ front
 type FigureInfo = { object: THREE.Object3D; size: THREE.Vector3 };
@@ -416,7 +417,7 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
   const [reset, setReset] = useState(0);
   const fig = useFigure();
   const [showFig, setShowFig] = useState(true);
-  // the person: on the floor at the LEFT of the chest as the start view shows it, front in line with the chest front,
+  // the person: on the floor at the LEFT of the chest as the start view shows it, FIGURE_BACK behind the chest front,
   // facing the same way as the organ. "Front" = the chest side the start camera looks at (the dominant horizontal axis).
   const figPlace = useMemo(() => {
     if (!info || !fig) return null;
@@ -430,7 +431,7 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
     const p = info.box
       .getCenter(new THREE.Vector3())
       .addScaledVector(left, Math.abs(left.dot(ext)) + FIGURE_GAP + Math.abs(left.dot(half)))
-      .addScaledVector(front, Math.abs(front.dot(ext)) - Math.abs(front.dot(half)));
+      .addScaledVector(front, Math.abs(front.dot(ext)) - Math.abs(front.dot(half)) - FIGURE_BACK);
     p.y = info.box.min.y;
     const box = new THREE.Box3(p.clone().sub(half), p.clone().add(half).setY(p.y + fig.size.y));
     return { pos: [p.x, p.y, p.z] as [number, number, number], yaw, box };
