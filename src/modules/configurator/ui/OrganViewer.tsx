@@ -2,13 +2,14 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, Html, OrbitControls, useGLTF } from "@react-three/drei";
+import { Environment, Html, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 /**
  * The live 3D of a configuration, the same scene as PipeCreator's viewer: the .glb comes from the render service
@@ -60,6 +61,58 @@ type SceneInfo = {
   viewDir?: THREE.Vector3; // PipeCreator's standard view: direction from the target to the eye
   fov?: number;
 };
+
+/** A person for scale, next to the chest (Tony 2026-11-29): a figure exported from Fusion with tools/fusion/DecapExportGlb
+ *  (glTF metres, Y up, the figure's face towards +Z = Fusion's Front view), as a static file. Missing file = no figure.
+ *  One matt clay colour, feet on the floor, at the LEFT of the chest as the start view shows it, its front in line with
+ *  the front of the chest and facing the same way as the organ (the front = the side the start camera looks at). */
+const FIGURE_URL = "/configurator/person.glb";
+const FIGURE_GAP = 300; // mm between the chest and the person
+const FIGURE_YAW = 0; // degrees around the vertical: turns the figure to face the same way as the organ front
+type FigureInfo = { object: THREE.Object3D; size: THREE.Vector3 };
+
+function useFigure(): FigureInfo | null {
+  const [fig, setFig] = useState<FigureInfo | null>(null);
+  useEffect(() => {
+    let dead = false;
+    new GLTFLoader().load(
+      FIGURE_URL,
+      (g) => {
+        if (dead) return;
+        const s = g.scene;
+        s.rotation.y = THREE.MathUtils.degToRad(FIGURE_YAW);
+        s.updateMatrixWorld(true);
+        const raw = new THREE.Box3().setFromObject(s);
+        const rawSize = raw.getSize(new THREE.Vector3());
+        if (raw.isEmpty() || Math.max(rawSize.x, rawSize.y, rawSize.z) <= 0) return;
+        s.scale.setScalar(Math.max(rawSize.x, rawSize.y, rawSize.z) < 50 ? 1000 : 1); // metres -> mm (as the organ)
+        s.updateMatrixWorld(true);
+        const b = new THREE.Box3().setFromObject(s);
+        // feet on y = 0, centred on x/z: the group around it is placed beside the chest
+        s.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
+        const clay = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.62, 0.6, 0.56), roughness: 0.85, metalness: 0 });
+        s.traverse((o) => {
+          if (!(o instanceof THREE.Mesh)) return;
+          if (!o.geometry.getAttribute("normal")) o.geometry.computeVertexNormals();
+          o.material = clay;
+          o.castShadow = true;
+          o.receiveShadow = true;
+        });
+        const root = new THREE.Group();
+        root.add(s);
+        setFig({ object: root, size: b.getSize(new THREE.Vector3()) });
+      },
+      undefined,
+      () => {}, // no figure file: nothing
+    );
+    return () => {
+      dead = true;
+    };
+  }, []);
+  return fig;
+}
+
+const DEFAULT_VIEW = new THREE.Vector3(0.45, 0.35, 1).normalize(); // when the .glb has no PipeCreator camera
 
 const PIPE_NODE = /^pipe:?(\d+)/; // GLTFLoader may drop the ':' from node names (sanitizeNodeName)
 
@@ -136,20 +189,25 @@ function Organ({ url, look, onInfo }: { url: string; look: ViewerLook; onInfo: (
 }
 
 /** Start view: PipeCreator's viewing direction, the whole organ in frame; the organ turns around the centre of the chest. */
-function CameraSetup({ info, reset }: { info: SceneInfo; reset: number }) {
+function CameraSetup({ info, frame, reset }: { info: SceneInfo; frame: THREE.Box3; reset: number }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
     const state = get();
     const camera = state.camera as THREE.PerspectiveCamera;
     const controls = state.controls as OrbitControlsImpl | null;
     const centre = info.box.getCenter(new THREE.Vector3());
-    const radius = info.box.getSize(new THREE.Vector3()).length() / 2;
+    // everything in the frame (the organ, and the person if shown) stays in view around the chest centre
+    let radius = 0;
+    for (let h = 0; h < 8; h++) {
+      const p = new THREE.Vector3(h & 1 ? frame.max.x : frame.min.x, h & 2 ? frame.max.y : frame.min.y, h & 4 ? frame.max.z : frame.min.z);
+      radius = Math.max(radius, p.distanceTo(centre));
+    }
     camera.fov = info.fov && info.fov > 10 && info.fov < 80 ? Math.min(info.fov, 38) : 32;
     const aspect = state.size.width / Math.max(1, state.size.height);
     const vfov = THREE.MathUtils.degToRad(camera.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
     const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 0.92;
-    const dir = info.viewDir ? info.viewDir.clone() : new THREE.Vector3(0.45, 0.35, 1).normalize();
+    const dir = (info.viewDir ?? DEFAULT_VIEW).clone();
     camera.near = Math.max(1, radius / 300);
     camera.far = radius * 60;
     camera.position.copy(centre.clone().add(dir.multiplyScalar(dist)));
@@ -161,20 +219,20 @@ function CameraSetup({ info, reset }: { info: SceneInfo; reset: number }) {
       controls.maxDistance = radius * 6;
       controls.update();
     }
-  }, [info, get, reset]);
+  }, [info, frame, get, reset]);
   return null;
 }
 
 /** Panning (right-drag, Shift+left-drag, two fingers) keeps the pivot near the organ: the target may not leave the chest's
  *  box (plus a margin), so the organ can never get lost. */
-function PanLimit({ info }: { info: SceneInfo }) {
+function PanLimit({ frame }: { frame: THREE.Box3 }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
     const c = get().controls as OrbitControlsImpl | null;
     if (!c) return;
-    const size = info.box.getSize(new THREE.Vector3());
+    const size = frame.getSize(new THREE.Vector3());
     const margin = Math.max(size.x, size.y, size.z) * 0.15;
-    const lim = info.box.clone().expandByScalar(margin);
+    const lim = frame.clone().expandByScalar(margin);
     const onChange = () => {
       const t = c.target;
       const clamped = t.clone().clamp(lim.min, lim.max);
@@ -185,7 +243,7 @@ function PanLimit({ info }: { info: SceneInfo }) {
     };
     c.addEventListener("change", onChange);
     return () => c.removeEventListener("change", onChange);
-  }, [info, get]);
+  }, [frame, get]);
   return null;
 }
 
@@ -193,13 +251,14 @@ function PanLimit({ info }: { info: SceneInfo }) {
  *  relative to the camera): from front-left-above as seen by the viewer, whatever the angle. A world-fixed light made the
  *  far side flat and the shadow turned along with the organ (Tony). The pipes in front cast their shadows on the pipes
  *  behind; little diffuse light so those shadows read. A soft fill from the back-right (also camera-relative) and a floor
- *  that only shows shadows. */
-function Lights({ info, look }: { info: SceneInfo; look: ViewerLook }) {
+ *  that only shows shadows. (drei's ContactShadows is NOT used: it put its shadow mirrored front-to-back on the floor - not
+ *  visible under the chest, but the person for scale got a dark blob on the wrong side; GTAO gives the contact darkness.) */
+function Lights({ info, frame, look }: { info: SceneInfo; frame: THREE.Box3; look: ViewerLook }) {
   const get = useThree((s) => s.get);
   const key = useRef<THREE.DirectionalLight>(null);
   const fill = useRef<THREE.DirectionalLight>(null);
   const centre = info.box.getCenter(new THREE.Vector3());
-  const size = info.box.getSize(new THREE.Vector3());
+  const size = frame.getSize(new THREE.Vector3());
   const r = Math.max(size.x, size.y, size.z);
   const floorY = info.box.min.y;
   const up = useMemo(() => new THREE.Vector3(0, 1, 0), []);
@@ -246,7 +305,6 @@ function Lights({ info, look }: { info: SceneInfo; look: ViewerLook }) {
         <planeGeometry args={[r * 14, r * 14]} />
         <shadowMaterial transparent opacity={0.3} />
       </mesh>
-      <ContactShadows position={[centre.x, floorY - 0.2, centre.z]} scale={r * 3} blur={2.2} opacity={0.55} far={r * 0.35} resolution={1024} />
     </>
   );
 }
@@ -355,6 +413,33 @@ function ToneMapping({ look }: { look: ViewerLook }) {
 export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: { url: string; labels?: ViewerLabel[]; look?: ViewerLook }) {
   const [info, setInfo] = useState<SceneInfo | null>(null);
   const [reset, setReset] = useState(0);
+  const fig = useFigure();
+  const [showFig, setShowFig] = useState(true);
+  // the person: on the floor at the LEFT of the chest as the start view shows it, front in line with the chest front,
+  // facing the same way as the organ. "Front" = the chest side the start camera looks at (the dominant horizontal axis).
+  const figPlace = useMemo(() => {
+    if (!info || !fig) return null;
+    const v = (info.viewDir ?? DEFAULT_VIEW).clone().setY(0);
+    const front = Math.abs(v.x) > Math.abs(v.z) ? new THREE.Vector3(Math.sign(v.x), 0, 0) : new THREE.Vector3(0, 0, v.z < 0 ? -1 : 1);
+    const left = new THREE.Vector3().crossVectors(front, new THREE.Vector3(0, 1, 0)); // left as seen from the front
+    const yaw = Math.atan2(front.x, front.z); // turns the figure's +Z (its face) towards the front
+    const turned = Math.abs(front.x) > 0.5;
+    const half = new THREE.Vector3((turned ? fig.size.z : fig.size.x) / 2, 0, (turned ? fig.size.x : fig.size.z) / 2); // world x/z
+    const ext = info.box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+    const p = info.box
+      .getCenter(new THREE.Vector3())
+      .addScaledVector(left, Math.abs(left.dot(ext)) + FIGURE_GAP + Math.abs(left.dot(half)))
+      .addScaledVector(front, Math.abs(front.dot(ext)) - Math.abs(front.dot(half)));
+    p.y = info.box.min.y;
+    const box = new THREE.Box3(p.clone().sub(half), p.clone().add(half).setY(p.y + fig.size.y));
+    return { pos: [p.x, p.y, p.z] as [number, number, number], yaw, box };
+  }, [info, fig]);
+  const frame = useMemo(() => {
+    if (!info) return null;
+    const b = info.box.clone();
+    if (figPlace && showFig) b.union(figPlace.box);
+    return b;
+  }, [info, figPlace, showFig]);
   const placed = useMemo(
     () =>
       info
@@ -374,9 +459,14 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
         <Suspense fallback={null}>
           <Environment files="/configurator/studio.hdr" environmentIntensity={look.env} />
           <Organ url={url} look={look} onInfo={setInfo} />
-          {info && <Lights info={info} look={look} />}
-          {info && <CameraSetup info={info} reset={reset} />}
-          {info && <PanLimit info={info} />}
+          {info && frame && <Lights info={info} frame={frame} look={look} />}
+          {info && frame && <CameraSetup info={info} frame={frame} reset={reset} />}
+          {frame && <PanLimit frame={frame} />}
+          {fig && figPlace && (
+            <group position={figPlace.pos} rotation-y={figPlace.yaw} visible={showFig}>
+              <primitive object={fig.object} />
+            </group>
+          )}
           {placed.map((l, i) => (
             <Html key={i} position={[l.p.x, l.p.y + lift, l.p.z]} center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
               <span
@@ -394,6 +484,19 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
         <OrbitControls makeDefault enablePan screenSpacePanning panSpeed={0.8} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.03} />
         <WheelZoom reset={reset} />
       </Canvas>
+      {info && fig && (
+        <button
+          type="button"
+          onClick={() => setShowFig((v) => !v)}
+          onDoubleClick={(e) => e.stopPropagation()}
+          className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1 text-xs text-white/85 backdrop-blur-sm hover:bg-black/50"
+          aria-pressed={showFig}
+          title="A person next to the chest, to show the real size"
+        >
+          <span className={showFig ? "inline-block h-2.5 w-2.5 rounded-full bg-amber-300" : "inline-block h-2.5 w-2.5 rounded-full border border-white/70"} />
+          Person for scale ({(fig.size.y / 1000).toFixed(2)} m)
+        </button>
+      )}
       {!info && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-800">Loading the 3D model…</div>}
       <div className="pointer-events-none absolute bottom-3 right-4 text-xs text-white/60">drag to rotate · right-drag to pan · scroll to zoom · double-click to reset</div>
     </div>
