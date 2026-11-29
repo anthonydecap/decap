@@ -49,7 +49,8 @@ export const DEFAULT_LOOK: ViewerLook = {
   tint: [0.7, 0.58, 0.4],
   ao: 1,
   aoRadius: 45,
-  bg: "radial-gradient(ellipse at 50% 32%, #b8b9b5 0%, #94958f 55%, #6c6d68 100%)",
+  // as PipeCreator's 3D (u_3DBediening): linear top -> bottom, top = base + 35% white, bottom = base + 45% black (base #a8a9a5)
+  bg: "linear-gradient(to bottom, #c6c7c4 0%, #5c5d5b 100%)",
 };
 
 type SceneInfo = {
@@ -370,7 +371,7 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
         <WheelZoom reset={reset} />
       </Canvas>
       {!info && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-800">Loading the 3D model…</div>}
-      <div className="pointer-events-none absolute bottom-3 right-4 text-xs text-neutral-800/70">drag to rotate · right-drag to pan · scroll to zoom · double-click to reset</div>
+      <div className="pointer-events-none absolute bottom-3 right-4 text-xs text-white/60">drag to rotate · right-drag to pan · scroll to zoom · double-click to reset</div>
     </div>
   );
 }
