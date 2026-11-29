@@ -134,7 +134,7 @@ function Organ({ url, look, onInfo }: { url: string; look: ViewerLook; onInfo: (
 }
 
 /** Start view: PipeCreator's viewing direction, the whole organ in frame; the organ turns around the centre of the chest. */
-function CameraSetup({ info }: { info: SceneInfo }) {
+function CameraSetup({ info, reset }: { info: SceneInfo; reset: number }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
     const state = get();
@@ -159,6 +159,30 @@ function CameraSetup({ info }: { info: SceneInfo }) {
       controls.maxDistance = radius * 6;
       controls.update();
     }
+  }, [info, get, reset]);
+  return null;
+}
+
+/** Panning (right-drag, Shift+left-drag, two fingers) keeps the pivot near the organ: the target may not leave the chest's
+ *  box (plus a margin), so the organ can never get lost. */
+function PanLimit({ info }: { info: SceneInfo }) {
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    const c = get().controls as OrbitControlsImpl | null;
+    if (!c) return;
+    const size = info.box.getSize(new THREE.Vector3());
+    const margin = Math.max(size.x, size.y, size.z) * 0.15;
+    const lim = info.box.clone().expandByScalar(margin);
+    const onChange = () => {
+      const t = c.target;
+      const clamped = t.clone().clamp(lim.min, lim.max);
+      if (clamped.distanceToSquared(t) < 1e-6) return;
+      const delta = clamped.clone().sub(t);
+      t.copy(clamped);
+      get().camera.position.add(delta);
+    };
+    c.addEventListener("change", onChange);
+    return () => c.removeEventListener("change", onChange);
   }, [info, get]);
   return null;
 }
@@ -249,9 +273,12 @@ function Effects({ look }: { look: ViewerLook }) {
 /** Wheel zoom, eased, PROPORTIONAL to the wheel delta but capped per event: a standard notch (deltaY 100..120) = ~10%;
  *  high-resolution / smooth-scrolling mice send many small events per notch (Windows gives them to the FOCUSED window
  *  only: "perfect without focus, too coarse with focus") and those add up to the same ~10%; a huge delta is capped. */
-function WheelZoom() {
+function WheelZoom({ reset }: { reset: number }) {
   const get = useThree((s) => s.get);
   const goal = useRef<number | null>(null);
+  useEffect(() => {
+    goal.current = null;
+  }, [reset]);
   useEffect(() => {
     const el = get().gl.domElement;
     const onWheel = (e: WheelEvent) => {
@@ -259,6 +286,7 @@ function WheelZoom() {
       const c = controls as OrbitControlsImpl | null;
       if (!c) return;
       e.preventDefault();
+      e.stopPropagation(); // OrbitControls (on the parent) must not zoom too: its zoom stays enabled for pinch on touch screens
       let d = e.deltaY;
       if (e.deltaMode === 1) d *= 33; // lines (Firefox)
       else if (e.deltaMode === 2) d *= 400; // pages
@@ -267,8 +295,8 @@ function WheelZoom() {
       const next = now * Math.exp(d * 0.0009); // 100 -> x1.094, 120 -> x1.114
       goal.current = THREE.MathUtils.clamp(next, c.minDistance, c.maxDistance);
     };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    el.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    return () => el.removeEventListener("wheel", onWheel, { capture: true });
   }, [get]);
   useFrame(() => {
     const g = goal.current;
@@ -301,6 +329,7 @@ function ToneMapping({ look }: { look: ViewerLook }) {
 
 export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: { url: string; labels?: ViewerLabel[]; look?: ViewerLook }) {
   const [info, setInfo] = useState<SceneInfo | null>(null);
+  const [reset, setReset] = useState(0);
   const placed = useMemo(
     () =>
       info
@@ -313,7 +342,7 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
   );
   const lift = info ? info.box.getSize(new THREE.Vector3()).y * 0.02 : 10;
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl" style={{ background: look.bg }}>
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl" style={{ background: look.bg }} onDoubleClick={() => setReset((n) => n + 1)}>
       <Canvas shadows="soft" camera={{ position: [1600, 1100, 2400], fov: 32, near: 1, far: 100000 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
         <ToneMapping look={look} />
         <Effects look={look} />
@@ -321,7 +350,8 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
           <Environment files="/configurator/studio.hdr" environmentIntensity={look.env} />
           <Organ url={url} look={look} onInfo={setInfo} />
           {info && <Lights info={info} look={look} />}
-          {info && <CameraSetup info={info} />}
+          {info && <CameraSetup info={info} reset={reset} />}
+          {info && <PanLimit info={info} />}
           {placed.map((l, i) => (
             <Html key={i} position={[l.p.x, l.p.y + lift, l.p.z]} center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
               <span
@@ -336,11 +366,11 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
             </Html>
           ))}
         </Suspense>
-        <OrbitControls makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.03} />
-        <WheelZoom />
+        <OrbitControls makeDefault enablePan screenSpacePanning panSpeed={0.8} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.03} />
+        <WheelZoom reset={reset} />
       </Canvas>
       {!info && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-800">Loading the 3D model…</div>}
-      <div className="pointer-events-none absolute bottom-3 right-4 text-xs text-neutral-800/70">drag to rotate · scroll to zoom</div>
+      <div className="pointer-events-none absolute bottom-3 right-4 text-xs text-neutral-800/70">drag to rotate · right-drag to pan · scroll to zoom · double-click to reset</div>
     </div>
   );
 }
