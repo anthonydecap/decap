@@ -49,8 +49,9 @@ export const DEFAULT_LOOK: ViewerLook = {
   tint: [0.7, 0.58, 0.4],
   ao: 1,
   aoRadius: 45,
-  // as PipeCreator's 3D (u_3DBediening): linear top -> bottom, top = base + 35% white, bottom = base + 45% black (base #a8a9a5)
-  bg: "linear-gradient(to bottom, #c6c7c4 0%, #5c5d5b 100%)",
+  // as PipeCreator's 3D (u_3DBediening): linear top -> bottom, top = base + 35% white, bottom = base + 45% black;
+  // base = warm grey #b4ad9c (Tony 2026-11-29: the neutral grey looked bluish; his own PipeCreator background is #cdcda8)
+  bg: "linear-gradient(to bottom, #cecabf 0%, #635f56 100%)",
 };
 
 type SceneInfo = {
