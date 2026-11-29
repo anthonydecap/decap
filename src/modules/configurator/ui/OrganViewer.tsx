@@ -246,8 +246,9 @@ function Effects({ look }: { look: ViewerLook }) {
   return null;
 }
 
-/** Wheel zoom with a FIXED step per wheel event (~10%), eased: OrbitControls scales with the wheel delta, and some mice
- *  report a huge delta per notch (one click went all the way in/out). */
+/** Wheel zoom, eased, PROPORTIONAL to the wheel delta but capped per event: a standard notch (deltaY 100..120) = ~10%;
+ *  high-resolution / smooth-scrolling mice send many small events per notch (Windows gives them to the FOCUSED window
+ *  only: "perfect without focus, too coarse with focus") and those add up to the same ~10%; a huge delta is capped. */
 function WheelZoom() {
   const get = useThree((s) => s.get);
   const goal = useRef<number | null>(null);
@@ -258,8 +259,12 @@ function WheelZoom() {
       const c = controls as OrbitControlsImpl | null;
       if (!c) return;
       e.preventDefault();
+      let d = e.deltaY;
+      if (e.deltaMode === 1) d *= 33; // lines (Firefox)
+      else if (e.deltaMode === 2) d *= 400; // pages
+      d = THREE.MathUtils.clamp(d, -120, 120);
       const now = goal.current ?? camera.position.distanceTo(c.target);
-      const next = now * (e.deltaY > 0 ? 1.1 : 1 / 1.1);
+      const next = now * Math.exp(d * 0.0009); // 100 -> x1.094, 120 -> x1.114
       goal.current = THREE.MathUtils.clamp(next, c.minDistance, c.maxDistance);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
