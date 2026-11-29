@@ -28,33 +28,35 @@ export function PhotoViewer({ photoUrl }: { photoUrl: string }) {
 
   // (a new configuration remounts this component: the parent gives it key={photoUrl})
 
-  // progressive prefetch: the current angle first, then its neighbours outward; two at a time (the API renders one at a time)
-  const pump = useCallback(() => {
-    if (loading.current.size >= 2) return;
-    let next = queue.current.shift();
-    while (next !== undefined && loading.current.has(next)) next = queue.current.shift();
-    if (next === undefined) return;
-    loading.current.add(next);
-    const img = new Image();
-    img.onload = () => {
-      loading.current.delete(next);
-      setReady((r) => {
-        if (r[next]) return r;
-        const c = [...r];
-        c[next] = true;
-        return c;
-      });
-      pump();
-    };
-    img.onerror = () => {
-      loading.current.delete(next);
-      if (next === 0) setFailed(true);
-      pump();
-    };
-    img.src = urlFor(next * STEP);
-  }, [urlFor]);
-
+  // progressive prefetch: the current angle first, then its neighbours outward; two at a time (the API renders one at a time).
+  // The loader is a plain function inside the effect (it calls itself when an image arrives); the queue and the in-flight set
+  // are refs, so loaders started by an earlier run of the effect keep working on the newest queue.
   useEffect(() => {
+    function pump() {
+      if (loading.current.size >= 2) return;
+      let next = queue.current.shift();
+      while (next !== undefined && loading.current.has(next)) next = queue.current.shift();
+      if (next === undefined) return;
+      const idx = next;
+      loading.current.add(idx);
+      const img = new Image();
+      img.onload = () => {
+        loading.current.delete(idx);
+        setReady((r) => {
+          if (r[idx]) return r;
+          const c = [...r];
+          c[idx] = true;
+          return c;
+        });
+        pump();
+      };
+      img.onerror = () => {
+        loading.current.delete(idx);
+        if (idx === 0) setFailed(true);
+        pump();
+      };
+      img.src = urlFor(idx * STEP);
+    }
     // order: current, ±1, ±2, ... ; skip what is ready or loading
     const order: number[] = [];
     for (let d = 0; d <= N / 2; d++) {
