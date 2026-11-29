@@ -28,27 +28,26 @@ function makeWoodTexture(size = 1024): THREE.CanvasTexture {
     const x = Math.sin(i * 12.9898) * 43758.5453;
     return x - Math.floor(x);
   };
-  const col = new Float32Array(size); // per column (U) a base brightness: the fibre bands
-  for (let u = 0; u < size; u++) {
-    const t = u / size;
-    col[u] =
-      0.78 +
-      0.08 * Math.sin(t * Math.PI * 2 * 9 + 1.3) +
-      0.05 * Math.sin(t * Math.PI * 2 * 23 + 0.4) +
-      0.03 * Math.sin(t * Math.PI * 2 * 61 + 2.1) +
-      0.04 * (rnd(u) - 0.5);
-  }
+  // fibre bands along V with a slow wobble, low contrast; fine pores; rare darker fibres
   for (let v = 0; v < size; v++) {
-    const drift = 0.03 * Math.sin((v / size) * Math.PI * 2 * 1.7); // slow lengthwise variation
+    const tv = v / size;
+    const wobble = 0.9 * Math.sin(tv * Math.PI * 2 * 1.3) + 0.4 * Math.sin(tv * Math.PI * 2 * 3.7 + 1.0);
+    const drift = 0.02 * Math.sin(tv * Math.PI * 2 * 0.8);
     for (let u = 0; u < size; u++) {
+      const tu = u / size;
       const i = (v * size + u) * 4;
-      let b = col[u] + drift + 0.035 * (rnd(u * 7 + v * 131) - 0.5); // pores
-      // occasional darker fibre
-      if (rnd(u * 3) > 0.985) b -= 0.07;
-      b = Math.max(0.45, Math.min(1, b));
+      let b =
+        0.80 +
+        drift +
+        0.030 * Math.sin((tu * 7 + 0.02 * wobble) * Math.PI * 2 + 1.3) +
+        0.018 * Math.sin((tu * 19 + 0.03 * wobble) * Math.PI * 2 + 0.4) +
+        0.010 * Math.sin((tu * 53 + 0.05 * wobble) * Math.PI * 2 + 2.1) +
+        0.018 * (rnd(u * 7 + v * 131) - 0.5); // pores
+      if (rnd(u * 3 + Math.floor(v / 97) * 11) > 0.992) b -= 0.045; // a darker fibre now and then
+      b = Math.max(0.55, Math.min(1, b));
       d[i] = Math.round(255 * b);
-      d[i + 1] = Math.round(255 * b * 0.86);
-      d[i + 2] = Math.round(255 * b * 0.66);
+      d[i + 1] = Math.round(255 * b * 0.90);
+      d[i + 2] = Math.round(255 * b * 0.76);
       d[i + 3] = 255;
     }
   }
@@ -73,11 +72,11 @@ function Organ({ url, wood }: { url: string; wood: THREE.CanvasTexture }) {
         if (!(m instanceof THREE.MeshStandardMaterial)) return;
         if (m.name === "wood") {
           m.map = wood;
-          m.color = new THREE.Color(0.93, 0.80, 0.62); // abachi, light; multiplies the grain
-          m.roughness = 0.62;
+          m.color = new THREE.Color(0.86, 0.78, 0.66); // abachi: light, little saturation; multiplies the grain
+          m.roughness = 0.58;
         } else if (m.name === "dark") {
           m.map = wood;
-          m.color = new THREE.Color(0.52, 0.36, 0.22); // beech, oiled
+          m.color = new THREE.Color(0.48, 0.36, 0.26); // beech, oiled
           m.roughness = 0.6;
         } else if (m.name === "chest") {
           m.color = new THREE.Color(0.09, 0.085, 0.08);
@@ -102,7 +101,7 @@ export default function OrganViewer({ url, labels = [], chest }: { url: string; 
         shadows
         camera={{ position: [1600, 1100, 2400], fov: 32, near: 10, far: 20000 }}
         dpr={[1, 2]}
-        gl={{ toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.9 }}
+        gl={{ toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.0 }}
       >
         <color attach="background" args={["#1a1a1d"]} />
         <ambientLight intensity={0.2} />
