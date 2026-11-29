@@ -49,7 +49,7 @@ export const DEFAULT_LOOK: ViewerLook = {
   tint: [0.7, 0.58, 0.4],
   ao: 1,
   aoRadius: 45,
-  bg: "radial-gradient(ellipse at 50% 30%, #f4f4f2 0%, #dcdcd8 50%, #b9bab6 100%)",
+  bg: "radial-gradient(ellipse at 50% 32%, #b8b9b5 0%, #94958f 55%, #6c6d68 100%)",
 };
 
 type SceneInfo = {
@@ -246,6 +246,44 @@ function Effects({ look }: { look: ViewerLook }) {
   return null;
 }
 
+/** Wheel zoom with a FIXED step per wheel event (~10%), eased: OrbitControls scales with the wheel delta, and some mice
+ *  report a huge delta per notch (one click went all the way in/out). */
+function WheelZoom() {
+  const get = useThree((s) => s.get);
+  const goal = useRef<number | null>(null);
+  useEffect(() => {
+    const el = get().gl.domElement;
+    const onWheel = (e: WheelEvent) => {
+      const { camera, controls } = get();
+      const c = controls as OrbitControlsImpl | null;
+      if (!c) return;
+      e.preventDefault();
+      const now = goal.current ?? camera.position.distanceTo(c.target);
+      const next = now * (e.deltaY > 0 ? 1.1 : 1 / 1.1);
+      goal.current = THREE.MathUtils.clamp(next, c.minDistance, c.maxDistance);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [get]);
+  useFrame(() => {
+    const g = goal.current;
+    if (g === null) return;
+    const { camera, controls } = get();
+    const c = controls as OrbitControlsImpl | null;
+    if (!c) return;
+    const offset = camera.position.clone().sub(c.target);
+    const d = offset.length();
+    if (Math.abs(d - g) < g * 0.002) {
+      goal.current = null;
+      return;
+    }
+    offset.setLength(d + (g - d) * 0.22);
+    camera.position.copy(c.target).add(offset);
+    c.update();
+  });
+  return null;
+}
+
 function ToneMapping({ look }: { look: ViewerLook }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
@@ -293,10 +331,11 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
             </Html>
           ))}
         </Suspense>
-        <OrbitControls makeDefault enablePan={false} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.03} />
+        <OrbitControls makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.03} />
+        <WheelZoom />
       </Canvas>
-      {!info && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-600">Loading the 3D model…</div>}
-      <div className="pointer-events-none absolute bottom-3 right-4 text-xs text-neutral-600">drag to rotate · scroll to zoom</div>
+      {!info && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-800">Loading the 3D model…</div>}
+      <div className="pointer-events-none absolute bottom-3 right-4 text-xs text-neutral-800/70">drag to rotate · scroll to zoom</div>
     </div>
   );
 }
