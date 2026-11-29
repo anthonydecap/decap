@@ -46,7 +46,7 @@ export function ConfiguratorApp() {
   const [result, setResult] = useState<Result | null>(null);
   const [placing, setPlacing] = useState<number | null>(null); // index in ranks of the rank being placed
   const [showNumbers, setShowNumbers] = useState(true);
-  const [view, setView] = useState<"photo" | "3d">("photo"); // the photo-realistic render is the main picture; 3D for turning and placing
+  const [view, setView] = useState<"photo" | "3d">("3d"); // live 3D (the PipeCreator engine scene) is the main picture; the render photo as an extra
   const [enquiryState, setEnquiryState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [enquiryNr, setEnquiryNr] = useState("");
   const liveTimer = useRef<number | null>(null);
@@ -144,13 +144,17 @@ export function ConfiguratorApp() {
     return placed ? placed.rows.map((r) => ({ firstPipe: r.firstPipe, shape: r.shape, align: r.align, back: r.back, left: r.left, right: r.right, order: r.shape === "custom" ? r.order : undefined })) : [];
   }, [placing, ranks, result]);
 
+  // Labels hang on the pipe nodes of the engine model: node n = drawing order (rank 1 pipe 1.., rank 2 ..), the same order
+  // as result.ranks[].pipes. The normal view stays clean (a sales picture); pipe numbers only while placing a rank.
   const labels: ViewerLabel[] = useMemo(() => {
     if (!result?.ranks) return [];
     const out: ViewerLabel[] = [];
+    let node = 0;
     result.ranks.forEach((rk, i) => {
-      const tallest = rk.pipes.reduce<(typeof rk.pipes)[number] | null>((a, p) => (a === null || p.top > a.top ? p : a), null);
-      if (tallest && placing === null) out.push({ text: rk.name, x: tallest.x, y: tallest.top, z: tallest.z, accent: true });
-      if (placing === i && showNumbers) rk.pipes.forEach((p) => out.push({ text: String(p.nr), x: p.x, y: p.top, z: p.z }));
+      rk.pipes.forEach((p) => {
+        node += 1;
+        if (placing === i && showNumbers) out.push({ text: String(p.nr), node });
+      });
     });
     return out;
   }, [result, placing, showNumbers]);
@@ -328,18 +332,18 @@ export function ConfiguratorApp() {
           <div className="space-y-2">
             {result.photoUrl && (
               <div className="flex gap-2 text-sm">
-                <button type="button" onClick={() => setView("photo")} className={pill(view === "photo")}>
-                  Photo
-                </button>
                 <button type="button" onClick={() => setView("3d")} className={pill(view === "3d")}>
-                  3D (turn, place pipes)
+                  3D
+                </button>
+                <button type="button" onClick={() => setView("photo")} className={pill(view === "photo")}>
+                  Photo (render)
                 </button>
               </div>
             )}
             {result.photoUrl && view === "photo" ? (
               <PhotoViewer key={result.photoUrl} photoUrl={result.photoUrl} />
             ) : (
-              <OrganViewer url={result.modelUrl} labels={labels} chest={result.placement.chest} />
+              <OrganViewer url={result.modelUrl} labels={labels} />
             )}
           </div>
         ) : (
