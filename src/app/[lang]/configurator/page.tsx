@@ -25,8 +25,9 @@ export default async function ConfiguratorPage({ params }: { params: Promise<{ l
           <p className="mb-4 font-display text-base font-semibold text-ink-muted">smARTvalve</p>
           <h1 className="font-display text-4xl font-medium tracking-tight text-balance text-ink sm:text-5xl">Configure your chest</h1>
           <p className="mt-6 text-xl text-ink-muted">
-            Pick the ranks you want and the notes they should cover, choose a chest size, and see your organ chest in 3D with
-            a price estimate. Have a question about it? Ask us for more information straight from your configuration.
+            Start from one of our standard setups or from a blank page. Pick the ranks you want and the notes they should
+            cover, choose a chest size, place the pipes, and see your organ chest in 3D with a price estimate. Have a question
+            about it? Ask us for more information straight from your configuration.
           </p>
         </FadeIn>
         <div className="mt-12">

@@ -23,6 +23,7 @@ export type Catalog = {
   currency: string;
   vatPct: number;
   version: string;
+  setups?: Setup[]; // standard setups (missing on an API older than 2026-12-01)
 };
 
 /** Row shapes as the API names them (PipeCreator: CaratShape, VShape, SlashShape+side, EqualSpacedShape, CustomShape, FreeShape). */
@@ -41,6 +42,18 @@ export type RowSpec = {
 };
 
 export type RankPlacement = { y?: number; rows?: RowSpec[] };
+
+/** A standard setup (setups/*.json in the PipeCreator repo, sent with the catalog): the same shape as a configure request,
+ *  with a name and a description. The visitor opens one as a starting point and changes what he likes. */
+export type SetupRank = { template: string; from: number; to: number; placement?: RankPlacement };
+export type Setup = {
+  id: string;
+  name: string;
+  description?: string;
+  chest: { size?: string; x?: number; y?: number };
+  ranks: SetupRank[];
+  together?: number;
+};
 
 export type ConfigureRequest = {
   chest: { size?: string; x?: number; y?: number };

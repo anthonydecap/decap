@@ -4,22 +4,45 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import clsx from "clsx";
 import { fieldClass } from "@/components/EnquiryForm";
-import type { Catalog, CatalogRank, ConfigureResponse, RowSpec } from "@/modules/configurator/api";
+import type { Catalog, CatalogRank, ConfigureResponse, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
 import type { ViewerLabel } from "./OrganViewer";
 import { PlacementPanel } from "./PlacementPanel";
 import { PhotoViewer } from "./PhotoViewer";
 
 /**
- * The smARTvalve chest configurator: pick ranks from the library and a note range per rank, a chest size, see the
- * 3D and a price estimate, place the pipes of a rank (rows, shapes, order) and ask for more information. All
- * calculation happens in the Decap configurator API (Delphi), via the route handlers under /api/configurator; this
- * component only shows and collects.
+ * The smARTvalve chest configurator: start from a standard setup (sent with the catalog) or from a blank page, pick
+ * ranks from the library and a note range per rank, a chest size, see the 3D and a price estimate, place the pipes of
+ * a rank (rows, shapes, order) and ask for more information. All calculation happens in the Decap configurator API
+ * (Delphi, the same placement engine as PipeCreator), via the route handlers under /api/configurator; this component
+ * only shows and collects.
  */
 
 const OrganViewer = dynamic(() => import("./OrganViewer"), { ssr: false, loading: () => <ViewerPlaceholder /> });
 
-type RankChoice = { template: string; from: number; to: number; rows?: RowSpec[] };
+type RankChoice = { template: string; from: number; to: number; rows?: RowSpec[]; y?: number };
+type ChestSpec = { size: string } | { x: number; y: number };
 type Result = Omit<ConfigureResponse, "glbUrl" | "photoUrl"> & { modelUrl?: string; photoUrl?: string };
+
+function buildBody(rs: RankChoice[], chest: ChestSpec) {
+  return {
+    chest,
+    ranks: rs.map((r) => {
+      const rows = r.rows && r.rows.length > 0 ? r.rows : undefined;
+      const placement = rows || r.y ? { ...(r.y ? { y: r.y } : {}), ...(rows ? { rows } : {}) } : undefined;
+      return { template: r.template, from: Math.min(r.from, r.to), to: Math.max(r.from, r.to), ...(placement ? { placement } : {}) };
+    }),
+  };
+}
+
+/** A row as the engine placed it -> a row the visitor can change (order only for a custom row). */
+function toRowSpec(r: PlacedRow): RowSpec {
+  return { firstPipe: r.firstPipe, shape: r.shape, align: r.align, back: r.back, left: r.left, right: r.right, order: r.shape === "custom" ? r.order : undefined };
+}
+
+function chestLabel(c: Setup["chest"]) {
+  if (c.size) return c.size.replace("x", " x ");
+  return c.x && c.y ? `${c.x} x ${c.y}` : "";
+}
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 function noteName(n: number) {
@@ -49,8 +72,10 @@ export function ConfiguratorApp() {
   const [view, setView] = useState<"photo" | "3d">("3d"); // live 3D (the PipeCreator engine scene) is the main picture; the render photo as an extra
   const [enquiryState, setEnquiryState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [enquiryNr, setEnquiryNr] = useState("");
+  const [startFrom, setStartFrom] = useState<string | null>(null); // the setup id the visitor started from, or "blank"
   const liveTimer = useRef<number | null>(null);
   const lastBody = useRef("");
+  const editSeq = useRef(0); // counts placement edits: an answer to an older edit must not overwrite a newer one
 
   useEffect(() => {
     fetch("/api/configurator/catalog")
@@ -71,48 +96,87 @@ export function ConfiguratorApp() {
     return m;
   }, [catalog]);
 
-  const buildBody = useCallback(
-    (rs: RankChoice[]) => ({
-      chest: useCustom ? { x: customChest.x, y: customChest.y } : { size: chestSize },
-      ranks: rs.map((r) => ({
-        template: r.template,
-        from: Math.min(r.from, r.to),
-        to: Math.max(r.from, r.to),
-        ...(r.rows && r.rows.length > 0 ? { placement: { rows: r.rows } } : {}),
-      })),
-    }),
-    [useCustom, customChest, chestSize],
-  );
+  const chestNow: ChestSpec = useMemo(() => (useCustom ? { x: customChest.x, y: customChest.y } : { size: chestSize }), [useCustom, customChest, chestSize]);
 
-  const calculate = useCallback(
-    async (rs: RankChoice[]) => {
-      if (rs.length === 0) return;
-      const body = JSON.stringify(buildBody(rs));
-      lastBody.current = body;
-      setBusy(true);
-      setError("");
-      try {
-        const res = await fetch("/api/configurator/configure", { method: "POST", headers: { "content-type": "application/json" }, body });
-        const data = (await res.json()) as Result & { error?: string };
-        if (!res.ok) throw new Error(data.error ?? "The configurator could not calculate this chest.");
-        if (lastBody.current === body) setResult(data); // a newer request may already be on its way
-      } catch (e) {
-        setError(e instanceof Error ? e.message : "Something went wrong.");
-      } finally {
-        if (lastBody.current === body) setBusy(false);
+  const calculate = useCallback(async (rs: RankChoice[], chest: ChestSpec) => {
+    if (rs.length === 0) return;
+    const body = JSON.stringify(buildBody(rs, chest));
+    const seq = editSeq.current;
+    lastBody.current = body;
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/configurator/configure", { method: "POST", headers: { "content-type": "application/json" }, body });
+      const data = (await res.json()) as Result & { error?: string };
+      if (!res.ok) throw new Error(data.error ?? "The configurator could not calculate this chest.");
+      if (lastBody.current === body) {
+        setResult(data); // a newer request may already be on its way
+        // As PipeCreator's 3D panel 'Place rank': a rank placed by hand gets the rows as the engine placed them (a row that
+        // was too wide passed its smallest pipes to the next row), so the panel shows what really stands on the chest.
+        if (data.ok && data.ranks && editSeq.current === seq) {
+          setRanks((xs) => xs.map((x, k) => (x.rows && data.ranks[k] ? { ...x, rows: data.ranks[k].rows.map(toRowSpec) } : x)));
+        }
       }
-    },
-    [buildBody],
-  );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } finally {
+      if (lastBody.current === body) setBusy(false);
+    }
+  }, []);
 
   /** A placement change: place again at once (short debounce so typing in a number field does not fire per keystroke). */
   const liveCalculate = useCallback(
     (rs: RankChoice[]) => {
       if (liveTimer.current) window.clearTimeout(liveTimer.current);
-      liveTimer.current = window.setTimeout(() => void calculate(rs), 250);
+      liveTimer.current = window.setTimeout(() => void calculate(rs, chestNow), 250);
     },
-    [calculate],
+    [calculate, chestNow],
   );
+
+  /** Open a standard setup: its chest, ranks, notes and placement, calculated at once; the visitor changes it from there. */
+  function loadSetup(s: Setup) {
+    if (!catalog) return;
+    const rs: RankChoice[] = s.ranks
+      .filter((r) => byTemplate.has(r.template))
+      .map((r) => ({ template: r.template, from: r.from, to: r.to, rows: r.placement?.rows?.length ? r.placement.rows : undefined, y: r.placement?.y }));
+    const size = s.chest.size ?? (s.chest.x && s.chest.y ? `${s.chest.x}x${s.chest.y}` : "");
+    let chest: ChestSpec = chestNow;
+    if (size && catalog.chestSizes.includes(size)) {
+      setChestSize(size);
+      setUseCustom(false);
+      chest = { size };
+    } else if (s.chest.x && s.chest.y) {
+      setCustomChest({ x: s.chest.x, y: s.chest.y });
+      setUseCustom(true);
+      chest = { x: s.chest.x, y: s.chest.y };
+    }
+    editSeq.current += 1;
+    setRanks(rs);
+    setResult(null);
+    setPlacing(null);
+    setEnquiryState("idle");
+    setStartFrom(s.id);
+    void calculate(rs, chest);
+  }
+
+  function startBlank() {
+    editSeq.current += 1;
+    lastBody.current = "";
+    setRanks([]);
+    setResult(null);
+    setPlacing(null);
+    setError("");
+    setBusy(false);
+    setEnquiryState("idle");
+    setStartFrom("blank");
+  }
+
+  function setupPipes(s: Setup) {
+    return s.ranks.reduce((sum, r) => {
+      const cat = byTemplate.get(r.template);
+      return cat ? sum + Math.max(0, Math.min(r.to, cat.noteHigh) - Math.max(r.from, cat.noteLow) + 1) : sum;
+    }, 0);
+  }
 
   function addRank(r: CatalogRank) {
     setRanks((xs) => [...xs, { template: r.template, from: r.noteLow, to: r.noteHigh }]);
@@ -120,7 +184,7 @@ export function ConfiguratorApp() {
     setPlacing(null);
   }
   function updateRank(i: number, patch: Partial<RankChoice>) {
-    setRanks((xs) => xs.map((x, k) => (k === i ? { ...x, ...patch, rows: undefined } : x)));
+    setRanks((xs) => xs.map((x, k) => (k === i ? { ...x, ...patch, rows: undefined, y: undefined } : x)));
     setResult(null);
     setPlacing(null);
   }
@@ -130,6 +194,7 @@ export function ConfiguratorApp() {
     setPlacing(null);
   }
   function changeRows(i: number, rows: RowSpec[]) {
+    editSeq.current += 1;
     const next = ranks.map((x, k) => (k === i ? { ...x, rows: rows.length > 0 ? rows : undefined } : x));
     setRanks(next);
     liveCalculate(next);
@@ -204,11 +269,34 @@ export function ConfiguratorApp() {
 
   const pill = (active: boolean) =>
     clsx("rounded-full border px-3 py-1.5 text-sm transition", active ? "border-accent bg-accent text-accent-contrast" : "border-line text-ink hover:border-accent");
+  const card = (active: boolean) => clsx("rounded-xl border p-4 text-left transition", active ? "border-accent ring-1 ring-accent" : "border-line hover:border-accent");
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       {/* left: the choices */}
       <div className="space-y-8">
+        {catalog.setups && catalog.setups.length > 0 && (
+          <section className="rounded-2xl border border-line bg-surface p-6">
+            <h3 className="font-display text-lg font-semibold text-ink">Start</h3>
+            <p className="mt-1 text-sm text-ink-muted">Open one of our standard setups and change what you like, or start from a blank page.</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {catalog.setups.map((s) => (
+                <button key={s.id} type="button" onClick={() => loadSetup(s)} className={card(startFrom === s.id)} aria-pressed={startFrom === s.id}>
+                  <span className="block font-semibold text-ink">{s.name}</span>
+                  {s.description && <span className="mt-1 block text-sm text-ink-muted">{s.description}</span>}
+                  <span className="mt-2 block text-xs tabular-nums text-ink-muted">
+                    {chestLabel(s.chest)} mm · {setupPipes(s)} pipes
+                  </span>
+                </button>
+              ))}
+              <button type="button" onClick={startBlank} className={card(startFrom === "blank")} aria-pressed={startFrom === "blank"}>
+                <span className="block font-semibold text-ink">Blank page</span>
+                <span className="mt-1 block text-sm text-ink-muted">Pick your own ranks, notes and chest size.</span>
+              </button>
+            </div>
+          </section>
+        )}
+
         <section className="rounded-2xl border border-line bg-surface p-6">
           <h3 className="font-display text-lg font-semibold text-ink">1. Ranks</h3>
           <p className="mt-1 text-sm text-ink-muted">Add a rank from the library and choose which notes you want.</p>
@@ -317,7 +405,7 @@ export function ConfiguratorApp() {
           disabled={busy || ranks.length === 0}
           onClick={() => {
             setEnquiryState("idle");
-            void calculate(ranks);
+            void calculate(ranks, chestNow);
           }}
           className="inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-contrast transition hover:opacity-90 disabled:opacity-40"
         >
@@ -407,6 +495,7 @@ export function ConfiguratorApp() {
               </tbody>
             </table>
             <p className="mt-3 text-xs text-ink-muted">An estimate, not a binding offer. Decap confirms the final price with your quote.</p>
+            <p className="mt-1 text-xs tabular-nums text-ink-muted">Configuration {result.id}</p>
           </section>
         )}
 
