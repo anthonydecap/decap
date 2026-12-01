@@ -1,6 +1,7 @@
 "use client";
 
 import { type FC, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { PrismicNextLink } from "@prismicio/next";
 import {
   PrismicRichText,
@@ -9,6 +10,7 @@ import {
 } from "@prismicio/react";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
+import { PipeSmoke } from "./PipeSmoke";
 
 const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => {
@@ -57,6 +59,7 @@ const SmartValvePipeAnimation: FC<SmartValvePipeAnimationProps> = ({ slice }) =>
   const bgColor = background_color || "#0a0a0a";
   const containerRef = useRef<HTMLDivElement>(null);
   const curveSvgRef = useRef<SVGSVGElement>(null);
+  const mouthRef = useRef<HTMLSpanElement>(null);
   const [isInView, setIsInView] = useState(true);
   const [smartValvePath, setSmartValvePath] = useState<string>(
     INITIAL_SMARTVALVE_CURVE,
@@ -79,7 +82,7 @@ const SmartValvePipeAnimation: FC<SmartValvePipeAnimationProps> = ({ slice }) =>
     return () => svg.removeEventListener("animationiteration", handler);
   }, []);
 
-  // Pause CSS animations when slice is off-screen to save CPU/GPU
+  // Pause the smoke and the CSS animations when the slice is off-screen to save CPU/GPU
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -101,49 +104,34 @@ const SmartValvePipeAnimation: FC<SmartValvePipeAnimationProps> = ({ slice }) =>
     >
       <Container className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 min-h-[600px] items-center">
-          {/* Left side - Pipe + permanently animated wind */}
-          <div className="relative min-h-[400px] lg:min-h-[600px] order-2 lg:order-1">
-            <FadeIn>
-              <div
-                className="w-full h-full min-h-[400px] lg:min-h-[600px] rounded-3xl overflow-hidden bg-neutral-950 relative"
-                style={{
-                  backgroundImage: "url(/images/pipepanel_v3.png)",
-                  backgroundSize: "contain",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                }}
-              >
-                <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                  <div
-                    className="wind-tunnel-container"
-                    style={{
-                      top: "10%",
-                      left: "50%",
-                      transform: "translateX(-50%)",
-                    }}
-                  >
-                    <div className="wind-stream core-stream" />
-                    <div className="wind-stream secondary-stream-1" />
-                    <div className="wind-stream secondary-stream-2" />
-                    <div className="wind-stream secondary-stream-3" />
-                    <div className="wind-stream turbulence-1" />
-                    <div className="wind-stream turbulence-2" />
-                    <div className="wind-stream turbulence-3" />
-                    <div className="particle-stream particle-1" />
-                    <div className="particle-stream particle-2" />
-                    <div className="particle-stream particle-3" />
-                    <div className="particle-stream particle-4" />
-                    <div className="particle-stream particle-5" />
-                  </div>
-                </div>
-                <div
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{
-                    backgroundImage: "url(/images/pipepanel_v3_half.png)",
-                    backgroundSize: "contain",
-                    backgroundPosition: "center",
-                  }}
+          {/* Left side - the pipe, with live smoke coming out of its mouth */}
+          <div className="relative order-2 flex min-h-[400px] items-center justify-center lg:order-1 lg:min-h-[600px]">
+            <FadeIn className="w-full">
+              {/* The stage has the proportions of the pipe image, so a position in % is a position
+                  in the image. Three layers: the whole pipe, the smoke, and on top the part of the
+                  pipe from the lower lip down, so the smoke comes out from behind that lip. */}
+              <div className="relative mx-auto aspect-[1417/1890] w-full max-w-[300px] lg:max-w-[450px]">
+                <Image
+                  src="/images/pipepanel_v3.png"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 450px, 300px"
+                  className="[mask-image:linear-gradient(to_bottom,transparent,black_16%)]"
                 />
+                {/* Laid exactly over the mouth of the pipe (measured in the image): the smoke leaves here. */}
+                <span
+                  ref={mouthRef}
+                  aria-hidden="true"
+                  className="absolute"
+                  style={{ left: "42.9%", top: "37.04%", width: "13.2%", height: "2.33%" }}
+                />
+                {/* Wider and taller than the pipe, so the smoke has room to rise and drift. */}
+                <PipeSmoke
+                  mouth={mouthRef}
+                  active={isInView}
+                  className="pointer-events-none absolute -left-[32%] -top-[10%] h-[62%] w-[164%] lg:-top-[22%] lg:h-[74%]"
+                />
+                <Image src="/images/pipepanel_v3_half.png" alt="" fill sizes="(min-width: 1024px) 450px, 300px" />
               </div>
             </FadeIn>
           </div>
@@ -239,222 +227,6 @@ const SmartValvePipeAnimation: FC<SmartValvePipeAnimationProps> = ({ slice }) =>
       </Container>
 
       <style jsx>{`
-        .wind-tunnel-container {
-          position: absolute;
-          width: 140px;
-          height: 500px;
-          transform-origin: bottom center;
-        }
-
-        .wind-stream {
-          position: absolute;
-          top: 0;
-          left: 50%;
-          border-radius: 50px;
-          filter: blur(0.5px);
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
-        }
-
-        .core-stream {
-          width: 16px;
-          height: 400px;
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.95) 0%,
-            rgba(255, 255, 255, 0.9) 15%,
-            rgba(255, 255, 255, 0.8) 35%,
-            rgba(255, 255, 255, 0.7) 60%,
-            rgba(255, 255, 255, 0.6) 80%,
-            transparent 100%
-          );
-          animation: wind-flow-squiggle 2.2s linear infinite;
-        }
-
-        .secondary-stream-1 {
-          width: 10px;
-          height: 360px;
-          left: calc(50% - 12px);
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.8) 0%,
-            rgba(255, 255, 255, 0.7) 15%,
-            rgba(255, 255, 255, 0.6) 35%,
-            rgba(255, 255, 255, 0.5) 60%,
-            rgba(255, 255, 255, 0.4) 80%,
-            transparent 100%
-          );
-          animation: wind-flow-squiggle 1.9s linear infinite;
-        }
-
-        .secondary-stream-2 {
-          width: 10px;
-          height: 320px;
-          left: calc(50% + 12px);
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.7) 0%,
-            rgba(255, 255, 255, 0.6) 15%,
-            rgba(255, 255, 255, 0.5) 35%,
-            rgba(255, 255, 255, 0.4) 60%,
-            rgba(255, 255, 255, 0.3) 80%,
-            transparent 100%
-          );
-          animation: wind-flow-squiggle 2.4s linear infinite;
-        }
-
-        .secondary-stream-3 {
-          width: 8px;
-          height: 280px;
-          left: calc(50% - 18px);
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.6) 0%,
-            rgba(255, 255, 255, 0.5) 15%,
-            rgba(255, 255, 255, 0.4) 35%,
-            rgba(255, 255, 255, 0.3) 60%,
-            transparent 100%
-          );
-          animation: wind-flow-squiggle 1.7s linear infinite;
-        }
-
-        .turbulence-1 {
-          width: 6px;
-          height: 220px;
-          left: calc(50% + 18px);
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.5) 0%,
-            rgba(255, 255, 255, 0.4) 20%,
-            rgba(255, 255, 255, 0.3) 45%,
-            rgba(255, 255, 255, 0.2) 70%,
-            transparent 100%
-          );
-          animation: wind-flow-squiggle 2s linear infinite;
-        }
-
-        .turbulence-2 {
-          width: 4px;
-          height: 180px;
-          left: calc(50% - 24px);
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.4) 0%,
-            rgba(255, 255, 255, 0.3) 25%,
-            rgba(255, 255, 255, 0.2) 50%,
-            transparent 100%
-          );
-          animation: wind-flow-squiggle 2.6s linear infinite;
-        }
-
-        .turbulence-3 {
-          width: 3px;
-          height: 150px;
-          left: calc(50% + 24px);
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.35) 0%,
-            rgba(255, 255, 255, 0.25) 25%,
-            rgba(255, 255, 255, 0.15) 50%,
-            transparent 100%
-          );
-          animation: wind-flow-squiggle 2.1s linear infinite;
-        }
-
-        .particle-stream {
-          position: absolute;
-          top: 0;
-          width: 2px;
-          height: 100px;
-          left: 50%;
-          background: linear-gradient(
-            to top,
-            rgba(255, 255, 255, 0.9) 0%,
-            rgba(255, 255, 255, 0.6) 40%,
-            rgba(255, 255, 255, 0.3) 70%,
-            transparent 100%
-          );
-          border-radius: 1px;
-          filter: blur(0.3px);
-          animation: particle-flow-squiggle 0.55s linear infinite;
-        }
-
-        .particle-1 {
-          left: calc(50% - 10px);
-          animation-delay: 0s;
-        }
-        .particle-2 {
-          left: calc(50% + 10px);
-          animation-delay: 0.08s;
-        }
-        .particle-3 {
-          left: calc(50% - 16px);
-          animation-delay: 0.16s;
-        }
-        .particle-4 {
-          left: calc(50% + 16px);
-          animation-delay: 0.24s;
-        }
-        .particle-5 {
-          left: 50%;
-          animation-delay: 0.12s;
-        }
-
-        @keyframes wind-flow-squiggle {
-          0% {
-            transform: translateX(-50%) translateY(0) scaleY(0.85);
-            opacity: 0.95;
-          }
-          20% {
-            transform: translateX(-50%) translateY(-96px) scaleY(0.88);
-            opacity: 0.9;
-          }
-          40% {
-            transform: translateX(-50%) translateY(-192px) scaleY(0.92);
-            opacity: 0.8;
-          }
-          60% {
-            transform: translateX(-50%) translateY(-288px) scaleY(1);
-            opacity: 0.65;
-          }
-          80% {
-            transform: translateX(-50%) translateY(-384px) scaleY(1.1);
-            opacity: 0.35;
-          }
-          100% {
-            transform: translateX(-50%) translateY(-480px) scaleY(1.2);
-            opacity: 0;
-          }
-        }
-
-        @keyframes particle-flow-squiggle {
-          0% {
-            transform: translateX(-50%) translateY(0) scaleY(0.8);
-            opacity: 0.9;
-          }
-          25% {
-            transform: translateX(-50%) translateY(-25px) scaleY(0.85);
-            opacity: 0.75;
-          }
-          50% {
-            transform: translateX(-50%) translateY(-50px) scaleY(0.9);
-            opacity: 0.55;
-          }
-          75% {
-            transform: translateX(-50%) translateY(-75px) scaleY(0.95);
-            opacity: 0.3;
-          }
-          100% {
-            transform: translateX(-50%) translateY(-100px) scaleY(1);
-            opacity: 0;
-          }
-        }
-
-        .pipe-animation-paused .wind-stream,
-        .pipe-animation-paused .particle-stream {
-          animation-play-state: paused;
-        }
-
         /* Traditional vs SmartValve — curves (valveHero gradient on SmartValve) */
         .valve-curve-comparison {
           display: grid;
