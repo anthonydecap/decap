@@ -40,6 +40,8 @@ export function PlacementPanel({
   rows,
   showNumbers,
   onToggleNumbers,
+  onlyThisRank,
+  onToggleOnly,
   onChange,
   onClose,
   busy,
@@ -49,6 +51,8 @@ export function PlacementPanel({
   rows: RowSpec[];
   showNumbers: boolean;
   onToggleNumbers: (v: boolean) => void;
+  onlyThisRank: boolean;
+  onToggleOnly: (v: boolean) => void;
   onChange: (rows: RowSpec[]) => void;
   onClose: () => void;
   busy: boolean;
@@ -103,6 +107,10 @@ export function PlacementPanel({
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={showNumbers} onChange={(e) => onToggleNumbers(e.target.checked)} />
             Show pipe numbers
+          </label>
+          <label className="flex items-center gap-2" title="Hide the other ranks in the 3D view, as in PipeCreator">
+            <input type="checkbox" checked={onlyThisRank} onChange={(e) => onToggleOnly(e.target.checked)} />
+            Show only this rank
           </label>
           <button type="button" onClick={onClose} className="rounded-full border border-line px-3 py-1 text-sm hover:border-accent">
             Close

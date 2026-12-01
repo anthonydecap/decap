@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import clsx from "clsx";
 import { fieldClass } from "@/components/EnquiryForm";
 import type { Catalog, CatalogRank, ConfigureResponse, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
-import type { ViewerLabel } from "./OrganViewer";
+import type { NodeRange, ViewerLabel } from "./OrganViewer";
 import { PlacementPanel } from "./PlacementPanel";
 import { PhotoViewer } from "./PhotoViewer";
 
@@ -69,6 +69,7 @@ export function ConfiguratorApp() {
   const [result, setResult] = useState<Result | null>(null);
   const [placing, setPlacing] = useState<number | null>(null); // index in ranks of the rank being placed
   const [showNumbers, setShowNumbers] = useState(true);
+  const [onlyRank, setOnlyRank] = useState(false); // 'Show only this rank' while placing
   const [view, setView] = useState<"photo" | "3d">("3d"); // live 3D (the PipeCreator engine scene) is the main picture; the render photo as an extra
   const [enquiryState, setEnquiryState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [enquiryNr, setEnquiryNr] = useState("");
@@ -224,6 +225,14 @@ export function ConfiguratorApp() {
     return out;
   }, [result, placing, showNumbers]);
 
+  // the pipe nodes of the rank being placed (node n = drawing order over all ranks, as the labels)
+  const onlyNodes: NodeRange = useMemo(() => {
+    if (!onlyRank || placing === null || !result?.ranks?.[placing]) return null;
+    let from = 1;
+    for (let i = 0; i < placing; i++) from += result.ranks[i].pipes.length;
+    return { from, to: from + result.ranks[placing].pipes.length - 1 };
+  }, [onlyRank, placing, result]);
+
   const summary = useMemo(() => {
     if (!result) return "";
     const chest = `${result.placement.chest.x} x ${result.placement.chest.y} mm`;
@@ -298,9 +307,22 @@ export function ConfiguratorApp() {
         )}
 
         <section className="rounded-2xl border border-line bg-surface p-6">
-          <h3 className="font-display text-lg font-semibold text-ink">1. Ranks</h3>
-          <p className="mt-1 text-sm text-ink-muted">Add a rank from the library and choose which notes you want.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <h3 className="font-display text-lg font-semibold text-ink">1. Configure ranks</h3>
+          <p className="mt-1 text-sm text-ink-muted">A rank is one register: a row of pipes, one pipe per note.</p>
+          <ul className="mt-3 space-y-1 text-sm text-ink-muted">
+            <li>
+              <span className="text-ink">Add</span> a rank with the buttons below, <span className="text-ink">Remove</span> it in its card.
+            </li>
+            <li>
+              <span className="text-ink">Range:</span> set the lowest and the highest note with the two sliders.
+            </li>
+            <li>
+              <span className="text-ink">Place pipes</span> (after <span className="text-ink">Show my chest</span>): arrange the pipes of the rank on
+              the chest in rows, shapes and your own order, and watch it in 3D.
+            </li>
+          </ul>
+          <p className="mt-4 text-xs font-semibold tracking-wide text-ink-muted uppercase">Add a rank</p>
+          <div className="mt-2 flex flex-wrap gap-2">
             {catalog.ranks.map((r) => (
               <button key={r.template} type="button" onClick={() => addRank(r)} className="rounded-full border border-line px-3 py-1.5 text-sm text-ink transition hover:border-accent hover:text-accent">
                 + {r.name} <span className="text-ink-muted">({noteName(r.noteLow)}–{noteName(r.noteHigh)})</span>
@@ -431,7 +453,7 @@ export function ConfiguratorApp() {
             {result.photoUrl && view === "photo" ? (
               <PhotoViewer key={result.photoUrl} photoUrl={result.photoUrl} />
             ) : (
-              <OrganViewer url={result.modelUrl} labels={labels} />
+              <OrganViewer url={result.modelUrl} labels={labels} onlyNodes={onlyNodes} />
             )}
           </div>
         ) : (
@@ -444,6 +466,8 @@ export function ConfiguratorApp() {
             rows={placingRows}
             showNumbers={showNumbers}
             onToggleNumbers={setShowNumbers}
+            onlyThisRank={onlyRank}
+            onToggleOnly={setOnlyRank}
             onChange={(rows) => changeRows(placing, rows)}
             onClose={() => setPlacing(null)}
             busy={busy}

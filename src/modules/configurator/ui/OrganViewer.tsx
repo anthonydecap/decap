@@ -118,9 +118,22 @@ const DEFAULT_VIEW = new THREE.Vector3(0.45, 0.35, 1).normalize(); // when the .
 
 const PIPE_NODE = /^pipe:?(\d+)/; // GLTFLoader may drop the ':' from node names (sanitizeNodeName)
 
-function Organ({ url, look, onInfo }: { url: string; look: ViewerLook; onInfo: (i: SceneInfo) => void }) {
+/** Pipe nodes n with from <= n <= to stay visible, the other pipes are hidden ('Show only this rank'); null = all. */
+export type NodeRange = { from: number; to: number } | null;
+
+function Organ({ url, look, onInfo, onlyNodes }: { url: string; look: ViewerLook; onInfo: (i: SceneInfo) => void; onlyNodes: NodeRange }) {
   const gltf = useGLTF(url);
   const gl = useThree((s) => s.gl);
+  // 'Show only this rank' (as PipeCreator's 3D panel): the pipes of the other ranks hidden, chest and person stay
+  useEffect(() => {
+    gltf.scene.traverse((o) => {
+      const nm = (o.userData?.name as string | undefined) ?? o.name;
+      const hit = PIPE_NODE.exec(nm) ?? PIPE_NODE.exec(o.name);
+      if (!hit) return;
+      const n = Number(hit[1]);
+      o.visible = !onlyNodes || (n >= onlyNodes.from && n <= onlyNodes.to);
+    });
+  }, [gltf, onlyNodes]);
   useEffect(() => {
     const scene = gltf.scene;
     // units: the engine writes metres, the simple API millimetres
@@ -412,7 +425,17 @@ function ToneMapping({ look }: { look: ViewerLook }) {
   return null;
 }
 
-export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: { url: string; labels?: ViewerLabel[]; look?: ViewerLook }) {
+export default function OrganViewer({
+  url,
+  labels = [],
+  look = DEFAULT_LOOK,
+  onlyNodes = null,
+}: {
+  url: string;
+  labels?: ViewerLabel[];
+  look?: ViewerLook;
+  onlyNodes?: NodeRange;
+}) {
   const [info, setInfo] = useState<SceneInfo | null>(null);
   const [reset, setReset] = useState(0);
   const fig = useFigure();
@@ -460,7 +483,7 @@ export default function OrganViewer({ url, labels = [], look = DEFAULT_LOOK }: {
         <Effects look={look} />
         <Suspense fallback={null}>
           <Environment files="/configurator/studio.hdr" environmentIntensity={look.env} />
-          <Organ url={url} look={look} onInfo={setInfo} />
+          <Organ url={url} look={look} onInfo={setInfo} onlyNodes={onlyNodes} />
           {info && frame && <Lights info={info} frame={frame} look={look} />}
           {info && frame && <CameraSetup info={info} frame={frame} reset={reset} />}
           {frame && <PanLimit frame={frame} />}
