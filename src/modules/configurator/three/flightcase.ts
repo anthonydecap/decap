@@ -69,6 +69,7 @@ const DEKSEL_MARGE = 50;
 const DEKSEL_NAAD_KLEM_MAX = 3;
 const DEKSEL_NAAD_MARGE_ONDER = 35;
 const DEKSEL_NAAD_MARGE_BOVEN = 50;
+const DEKSEL_NAAD_BOVEN_HANDVAT = 50; // [2026-12-02 d] Tony: the latch comes 5 cm above the handle
 const KLEM_METAAL_HOOGTE = 64;
 const DEKSEL_TOP = BODEM;
 const DEKSEL_HANDVAT_HGT = 100;
@@ -200,13 +201,22 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
     !m.onderdelen.some(
       (o) =>
         (o.soort === "klemBoven" && o.zijde === zijde && o.deel === deel && Math.abs(o.langs - langs) < KLEM_METAAL_BREEDTE / 2 + HANDVAT_BREEDTE / 2 + HANDVAT_TUSSEN) ||
-        ((o.soort === "klemNaad" || o.soort === "haakNaad") && o.zijde === zijde && Math.abs(o.langs - langs) < KLEM_METAAL_HOOGTE + 2 + HANDVAT_BREEDTE / 2 + HANDVAT_TUSSEN),
+        ((o.soort === "klemNaad" || o.soort === "haakNaad") &&
+          o.zijde === zijde &&
+          Math.abs(o.langs - langs) < KLEM_METAAL_HOOGTE + 2 + HANDVAT_BREEDTE / 2 + HANDVAT_TUSSEN &&
+          Math.abs(o.hoogte - hvMid) < KLEM_METAAL_BREEDTE / 2 + HANDVAT_HOOGTE / 2 + 10), // [2026-12-02 d] only when they overlap in height too
     );
+  // handles at lifting height; a low lid (small pipes): the handle lower, and if it does not fit: no handle
+  let hvMid = DEKSEL_HANDVAT_HGT;
+  if (m.deksel.hoogte < hvMid + HANDVAT_HOOGTE / 2 + 10) hvMid = m.deksel.hoogte - HANDVAT_HOOGTE / 2 - 10;
+  const metGrepen = hvMid >= HANDVAT_HOOGTE / 2 + 5;
   // [2026-12-02 c] latches across the split line: on each side at most DEKSEL_NAAD_KLEM_MAX, vertical along the seam, spread
   // with the chain over the lid height (as klemAantal/klemTussen: one per KLEM_STEEK, at least 1 when there is room); on top 1
-  // in the middle. Latch on the front part, hook on the back part.
+  // in the middle. Latch on the front part, hook on the back part. [2026-12-02 d] The chain starts DEKSEL_NAAD_BOVEN_HANDVAT
+  // above the top of the handles (Tony: the side handles stay, the latch comes 5 cm above them).
   {
-    const yVan = DEKSEL_NAAD_MARGE_ONDER;
+    let yVan = DEKSEL_NAAD_MARGE_ONDER;
+    if (metGrepen) yVan = Math.max(yVan, hvMid + HANDVAT_HOOGTE / 2 + DEKSEL_NAAD_BOVEN_HANDVAT);
     const yTot = m.deksel.hoogte - DEKSEL_NAAD_MARGE_BOVEN;
     if (yTot - yVan >= KLEM_METAAL_BREEDTE) {
       const nk = Math.min(DEKSEL_NAAD_KLEM_MAX, Math.max(1, roundEven((yTot - yVan) / KLEM_STEEK)));
@@ -220,9 +230,6 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
       voeg("haakNaadBoven", "voor", 0, 0, "dekselAchter");
     }
   }
-  // handles at lifting height; a low lid (small pipes): the handle lower, and if it does not fit: no handle
-  let hvMid = DEKSEL_HANDVAT_HGT;
-  if (m.deksel.hoogte < hvMid + HANDVAT_HOOGTE / 2 + 10) hvMid = m.deksel.hoogte - HANDVAT_HOOGTE / 2 - 10;
   const dekselHandvat = (zijde: Zijde, langs: number, deel: Deel) => {
     if (!handvatVrij(zijde, langs, deel)) return false;
     voeg("handvat", zijde, langs, hvMid, deel);
@@ -240,12 +247,13 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
     }
     if (beste !== null) voeg("handvat", zijde, beste, hvMid, deel);
   };
-  if (hvMid >= HANDVAT_HOOGTE / 2 + 5) {
+  // [2026-12-02 d] HANDLES (Tony): each part a handle in the middle of its own front/back wall (with a latch in the middle:
+  // between two latches) AND side handles where they fit: back part between the latch in the middle and the split, else behind
+  // that latch; front part centred on its length (from a depth of ~600).
+  if (metGrepen) {
     const y0Buiten = -(m.speling + m.wand);
     const y1Buiten = paneelY + m.speling + m.wand;
     for (const dl of ["dekselAchter", "dekselVoor"] as Deel[]) {
-      // on the sides: back part = between the latch in the middle and the split (Tony), else behind that latch; front part
-      // = centred on its length. If none fits (160 + 2 x margin), a handle in the middle of its own front/back wall.
       let yVan: number, yTot: number;
       if (dl === "dekselAchter") {
         yVan = paneelY / 2 + KLEM_METAAL_BREEDTE / 2 + HANDVAT_TUSSEN;
@@ -258,11 +266,8 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
         yVan = m.deksel.splits + DEKSEL_RAND;
         yTot = y1Buiten - DEKSEL_RAND;
       }
-      let gevonden = false;
-      if (yTot - yVan >= HANDVAT_BREEDTE)
-        for (const zij of ["links", "rechts"] as Zijde[]) if (dekselHandvat(zij, langsVanY(zij, (yVan + yTot) / 2), dl)) gevonden = true;
-      // [2026-12-02 c] no side handle (no room, or it touches the latch across the split line): on its own front/back wall
-      if (!gevonden) wandHandvat(dl === "dekselAchter" ? "achter" : "voor", dl);
+      if (yTot - yVan >= HANDVAT_BREEDTE) for (const zij of ["links", "rechts"] as Zijde[]) dekselHandvat(zij, langsVanY(zij, (yVan + yTot) / 2), dl);
+      wandHandvat(dl === "dekselAchter" ? "achter" : "voor", dl);
     }
   }
   return m;
