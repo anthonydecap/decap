@@ -1,13 +1,30 @@
 import { NextResponse } from "next/server";
-import { ConfiguratorUnavailable, fetchCatalog } from "@/modules/configurator/api";
+import type { Catalog } from "@/modules/configurator/api-types";
+import catalog from "@/modules/configurator/data/catalog.json";
 
-/** GET /api/configurator/catalog: the rank library and chest sizes (no pipe dimensions). */
+/**
+ * GET /api/configurator/catalog: the rank library, chest sizes, finishes and standard setups (no pipe dimensions).
+ * [2026-12-02] From data/catalog.json (made by tools/configurator_web_export.py in the PipeCreator repo), no Delphi server.
+ */
 export async function GET() {
-  try {
-    const catalog = await fetchCatalog();
-    return NextResponse.json(catalog, { headers: { "cache-control": "public, max-age=300" } });
-  } catch (err) {
-    const status = err instanceof ConfiguratorUnavailable ? 503 : 502;
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Configurator unavailable" }, { status });
-  }
+  const out: Catalog = {
+    ranks: catalog.templates.map((t) => ({
+      template: t.template,
+      name: t.name,
+      pipeType: t.pipeType,
+      pipes: t.pipes,
+      noteLow: t.noteLow,
+      noteHigh: t.noteHigh,
+    })),
+    chestSizes: catalog.chestSizes,
+    currency: catalog.currency,
+    vatPct: catalog.vatPct,
+    version: catalog.version,
+    setups: catalog.setups as Catalog["setups"],
+    finishes: {
+      velvet: catalog.finishes.velvet.map((c) => ({ name: c.name, color: c.color })),
+      stains: catalog.finishes.stains.map((c) => ({ name: c.name, color: c.color })),
+    },
+  };
+  return NextResponse.json(out, { headers: { "cache-control": "public, max-age=300" } });
 }

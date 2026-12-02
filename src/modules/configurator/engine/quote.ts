@@ -1,0 +1,53 @@
+/**
+ * The price estimate: a port of u_Prijs.OfferteBerekenen (PipeCreator repo). The prices come from prices.server.json
+ * (= prijzen.json of the PipeCreator repo, copied by tools/configurator_web_export.py) and are only read on the server,
+ * so they never reach the browser. Pure function: the route handler passes the prices in.
+ */
+import type { QuoteLine } from "../api-types";
+import { roundTo } from "./configure";
+import { fmt0 } from "./placement";
+
+export type Prices = {
+  currency?: string;
+  vatPct?: number;
+  pipe?: Record<string, number>;
+  smv?: number;
+  chestWithBlower?: number;
+  extraBlower?: number;
+  chestSizes?: string[];
+  chestWithBlowerBySize?: Record<string, number>;
+};
+
+export type Quote = { lines: QuoteLine[]; totalExcl: number; vat: number; totalIncl: number; currency: string; vatPct: number };
+
+export function makeQuote(
+  prices: Prices,
+  ranks: { rankName: string; pipeType: string; pipes: number }[],
+  chest: { x: number; y: number },
+  extraBlowers = 0,
+): Quote {
+  const currency = prices.currency ?? "EUR";
+  const vatPct = prices.vatPct ?? 21;
+  const pipePrices: Record<string, number> = { ...(prices.pipe ?? {}) };
+  if (!("*" in pipePrices)) pipePrices["*"] = 150;
+  const lines: QuoteLine[] = [];
+  const add = (item: string, qty: number, unit: number) => {
+    if (qty <= 0) return;
+    lines.push({ item, qty, unit, total: qty * unit });
+  };
+  let smv = 0;
+  for (const r of ranks) {
+    if (r.pipes <= 0) continue;
+    smv += r.pipes; // one valve per pipe in the configurator (no clusters)
+    const unit = r.pipeType in pipePrices ? pipePrices[r.pipeType] : pipePrices["*"];
+    add(`${r.rankName} (${r.pipeType})`, r.pipes, unit);
+  }
+  add("SmARTvalve", smv, prices.smv ?? 150);
+  const size = `${fmt0(chest.x)}x${fmt0(chest.y)}`;
+  const bySize = prices.chestWithBlowerBySize ?? {};
+  add(`Chest ${size} mm incl. 1 blower`, 1, size in bySize ? bySize[size] : (prices.chestWithBlower ?? 10000));
+  add("Extra blower", extraBlowers, prices.extraBlower ?? 500);
+  const excl = lines.reduce((s, l) => s + l.total, 0);
+  const vat = (excl * vatPct) / 100;
+  return { lines, totalExcl: roundTo(excl, 2), vat: roundTo(vat, 2), totalIncl: roundTo(excl + vat, 2), currency, vatPct };
+}

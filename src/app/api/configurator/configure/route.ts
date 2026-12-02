@@ -1,11 +1,36 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ConfiguratorUnavailable, fetchConfigure } from "@/modules/configurator/api";
+import { fetchConfigure } from "@/modules/configurator/api";
+import catalog from "@/modules/configurator/data/catalog.json";
+import prices from "@/modules/configurator/data/prices.server.json";
+import { choiceKey, configure, readRequest } from "@/modules/configurator/engine/configure";
+import { makeQuote } from "@/modules/configurator/engine/quote";
+import type { Template } from "@/modules/configurator/engine/types";
 
 /**
  * POST /api/configurator/configure: a chest + ranks choice (optionally with the placement per rank: rows, shape,
  * alignment, distances, custom order) -> placement, 3D model id, per-rank rows/pipes and a price estimate.
+ * [2026-12-02] Placement and estimate come from the TypeScript engine (engine/, the same rules as PipeCreator, proven by
+ * engine.test.ts); the prices stay on the server. Only the 3D model still comes from the Delphi API, and only when
+ * CONFIGURATOR_API_URL is set; without it the answer has no modelUrl.
  */
+
+/** The finish part of the configuration id, as u_ApiServer adds it (nothing when it is the default). */
+function finishKey(f: z.infer<typeof Body>["finish"]): string {
+  if (!f) return "";
+  const hex = (c: string) => "FF" + c.replace("#", "").toUpperCase();
+  const velvet = catalog.finishes.velvet;
+  const stain = catalog.finishes.stains.find((s) => s.name.toLowerCase() === (f.stain ?? "").toLowerCase());
+  const sides = f.sides === "wood" ? 1 : f.sides === "velvet" ? 3 : 0;
+  const sideColor =
+    f.sides === "velvet" ? hex((velvet.find((v) => v.name.toLowerCase() === (f.velvet ?? "").toLowerCase()) ?? velvet[0]).color) : "0";
+  const panel = f.panel === "wood" ? 1 : 0;
+  const stainColor = stain ? hex(stain.color) : "0";
+  const strength = stain ? stain.strength : 0;
+  if (sides === 0 && panel === 0 && strength === 0) return "";
+  return `|F${sides},${sideColor},${panel},${stainColor},${strength}`;
+}
 
 const Row = z.object({
   firstPipe: z.number().int().min(1).max(200),
@@ -64,20 +89,27 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Please check the configuration." }, { status: 400 });
 
-  try {
-    const result = await fetchConfigure(parsed.data);
-    // the browser loads the model through our own proxy, never from the API host
-    const { glbUrl, photoUrl, ...rest } = result;
-    void glbUrl;
-    // ?v= makes every answer a fresh URL: the same id gets a new .glb/photo when the API changes, and browsers cache the old one
-    const v = Date.now();
-    return NextResponse.json({
-      ...rest,
-      modelUrl: result.ok ? `/api/configurator/model/${result.id}?v=${v}` : undefined,
-      photoUrl: result.ok && photoUrl ? `/api/configurator/photo/${result.id}?v=${v}` : undefined,
-    });
-  } catch (err) {
-    const status = err instanceof ConfiguratorUnavailable ? 503 : 502;
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Configurator unavailable" }, { status });
+  const choice = readRequest(parsed.data);
+  const res = configure(catalog.templates as Template[], choice);
+  const id = createHash("md5").update(choiceKey(choice) + finishKey(parsed.data.finish)).digest("hex");
+  const quote = makeQuote(prices, res.quoteInput, { x: choice.chestX, y: choice.chestY });
+  const { quoteInput, ...placed } = res;
+  void quoteInput;
+
+  // the 3D model (and the photo) still come from the Delphi API; the browser loads them through our own proxy
+  let modelUrl: string | undefined;
+  let photoUrl: string | undefined;
+  if (res.ok && process.env.CONFIGURATOR_API_URL) {
+    try {
+      const delphi = await fetchConfigure(parsed.data);
+      if (delphi.id.toLowerCase() !== id) console.warn(`configurator: id ${id} differs from the Delphi API (${delphi.id})`);
+      // ?v= makes every answer a fresh URL: the same id gets a new .glb/photo when the API changes, and browsers cache the old one
+      const v = Date.now();
+      if (delphi.ok) modelUrl = `/api/configurator/model/${delphi.id}?v=${v}`;
+      if (delphi.ok && delphi.photoUrl) photoUrl = `/api/configurator/photo/${delphi.id}?v=${v}`;
+    } catch (err) {
+      console.warn("configurator: no 3D model from the Delphi API:", err instanceof Error ? err.message : err);
+    }
   }
+  return NextResponse.json({ id, ...placed, quote, modelUrl, photoUrl });
 }
