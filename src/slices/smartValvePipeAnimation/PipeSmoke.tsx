@@ -6,24 +6,32 @@ import { createSmoke, type Smoke } from "./smoke";
 /*
  * The canvas with the live smoke (see smoke.ts for the simulation itself).
  *
- * `mouth` is an element laid exactly over the mouth of the pipe; the smoke comes out there. Its
+ * `mouth` is an element laid exactly over the mouth of the pipe; the jet comes out there. Its
  * source sits just under the lower edge of that element, behind the lower lip (the image on top),
- * so the smoke appears from inside the pipe. The simulation only runs while `active` (the slice
- * is on screen) and the tab is visible. Reduced motion: the smoke is run ahead once, unseen, and
- * shown as one still image.
+ * so the smoke appears from inside the pipe. `power` is asked on every step how far the valve is
+ * open right now (0 closed, 1 fully open, more is possible): the jet follows it. The simulation
+ * only runs while `active` (the slice is on screen) and the tab is visible. Reduced motion: a
+ * fully open jet is run ahead once, unseen, and shown as one still image.
  */
 export function PipeSmoke({
   mouth,
+  power,
   active,
   className,
 }: {
   mouth: React.RefObject<HTMLElement | null>;
+  power: () => number;
   active: boolean;
   className?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(active);
+  const powerRef = useRef(power);
   const wake = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    powerRef.current = power;
+  }, [power]);
 
   useEffect(() => {
     activeRef.current = active;
@@ -65,10 +73,10 @@ export function PipeSmoke({
       if (!smoke || !activeRef.current || document.hidden) return;
 
       if (still) {
-        // Run four seconds of smoke ahead, spread over a few frames so the page doesn't stall,
-        // then show that one image and stop.
-        if (ahead < 240) {
-          for (let i = 0; i < 40; i++) smoke.step(1 / 60);
+        // Run two seconds of a fully open jet ahead, spread over a few frames so the page
+        // doesn't stall, then show that one image and stop.
+        if (ahead < 120) {
+          for (let i = 0; i < 40; i++) smoke.step(1 / 60, 1);
           ahead += 40;
           frame = requestAnimationFrame(tick);
           return;
@@ -82,7 +90,7 @@ export function PipeSmoke({
       // jump after a pause.
       if (elapsed >= 1 / 70) {
         last = now;
-        smoke.step(Math.min(elapsed, 1 / 30));
+        smoke.step(Math.min(elapsed, 1 / 30), powerRef.current());
         smoke.draw();
       }
       frame = requestAnimationFrame(tick);
