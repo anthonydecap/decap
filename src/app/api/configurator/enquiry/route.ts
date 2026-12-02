@@ -4,9 +4,11 @@ import { sendEnquiry } from "@/lib/contact-mail";
 import { ConfiguratorUnavailable, fetchEnquiry } from "@/modules/configurator/api";
 
 /**
- * POST /api/configurator/enquiry: a customer asks for more information about a configuration. The configurator API stores the
- * request next to the organ file; the e-mail to Decap goes through the site's own enquiry mail (Resend), like the
- * contact forms. Honeypot field `website` must stay empty.
+ * POST /api/configurator/enquiry: a customer asks for more information about a configuration. The e-mail to Decap goes
+ * through the site's own enquiry mail (Resend), like the contact forms, with the summary and the configuration id (the
+ * configuration can be rebuilt from the id: it is the hash of the choice). [2026-12-02] Storing the request at the
+ * configurator API only when CONFIGURATOR_API_URL is set; storing it in the site's database is Anthony's part.
+ * Honeypot field `website` must stay empty.
  */
 
 const Body = z.object({
@@ -41,9 +43,17 @@ export async function POST(req: Request) {
   const b = parsed.data;
 
   try {
-    const stored = await fetchEnquiry({ id: b.id, customer: { name: b.name, email: b.email, phone: b.phone, message: b.message } });
+    let enquiryNr = `web-${b.id.slice(0, 8)}`;
+    if (process.env.CONFIGURATOR_API_URL) {
+      try {
+        const stored = await fetchEnquiry({ id: b.id, customer: { name: b.name, email: b.email, phone: b.phone, message: b.message } });
+        enquiryNr = stored.enquiryNr;
+      } catch (err) {
+        console.warn("configurator enquiry: not stored at the API:", err instanceof Error ? err.message : err);
+      }
+    }
     const text = [
-      `Configurator enquiry ${stored.enquiryNr}`,
+      `Configurator enquiry ${enquiryNr}`,
       "",
       `Name: ${b.name}`,
       `Email: ${b.email}`,
@@ -58,8 +68,8 @@ export async function POST(req: Request) {
     ]
       .filter((l): l is string => l !== null)
       .join("\n");
-    await sendEnquiry({ to: "decap", subject: `Configurator enquiry ${stored.enquiryNr} from ${b.name}`, replyTo: b.email, text });
-    return NextResponse.json({ ok: true, enquiryNr: stored.enquiryNr });
+    await sendEnquiry({ to: "decap", subject: `Configurator enquiry ${enquiryNr} from ${b.name}`, replyTo: b.email, text });
+    return NextResponse.json({ ok: true, enquiryNr });
   } catch (err) {
     const status = err instanceof ConfiguratorUnavailable ? 503 : 502;
     return NextResponse.json({ error: err instanceof Error ? err.message : "Could not send the request" }, { status });
