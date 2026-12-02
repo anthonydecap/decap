@@ -6,5 +6,5 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   root: path.resolve(import.meta.dirname, "../../../.."),
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "../../..") } },
-  test: { environment: "node", include: ["src/modules/configurator/engine/**/*.test.ts"] },
+  test: { environment: "node", include: ["src/modules/configurator/**/*.test.ts"] },
 });
