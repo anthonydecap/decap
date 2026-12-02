@@ -11,6 +11,7 @@ import "server-only";
 import type { Catalog, ConfigureRequest, ConfigureResponse } from "./api-types";
 
 export type {
+  ChestOptions,
   CatalogRank,
   FinishColor,
   Catalog,

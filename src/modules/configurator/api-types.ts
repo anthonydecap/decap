@@ -54,11 +54,16 @@ export type Setup = {
   together?: number;
 };
 
+/** [2026-12-02] Options with a surcharge (prices in prijzen.json 'lid' / 'cover'): the transport lid in two parts and the
+ *  protective cover for the chest. Missing = not ordered. */
+export type ChestOptions = { lid?: boolean; cover?: boolean };
+
 export type ConfigureRequest = {
   chest: { size?: string; x?: number; y?: number };
   ranks: { template: string; from: number; to: number; placement?: RankPlacement }[];
   together?: number;
   finish?: Finish;
+  options?: ChestOptions;
 };
 
 export type QuoteLine = { item: string; qty: number; unit: number; total: number };

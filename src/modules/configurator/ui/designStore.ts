@@ -5,7 +5,7 @@
  * device or to Decap. Only the CHOICE is stored (ranks, note ranges, placement, chest, finish, lid), never the calculated
  * result: an old design stays valid when the catalogue or the prices change (it is calculated again when opened).
  */
-import type { Finish, RowSpec } from "@/modules/configurator/api";
+import type { ChestOptions, Finish, RowSpec } from "@/modules/configurator/api";
 
 export type DesignRank = { template: string; from: number; to: number; rows?: RowSpec[]; y?: number };
 export type DesignChest = { size: string } | { x: number; y: number };
@@ -17,11 +17,13 @@ export type Design = {
   ranks: DesignRank[];
   finish: Finish;
   lid?: { back: boolean; front: boolean };
+  /** [2026-12-02] ordered options (transport lid, protective cover) */
+  options?: ChestOptions;
   /** small JPEG of the 3D view when saved (data URL), for the list */
   thumb?: string;
 };
 /** What a design holds apart from name/date/thumb: what the configurator needs to show it again. */
-export type DesignChoice = Pick<Design, "chest" | "ranks" | "finish" | "lid">;
+export type DesignChoice = Pick<Design, "chest" | "ranks" | "finish" | "lid" | "options">;
 
 const KEY = "decap.configurator.designs.v1";
 const MAX = 40;

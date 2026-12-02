@@ -1,5 +1,5 @@
 {
- "_uitleg": "Prijslijst voor de schatting (PipeCreator menu Configurator > Quote, later de configurator). Geen prijzen in code. Sleutel '*' onder 'pipe' = elk pijptype zonder eigen prijs. Bedragen excl. BTW. chestSizes = de standaardmaten (X x Y, mm) die de klant kan kiezen; 'custom' blijft mogelijk. chestWithBlowerBySize = prijs per standaardmaat (ontbreekt een maat, dan geldt chestWithBlower).",
+ "_uitleg": "Prijslijst voor de schatting (PipeCreator menu Configurator > Quote, later de configurator). Geen prijzen in code. Sleutel '*' onder 'pipe' = elk pijptype zonder eigen prijs. Bedragen excl. BTW. chestSizes = de standaardmaten (X x Y, mm) die de klant kan kiezen; 'custom' blijft mogelijk. chestWithBlowerBySize = prijs per standaardmaat (ontbreekt een maat, dan geldt chestWithBlower). lid = meerprijs transportdeksel (2 delen) per chest; cover = beschermhoes (fluweel) per chest [2026-12-02].",
  "currency": "EUR",
  "vatPct": 21,
  "pipe": {
@@ -24,5 +24,7 @@
   "1200x700": 10000,
   "1400x700": 10000
  },
- "extraBlower": 500
+ "extraBlower": 500,
+ "lid": 1200,
+ "cover": 600
 }
