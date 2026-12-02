@@ -290,6 +290,29 @@ export function ConfiguratorApp() {
     return [`Chest ${chest}`, fin, ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`, `Configuration ${result.id}`].join("\n");
   }, [result, ranks, byTemplate, finish]);
 
+  // [2026-12-02] 'Print image': the viewer hands us a capture function; the print page = the 3D view + the summary
+  const captureRef = useRef<(() => string | null) | null>(null);
+  const onCapture = useCallback((fn: () => string | null) => {
+    captureRef.current = fn;
+  }, []);
+  function printImage() {
+    const png = captureRef.current?.();
+    if (!png) return;
+    const w = window.open("", "_blank");
+    if (!w) return;
+    const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Decap smARTvalve chest - my configuration</title>
+<style>body{font-family:Georgia,serif;color:#1a1a1a;margin:32px;max-width:900px}h1{font-size:22px;margin:0 0 4px}
+.d{color:#666;font-size:13px;margin:0 0 16px}img{width:100%;border-radius:8px}pre{font:14px/1.5 Georgia,serif;white-space:pre-wrap;margin:16px 0}
+.n{color:#666;font-size:12px}@media print{body{margin:0}}</style></head><body>
+<h1>Decap smARTvalve chest - my configuration</h1><p class="d">${esc(date)} - decap.be</p>
+<img src="${png}" alt="My chest in 3D"><pre>${esc(summary)}</pre>
+<p class="n">The amount is an estimate, not a binding offer. Ask for more information about this configuration on the configurator page.</p>
+<script>window.onload=function(){setTimeout(function(){window.print()},300)}</script></body></html>`);
+    w.document.close();
+  }
+
   async function sendEnquiry(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!result) return;
@@ -551,20 +574,27 @@ export function ConfiguratorApp() {
       <div className="space-y-6">
         {build ? (
           <div className="space-y-2">
-            {result?.photoUrl && (
-              <div className="flex gap-2 text-sm">
-                <button type="button" onClick={() => setView("3d")} className={pill(view === "3d")}>
-                  3D
+            <div className="flex items-center gap-2 text-sm">
+              {result?.photoUrl && (
+                <>
+                  <button type="button" onClick={() => setView("3d")} className={pill(view === "3d")}>
+                    3D
+                  </button>
+                  <button type="button" onClick={() => setView("photo")} className={pill(view === "photo")}>
+                    Photo (render)
+                  </button>
+                </>
+              )}
+              {!(result?.photoUrl && view === "photo") && (
+                <button type="button" onClick={printImage} className={`${pill(false)} ml-auto`} title="Print the 3D view as you see it now, with the summary of your configuration">
+                  Print image
                 </button>
-                <button type="button" onClick={() => setView("photo")} className={pill(view === "photo")}>
-                  Photo (render)
-                </button>
-              </div>
-            )}
+              )}
+            </div>
             {result?.photoUrl && view === "photo" ? (
               <PhotoViewer key={result.photoUrl} photoUrl={result.photoUrl} />
             ) : (
-              <OrganViewer build={build} labels={labels} onlyNodes={onlyNodes} />
+              <OrganViewer build={build} labels={labels} onlyNodes={onlyNodes} onCapture={onCapture} />
             )}
           </div>
         ) : (

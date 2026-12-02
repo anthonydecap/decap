@@ -93,7 +93,8 @@ function useFigure(): FigureInfo | null {
         const b = new THREE.Box3().setFromObject(s);
         // feet on y = 0, centred on x/z: the group around it is placed beside the chest
         s.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
-        const clay = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.62, 0.6, 0.56), roughness: 0.85, metalness: 0 });
+        // double-sided: the light figure (vertex clustering) has thin parts (collar) whose facets may face inward
+        const clay = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.62, 0.6, 0.56), roughness: 0.85, metalness: 0, side: THREE.DoubleSide });
         s.traverse((o) => {
           if (!(o instanceof THREE.Mesh)) return;
           if (!o.geometry.getAttribute("normal")) o.geometry.computeVertexNormals();
@@ -376,6 +377,29 @@ function Lights({ info, frame, look }: { info: SceneInfo; frame: THREE.Box3; loo
   );
 }
 
+/** The render of a renderer with its effects (set by Effects), for a capture outside the frame loop. */
+const composerRender = new WeakMap<THREE.WebGLRenderer, () => void>();
+
+/** [2026-12-02] 'Print image': renders a frame on demand and gives the canvas as a PNG data URL (read right after the
+ *  render, so no preserveDrawingBuffer is needed). The capture function is handed to the page through `register`. */
+function Capture({ register }: { register: (fn: () => string | null) => void }) {
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    register(() => {
+      const { gl, scene, camera } = get();
+      const fx = composerRender.get(gl);
+      if (fx) fx();
+      else gl.render(scene, camera);
+      try {
+        return gl.domElement.toDataURL("image/png");
+      } catch {
+        return null;
+      }
+    });
+  }, [get, register]);
+  return null;
+}
+
 /** Ambient occlusion (three.js GTAO, part of three itself): render -> GTAO -> output (tone mapping + sRGB). Takes over
  *  the rendering (useFrame priority 1). Alpha survives, so the CSS backdrop still shows. */
 function Effects({ look }: { look: ViewerLook }) {
@@ -394,8 +418,10 @@ function Effects({ look }: { look: ViewerLook }) {
     c.addPass(ao);
     c.addPass(new OutputPass());
     fx.current = { c, ao };
+    composerRender.set(gl, () => c.render());
     return () => {
       fx.current = null;
+      composerRender.delete(gl);
       c.dispose();
     };
   }, [gl, scene, camera]);
@@ -483,12 +509,15 @@ export default function OrganViewer({
   labels = [],
   look = DEFAULT_LOOK,
   onlyNodes = null,
+  onCapture,
 }: {
   url?: string;
   build?: OrganBuild;
   labels?: ViewerLabel[];
   look?: ViewerLook;
   onlyNodes?: NodeRange;
+  /** receives a function that returns the current 3D view as a PNG data URL ('Print image') */
+  onCapture?: (fn: () => string | null) => void;
 }) {
   const [info, setInfo] = useState<SceneInfo | null>(null);
   const [reset, setReset] = useState(0);
@@ -566,6 +595,7 @@ export default function OrganViewer({
         </Suspense>
         <OrbitControls makeDefault enablePan screenSpacePanning panSpeed={0.8} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.03} />
         <WheelZoom reset={reset} />
+        {onCapture && <Capture register={onCapture} />}
       </Canvas>
       {info && fig && (
         <button
