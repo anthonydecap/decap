@@ -1,14 +1,17 @@
 /*
- * Live smoke for the pipe on the smARTvalve page: a small fluid simulation that runs on the GPU.
+ * Live smoke for the pipe on the smARTvalve page: a jet of air made visible, like a CO2 jet,
+ * driven by how far the valve is open. A small fluid simulation that runs on the GPU.
  *
  * Not a particle effect. The air is simulated on a grid (velocity, pressure, smoke density) with
  * the "stable fluids" method that real-time smoke in games uses. Every frame the solver
- *   1. blows air and smoke in at the mouth of the pipe (the emitter),
- *   2. adds buoyancy (smoke rises) and vorticity confinement (keeps the curls alive),
+ *   1. blows air in at the mouth of the pipe, as hard as the valve is open,
+ *   2. adds vorticity confinement (keeps the turbulence alive) and a little buoyancy,
  *   3. makes the flow incompressible (pressure solve),
- *   4. carries the velocity and the smoke along with the flow (advection).
- * The smoke density is then drawn as soft, lit smoke on a transparent background, so the canvas
- * can sit between the two pipe images.
+ *   4. carries the velocity and the smoke along with the flow (advection),
+ *   5. fills the jet with fresh smoke at the mouth.
+ * The smoke thins out fast, as CO2 fog does, so the jet answers the valve at once: its height
+ * and density show the valve's opening from moment to moment. The smoke density is drawn as
+ * soft, lit smoke on a transparent background, so the canvas can sit between the two pipe images.
  *
  * Plain WebGL2, no library: this page does not have to load three.js for it. It needs float
  * render targets (every current browser has them); without them createSmoke() returns null and
@@ -28,36 +31,57 @@ export type Smoke = {
   /** Size of the canvas on the page (CSS pixels). Changing it restarts the smoke. */
   resize(cssWidth: number, cssHeight: number, pixelRatio: number): void;
   setEmitter(emitter: SmokeEmitter): void;
-  /** Advance the simulation by dt seconds. */
-  step(dt: number): void;
+  /**
+   * Advance the simulation by dt seconds. `power` is how far the valve is open: 0 closed, 1 fully
+   * open (the pressure the pipe is voiced at), above 1 more than that.
+   */
+  step(dt: number, power: number): void;
   /** Draw the current smoke to the canvas. */
   draw(): void;
   dispose(): void;
 };
 
-/** How the smoke behaves and looks. Speeds are in canvas heights per second. */
+/** How the jet behaves and looks. Speeds are in canvas heights per second. */
 const LOOK = {
-  /** Speed of the air at the mouth. */
-  jet: 0.42,
-  /** How much the jet fans out across the mouth. */
-  spread: 0.45,
-  /** Upward pull on the smoke. */
-  buoyancy: 0.2,
+  /** Speed of the air at the mouth with the valve fully open. */
+  jet: 2.6,
+  /**
+   * The core of the jet: how far up (with the valve fully open) the air keeps the speed it left
+   * the mouth with, before the jet breaks up. This is what makes it a jet under pressure, not
+   * a puff: the smoke shoots through the core and only then billows out.
+   */
+  core: 0.42,
+  /** How firmly the air in the core is held at that speed (0-1 per step). */
+  hold: 0.5,
+  /** How fast the jet widens as it rises: it is a cone (0.26 is a half-angle of about 15 degrees). */
+  spread: 0.26,
+  /** How uneven the air leaves the mouth (speed and direction): what makes the jet turbulent. */
+  roughness: 0.26,
+  /** Upward pull on the smoke. Small: the jet rises on its own force, not because it is warm. */
+  buoyancy: 0.03,
   /** Vorticity confinement: how strongly small curls are kept alive. */
-  curl: 9,
+  curl: 6,
   /** How fast the air comes to rest (per second). */
-  airFade: 0.25,
-  /** How fast the smoke thins out (per second). */
-  smokeFade: 0.3,
-  /** Smoke added at the mouth (density per second). */
-  rate: 16,
+  airFade: 0.9,
+  /** How fast the smoke thins out (per second). High, like CO2 fog: the jet follows the valve. */
+  smokeFade: 2.3,
+  /**
+   * Extra thinning for smoke that no longer rises (per second). CO2 fog that falls still or curls
+   * away from the jet is gone at once, while the rising core stays: this keeps it a jet instead
+   * of a mushroom cloud that lingers.
+   */
+  calmFade: 5,
+  /** Density of the smoke at the mouth with the valve fully open. */
+  amount: 2.2,
   /** Opacity of the smoke when drawn. */
-  density: 1.25,
-  /** The smoke never hides more than this much of what is behind it (the pipe stays visible). */
-  maxOpacity: 0.72,
-  /** Fine turbulence that frays the smoke into wisps. */
-  turbulence: 0.03,
-  pressureIterations: 22,
+  density: 1.9,
+  /** The smoke never hides more than this much of what is behind it. */
+  maxOpacity: 0.9,
+  /** Fine turbulence that frays the edge of the jet. */
+  turbulence: 0.2,
+  /** The valve can go beyond fully open (a smARTvalve can); this is as far as the jet follows. */
+  maxPower: 1.4,
+  pressureIterations: 24,
 };
 
 const VERTEX = `#version 300 es
@@ -107,11 +131,16 @@ float noise(vec2 p) {
 }
 `;
 
-/** The mouth: flat across its width, soft in height. p is relative to the mouth, in canvas heights. */
+/**
+ * The mouth: flat across its width, soft in height. It reaches up as far as the jet travels in
+ * one step (uReach), so a fast jet leaves as one unbroken column instead of a row of puffs.
+ * p is relative to the mouth, in canvas heights.
+ */
 const MOUTH = `
 uniform vec2 uPoint;
 uniform float uAspect;
 uniform vec2 uSize;
+uniform float uReach;
 vec2 mouthSpace() {
   vec2 p = vUv - uPoint;
   p.x *= uAspect;
@@ -119,34 +148,51 @@ vec2 mouthSpace() {
 }
 float mouthMask(vec2 p) {
   float across = abs(p.x) / uSize.x;
-  return exp(-across * across * across * across) * exp(-0.5 * (p.y * p.y) / (uSize.y * uSize.y));
+  float beyond = p.y - clamp(p.y, 0.0, uReach);
+  return exp(-across * across * across * across) * exp(-0.5 * (beyond * beyond) / (uSize.y * uSize.y));
 }
 `;
 
 const SHADERS = {
-  /** Blow air in at the mouth: the velocity there is pulled to the jet's velocity. */
-  emitVelocity: `${HEAD}${MOUTH}
+  /**
+   * Blow air in at the mouth: the velocity there is set to the jet's, and held near it in the
+   * core above the mouth. The air is rough: its speed and direction differ across the jet and
+   * from moment to moment, which is what breaks the jet up into turbulence further on.
+   */
+  emitVelocity: `${HEAD}${NOISE}${MOUTH}
 uniform sampler2D uTarget;
 uniform vec2 uJet;
 uniform float uSpread;
+uniform float uRoughness;
+uniform float uCore;
+uniform float uHold;
+uniform float uTime;
 void main() {
   vec2 p = mouthSpace();
-  vec2 jet = uJet + vec2(uSpread * length(uJet) * p.x / uSize.x, 0.0);
+  // The jet is a cone: it widens as it rises, and slows down as it widens.
+  float widen = 1.0 + uSpread * max(p.y, 0.0) / uSize.x;
+  float across = p.x / (uSize.x * widen);
+  float profile = exp(-across * across * across * across);
+  // The unevenness travels up with the jet, so it is carried along instead of standing still.
+  float push = 1.0 + uRoughness * (noise(vec2(across * 2.5 + 3.0, uTime * 11.0 - p.y * 9.0)) - 0.5);
+  float sideways = uSpread * across + uRoughness * (noise(vec2(across * 3.0 + 9.0, uTime * 8.0 - p.y * 7.0)) - 0.5);
+  vec2 jet = (uJet * push + vec2(sideways * length(uJet), 0.0)) / sqrt(widen);
+  // At the mouth the air is the jet. In the core above it, it is held close to the jet.
+  float core = uCore > 0.0 && p.y > 0.0 ? uHold * profile * (1.0 - smoothstep(0.0, uCore, p.y)) : 0.0;
   vec2 velocity = texture(uTarget, vUv).xy;
-  fragColor = vec4(mix(velocity, jet, clamp(mouthMask(p), 0.0, 1.0)), 0.0, 1.0);
+  fragColor = vec4(mix(velocity, jet, clamp(max(mouthMask(p), core), 0.0, 1.0)), 0.0, 1.0);
 }`,
 
-  /** Add smoke at the mouth, in uneven streaks so it leaves as threads, not as one slab. */
+  /** Fill the jet with smoke at the mouth, in uneven streaks so it reads as a jet, not a slab. */
   emitSmoke: `${HEAD}${NOISE}${MOUTH}
 uniform sampler2D uTarget;
-uniform float uRate;
-uniform float uDt;
+uniform float uAmount;
 uniform float uTime;
 void main() {
   vec2 p = mouthSpace();
   float across = p.x / uSize.x;
-  float streaks = 0.25 + 0.75 * noise(vec2(across * 2.2 + 7.0, uTime * 1.3)) + 0.45 * noise(vec2(across * 6.0, uTime * 2.6 + 3.0));
-  float smoke = texture(uTarget, vUv).x + mouthMask(p) * streaks * uRate * uDt;
+  float streaks = 0.55 + 0.4 * noise(vec2(across * 2.2 + 7.0, uTime * 4.0)) + 0.3 * noise(vec2(across * 6.0, uTime * 9.0 + 3.0));
+  float smoke = max(texture(uTarget, vUv).x, mouthMask(p) * streaks * uAmount);
   fragColor = vec4(smoke, 0.0, 0.0, 1.0);
 }`,
 
@@ -160,7 +206,7 @@ void main() {
   fragColor = vec4(0.5 * (r - l - t + b), 0.0, 0.0, 1.0);
 }`,
 
-  /** Vorticity confinement (pushes the flow around its own curls) and buoyancy (smoke rises). */
+  /** Vorticity confinement (pushes the flow around its own curls) and buoyancy. */
   forces: `${HEAD}
 uniform sampler2D uVelocity;
 uniform sampler2D uCurl;
@@ -179,7 +225,7 @@ void main() {
   vec2 velocity = texture(uVelocity, vUv).xy;
   velocity += uCurlStrength * c * vec2(slope.y, -slope.x) * uDt;
   velocity.y += uBuoyancy * texture(uSmoke, vUv).x * uDt;
-  fragColor = vec4(clamp(velocity, -600.0, 600.0), 0.0, 1.0);
+  fragColor = vec4(clamp(velocity, -1500.0, 1500.0), 0.0, 1.0);
 }`,
 
   divergence: `${HEAD}
@@ -217,9 +263,10 @@ void main() {
 }`,
 
   /**
-   * Carry a field along with the flow (look back along the velocity). For the smoke a little
-   * fine turbulence is added, so it frays into wisps instead of staying a smooth blob. Near the
-   * edge of the canvas everything drains away, so nothing piles up there.
+   * Carry a field along with the flow (look back along the velocity). For the smoke some fine
+   * turbulence is added, stronger where the air is fast, so the edge of the jet frays; its
+   * pattern travels up with the jet (uScroll). Smoke that no longer rises thins out faster. Near
+   * the edge of the canvas everything drains away, so nothing piles up there.
    */
   advect: `${HEAD}${NOISE}
 uniform sampler2D uVelocity;
@@ -227,9 +274,11 @@ uniform sampler2D uSource;
 uniform vec2 uSimTexel;
 uniform float uDt;
 uniform float uFade;
+uniform float uCalm;
 uniform float uDrain;
 uniform float uTurbulence;
 uniform float uTime;
+uniform float uScroll;
 uniform float uAspect;
 vec2 swirl(vec2 p) {
   const float e = 0.08;
@@ -241,21 +290,23 @@ void main() {
   vec2 velocity = texture(uVelocity, vUv).xy;
   vec2 from = vUv - uDt * velocity * uSimTexel;
   if (uTurbulence > 0.0) {
-    vec2 q = vec2(vUv.x * uAspect, vUv.y);
-    vec2 s = swirl(q * 9.0 + vec2(0.0, -uTime * 0.55)) + 0.5 * swirl(q * 22.0 + vec2(uTime * 0.35, -uTime * 1.1));
+    vec2 q = vec2(vUv.x * uAspect, vUv.y - uScroll);
+    vec2 s = swirl(q * 11.0 + vec2(0.0, uTime * 0.4)) + 0.6 * swirl(q * 26.0 + vec2(uTime * 0.7, 0.0));
     s.x /= uAspect;
-    // Stronger where the air moves, nearly still where it rests.
-    float moving = 0.25 + 0.75 * clamp(length(velocity * uSimTexel) * 6.0, 0.0, 1.0);
+    float moving = clamp(length(velocity * uSimTexel) * 1.1, 0.05, 1.6);
     from -= uDt * uTurbulence * moving * s;
   }
-  vec4 value = texture(uSource, from) / (1.0 + uFade * uDt);
+  // Smoke that no longer rises (it fell still, or curls away sideways or back down) fades faster
+  // than smoke in the rising core. Upward speed in canvas heights per second.
+  float fade = uFade + uCalm * (1.0 - smoothstep(0.0, 0.6, velocity.y * uSimTexel.y));
+  vec4 value = texture(uSource, from) / (1.0 + fade * uDt);
   float border = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
   fragColor = value * mix(1.0 - uDrain, 1.0, smoothstep(0.0, 0.05, border));
 }`,
 
   /**
-   * Draw the smoke: opacity from its density, a cool tint where it is thin and near white where
-   * it is thick, a soft relief lit from the upper left, and a fade towards the canvas edges.
+   * Draw the smoke: opacity from its density, a cool tint where it is thin and white where it is
+   * thick, a soft relief lit from the upper left, and a fade towards the canvas edges.
    * Premultiplied alpha, transparent where there is no smoke.
    */
   draw: `${HEAD}
@@ -272,8 +323,8 @@ void main() {
   float lit = clamp(dot(normal, normalize(vec3(-0.45, 0.55, 0.7))), 0.0, 1.0);
   float thickness = d * uDensity;
   float alpha = uMaxOpacity * (1.0 - exp(-thickness));
-  vec3 color = mix(vec3(0.68, 0.77, 0.92), vec3(0.98, 0.97, 0.95), smoothstep(0.0, 1.3, thickness));
-  color *= mix(0.74, 1.05, lit);
+  vec3 color = mix(vec3(0.7, 0.78, 0.92), vec3(1.0), smoothstep(0.0, 1.2, thickness));
+  color *= mix(0.78, 1.06, lit);
   alpha *= smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x) * smoothstep(1.0, 0.72, vUv.y) * smoothstep(0.0, 0.05, vUv.y);
   fragColor = vec4(color * alpha, alpha);
 }`,
@@ -421,6 +472,7 @@ export function createSmoke(canvas: HTMLCanvasElement): Smoke | null {
 
   let emitter: SmokeEmitter = { x: 0.5, y: 0.2, halfWidth: 0.05 };
   let time = 0;
+  let scroll = 0; // how far the fine turbulence has travelled up with the jet
   let broken = false;
 
   let active: Program = programs.draw;
@@ -462,7 +514,7 @@ export function createSmoke(canvas: HTMLCanvasElement): Smoke | null {
       }
       // The air on a coarse grid, the smoke on a finer one (that is what keeps it crisp).
       const aspect = cssWidth / cssHeight;
-      const simHeight = cssHeight < 300 ? 96 : 120;
+      const simHeight = cssHeight < 300 ? 112 : 176;
       const simWidth = Math.max(8, Math.round(simHeight * aspect));
       const smokeHeight = Math.min(
         640,
@@ -506,9 +558,12 @@ export function createSmoke(canvas: HTMLCanvasElement): Smoke | null {
       emitter = next;
     },
 
-    step(dt) {
+    step(dt, power) {
       if (broken || !velocity || !smoke || !pressure || !divergence || !curl)
         return;
+      // One bad number would stay in the simulation for good (it spreads through every field), so
+      // a step with a time or a valve opening that is not a real number is skipped.
+      if (!(dt > 0) || !Number.isFinite(dt) || !Number.isFinite(power)) return;
       time += dt;
       gl.disable(gl.BLEND);
       gl.bindVertexArray(vao);
@@ -518,42 +573,51 @@ export function createSmoke(canvas: HTMLCanvasElement): Smoke | null {
       const texelY = 1 / grid.height;
       const aspect = grid.width / grid.height;
 
-      // The jet at the mouth: it sways slowly from side to side with a quicker wobble on top,
-      // breathes a little and now and then pushes harder, so the smoke never repeats itself.
-      const sway =
-        0.3 * Math.sin(0.37 * time + 1.3) +
-        0.2 * Math.sin(1.31 * time) +
-        0.1 * Math.sin(3.3 * time + 0.6);
-      const breath =
-        0.86 + 0.14 * Math.sin(0.9 * time + 2) * Math.sin(0.23 * time);
-      const gust = Math.max(0, Math.sin(0.41 * time + 0.5)) ** 6;
-      const speed = LOOK.jet * grid.height * (breath + 0.25 * gust);
+      // The valve sets the jet: how fast the air leaves the mouth and how dense the smoke is.
+      const open = Math.min(Math.max(power, 0), LOOK.maxPower);
+      // A half-open valve still gives a clear jet: speed and density fall off more slowly
+      // than the opening.
+      const speed = LOOK.jet * Math.pow(open, 0.7); // canvas heights per second
+      const amount = open > 0.01 ? LOOK.amount * Math.pow(open, 0.5) : 0;
+      // A jet under pressure goes straight, but never perfectly: it wanders a few degrees and
+      // trembles, which keeps its head from being a neat, symmetric mushroom.
+      const tremble =
+        0.05 * Math.sin(1.1 * time + 0.7) +
+        0.035 * Math.sin(2.7 * time + 2.1) +
+        0.02 * Math.sin(7.3 * time) +
+        0.012 * Math.sin(17.1 * time + 1);
       // The mouth is at least a few grid cells high, or the grid could not hold the jet.
       const mouthHeight = Math.max(emitter.halfWidth * 0.22, 1.6 / grid.height);
+      // How far the jet travels in this step: the mouth reaches that far up (see MOUTH).
+      const reach = speed * dt;
+      // The fine turbulence travels up with the jet, at about half its speed.
+      scroll = (scroll + 0.5 * speed * dt) % 64;
+
+      const mouth = () => {
+        gl.uniform2f(at("uPoint"), emitter.x, emitter.y);
+        gl.uniform1f(at("uAspect"), aspect);
+        gl.uniform2f(at("uSize"), emitter.halfWidth, mouthHeight);
+        gl.uniform1f(at("uReach"), reach);
+        gl.uniform1f(at("uTime"), time);
+      };
 
       begin(programs.emitVelocity);
       sampler("uTarget", 0, velocity.read);
-      gl.uniform2f(at("uPoint"), emitter.x, emitter.y);
-      gl.uniform1f(at("uAspect"), aspect);
-      gl.uniform2f(at("uSize"), emitter.halfWidth, mouthHeight);
-      gl.uniform2f(at("uJet"), Math.sin(sway) * speed, Math.cos(sway) * speed);
+      mouth();
+      gl.uniform2f(
+        at("uJet"),
+        Math.sin(tremble) * speed * grid.height,
+        Math.cos(tremble) * speed * grid.height,
+      );
       gl.uniform1f(at("uSpread"), LOOK.spread);
+      gl.uniform1f(at("uRoughness"), LOOK.roughness);
+      gl.uniform1f(
+        at("uCore"),
+        open > 0.02 ? LOOK.core * Math.min(open, 1.2) : 0,
+      );
+      gl.uniform1f(at("uHold"), LOOK.hold);
       renderTo(velocity.write);
       swap(velocity);
-
-      begin(programs.emitSmoke);
-      sampler("uTarget", 0, smoke.read);
-      gl.uniform2f(at("uPoint"), emitter.x, emitter.y);
-      gl.uniform1f(at("uAspect"), aspect);
-      gl.uniform2f(at("uSize"), emitter.halfWidth, mouthHeight);
-      gl.uniform1f(
-        at("uRate"),
-        LOOK.rate * (0.85 + 0.15 * Math.sin(0.6 * time) + 0.35 * gust),
-      );
-      gl.uniform1f(at("uDt"), dt);
-      gl.uniform1f(at("uTime"), time);
-      renderTo(smoke.write);
-      swap(smoke);
 
       begin(programs.curl);
       gl.uniform2f(at("uTexel"), texelX, texelY);
@@ -597,10 +661,12 @@ export function createSmoke(canvas: HTMLCanvasElement): Smoke | null {
       gl.uniform2f(at("uSimTexel"), texelX, texelY);
       gl.uniform1f(at("uDt"), dt);
       gl.uniform1f(at("uTime"), time);
+      gl.uniform1f(at("uScroll"), scroll);
       gl.uniform1f(at("uAspect"), aspect);
       sampler("uVelocity", 0, velocity.read);
       sampler("uSource", 1, velocity.read);
       gl.uniform1f(at("uFade"), LOOK.airFade);
+      gl.uniform1f(at("uCalm"), 0);
       gl.uniform1f(at("uDrain"), 0.1);
       gl.uniform1f(at("uTurbulence"), 0);
       renderTo(velocity.write);
@@ -609,10 +675,21 @@ export function createSmoke(canvas: HTMLCanvasElement): Smoke | null {
       sampler("uVelocity", 0, velocity.read);
       sampler("uSource", 1, smoke.read);
       gl.uniform1f(at("uFade"), LOOK.smokeFade);
+      gl.uniform1f(at("uCalm"), LOOK.calmFade);
       gl.uniform1f(at("uDrain"), 0.12);
       gl.uniform1f(at("uTurbulence"), LOOK.turbulence);
       renderTo(smoke.write);
       swap(smoke);
+
+      // Last, so the jet is full of smoke right down to the mouth when it is drawn.
+      if (amount > 0) {
+        begin(programs.emitSmoke);
+        sampler("uTarget", 0, smoke.read);
+        mouth();
+        gl.uniform1f(at("uAmount"), amount);
+        renderTo(smoke.write);
+        swap(smoke);
+      }
     },
 
     draw() {
