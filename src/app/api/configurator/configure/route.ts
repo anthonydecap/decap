@@ -35,6 +35,14 @@ const Body = z.object({
     .min(1)
     .max(8),
   together: z.number().int().min(1).max(500).optional(),
+  finish: z
+    .object({
+      sides: z.enum(["black", "wood", "velvet"]),
+      velvet: z.string().max(40).optional(),
+      panel: z.enum(["black", "wood"]),
+      stain: z.string().max(40).optional(),
+    })
+    .optional(),
 });
 
 const WINDOW_MS = 60 * 1000;

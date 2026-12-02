@@ -17,6 +17,9 @@ export type CatalogRank = {
   noteHigh: number;
 };
 
+/** A colour the configurator offers (velvet of the chest sides, stain of the pipes); the list comes from PipeCreator. */
+export type FinishColor = { name: string; color: string };
+
 export type Catalog = {
   ranks: CatalogRank[];
   chestSizes: string[];
@@ -24,7 +27,11 @@ export type Catalog = {
   vatPct: number;
   version: string;
   setups?: Setup[]; // standard setups (missing on an API older than 2026-12-01)
+  finishes?: { velvet: FinishColor[]; stains: FinishColor[] }; // missing on an older API = no finish section
 };
+
+/** The finish of the chest: sides black / wood (abachi) / velvet (in a velvet colour), pipe panel black / wood, pipes a stain. */
+export type Finish = { sides: "black" | "wood" | "velvet"; velvet?: string; panel: "black" | "wood"; stain?: string };
 
 /** Row shapes as the API names them (PipeCreator: CaratShape, VShape, SlashShape+side, EqualSpacedShape, CustomShape, FreeShape). */
 export type RowShape = "carat" | "v" | "slashRight" | "slashLeft" | "equal" | "custom" | "free";
@@ -59,6 +66,7 @@ export type ConfigureRequest = {
   chest: { size?: string; x?: number; y?: number };
   ranks: { template: string; from: number; to: number; placement?: RankPlacement }[];
   together?: number;
+  finish?: Finish;
 };
 
 export type QuoteLine = { item: string; qty: number; unit: number; total: number };

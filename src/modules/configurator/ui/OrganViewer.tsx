@@ -162,11 +162,13 @@ function Organ({ url, look, onInfo, onlyNodes }: { url: string; look: ViewerLook
             m.map.anisotropy = maxAniso;
             m.map.needsUpdate = true;
           }
+          // the look's tint only on natural wood: 'stained wood' carries its stain in the texture, the chest keeps the
+          // colour the visitor chose (black by default)
           if (name === "wood" && m.map) {
             m.color.setRGB(look.tint[0], look.tint[1], look.tint[2]);
             m.roughness = 0.62;
           } else if (name === "chest") {
-            m.color.setRGB(0.008, 0.008, 0.008);
+            m.color.copy(m.userData.baseColor as THREE.Color);
             m.roughness = 0.88;
             m.metalness = 0;
           } else if (name.includes("plastic")) {

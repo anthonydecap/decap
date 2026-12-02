@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import clsx from "clsx";
 import { fieldClass } from "@/components/EnquiryForm";
-import type { Catalog, CatalogRank, ConfigureResponse, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
+import type { Catalog, CatalogRank, ConfigureResponse, Finish, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
 import type { NodeRange, ViewerLabel } from "./OrganViewer";
 import { PlacementPanel } from "./PlacementPanel";
 import { PhotoViewer } from "./PhotoViewer";
@@ -23,9 +23,13 @@ type RankChoice = { template: string; from: number; to: number; rows?: RowSpec[]
 type ChestSpec = { size: string } | { x: number; y: number };
 type Result = Omit<ConfigureResponse, "glbUrl" | "photoUrl"> & { modelUrl?: string; photoUrl?: string };
 
-function buildBody(rs: RankChoice[], chest: ChestSpec) {
+const DEFAULT_FINISH: Finish = { sides: "black", panel: "black", stain: "Natural" };
+const ABACHI = "#d9b98a"; // swatch colour for natural (unstained) abachi
+
+function buildBody(rs: RankChoice[], chest: ChestSpec, finish?: Finish) {
   return {
     chest,
+    ...(finish ? { finish } : {}),
     ranks: rs.map((r) => {
       const rows = r.rows && r.rows.length > 0 ? r.rows : undefined;
       const placement = rows || r.y ? { ...(r.y ? { y: r.y } : {}), ...(rows ? { rows } : {}) } : undefined;
@@ -75,6 +79,9 @@ export function ConfiguratorApp() {
   const [enquiryNr, setEnquiryNr] = useState("");
   const [startFrom, setStartFrom] = useState<string | null>(null); // the setup id the visitor started from, or "blank"
   const liveTimer = useRef<number | null>(null);
+  // the finish (chest sides, pipe panel, pipes): in a ref too, so calculate always sends the latest choice
+  const [finish, setFinish] = useState<Finish>(DEFAULT_FINISH);
+  const finishRef = useRef<Finish>(DEFAULT_FINISH);
   const lastBody = useRef("");
   const editSeq = useRef(0); // counts placement edits: an answer to an older edit must not overwrite a newer one
 
@@ -101,7 +108,7 @@ export function ConfiguratorApp() {
 
   const calculate = useCallback(async (rs: RankChoice[], chest: ChestSpec) => {
     if (rs.length === 0) return;
-    const body = JSON.stringify(buildBody(rs, chest));
+    const body = JSON.stringify(buildBody(rs, chest, finishRef.current));
     const seq = editSeq.current;
     lastBody.current = body;
     setBusy(true);
@@ -124,6 +131,28 @@ export function ConfiguratorApp() {
       if (lastBody.current === body) setBusy(false);
     }
   }, []);
+
+  /** Another chest size: calculate again at once when a chest is already on screen (the old 3D stays until the new one
+   *  arrives); short debounce for the custom fields so typing does not fire per keystroke. */
+  const chestTimer = useRef<number | undefined>(undefined);
+  const recalcChest = useCallback(
+    (chest: ChestSpec) => {
+      if (!result) return; // nothing shown yet: 'Show my chest' calculates
+      if (chestTimer.current) window.clearTimeout(chestTimer.current);
+      chestTimer.current = window.setTimeout(() => void calculate(ranks, chest), 300);
+    },
+    [calculate, ranks, result],
+  );
+
+  /** Another finish: as another chest size, calculate again when a chest is on screen. */
+  const changeFinish = useCallback(
+    (f: Finish) => {
+      setFinish(f);
+      finishRef.current = f;
+      recalcChest(chestNow);
+    },
+    [recalcChest, chestNow],
+  );
 
   /** A placement change: place again at once (short debounce so typing in a number field does not fire per keystroke). */
   const liveCalculate = useCallback(
@@ -237,8 +266,10 @@ export function ConfiguratorApp() {
     if (!result) return "";
     const chest = `${result.placement.chest.x} x ${result.placement.chest.y} mm`;
     const lines = ranks.map((r) => `${byTemplate.get(r.template)?.name ?? r.template}: ${noteName(r.from)}..${noteName(r.to)} (MIDI ${r.from}-${r.to})`);
-    return [`Chest ${chest}`, ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`, `Configuration ${result.id}`].join("\n");
-  }, [result, ranks, byTemplate]);
+    const sides = finish.sides === "velvet" ? `velvet ${finish.velvet ?? ""}`.trim() : finish.sides === "wood" ? "abachi" : "black";
+    const fin = `Finish: sides ${sides}, panel ${finish.panel === "wood" ? "abachi" : "black"}, pipes ${finish.stain ?? "Natural"}`;
+    return [`Chest ${chest}`, fin, ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`, `Configuration ${result.id}`].join("\n");
+  }, [result, ranks, byTemplate, finish]);
 
   async function sendEnquiry(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -388,8 +419,7 @@ export function ConfiguratorApp() {
                 onClick={() => {
                   setChestSize(s);
                   setUseCustom(false);
-                  setResult(null);
-                  setPlacing(null);
+                  recalcChest({ size: s });
                 }}
                 className={pill(!useCustom && chestSize === s)}
               >
@@ -400,8 +430,7 @@ export function ConfiguratorApp() {
               type="button"
               onClick={() => {
                 setUseCustom(true);
-                setResult(null);
-                setPlacing(null);
+                recalcChest({ x: customChest.x, y: customChest.y });
               }}
               className={pill(useCustom)}
             >
@@ -412,15 +441,78 @@ export function ConfiguratorApp() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <label className="text-xs text-ink-muted">
                 Width (mm)
-                <input type="number" min={200} max={4000} value={customChest.x} onChange={(e) => setCustomChest((c) => ({ ...c, x: Number(e.target.value) }))} className={fieldClass} />
+                <input type="number" min={200} max={4000} value={customChest.x} onChange={(e) => {
+                    const v = { ...customChest, x: Number(e.target.value) };
+                    setCustomChest(v);
+                    if (v.x >= 200) recalcChest({ x: v.x, y: v.y });
+                  }} className={fieldClass} />
               </label>
               <label className="text-xs text-ink-muted">
                 Depth (mm)
-                <input type="number" min={200} max={2000} value={customChest.y} onChange={(e) => setCustomChest((c) => ({ ...c, y: Number(e.target.value) }))} className={fieldClass} />
+                <input type="number" min={200} max={2000} value={customChest.y} onChange={(e) => {
+                    const v = { ...customChest, y: Number(e.target.value) };
+                    setCustomChest(v);
+                    if (v.y >= 200) recalcChest({ x: v.x, y: v.y });
+                  }} className={fieldClass} />
               </label>
             </div>
           )}
         </section>
+
+        {catalog.finishes && (
+          <section className="rounded-2xl border border-line bg-surface p-6">
+            <h3 className="font-display text-lg font-semibold text-ink">3. Finish</h3>
+            <p className="mt-1 text-sm text-ink-muted">The sides of the chest, the pipe panel and the colour of the pipes.</p>
+
+            <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">Chest sides</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {(["black", "wood", "velvet"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() =>
+                    changeFinish({ ...finish, sides: k, velvet: k === "velvet" ? (finish.velvet ?? catalog.finishes!.velvet[0]?.name) : undefined })
+                  }
+                  className={pill(finish.sides === k)}
+                >
+                  {k === "black" ? "Black" : k === "wood" ? "Wood (abachi)" : "Velvet"}
+                </button>
+              ))}
+            </div>
+            {finish.sides === "velvet" && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {catalog.finishes.velvet.map((c) => (
+                  <button key={c.name} type="button" onClick={() => changeFinish({ ...finish, velvet: c.name })} className={pill(finish.velvet === c.name)}>
+                    <span className="mr-2 inline-block h-3 w-3 rounded-full border border-line align-middle" style={{ background: c.color }} />
+                    {c.name}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-muted">Pipe panel</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {(["black", "wood"] as const).map((k) => (
+                <button key={k} type="button" onClick={() => changeFinish({ ...finish, panel: k })} className={pill(finish.panel === k)}>
+                  {k === "black" ? "Black" : "Wood (abachi)"}
+                </button>
+              ))}
+            </div>
+
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-muted">Pipes</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {catalog.finishes.stains.map((c, i) => (
+                <button key={c.name} type="button" onClick={() => changeFinish({ ...finish, stain: c.name })} className={pill((finish.stain ?? "Natural") === c.name)}>
+                  <span
+                    className="mr-2 inline-block h-3 w-3 rounded-full border border-line align-middle"
+                    style={{ background: i === 0 ? ABACHI : c.color }}
+                  />
+                  {c.name}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
         <button
           type="button"
