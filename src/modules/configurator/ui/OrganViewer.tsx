@@ -10,11 +10,12 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { buildOrganScene, PIPECREATOR_VIEW, type OrganBuild } from "../three/organScene";
 
 /**
- * The live 3D of a configuration, the same scene as PipeCreator's viewer: the .glb comes from the render service
- * (/api/configurator/model/<id>), made by PipeCreator's own 3D engine (wood textures, stain, feet, mouths, stoppers),
- * in glTF metres with every pipe as a node "pipe:<n>" (n = drawing order: rank 1, pipe 1..; rank 2, ...).
+ * The live 3D of a configuration, the same scene as PipeCreator's viewer. [2026-12-02] Built in the browser (prop `build`,
+ * three/organScene.ts: the pipe library + the flightcase, both from PipeCreator); a .glb from the render service (prop
+ * `url`) still works. Every pipe is a node "pipe:<n>" (n = drawing order: rank 1, pipe 1..; rank 2, ...).
  *
  * Look modelled on PipeCreator's 3D view ("foto-look"): a strong key light from front-left-above with soft shadows, little
  * ambient light (the shapes stay readable and the abachi stays golden instead of bleached), a light studio backdrop, a matt
@@ -121,22 +122,71 @@ const PIPE_NODE = /^pipe:?(\d+)/; // GLTFLoader may drop the ':' from node names
 /** Pipe nodes n with from <= n <= to stay visible, the other pipes are hidden ('Show only this rank'); null = all. */
 export type NodeRange = { from: number; to: number } | null;
 
+/** 'Show only this rank' (as PipeCreator's 3D panel): the pipes of the other ranks hidden, chest and person stay. */
+function showOnly(scene: THREE.Object3D, onlyNodes: NodeRange) {
+  scene.traverse((o) => {
+    const nm = (o.userData?.name as string | undefined) ?? o.name;
+    const hit = PIPE_NODE.exec(nm) ?? PIPE_NODE.exec(o.name);
+    if (!hit) return;
+    const n = Number(hit[1]);
+    o.visible = !onlyNodes || (n >= onlyNodes.from && n <= onlyNodes.to);
+  });
+}
+
+/** The model as loaded from PipeCreator's render service (kept for an API host that still serves models). */
 function Organ({ url, look, onInfo, onlyNodes }: { url: string; look: ViewerLook; onInfo: (i: SceneInfo) => void; onlyNodes: NodeRange }) {
   const gltf = useGLTF(url);
   const gl = useThree((s) => s.gl);
-  // 'Show only this rank' (as PipeCreator's 3D panel): the pipes of the other ranks hidden, chest and person stay
+  useEffect(() => showOnly(gltf.scene, onlyNodes), [gltf, onlyNodes]);
   useEffect(() => {
-    gltf.scene.traverse((o) => {
-      const nm = (o.userData?.name as string | undefined) ?? o.name;
-      const hit = PIPE_NODE.exec(nm) ?? PIPE_NODE.exec(o.name);
-      if (!hit) return;
-      const n = Number(hit[1]);
-      o.visible = !onlyNodes || (n >= onlyNodes.from && n <= onlyNodes.to);
-    });
-  }, [gltf, onlyNodes]);
+    const c = (gltf.userData as { pipecreator?: { camera?: number[] } } | undefined)?.pipecreator?.camera;
+    onInfo(prepareScene(gltf.scene, gl, look, c));
+  }, [gltf, gl, look, onInfo]);
+  return <primitive object={gltf.scene} />;
+}
+
+/** [2026-12-02] The organ built in the browser (three/organScene.ts): pipes from the pipe library on the places the engine
+ *  gives, the chest + flightcase from flightcase.ts. Rebuilt when the configuration changes; the old scene stays on
+ *  screen until the new one is ready. */
+function BuiltOrgan({ build, look, onInfo, onlyNodes }: { build: OrganBuild; look: ViewerLook; onInfo: (i: SceneInfo) => void; onlyNodes: NodeRange }) {
+  const gl = useThree((s) => s.gl);
+  const [scene, setScene] = useState<THREE.Group | null>(null);
   useEffect(() => {
-    const scene = gltf.scene;
-    // units: the engine writes metres, the simple API millimetres
+    let dead = false;
+    buildOrganScene(build).then(
+      (s) => {
+        if (!dead) setScene(s);
+      },
+      (e) => console.error("configurator 3D:", e),
+    );
+    return () => {
+      dead = true;
+    };
+  }, [build]);
+  // the chest meshes are made per build: free them when the scene is replaced (pipes and parts share the library meshes)
+  useEffect(
+    () => () => {
+      scene?.children.forEach((o) => {
+        if (o instanceof THREE.Mesh && o.name.startsWith("chest:")) o.geometry.dispose();
+      });
+    },
+    [scene],
+  );
+  useEffect(() => {
+    if (scene) showOnly(scene, onlyNodes);
+  }, [scene, onlyNodes]);
+  useEffect(() => {
+    if (!scene) return;
+    const info = prepareScene(scene, gl, look);
+    onInfo({ ...info, viewDir: PIPECREATOR_VIEW.clone(), fov: 45 });
+  }, [scene, gl, look, onInfo]);
+  return scene ? <primitive object={scene} /> : null;
+}
+
+/** Materials, units and the pipe tops of a scene with PipeCreator's names (the loaded model or the one built here). */
+function prepareScene(scene: THREE.Object3D, gl: THREE.WebGLRenderer, look: ViewerLook, camera?: number[]): SceneInfo {
+  {
+    // units: the engine writes metres, the simple API and the built scene millimetres
     scene.scale.setScalar(1);
     scene.updateMatrixWorld(true);
     const raw = new THREE.Box3().setFromObject(scene);
@@ -154,7 +204,8 @@ function Organ({ url, look, onInfo, onlyNodes }: { url: string; look: ViewerLook
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         mats.forEach((m) => {
           if (!(m instanceof THREE.MeshStandardMaterial)) return;
-          if (m.userData.baseColor === undefined) m.userData.baseColor = m.color.clone();
+          // as a hex number: a Color in userData turns into a number anyway when the material is cloned (toJSON)
+          if (m.userData.baseColor === undefined) m.userData.baseColor = m.color.getHex();
           const name = m.name.toLowerCase();
           if (m.map) {
             m.map.generateMipmaps = true;
@@ -168,13 +219,13 @@ function Organ({ url, look, onInfo, onlyNodes }: { url: string; look: ViewerLook
             m.color.setRGB(look.tint[0], look.tint[1], look.tint[2]);
             m.roughness = 0.62;
           } else if (name === "chest") {
-            m.color.copy(m.userData.baseColor as THREE.Color);
+            m.color.setHex(m.userData.baseColor as number);
             m.roughness = 0.88;
             m.metalness = 0;
           } else if (name.includes("plastic")) {
             m.roughness = 0.5;
           } else {
-            m.color.copy(m.userData.baseColor as THREE.Color);
+            m.color.setHex(m.userData.baseColor as number);
           }
           m.envMapIntensity = 1;
           m.needsUpdate = true;
@@ -194,15 +245,14 @@ function Organ({ url, look, onInfo, onlyNodes }: { url: string; look: ViewerLook
 
     let viewDir: THREE.Vector3 | undefined;
     let fov: number | undefined;
-    const c = (gltf.userData as { pipecreator?: { camera?: number[] } } | undefined)?.pipecreator?.camera;
+    const c = camera;
     if (c && c.length >= 10) {
       const d = new THREE.Vector3(c[0] - c[3], c[1] - c[4], c[2] - c[5]);
       if (d.lengthSq() > 1e-12) viewDir = d.normalize();
       fov = c[9];
     }
-    onInfo({ tops, box, viewDir, fov });
-  }, [gltf, gl, look, onInfo]);
-  return <primitive object={gltf.scene} />;
+    return { tops, box, viewDir, fov };
+  }
 }
 
 /** Start view: PipeCreator's viewing direction, the whole organ in frame; the organ turns around the centre of the chest. */
@@ -429,11 +479,13 @@ function ToneMapping({ look }: { look: ViewerLook }) {
 
 export default function OrganViewer({
   url,
+  build,
   labels = [],
   look = DEFAULT_LOOK,
   onlyNodes = null,
 }: {
-  url: string;
+  url?: string;
+  build?: OrganBuild;
   labels?: ViewerLabel[];
   look?: ViewerLook;
   onlyNodes?: NodeRange;
@@ -485,7 +537,11 @@ export default function OrganViewer({
         <Effects look={look} />
         <Suspense fallback={null}>
           <Environment files="/configurator/studio.hdr" environmentIntensity={look.env} />
-          <Organ url={url} look={look} onInfo={setInfo} onlyNodes={onlyNodes} />
+          {build ? (
+            <BuiltOrgan build={build} look={look} onInfo={setInfo} onlyNodes={onlyNodes} />
+          ) : url ? (
+            <Organ url={url} look={look} onInfo={setInfo} onlyNodes={onlyNodes} />
+          ) : null}
           {info && frame && <Lights info={info} frame={frame} look={look} />}
           {info && frame && <CameraSetup info={info} frame={frame} reset={reset} />}
           {frame && <PanLimit frame={frame} />}

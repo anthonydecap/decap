@@ -23,7 +23,7 @@ function area(a: V3, b: V3, c: V3) {
 }
 
 describe("chest = PipeCreator's chest", () => {
-  for (const f of chests as { chest: [number, number]; materials: Record<string, { area: number; vertices: number }>; placements: (string | number)[][] }[]) {
+  for (const f of chests as unknown as { chest: [number, number]; materials: Record<string, { area: number; vertices: number }>; placements: (string | number)[][] }[]) {
     it(`${f.chest[0]} x ${f.chest[1]} mm`, () => {
       const g = buildChest(f.chest[0], f.chest[1], 30);
       for (const [mat, want] of Object.entries(f.materials)) {

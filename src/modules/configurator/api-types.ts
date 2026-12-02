@@ -10,7 +10,7 @@ export type CatalogRank = {
 };
 
 /** A colour the configurator offers (velvet of the chest sides, stain of the pipes); the list comes from PipeCreator. */
-export type FinishColor = { name: string; color: string };
+export type FinishColor = { name: string; color: string; strength?: number }; // strength: stains only, 0..100
 
 export type Catalog = {
   ranks: CatalogRank[];

@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { fieldClass } from "@/components/EnquiryForm";
 import type { Catalog, CatalogRank, ConfigureResponse, Finish, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
 import type { NodeRange, ViewerLabel } from "./OrganViewer";
+import type { OrganBuild } from "../three/organScene";
 import { PlacementPanel } from "./PlacementPanel";
 import { PhotoViewer } from "./PhotoViewer";
 
@@ -253,6 +254,24 @@ export function ConfiguratorApp() {
     });
     return out;
   }, [result, placing, showNumbers]);
+
+  // [2026-12-02] the organ the viewer builds itself: the placed pipes (engine), the chest and the finish (live: another
+  // finish shows at once, the estimate follows)
+  const build: OrganBuild | null = useMemo(() => {
+    if (!result?.ok || !result.ranks?.length) return null;
+    const velvet = catalog?.finishes?.velvet.find((v) => v.name === finish.velvet) ?? catalog?.finishes?.velvet[0];
+    const stain = catalog?.finishes?.stains.find((s) => s.name === (finish.stain ?? "Natural"));
+    return {
+      chest: { x: result.placement.chest.x, y: result.placement.chest.y },
+      ranks: result.ranks.map((r) => ({ template: r.template ?? "", pipes: r.pipes.map((p) => ({ midi: p.midi, x: p.x, z: p.z })) })),
+      finish: {
+        sides: finish.sides,
+        velvetColor: velvet?.color,
+        panel: finish.panel,
+        stain: stain && (stain.strength ?? 0) > 0 ? { color: stain.color, strength: stain.strength ?? 0 } : undefined,
+      },
+    };
+  }, [result, finish, catalog]);
 
   // the pipe nodes of the rank being placed (node n = drawing order over all ranks, as the labels)
   const onlyNodes: NodeRange = useMemo(() => {
@@ -530,9 +549,9 @@ export function ConfiguratorApp() {
 
       {/* right: 3D, placement, warnings, estimate, request */}
       <div className="space-y-6">
-        {result?.modelUrl ? (
+        {build ? (
           <div className="space-y-2">
-            {result.photoUrl && (
+            {result?.photoUrl && (
               <div className="flex gap-2 text-sm">
                 <button type="button" onClick={() => setView("3d")} className={pill(view === "3d")}>
                   3D
@@ -542,10 +561,10 @@ export function ConfiguratorApp() {
                 </button>
               </div>
             )}
-            {result.photoUrl && view === "photo" ? (
+            {result?.photoUrl && view === "photo" ? (
               <PhotoViewer key={result.photoUrl} photoUrl={result.photoUrl} />
             ) : (
-              <OrganViewer url={result.modelUrl} labels={labels} onlyNodes={onlyNodes} />
+              <OrganViewer build={build} labels={labels} onlyNodes={onlyNodes} />
             )}
           </div>
         ) : (

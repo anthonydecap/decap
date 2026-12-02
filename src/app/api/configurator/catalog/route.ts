@@ -23,7 +23,7 @@ export async function GET() {
     setups: catalog.setups as Catalog["setups"],
     finishes: {
       velvet: catalog.finishes.velvet.map((c) => ({ name: c.name, color: c.color })),
-      stains: catalog.finishes.stains.map((c) => ({ name: c.name, color: c.color })),
+      stains: catalog.finishes.stains.map((c) => ({ name: c.name, color: c.color, strength: c.strength })),
     },
   };
   return NextResponse.json(out, { headers: { "cache-control": "public, max-age=300" } });
