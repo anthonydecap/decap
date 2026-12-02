@@ -224,7 +224,21 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
   let hvMid = DEKSEL_HANDVAT_HGT;
   if (m.deksel.hoogte < hvMid + HANDVAT_HOOGTE / 2 + 10) hvMid = m.deksel.hoogte - HANDVAT_HOOGTE / 2 - 10;
   const dekselHandvat = (zijde: Zijde, langs: number, deel: Deel) => {
-    if (handvatVrij(zijde, langs, deel)) voeg("handvat", zijde, langs, hvMid, deel);
+    if (!handvatVrij(zijde, langs, deel)) return false;
+    voeg("handvat", zijde, langs, hvMid, deel);
+    return true;
+  };
+  // [2026-12-02 c] a handle in the middle of the front/back wall of a lid part; with a latch in the middle (wide chest), between
+  // two latches, as close to the middle as possible
+  const wandHandvat = (zijde: Zijde, deel: Deel) => {
+    if (dekselHandvat(zijde, 0, deel)) return;
+    const kl = m.onderdelen.filter((o) => o.soort === "klemBoven" && o.zijde === zijde).map((o) => o.langs).sort((a, b) => a - b);
+    let beste: number | null = null;
+    for (let k = 0; k + 1 < kl.length; k++) {
+      const t = (kl[k] + kl[k + 1]) / 2;
+      if (handvatVrij(zijde, t, deel) && (beste === null || Math.abs(t) < Math.abs(beste))) beste = t;
+    }
+    if (beste !== null) voeg("handvat", zijde, beste, hvMid, deel);
   };
   if (hvMid >= HANDVAT_HOOGTE / 2 + 5) {
     const y0Buiten = -(m.speling + m.wand);
@@ -246,7 +260,7 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
       }
       if (yTot - yVan >= HANDVAT_BREEDTE) {
         for (const zij of ["links", "rechts"] as Zijde[]) dekselHandvat(zij, langsVanY(zij, (yVan + yTot) / 2), dl);
-      } else dekselHandvat(dl === "dekselAchter" ? "achter" : "voor", 0, dl);
+      } else wandHandvat(dl === "dekselAchter" ? "achter" : "voor", dl);
     }
   }
   return m;
