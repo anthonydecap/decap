@@ -316,17 +316,21 @@ export function buildChest(pnlX: number, pnlY: number, pnlZ = 30, noWood = false
       for (const v of q) alu.push(v[0], v[1], v[2]);
     }
   };
-  /** v3D_Profiel: the closing profile along the wall from o (outside of the wood), length l, mitred where it meets a corner */
-  const profiel = (t: number[], o: V3, n: V3, l: number, verstekBegin: boolean, verstekEind: boolean) => {
-    const a: V3 = [n[1], -n[0], 0];
+  /** v3D_ProfielAs: the closing profile along the wall from o (outside of the wood), length l, mitred where it meets a
+   *  corner; up = where the V edge points (the groove comes from the other side), along = n x up (right-handed) */
+  const profielAs = (t: number[], o: V3, n: V3, up: V3, l: number, verstekBegin: boolean, verstekEind: boolean) => {
+    const a = cross(n, up);
     for (let i = 0; i + 2 < t.length; i += 3) {
       const qx = t[i], qy = t[i + 1], qz = t[i + 2];
       const sb = verstekBegin ? -qy : 0;
       const se = verstekEind ? l + qy : l;
-      const p = add(add(add(o, mul(a, sb + (qx / 100) * (se - sb))), mul(n, qy)), [0, 0, qz]);
+      const p = add(add(add(o, mul(a, sb + (qx / 100) * (se - sb))), mul(n, qy)), mul(up, qz));
       alu.push(p[0], p[1], p[2]);
     }
   };
+  /** v3D_Profiel: idem with up = Z */
+  const profiel = (t: number[], o: V3, n: V3, l: number, verstekBegin: boolean, verstekEind: boolean) =>
+    profielAs(t, o, n, [0, 0, 1], l, verstekBegin, verstekEind);
   const place = (part: BlackPart, o: V3, e1: V3, e2: V3, e3: V3) => placements.push({ part, o, e1, e2, e3 });
   /** v3D_Beslag: a part in wall axes on the wall (0.3 mm in front of the wood) */
   const beslag = (part: BlackPart, b: V3, n: V3) => place(part, add(b, mul(n, 0.3)), [n[1], -n[0], 0], n, [0, 0, 1]);
@@ -520,37 +524,65 @@ export function buildChest(pnlX: number, pnlY: number, pnlZ = 30, noWood = false
   // dkZ0, top plate 12 in the finish of the walls, top dkZ1 = highest pipe + 50 + 12. The lower edge is open where the cup of
   // its latch sits (dekselGat), the outside gets the same openings as the chest (gaten, filtered on height). Profile upside
   // down on the lower edge (mitred only on a real corner, cut at a latch), a corner piece up from the seam, vertical corner
-  // profiles up to the corner profile along the top edges, ball corners on the two top corners of the part. Each part has
-  // its own wall on the split line (fc.deksel.splits), without profile.
+  // profiles up to the corner profile along the top edges, ball corners on the two top corners of the part.
+  // [2026-12-02 b] The parts are OPEN on the split line (no wall there: with the front part off you see the pipes in the back
+  // part) and around that open side runs the closing profile as on the seam: the back part the 'onder' profile (V edge to the
+  // front), the front part its counterpart 'boven', each over the ends of its side walls (vertical) and over the edge of its
+  // top plate; they meet on the split line, the wood of each part stops half a profile space before it.
   let zTopAll = z1;
   for (const dl of ["dekselAchter", "dekselVoor"] as Deel[]) {
     if (!deelZichtbaar(dl)) continue;
     zTopAll = dkZ1;
-    const dkY0 = dl === "dekselAchter" ? y0 : fc.deksel.splits;
-    const dkY1 = dl === "dekselAchter" ? fc.deksel.splits : y1;
+    const dkY0 = dl === "dekselAchter" ? y0 : fc.deksel.splits + fc.profielRuimte / 2;
+    const dkY1 = dl === "dekselAchter" ? fc.deksel.splits - fc.profielRuimte / 2 : y1;
     const sy = dl === "dekselAchter" ? 0 : 1; // the real corners of this part: back (y0) or front (y1)
     const dkZw = dkZ1 - DEKSEL_TOP; // top of the walls = bottom of the top plate
     if (!noWood) {
       drawBox(x0, x1, dkY0, dkY1, dkZw, dkZ1, "chest"); // the top plate
+      // the side walls without top (plate) and bottom face (in pieces, below); the outside with the openings; the ends on the
+      // split line are closed faces (the wood shows there, under the profile)
       drawBoxZonder(x0, x0 + fcW, dkY0, dkY1, dkZ0, dkZw, true, -1, true, true, "chest");
       vlakMetGaten(true, x0, -1, dkY0, dkY1, dkZ0, dkZw, gaten.links, "chest");
       drawBoxZonder(x1 - fcW, x1, dkY0, dkY1, dkZ0, dkZw, true, 1, true, true, "chest");
       vlakMetGaten(true, x1, 1, dkY0, dkY1, dkZ0, dkZw, gaten.rechts, "chest");
-      drawBoxZonder(x0 + fcW, x1 - fcW, dkY0, dkY0 + fcW, dkZ0, dkZw, false, -1, true, true, "chest");
-      vlakMetGaten(false, dkY0, -1, x0 + fcW, x1 - fcW, dkZ0, dkZw, dl === "dekselAchter" ? gaten.achter : [], "chest");
-      drawBoxZonder(x0 + fcW, x1 - fcW, dkY1 - fcW, dkY1, dkZ0, dkZw, false, 1, true, true, "chest");
-      vlakMetGaten(false, dkY1, 1, x0 + fcW, x1 - fcW, dkZ0, dkZw, dl === "dekselVoor" ? gaten.voor : [], "chest");
+      // only the outer wall of this part (back / front); no wall on the split line
+      if (dl === "dekselAchter") {
+        drawBoxZonder(x0 + fcW, x1 - fcW, dkY0, dkY0 + fcW, dkZ0, dkZw, false, -1, true, true, "chest");
+        vlakMetGaten(false, dkY0, -1, x0 + fcW, x1 - fcW, dkZ0, dkZw, gaten.achter, "chest");
+      } else {
+        drawBoxZonder(x0 + fcW, x1 - fcW, dkY1 - fcW, dkY1, dkZ0, dkZw, false, 1, true, true, "chest");
+        vlakMetGaten(false, dkY1, 1, x0 + fcW, x1 - fcW, dkZ0, dkZw, gaten.voor, "chest");
+      }
       // the lower edge (bottom face of the walls), open where the cup of a latch sits
       for (const [a, b] of stukken(dkY0, dkY1, dekselGat.links)) rectZ(dkZ0, x0, x0 + fcW, a, b, -1, "chest");
       for (const [a, b] of stukken(dkY0, dkY1, dekselGat.rechts)) rectZ(dkZ0, x1 - fcW, x1, a, b, -1, "chest");
-      for (const [a, b] of stukken(x0 + fcW, x1 - fcW, dl === "dekselAchter" ? dekselGat.achter : [])) rectZ(dkZ0, a, b, dkY0, dkY0 + fcW, -1, "chest");
-      for (const [a, b] of stukken(x0 + fcW, x1 - fcW, dl === "dekselVoor" ? dekselGat.voor : [])) rectZ(dkZ0, a, b, dkY1 - fcW, dkY1, -1, "chest");
+      if (dl === "dekselAchter") for (const [a, b] of stukken(x0 + fcW, x1 - fcW, dekselGat.achter)) rectZ(dkZ0, a, b, dkY0, dkY0 + fcW, -1, "chest");
+      else for (const [a, b] of stukken(x0 + fcW, x1 - fcW, dekselGat.voor)) rectZ(dkZ0, a, b, dkY1 - fcW, dkY1, -1, "chest");
+    }
+    // [2026-12-02 b] THE CLOSING PROFILE AROUND THE OPEN SIDE (split line): 'up' = +Y for both (back part: profile 'onder' on
+    // its wood edge splits - 4.5, groove over the wood towards the back, V edge to the front; front part: profile 'boven' on
+    // splits + 4.5, groove over its wood towards the front, V edge to the back - as onder/boven on the seam with Z -> Y).
+    // Three pieces: over the edge of the top plate (n up, from right to left) mitred at both ends, and vertical over the end
+    // of each side wall (n outwards) from the top of the lower-edge profile to the top (mitre only at the top; at the bottom
+    // it butts against the lower-edge profile, which runs on past the wood edge).
+    const seamT = dl === "dekselAchter" ? pOnder : pBoven;
+    const seamY = dl === "dekselAchter" ? dkY1 : dkY0;
+    const upY: V3 = [0, 1, 0];
+    const hzSeam0 = dkZ0 + P.ProfielBoven.max[2];
+    profielAs(seamT, [x1, seamY, dkZ1], [0, 0, 1], upY, x1 - x0, true, true);
+    if (dkZ1 - hzSeam0 > 1) {
+      profielAs(seamT, [x0, seamY, dkZ1], [-1, 0, 0], upY, dkZ1 - hzSeam0, true, false);
+      profielAs(seamT, [x1, seamY, hzSeam0], [1, 0, 0], upY, dkZ1 - hzSeam0, false, true);
     }
     // the profile on the lower edge (groove over the wall, V edge down, into the profile at the top of the upper part), cut
-    // where a latch sits (the same places as the hooks at the top)
+    // where a latch sits (the same places as the hooks at the top). Along the sides it runs on past the wood edge on the
+    // split line (the width of the V edge), under the vertical piece.
     for (const z of ZIJDEN) {
       if ((z === "achter" && dl !== "dekselAchter") || (z === "voor" && dl !== "dekselVoor")) continue;
-      const [a0, a1] = z === "links" || z === "rechts" ? [dkY0, dkY1] : [x0, x1];
+      const [a0, a1] =
+        z === "links" || z === "rechts"
+          ? dl === "dekselAchter" ? [dkY0, dkY1 + P.ProfielOnder.max[2]] : [dkY0 - P.ProfielOnder.max[2], dkY1]
+          : [x0, x1];
       for (const [van, tot] of stukken(a0, a1, snedeBoven[z])) {
         const w = langsWand(z, van, tot, a0, a1);
         // mitre only on a real corner of the chest (not on the split line)
