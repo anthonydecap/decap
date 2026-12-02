@@ -258,9 +258,11 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
         yVan = m.deksel.splits + DEKSEL_RAND;
         yTot = y1Buiten - DEKSEL_RAND;
       }
-      if (yTot - yVan >= HANDVAT_BREEDTE) {
-        for (const zij of ["links", "rechts"] as Zijde[]) dekselHandvat(zij, langsVanY(zij, (yVan + yTot) / 2), dl);
-      } else wandHandvat(dl === "dekselAchter" ? "achter" : "voor", dl);
+      let gevonden = false;
+      if (yTot - yVan >= HANDVAT_BREEDTE)
+        for (const zij of ["links", "rechts"] as Zijde[]) if (dekselHandvat(zij, langsVanY(zij, (yVan + yTot) / 2), dl)) gevonden = true;
+      // [2026-12-02 c] no side handle (no room, or it touches the latch across the split line): on its own front/back wall
+      if (!gevonden) wandHandvat(dl === "dekselAchter" ? "achter" : "voor", dl);
     }
   }
   return m;
