@@ -64,6 +64,12 @@ const ONDERBAK_EXTRA_3D = 80;
 const AANSLUITING_VAN_MIDDEN = 32;
 // [2026-12-02] the lid
 const DEKSEL_MARGE = 50;
+// [2026-12-02 c] latches across the split line (Tony: at most 3 per side, 1 on top): butterfly latch on the FRONT part, hook
+// on the back part, spread over the lid height with the chain
+const DEKSEL_NAAD_KLEM_MAX = 3;
+const DEKSEL_NAAD_MARGE_ONDER = 35;
+const DEKSEL_NAAD_MARGE_BOVEN = 50;
+const KLEM_METAAL_HOOGTE = 64;
 const DEKSEL_TOP = BODEM;
 const DEKSEL_HANDVAT_HGT = 100;
 const DEKSEL_RAND = 20;
@@ -73,7 +79,9 @@ const STD = { margeL: 80, margeR: 80, tussen: 130, windX: 120, powerX: 0 };
 // u_3DEngine
 const PROFIEL_UIT = 1.5;
 
-type Soort = "klem" | "haakOnder" | "haakBoven" | "wind" | "stroom" | "handvat" | "klemBoven";
+/** klemNaad/haakNaad = across the split line on a side (langs = the split, hoogte = centre of the pair above the lid's lower
+ *  edge; latch = front part, hook = back part); klemNaadBoven/haakNaadBoven = flat on the top plate (zijde voor, langs = X). */
+type Soort = "klem" | "haakOnder" | "haakBoven" | "wind" | "stroom" | "handvat" | "klemBoven" | "klemNaad" | "haakNaad" | "klemNaadBoven" | "haakNaadBoven";
 type Zijde = "voor" | "achter" | "links" | "rechts";
 /** u_FlightCase.TFcDeel: the chest (lower tub + upper part) or one of the two lid parts */
 export type Deel = "kast" | "dekselAchter" | "dekselVoor";
@@ -187,10 +195,31 @@ export function flightCaseMaten(paneelX: number, paneelY: number, hoogstePijp = 
   }
   // does a handle (centre on langs) fit on this side of this lid part without touching a latch? latch (Z up to ~61 above the
   // lower edge) and handle (centre hvMid, 107 high) overlap in height, so they have to sit side by side
+  // ([2026-12-02 c] also next to the latch/hook across the split line on that side: 66 to the front, 39 to the back, taken as 66 both ways)
   const handvatVrij = (zijde: Zijde, langs: number, deel: Deel) =>
     !m.onderdelen.some(
-      (o) => o.soort === "klemBoven" && o.zijde === zijde && o.deel === deel && Math.abs(o.langs - langs) < KLEM_METAAL_BREEDTE / 2 + HANDVAT_BREEDTE / 2 + HANDVAT_TUSSEN,
+      (o) =>
+        (o.soort === "klemBoven" && o.zijde === zijde && o.deel === deel && Math.abs(o.langs - langs) < KLEM_METAAL_BREEDTE / 2 + HANDVAT_BREEDTE / 2 + HANDVAT_TUSSEN) ||
+        ((o.soort === "klemNaad" || o.soort === "haakNaad") && o.zijde === zijde && Math.abs(o.langs - langs) < KLEM_METAAL_HOOGTE + 2 + HANDVAT_BREEDTE / 2 + HANDVAT_TUSSEN),
     );
+  // [2026-12-02 c] latches across the split line: on each side at most DEKSEL_NAAD_KLEM_MAX, vertical along the seam, spread
+  // with the chain over the lid height (as klemAantal/klemTussen: one per KLEM_STEEK, at least 1 when there is room); on top 1
+  // in the middle. Latch on the front part, hook on the back part.
+  {
+    const yVan = DEKSEL_NAAD_MARGE_ONDER;
+    const yTot = m.deksel.hoogte - DEKSEL_NAAD_MARGE_BOVEN;
+    if (yTot - yVan >= KLEM_METAAL_BREEDTE) {
+      const nk = Math.min(DEKSEL_NAAD_KLEM_MAX, Math.max(1, roundEven((yTot - yVan) / KLEM_STEEK)));
+      const tussen = nk <= 1 ? yTot - yVan + 1000 : (yTot - yVan - nk * KLEM_METAAL_BREEDTE) / (nk - 1) - 0.01;
+      for (const zij of ["links", "rechts"] as Zijde[])
+        for (const zc of kettingPosities(m.deksel.hoogte, yVan, m.deksel.hoogte - yTot, tussen, KLEM_METAAL_BREEDTE)) {
+          voeg("klemNaad", zij, langsVanY(zij, m.deksel.splits), zc, "dekselVoor");
+          voeg("haakNaad", zij, langsVanY(zij, m.deksel.splits), zc, "dekselAchter");
+        }
+      voeg("klemNaadBoven", "voor", 0, 0, "dekselVoor");
+      voeg("haakNaadBoven", "voor", 0, 0, "dekselAchter");
+    }
+  }
   // handles at lifting height; a low lid (small pipes): the handle lower, and if it does not fit: no handle
   let hvMid = DEKSEL_HANDVAT_HGT;
   if (m.deksel.hoogte < hvMid + HANDVAT_HOOGTE / 2 + 10) hvMid = m.deksel.hoogte - HANDVAT_HOOGTE / 2 - 10;
@@ -334,6 +363,8 @@ export function buildChest(pnlX: number, pnlY: number, pnlZ = 30, noWood = false
   const place = (part: BlackPart, o: V3, e1: V3, e2: V3, e3: V3) => placements.push({ part, o, e1, e2, e3 });
   /** v3D_Beslag: a part in wall axes on the wall (0.3 mm in front of the wood) */
   const beslag = (part: BlackPart, b: V3, n: V3) => place(part, add(b, mul(n, 0.3)), [n[1], -n[0], 0], n, [0, 0, 1]);
+  /** v3D_BeslagAs: idem with a free 'up' direction (latch across the split line of the lid) */
+  const beslagAs = (part: BlackPart, b: V3, n: V3, up: V3) => place(part, add(b, mul(n, 0.3)), cross(n, up), n, up);
 
   const P = PARTS;
   const ox = -pnlX / 2;
@@ -529,6 +560,29 @@ export function buildChest(pnlX: number, pnlY: number, pnlZ = 30, noWood = false
   // part) and around that open side runs the closing profile as on the seam: the back part the 'onder' profile (V edge to the
   // front), the front part its counterpart 'boven', each over the ends of its side walls (vertical) and over the edge of its
   // top plate; they meet on the split line, the wood of each part stops half a profile space before it.
+  // [2026-12-02 c] LATCHES ACROSS THE SPLIT LINE (Tony: butterfly latch on the front part, hook on the back part): on the sides
+  // vertical along the seam (latch 'up' = +Y, to the front), on top flat with n up. As on the seam lower tub / upper part: the
+  // cup sinks into the wood (opening in the outside of the side wall of each part, with a black back wall) and the profile
+  // around the open side is cut over the width of the plate minus PROFIEL_IN_KLEM. No opening on top (plate 12, cup 12.35:
+  // it pokes through 0.35 mm inside, invisible).
+  const naadSnede: Record<Zijde, [number, number][]> = { voor: [], achter: [], links: [], rechts: [] };
+  const naadSnedeTop: [number, number][] = [];
+  const yn = fc.deksel.splits;
+  const seamPart = (s: Soort): BlackPart => (s === "klemNaad" || s === "klemNaadBoven" ? "Klem" : "Haak");
+  const isSeam = (s: Soort) => s === "klemNaad" || s === "haakNaad" || s === "klemNaadBoven" || s === "haakNaadBoven";
+  for (const od of fc.onderdelen) {
+    if (!isSeam(od.soort) || !deelZichtbaar(od.deel)) continue;
+    const info = P[seamPart(od.soort)];
+    const mn = info.komMin, mx = info.komMax, vmn = info.min, vmx = info.max; // X = along the seam, Z = away from the seam (latch +, hook -)
+    if (od.soort === "klemNaad" || od.soort === "haakNaad") {
+      const zc = dkZ0 + od.hoogte;
+      gaten[od.zijde].push({ left: yn + mn[2] - 1, top: zc + mn[0] - 1, right: yn + mx[2] + 1, bottom: zc + mx[0] + 1 });
+      naadSnede[od.zijde].push([zc + vmn[0] + PROFIEL_IN_KLEM, zc + vmx[0] - PROFIEL_IN_KLEM]);
+    } else {
+      const xc = langsAbs("voor", od.langs);
+      naadSnedeTop.push([xc + vmn[0] + PROFIEL_IN_KLEM, xc + vmx[0] - PROFIEL_IN_KLEM]);
+    }
+  }
   let zTopAll = z1;
   for (const dl of ["dekselAchter", "dekselVoor"] as Deel[]) {
     if (!deelZichtbaar(dl)) continue;
@@ -558,6 +612,27 @@ export function buildChest(pnlX: number, pnlY: number, pnlZ = 30, noWood = false
       for (const [a, b] of stukken(dkY0, dkY1, dekselGat.rechts)) rectZ(dkZ0, x1 - fcW, x1, a, b, -1, "chest");
       if (dl === "dekselAchter") for (const [a, b] of stukken(x0 + fcW, x1 - fcW, dekselGat.achter)) rectZ(dkZ0, a, b, dkY0, dkY0 + fcW, -1, "chest");
       else for (const [a, b] of stukken(x0 + fcW, x1 - fcW, dekselGat.voor)) rectZ(dkZ0, a, b, dkY1 - fcW, dkY1, -1, "chest");
+      // [2026-12-02 c] black back wall behind the opening of a latch/hook across the split line (within the wood of this part)
+      for (const od of fc.onderdelen) {
+        if ((od.soort !== "klemNaad" && od.soort !== "haakNaad") || od.deel !== dl) continue;
+        const info = P[seamPart(od.soort)];
+        const zc = dkZ0 + od.hoogte;
+        const a0 = Math.max(yn + info.komMin[2] - 1, dkY0);
+        const a1 = Math.min(yn + info.komMax[2] + 1, dkY1);
+        if (a1 > a0) {
+          if (od.zijde === "rechts") rectX(x1 - fcW + 0.1, a0, a1, zc + info.komMin[0] - 1, zc + info.komMax[0] + 1, 1, "alu");
+          else rectX(x0 + fcW - 0.1, a0, a1, zc + info.komMin[0] - 1, zc + info.komMax[0] + 1, -1, "alu");
+        }
+      }
+    }
+    // [2026-12-02 c] the latches/hooks across the split line of this part: side with up = +Y, on top with n up
+    for (const od of fc.onderdelen) {
+      if (!isSeam(od.soort) || od.deel !== dl) continue;
+      const part = seamPart(od.soort);
+      if (od.soort === "klemNaad" || od.soort === "haakNaad") {
+        if (od.zijde === "rechts") beslagAs(part, [x1, yn, dkZ0 + od.hoogte], [1, 0, 0], [0, 1, 0]);
+        else beslagAs(part, [x0, yn, dkZ0 + od.hoogte], [-1, 0, 0], [0, 1, 0]);
+      } else beslagAs(part, [langsAbs("voor", od.langs), yn, dkZ1], [0, 0, 1], [0, 1, 0]);
     }
     // [2026-12-02 b] THE CLOSING PROFILE AROUND THE OPEN SIDE (split line): 'up' = +Y for both (back part: profile 'onder' on
     // its wood edge splits - 4.5, groove over the wood towards the back, V edge to the front; front part: profile 'boven' on
@@ -569,10 +644,11 @@ export function buildChest(pnlX: number, pnlY: number, pnlZ = 30, noWood = false
     const seamY = dl === "dekselAchter" ? dkY1 : dkY0;
     const upY: V3 = [0, 1, 0];
     const hzSeam0 = dkZ0 + P.ProfielBoven.max[2];
-    profielAs(seamT, [x1, seamY, dkZ1], [0, 0, 1], upY, x1 - x0, true, true);
+    // [2026-12-02 c] in pieces: cut where a latch/hook across the split line sits; mitre only at an end on the corner
+    for (const [a, b] of stukken(x0, x1, naadSnedeTop)) profielAs(seamT, [b, seamY, dkZ1], [0, 0, 1], upY, b - a, b >= x1 - 0.01, a <= x0 + 0.01);
     if (dkZ1 - hzSeam0 > 1) {
-      profielAs(seamT, [x0, seamY, dkZ1], [-1, 0, 0], upY, dkZ1 - hzSeam0, true, false);
-      profielAs(seamT, [x1, seamY, hzSeam0], [1, 0, 0], upY, dkZ1 - hzSeam0, false, true);
+      for (const [a, b] of stukken(hzSeam0, dkZ1, naadSnede.links)) profielAs(seamT, [x0, seamY, b], [-1, 0, 0], upY, b - a, b >= dkZ1 - 0.01, false);
+      for (const [a, b] of stukken(hzSeam0, dkZ1, naadSnede.rechts)) profielAs(seamT, [x1, seamY, a], [1, 0, 0], upY, b - a, false, b >= dkZ1 - 0.01);
     }
     // the profile on the lower edge (groove over the wall, V edge down, into the profile at the top of the upper part), cut
     // where a latch sits (the same places as the hooks at the top). Along the sides it runs on past the wood edge on the
