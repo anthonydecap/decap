@@ -101,6 +101,9 @@
             "organ_composer": {
               "type": "SharedSlice"
             },
+            "smart_valve_module_configurator": {
+              "type": "SharedSlice"
+            },
             "home_landing": {
               "type": "SharedSlice"
             },
