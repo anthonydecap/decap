@@ -10,6 +10,8 @@ import type { OrganBuild } from "../three/organScene";
 import { downloadBlob, makeConfigurationPdf } from "./pdfExport";
 import { PlacementPanel } from "./PlacementPanel";
 import { PhotoViewer } from "./PhotoViewer";
+import { DesignsPanel } from "./DesignsPanel";
+import { designFromLocation, type Design, type DesignChoice } from "./designStore";
 
 /**
  * The smARTvalve chest configurator: start from a standard setup (sent with the catalog) or from a blank page, pick
@@ -86,6 +88,9 @@ export function ConfiguratorApp() {
   const finishRef = useRef<Finish>(DEFAULT_FINISH);
   const lastBody = useRef("");
   const editSeq = useRef(0); // counts placement edits: an answer to an older edit must not overwrite a newer one
+  // [2026-12-02] the lid of the flightcase in the 3D (two parts, each with a checkbox; Tony) and 'My designs' (save / recall)
+  const [lid, setLid] = useState({ back: false, front: false });
+  const [showDesigns, setShowDesigns] = useState(false);
 
   useEffect(() => {
     fetch("/api/configurator/catalog")
@@ -96,8 +101,12 @@ export function ConfiguratorApp() {
       .then((c) => {
         setCatalog(c);
         setChestSize(c.chestSizes[Math.min(3, c.chestSizes.length - 1)] ?? "");
+        // [2026-12-02] a link with a design in it (#design=...): open it now the catalogue is there
+        const d = designFromLocation();
+        if (d) loadDesignWith(d, c);
       })
       .catch((e: Error) => setCatalogError(e.message));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once; loadDesignWith only uses stable setters and `calculate`
   }, []);
 
   const byTemplate = useMemo(() => {
@@ -203,6 +212,54 @@ export function ConfiguratorApp() {
     setStartFrom("blank");
   }
 
+  /** [2026-12-02] Open a saved design (My designs, a file or a link): chest, ranks, placement, finish and lid as saved,
+   *  calculated at once. A rank whose template left the library is skipped, with a message. `cat` = the catalogue to check
+   *  against (passed in so a link can be opened right after the catalogue arrived). */
+  function loadDesignWith(d: Design, cat: Catalog) {
+    const templates = new Set(cat.ranks.map((r) => r.template));
+    const rs: RankChoice[] = d.ranks
+      .filter((r) => templates.has(r.template))
+      .map((r) => ({ template: r.template, from: r.from, to: r.to, rows: r.rows?.length ? r.rows : undefined, y: r.y }));
+    const missing = d.ranks.length - rs.length;
+    let chest: ChestSpec | null = null;
+    if ("size" in d.chest && cat.chestSizes.includes(d.chest.size)) {
+      setChestSize(d.chest.size);
+      setUseCustom(false);
+      chest = { size: d.chest.size };
+    } else if ("x" in d.chest) {
+      setCustomChest({ x: d.chest.x, y: d.chest.y });
+      setUseCustom(true);
+      chest = { x: d.chest.x, y: d.chest.y };
+    }
+    const f: Finish = { sides: d.finish.sides, panel: d.finish.panel, velvet: d.finish.velvet, stain: d.finish.stain };
+    setFinish(f);
+    finishRef.current = f;
+    setLid({ back: !!d.lid?.back, front: !!d.lid?.front });
+    editSeq.current += 1;
+    setRanks(rs);
+    setResult(null);
+    setPlacing(null);
+    setEnquiryState("idle");
+    setStartFrom(null);
+    setShowDesigns(false);
+    setError(
+      missing > 0
+        ? `${missing} rank${missing === 1 ? "" : "s"} of this design ${missing === 1 ? "is" : "are"} no longer in the library and ${missing === 1 ? "was" : "were"} left out.`
+        : "",
+    );
+    if (rs.length > 0 && chest) void calculate(rs, chest);
+  }
+  const loadDesign = useCallback(
+    (d: Design) => {
+      if (catalog) loadDesignWith(d, catalog);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loadDesignWith closes over stable setters and `calculate` only
+    [catalog],
+  );
+
+  // what 'My designs' saves: the choice on screen (never the calculated result)
+  const choice: DesignChoice | null = useMemo(() => (ranks.length > 0 ? { chest: chestNow, ranks, finish, lid } : null), [ranks, chestNow, finish, lid]);
+
   function setupPipes(s: Setup) {
     return s.ranks.reduce((sum, r) => {
       const cat = byTemplate.get(r.template);
@@ -264,15 +321,16 @@ export function ConfiguratorApp() {
     const stain = catalog?.finishes?.stains.find((s) => s.name === (finish.stain ?? "Natural"));
     return {
       chest: { x: result.placement.chest.x, y: result.placement.chest.y },
-      ranks: result.ranks.map((r) => ({ template: r.template ?? "", pipes: r.pipes.map((p) => ({ midi: p.midi, x: p.x, z: p.z })) })),
+      ranks: result.ranks.map((r) => ({ template: r.template ?? "", pipes: r.pipes.map((p) => ({ midi: p.midi, x: p.x, z: p.z, top: p.top })) })),
       finish: {
         sides: finish.sides,
         velvetColor: velvet?.color,
         panel: finish.panel,
         stain: stain && (stain.strength ?? 0) > 0 ? { color: stain.color, strength: stain.strength ?? 0 } : undefined,
       },
+      lid, // [2026-12-02]
     };
-  }, [result, finish, catalog]);
+  }, [result, finish, catalog, lid]);
 
   // the pipe nodes of the rank being placed (node n = drawing order over all ranks, as the labels)
   const onlyNodes: NodeRange = useMemo(() => {
@@ -598,7 +656,7 @@ export function ConfiguratorApp() {
       <div className="space-y-6">
         {build ? (
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               {result?.photoUrl && (
                 <>
                   <button type="button" onClick={() => setView("3d")} className={pill(view === "3d")}>
@@ -611,7 +669,19 @@ export function ConfiguratorApp() {
               )}
               {!(result?.photoUrl && view === "photo") && (
                 <>
-                  <button type="button" onClick={printImage} className={`${pill(false)} ml-auto`} title="Print the 3D view as you see it now, with the summary of your configuration">
+                  {/* [2026-12-02] the lid of the flightcase: back part (~2/3, the side latches close on it) and front part */}
+                  <label className="ml-auto flex items-center gap-1.5 text-ink-muted" title="Show the back part of the flightcase lid (about 2/3 of the depth). Lid height = highest pipe + 50 mm.">
+                    <input type="checkbox" checked={lid.back} onChange={(e) => setLid({ ...lid, back: e.target.checked })} className="accent-[var(--page-accent)]" />
+                    Lid back
+                  </label>
+                  <label className="flex items-center gap-1.5 text-ink-muted" title="Show the front part of the flightcase lid (about 1/3 of the depth, comes off on its own).">
+                    <input type="checkbox" checked={lid.front} onChange={(e) => setLid({ ...lid, front: e.target.checked })} className="accent-[var(--page-accent)]" />
+                    Lid front
+                  </label>
+                  <button type="button" onClick={() => setShowDesigns((v) => !v)} className={pill(showDesigns)} title="Save this design to continue later, or open a saved one">
+                    My designs
+                  </button>
+                  <button type="button" onClick={printImage} className={pill(false)} title="Print the 3D view as you see it now, with the summary of your configuration">
                     Print image
                   </button>
                   <button type="button" onClick={exportPdf} disabled={pdfBusy} className={pill(false)} title="Save the 3D view and the summary of your configuration as a PDF">
@@ -627,7 +697,24 @@ export function ConfiguratorApp() {
             )}
           </div>
         ) : (
-          <ViewerPlaceholder />
+          <div className="space-y-2">
+            <div className="flex items-center justify-end text-sm">
+              <button type="button" onClick={() => setShowDesigns((v) => !v)} className={pill(showDesigns)} title="Open a design you saved earlier">
+                My designs
+              </button>
+            </div>
+            <ViewerPlaceholder />
+          </div>
+        )}
+
+        {showDesigns && (
+          <DesignsPanel
+            choice={choice}
+            canSave={!!result?.ok}
+            capture={() => captureRef.current?.() ?? null}
+            onLoad={loadDesign}
+            onClose={() => setShowDesigns(false)}
+          />
         )}
 
         {result && placing !== null && result.ranks?.[placing] && (
