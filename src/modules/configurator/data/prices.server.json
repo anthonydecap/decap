@@ -1,0 +1,28 @@
+{
+ "_uitleg": "Prijslijst voor de schatting (PipeCreator menu Configurator > Quote, later de configurator). Geen prijzen in code. Sleutel '*' onder 'pipe' = elk pijptype zonder eigen prijs. Bedragen excl. BTW. chestSizes = de standaardmaten (X x Y, mm) die de klant kan kiezen; 'custom' blijft mogelijk. chestWithBlowerBySize = prijs per standaardmaat (ontbreekt een maat, dan geldt chestWithBlower).",
+ "currency": "EUR",
+ "vatPct": 21,
+ "pipe": {
+  "Decap_StandardStoppedFlute": 155,
+  "Decap_StandardOpenFlute": 155,
+  "Decap_StandardViolins": 160,
+  "*": 150
+ },
+ "smv": 150,
+ "chestWithBlower": 10000,
+ "chestSizes": [
+  "600x500",
+  "800x600",
+  "1000x700",
+  "1200x700",
+  "1400x700"
+ ],
+ "chestWithBlowerBySize": {
+  "600x500": 10000,
+  "800x600": 10000,
+  "1000x700": 10000,
+  "1200x700": 10000,
+  "1400x700": 10000
+ },
+ "extraBlower": 500
+}
