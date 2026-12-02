@@ -7,6 +7,7 @@ import { fieldClass } from "@/components/EnquiryForm";
 import type { Catalog, CatalogRank, ConfigureResponse, Finish, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
 import type { NodeRange, ViewerLabel } from "./OrganViewer";
 import type { OrganBuild } from "../three/organScene";
+import { downloadBlob, makeConfigurationPdf } from "./pdfExport";
 import { PlacementPanel } from "./PlacementPanel";
 import { PhotoViewer } from "./PhotoViewer";
 
@@ -313,6 +314,29 @@ export function ConfiguratorApp() {
     w.document.close();
   }
 
+  // [2026-12-02] 'Export PDF': the same image and summary as the print page, as a one-page A4 PDF (pdfExport.ts, no library)
+  const [pdfBusy, setPdfBusy] = useState(false);
+  async function exportPdf() {
+    const png = captureRef.current?.();
+    if (!png) return;
+    setPdfBusy(true);
+    try {
+      const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      const blob = await makeConfigurationPdf({
+        title: "Decap smARTvalve chest - my configuration",
+        subtitle: `${date} - decap.be`,
+        imagePng: png,
+        lines: summary.split("\n"),
+        note: "The amount is an estimate, not a binding offer. Ask for more information about this configuration on the configurator page.",
+      });
+      downloadBlob(blob, `decap-chest-${result?.id.slice(0, 8) ?? "configuration"}.pdf`);
+    } catch (e) {
+      console.error("export pdf:", e);
+    } finally {
+      setPdfBusy(false);
+    }
+  }
+
   async function sendEnquiry(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!result) return;
@@ -586,9 +610,14 @@ export function ConfiguratorApp() {
                 </>
               )}
               {!(result?.photoUrl && view === "photo") && (
-                <button type="button" onClick={printImage} className={`${pill(false)} ml-auto`} title="Print the 3D view as you see it now, with the summary of your configuration">
-                  Print image
-                </button>
+                <>
+                  <button type="button" onClick={printImage} className={`${pill(false)} ml-auto`} title="Print the 3D view as you see it now, with the summary of your configuration">
+                    Print image
+                  </button>
+                  <button type="button" onClick={exportPdf} disabled={pdfBusy} className={pill(false)} title="Save the 3D view and the summary of your configuration as a PDF">
+                    {pdfBusy ? "Making PDF…" : "Export PDF"}
+                  </button>
+                </>
               )}
             </div>
             {result?.photoUrl && view === "photo" ? (
