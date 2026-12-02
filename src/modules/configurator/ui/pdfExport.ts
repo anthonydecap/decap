@@ -72,7 +72,15 @@ export async function makeConfigurationPdf(input: PdfInput): Promise<Blob> {
   text("F1", 9, margin, y, input.note, 0.4);
   const content = c.join("\n");
 
-  const enc = new TextEncoder();
+  // Latin-1, one byte per character: the text is already WinAnsi (the euro sign = 0x80); UTF-8 would turn that
+  // into two bytes (C2 80 = 'A with circumflex' + euro)
+  const enc = {
+    encode(t: string): Uint8Array {
+      const out = new Uint8Array(t.length);
+      for (let i = 0; i < t.length; i++) out[i] = t.charCodeAt(i) & 0xff;
+      return out;
+    },
+  };
   const parts: Uint8Array[] = [];
   const offsets: number[] = [];
   let length = 0;
