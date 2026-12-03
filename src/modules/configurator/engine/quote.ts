@@ -18,6 +18,7 @@ export type Prices = {
   chestWithBlowerBySize?: Record<string, number>;
   lid?: number; // [2026-12-02] transport lid (two parts), per chest
   cover?: number; // [2026-12-02] protective cover, per chest
+  velvet?: number; // [2026-12-03] velvet sides, per chest
 };
 
 export type Quote = { lines: QuoteLine[]; totalExcl: number; vat: number; totalIncl: number; currency: string; vatPct: number };
@@ -27,7 +28,7 @@ export function makeQuote(
   ranks: { rankName: string; pipeType: string; pipes: number }[],
   chest: { x: number; y: number },
   extraBlowers = 0,
-  options?: { lid?: boolean; cover?: boolean },
+  options?: { lid?: boolean; cover?: boolean; velvet?: boolean },
 ): Quote {
   const currency = prices.currency ?? "EUR";
   const vatPct = prices.vatPct ?? 21;
@@ -52,6 +53,8 @@ export function makeQuote(
   // [2026-12-02] options per chest (u_Prijs: TFlightCase.Deksel/Hoes; the same texts)
   if (options?.lid) add("Transport lid (two parts)", 1, prices.lid ?? 1200);
   if (options?.cover) add("Protective cover", 1, prices.cover ?? 600);
+  // [2026-12-03] Tony: 3000 more for velvet sides (u_Prijs: KastAfwerking 3)
+  if (options?.velvet) add("Velvet sides", 1, prices.velvet ?? 3000);
   add("Extra blower", extraBlowers, prices.extraBlower ?? 500);
   const excl = lines.reduce((s, l) => s + l.total, 0);
   const vat = (excl * vatPct) / 100;
