@@ -16,13 +16,16 @@ import { buildChest, type V3 } from "./flightcase";
 
 export type OrganBuild = {
   chest: { x: number; y: number };
-  ranks: { template: string; pipes: { midi: number; x: number; z: number }[] }[];
+  /** top = the pipe's height above the panel (the API's 'top'); it sets the height of the lid */
+  ranks: { template: string; pipes: { midi: number; x: number; z: number; top?: number }[] }[];
   finish: {
     sides: "black" | "wood" | "velvet";
     velvetColor?: string; // CSS colour
     panel: "black" | "wood";
     stain?: { color: string; strength: number }; // strength 0..100 (0 = natural)
   };
+  /** [2026-12-02] the lid of the flightcase: which of its two parts to show (default none) */
+  lid?: { back: boolean; front: boolean };
 };
 
 const PANEL_Z = 30; // the pipe panel of a configurator chest (u_Configurator: PPnl.Size.Z := 30)
@@ -278,8 +281,10 @@ export async function buildOrganScene(b: OrganBuild): Promise<THREE.Group> {
     }
   }
 
-  // ---- the chest
-  const chest = buildChest(pnlX, pnlY, PANEL_Z);
+  // ---- the chest (+ the lid parts that are switched on; its height follows the highest pipe, as PipeCreator's engine)
+  let highestPipe = 0;
+  for (const rk of b.ranks) for (const p of rk.pipes) highestPipe = Math.max(highestPipe, p.top ?? 0);
+  const chest = buildChest(pnlX, pnlY, PANEL_Z, false, { back: !!b.lid?.back, front: !!b.lid?.front, highestPipe });
   const sideWood = b.finish.sides === "wood";
   const sideVelvet = b.finish.sides === "velvet";
   const panelWood = b.finish.panel === "wood";

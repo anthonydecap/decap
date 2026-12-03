@@ -4,12 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import clsx from "clsx";
 import { fieldClass } from "@/components/EnquiryForm";
-import type { Catalog, CatalogRank, ConfigureResponse, Finish, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
+import type { Catalog, CatalogRank, ChestOptions, ConfigureResponse, Finish, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
 import type { NodeRange, ViewerLabel } from "./OrganViewer";
 import type { OrganBuild } from "../three/organScene";
 import { downloadBlob, makeConfigurationPdf } from "./pdfExport";
 import { PlacementPanel } from "./PlacementPanel";
 import { PhotoViewer } from "./PhotoViewer";
+import { DesignsPanel } from "./DesignsPanel";
+import { designFromLocation, type Design, type DesignChoice } from "./designStore";
 
 /**
  * The smARTvalve chest configurator: start from a standard setup (sent with the catalog) or from a blank page, pick
@@ -28,10 +30,11 @@ type Result = Omit<ConfigureResponse, "glbUrl" | "photoUrl"> & { modelUrl?: stri
 const DEFAULT_FINISH: Finish = { sides: "black", panel: "black", stain: "Natural" };
 const ABACHI = "#d9b98a"; // swatch colour for natural (unstained) abachi
 
-function buildBody(rs: RankChoice[], chest: ChestSpec, finish?: Finish) {
+function buildBody(rs: RankChoice[], chest: ChestSpec, finish?: Finish, options?: ChestOptions) {
   return {
     chest,
     ...(finish ? { finish } : {}),
+    ...(options && (options.lid || options.cover) ? { options } : {}),
     ranks: rs.map((r) => {
       const rows = r.rows && r.rows.length > 0 ? r.rows : undefined;
       const placement = rows || r.y ? { ...(r.y ? { y: r.y } : {}), ...(rows ? { rows } : {}) } : undefined;
@@ -84,8 +87,14 @@ export function ConfiguratorApp() {
   // the finish (chest sides, pipe panel, pipes): in a ref too, so calculate always sends the latest choice
   const [finish, setFinish] = useState<Finish>(DEFAULT_FINISH);
   const finishRef = useRef<Finish>(DEFAULT_FINISH);
+  // [2026-12-02] options with a surcharge (transport lid, protective cover): in a ref too, as the finish
+  const [options, setOptions] = useState<ChestOptions>({});
+  const optionsRef = useRef<ChestOptions>({});
   const lastBody = useRef("");
   const editSeq = useRef(0); // counts placement edits: an answer to an older edit must not overwrite a newer one
+  // [2026-12-02] the lid of the flightcase in the 3D (two parts, each with a checkbox; Tony) and 'My designs' (save / recall)
+  const [lid, setLid] = useState({ back: false, front: false });
+  const [showDesigns, setShowDesigns] = useState(false);
 
   useEffect(() => {
     fetch("/api/configurator/catalog")
@@ -96,8 +105,12 @@ export function ConfiguratorApp() {
       .then((c) => {
         setCatalog(c);
         setChestSize(c.chestSizes[Math.min(3, c.chestSizes.length - 1)] ?? "");
+        // [2026-12-02] a link with a design in it (#design=...): open it now the catalogue is there
+        const d = designFromLocation();
+        if (d) loadDesignWith(d, c);
       })
       .catch((e: Error) => setCatalogError(e.message));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once; loadDesignWith only uses stable setters and `calculate`
   }, []);
 
   const byTemplate = useMemo(() => {
@@ -110,7 +123,7 @@ export function ConfiguratorApp() {
 
   const calculate = useCallback(async (rs: RankChoice[], chest: ChestSpec) => {
     if (rs.length === 0) return;
-    const body = JSON.stringify(buildBody(rs, chest, finishRef.current));
+    const body = JSON.stringify(buildBody(rs, chest, finishRef.current, optionsRef.current));
     const seq = editSeq.current;
     lastBody.current = body;
     setBusy(true);
@@ -134,17 +147,18 @@ export function ConfiguratorApp() {
     }
   }, []);
 
-  /** Another chest size: calculate again at once when a chest is already on screen (the old 3D stays until the new one
-   *  arrives); short debounce for the custom fields so typing does not fire per keystroke. */
+  /** [2026-12-02] Every change calculates again by itself (Tony: no more 'Show my chest'); the old 3D stays on screen until
+   *  the new one arrives. A short debounce keeps sliders and number fields from firing per step. */
   const chestTimer = useRef<number | undefined>(undefined);
-  const recalcChest = useCallback(
-    (chest: ChestSpec) => {
-      if (!result) return; // nothing shown yet: 'Show my chest' calculates
+  const scheduleCalc = useCallback(
+    (rs: RankChoice[], chest: ChestSpec, ms: number) => {
       if (chestTimer.current) window.clearTimeout(chestTimer.current);
-      chestTimer.current = window.setTimeout(() => void calculate(ranks, chest), 300);
+      chestTimer.current = window.setTimeout(() => void calculate(rs, chest), ms);
     },
-    [calculate, ranks, result],
+    [calculate],
   );
+  /** Another chest size: calculate again (short debounce for the custom fields). */
+  const recalcChest = useCallback((chest: ChestSpec) => scheduleCalc(ranks, chest, 300), [scheduleCalc, ranks]);
 
   /** Another finish: as another chest size, calculate again when a chest is on screen. */
   const changeFinish = useCallback(
@@ -154,6 +168,17 @@ export function ConfiguratorApp() {
       recalcChest(chestNow);
     },
     [recalcChest, chestNow],
+  );
+
+  /** [2026-12-02] Another option (lid / cover): recalculate like a finish change; the lid option also shows the lid in 3D. */
+  const changeOptions = useCallback(
+    (o: ChestOptions) => {
+      setOptions(o);
+      optionsRef.current = o;
+      if (o.lid !== options.lid) setLid({ back: !!o.lid, front: !!o.lid });
+      recalcChest(chestNow);
+    },
+    [recalcChest, chestNow, options.lid],
   );
 
   /** A placement change: place again at once (short debounce so typing in a number field does not fire per keystroke). */
@@ -203,6 +228,60 @@ export function ConfiguratorApp() {
     setStartFrom("blank");
   }
 
+  /** [2026-12-02] Open a saved design (My designs, a file or a link): chest, ranks, placement, finish and lid as saved,
+   *  calculated at once. A rank whose template left the library is skipped, with a message. `cat` = the catalogue to check
+   *  against (passed in so a link can be opened right after the catalogue arrived). */
+  function loadDesignWith(d: Design, cat: Catalog) {
+    const templates = new Set(cat.ranks.map((r) => r.template));
+    const rs: RankChoice[] = d.ranks
+      .filter((r) => templates.has(r.template))
+      .map((r) => ({ template: r.template, from: r.from, to: r.to, rows: r.rows?.length ? r.rows : undefined, y: r.y }));
+    const missing = d.ranks.length - rs.length;
+    let chest: ChestSpec | null = null;
+    if ("size" in d.chest && cat.chestSizes.includes(d.chest.size)) {
+      setChestSize(d.chest.size);
+      setUseCustom(false);
+      chest = { size: d.chest.size };
+    } else if ("x" in d.chest) {
+      setCustomChest({ x: d.chest.x, y: d.chest.y });
+      setUseCustom(true);
+      chest = { x: d.chest.x, y: d.chest.y };
+    }
+    const f: Finish = { sides: d.finish.sides, panel: d.finish.panel, velvet: d.finish.velvet, stain: d.finish.stain };
+    setFinish(f);
+    finishRef.current = f;
+    const o: ChestOptions = { lid: !!d.options?.lid, cover: !!d.options?.cover };
+    setOptions(o);
+    optionsRef.current = o;
+    setLid({ back: !!d.lid?.back, front: !!d.lid?.front });
+    editSeq.current += 1;
+    setRanks(rs);
+    setResult(null);
+    setPlacing(null);
+    setEnquiryState("idle");
+    setStartFrom(null);
+    setShowDesigns(false);
+    setError(
+      missing > 0
+        ? `${missing} rank${missing === 1 ? "" : "s"} of this design ${missing === 1 ? "is" : "are"} no longer in the library and ${missing === 1 ? "was" : "were"} left out.`
+        : "",
+    );
+    if (rs.length > 0 && chest) void calculate(rs, chest);
+  }
+  const loadDesign = useCallback(
+    (d: Design) => {
+      if (catalog) loadDesignWith(d, catalog);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loadDesignWith closes over stable setters and `calculate` only
+    [catalog],
+  );
+
+  // what 'My designs' saves: the choice on screen (never the calculated result)
+  const choice: DesignChoice | null = useMemo(
+    () => (ranks.length > 0 ? { chest: chestNow, ranks, finish, lid, options } : null),
+    [ranks, chestNow, finish, lid, options],
+  );
+
   function setupPipes(s: Setup) {
     return s.ranks.reduce((sum, r) => {
       const cat = byTemplate.get(r.template);
@@ -210,20 +289,29 @@ export function ConfiguratorApp() {
     }, 0);
   }
 
+  // [2026-12-02] ranks: the 3D follows by itself (the old picture stays until the new one is there)
   function addRank(r: CatalogRank) {
-    setRanks((xs) => [...xs, { template: r.template, from: r.noteLow, to: r.noteHigh }]);
-    setResult(null);
+    const next = [...ranks, { template: r.template, from: r.noteLow, to: r.noteHigh }];
+    setRanks(next);
     setPlacing(null);
+    scheduleCalc(next, chestNow, 150);
   }
   function updateRank(i: number, patch: Partial<RankChoice>) {
-    setRanks((xs) => xs.map((x, k) => (k === i ? { ...x, ...patch, rows: undefined, y: undefined } : x)));
-    setResult(null);
+    const next = ranks.map((x, k) => (k === i ? { ...x, ...patch, rows: undefined, y: undefined } : x));
+    setRanks(next);
     setPlacing(null);
+    scheduleCalc(next, chestNow, 400);
   }
   function removeRank(i: number) {
-    setRanks((xs) => xs.filter((_, k) => k !== i));
-    setResult(null);
+    const next = ranks.filter((_, k) => k !== i);
+    setRanks(next);
     setPlacing(null);
+    if (next.length === 0) {
+      if (chestTimer.current) window.clearTimeout(chestTimer.current);
+      lastBody.current = "";
+      setResult(null);
+      setBusy(false);
+    } else scheduleCalc(next, chestNow, 150);
   }
   function changeRows(i: number, rows: RowSpec[]) {
     editSeq.current += 1;
@@ -264,15 +352,16 @@ export function ConfiguratorApp() {
     const stain = catalog?.finishes?.stains.find((s) => s.name === (finish.stain ?? "Natural"));
     return {
       chest: { x: result.placement.chest.x, y: result.placement.chest.y },
-      ranks: result.ranks.map((r) => ({ template: r.template ?? "", pipes: r.pipes.map((p) => ({ midi: p.midi, x: p.x, z: p.z })) })),
+      ranks: result.ranks.map((r) => ({ template: r.template ?? "", pipes: r.pipes.map((p) => ({ midi: p.midi, x: p.x, z: p.z, top: p.top })) })),
       finish: {
         sides: finish.sides,
         velvetColor: velvet?.color,
         panel: finish.panel,
         stain: stain && (stain.strength ?? 0) > 0 ? { color: stain.color, strength: stain.strength ?? 0 } : undefined,
       },
+      lid, // [2026-12-02]
     };
-  }, [result, finish, catalog]);
+  }, [result, finish, catalog, lid]);
 
   // the pipe nodes of the rank being placed (node n = drawing order over all ranks, as the labels)
   const onlyNodes: NodeRange = useMemo(() => {
@@ -286,10 +375,11 @@ export function ConfiguratorApp() {
     if (!result) return "";
     const chest = `${result.placement.chest.x} x ${result.placement.chest.y} mm`;
     const lines = ranks.map((r) => `${byTemplate.get(r.template)?.name ?? r.template}: ${noteName(r.from)}..${noteName(r.to)} (MIDI ${r.from}-${r.to})`);
-    const sides = finish.sides === "velvet" ? `velvet ${finish.velvet ?? ""}`.trim() : finish.sides === "wood" ? "abachi" : "black";
-    const fin = `Finish: sides ${sides}, panel ${finish.panel === "wood" ? "abachi" : "black"}, pipes ${finish.stain ?? "Natural"}`;
-    return [`Chest ${chest}`, fin, ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`, `Configuration ${result.id}`].join("\n");
-  }, [result, ranks, byTemplate, finish]);
+    const sides = finish.sides === "velvet" ? `velvet ${finish.velvet ?? ""}`.trim() : finish.sides === "wood" ? "wood" : "black";
+    const fin = `Finish: sides ${sides}, panel ${finish.panel === "wood" ? "wood" : "black"}, pipes ${finish.stain ?? "Natural"}`;
+    const opts = [options.lid && "transport lid (two parts)", options.cover && "protective cover"].filter(Boolean).join(", ");
+    return [`Chest ${chest}`, fin, ...(opts ? [`Options: ${opts}`] : []), ...lines, `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`, `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`, `Configuration ${result.id}`].join("\n");
+  }, [result, ranks, byTemplate, finish, options]);
 
   // [2026-12-02] 'Print image': the viewer hands us a capture function; the print page = the 3D view + the summary
   const captureRef = useRef<(() => string | null) | null>(null);
@@ -414,7 +504,7 @@ export function ConfiguratorApp() {
               <span className="text-ink">Range:</span> set the lowest and the highest note with the two sliders.
             </li>
             <li>
-              <span className="text-ink">Place pipes</span> (after <span className="text-ink">Show my chest</span>): arrange the pipes of the rank on
+              <span className="text-ink">Place pipes</span> (once your chest is shown; the 3D follows every change by itself): arrange the pipes of the rank on
               the chest in rows, shapes and your own order, and watch it in 3D.
             </li>
           </ul>
@@ -541,7 +631,7 @@ export function ConfiguratorApp() {
                   }
                   className={pill(finish.sides === k)}
                 >
-                  {k === "black" ? "Black" : k === "wood" ? "Wood (abachi)" : "Velvet"}
+                  {k === "black" ? "Black" : k === "wood" ? "Wood" : "Velvet"}
                 </button>
               ))}
             </div>
@@ -560,7 +650,7 @@ export function ConfiguratorApp() {
             <div className="mt-2 flex flex-wrap gap-2">
               {(["black", "wood"] as const).map((k) => (
                 <button key={k} type="button" onClick={() => changeFinish({ ...finish, panel: k })} className={pill(finish.panel === k)}>
-                  {k === "black" ? "Black" : "Wood (abachi)"}
+                  {k === "black" ? "Black" : "Wood"}
                 </button>
               ))}
             </div>
@@ -580,25 +670,35 @@ export function ConfiguratorApp() {
           </section>
         )}
 
-        <button
-          type="button"
-          disabled={busy || ranks.length === 0}
-          onClick={() => {
-            setEnquiryState("idle");
-            void calculate(ranks, chestNow);
-          }}
-          className="inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-accent-contrast transition hover:opacity-90 disabled:opacity-40"
-        >
-          {busy ? "Calculating…" : "Show my chest"}
-        </button>
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        <section className="rounded-2xl border border-line bg-surface p-6">
+          <h3 className="font-display text-lg font-semibold text-ink">4. Options</h3>
+          <p className="mt-1 text-sm text-ink-muted">Extras for transport and protection; the estimate shows the surcharge.</p>
+          <div className="mt-4 space-y-3">
+            <label className="flex items-start gap-3 text-sm text-ink">
+              <input type="checkbox" checked={!!options.lid} onChange={(e) => changeOptions({ ...options, lid: e.target.checked })} className="mt-1 accent-[var(--page-accent)]" />
+              <span>
+                <span className="font-semibold">Transport lid</span>
+                <span className="block text-ink-muted">Two parts over the pipes (back about 2/3, front about 1/3), latched to the chest and to each other, with handles. Shown in the 3D with the Lid checkboxes.</span>
+              </span>
+            </label>
+            <label className="flex items-start gap-3 text-sm text-ink">
+              <input type="checkbox" checked={!!options.cover} onChange={(e) => changeOptions({ ...options, cover: e.target.checked })} className="mt-1 accent-[var(--page-accent)]" />
+              <span>
+                <span className="font-semibold">Protective cover</span>
+                <span className="block text-ink-muted">A soft cover over the chest, to protect the finish (recommended with velvet sides).</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
       </div>
 
       {/* right: 3D, placement, warnings, estimate, request */}
       <div className="space-y-6">
         {build ? (
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              {busy && <span className="text-ink-muted">Calculating…</span>}
               {result?.photoUrl && (
                 <>
                   <button type="button" onClick={() => setView("3d")} className={pill(view === "3d")}>
@@ -611,7 +711,19 @@ export function ConfiguratorApp() {
               )}
               {!(result?.photoUrl && view === "photo") && (
                 <>
-                  <button type="button" onClick={printImage} className={`${pill(false)} ml-auto`} title="Print the 3D view as you see it now, with the summary of your configuration">
+                  {/* [2026-12-02] the lid of the flightcase: back part (~2/3, the side latches close on it) and front part */}
+                  <label className="ml-auto flex items-center gap-1.5 text-ink-muted" title="Show the back part of the flightcase lid (about 2/3 of the depth). Lid height = highest pipe + 50 mm.">
+                    <input type="checkbox" checked={lid.back} onChange={(e) => setLid({ ...lid, back: e.target.checked })} className="accent-[var(--page-accent)]" />
+                    Lid back
+                  </label>
+                  <label className="flex items-center gap-1.5 text-ink-muted" title="Show the front part of the flightcase lid (about 1/3 of the depth, comes off on its own).">
+                    <input type="checkbox" checked={lid.front} onChange={(e) => setLid({ ...lid, front: e.target.checked })} className="accent-[var(--page-accent)]" />
+                    Lid front
+                  </label>
+                  <button type="button" onClick={() => setShowDesigns((v) => !v)} className={pill(showDesigns)} title="Save this design to continue later, or open a saved one">
+                    My designs
+                  </button>
+                  <button type="button" onClick={printImage} className={pill(false)} title="Print the 3D view as you see it now, with the summary of your configuration">
                     Print image
                   </button>
                   <button type="button" onClick={exportPdf} disabled={pdfBusy} className={pill(false)} title="Save the 3D view and the summary of your configuration as a PDF">
@@ -620,6 +732,14 @@ export function ConfiguratorApp() {
                 </>
               )}
             </div>
+            {error && (
+              <p className="text-sm text-red-500">
+                {error}{" "}
+                <button type="button" onClick={() => void calculate(ranks, chestNow)} className="underline">
+                  Try again
+                </button>
+              </p>
+            )}
             {result?.photoUrl && view === "photo" ? (
               <PhotoViewer key={result.photoUrl} photoUrl={result.photoUrl} />
             ) : (
@@ -627,7 +747,33 @@ export function ConfiguratorApp() {
             )}
           </div>
         ) : (
-          <ViewerPlaceholder />
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-ink-muted">{busy ? "Calculating…" : "Add a rank or open a setup: your chest appears here."}</span>
+              <button type="button" onClick={() => setShowDesigns((v) => !v)} className={clsx(pill(showDesigns), "ml-auto")} title="Open a design you saved earlier">
+                My designs
+              </button>
+            </div>
+            {error && (
+              <p className="text-sm text-red-500">
+                {error}{" "}
+                <button type="button" onClick={() => void calculate(ranks, chestNow)} className="underline">
+                  Try again
+                </button>
+              </p>
+            )}
+            <ViewerPlaceholder />
+          </div>
+        )}
+
+        {showDesigns && (
+          <DesignsPanel
+            choice={choice}
+            canSave={!!result?.ok}
+            capture={() => captureRef.current?.() ?? null}
+            onLoad={loadDesign}
+            onClose={() => setShowDesigns(false)}
+          />
         )}
 
         {result && placing !== null && result.ranks?.[placing] && (
@@ -655,7 +801,7 @@ export function ConfiguratorApp() {
 
         {result && (
           <section className="rounded-2xl border border-line bg-surface p-6">
-            <h3 className="font-display text-lg font-semibold text-ink">3. Estimate</h3>
+            <h3 className="font-display text-lg font-semibold text-ink">5. Estimate</h3>
             <p className="mt-1 text-sm text-ink-muted">
               {result.placement.pipes} pipes · {result.placement.smv} smARTvalves · {result.placement.chests} chest with {result.placement.blowers} blower
             </p>
@@ -695,7 +841,7 @@ export function ConfiguratorApp() {
 
         {result?.ok && enquiryState !== "sent" && (
           <form onSubmit={sendEnquiry} className="space-y-4 rounded-2xl border border-line bg-surface p-6">
-            <h3 className="font-display text-lg font-semibold text-ink">4. Ask for more information about this configuration</h3>
+            <h3 className="font-display text-lg font-semibold text-ink">6. Ask for more information about this configuration</h3>
             <input tabIndex={-1} autoComplete="off" name="website" className="hidden" />
             <label className="block text-sm text-ink">
               Name
