@@ -7,6 +7,7 @@ import type { NodeRange, ViewerLabel } from "@/modules/configurator/ui/OrganView
 import type { OrganBuild } from "@/modules/configurator/three/organScene";
 import { downloadBlob } from "@/modules/configurator/ui/pdfExport";
 import { makeSheetPdf, printSheet, type SheetData } from "./exportSheet";
+import { preloadPipes, preloadPipesIdle, preloadStatic } from "./preload";
 
 /**
  * State and actions of the chest configurator (website UI, src/components/configurator). The calculation, the 3D and
@@ -233,6 +234,8 @@ export function useConfigurator() {
   // the catalog, then open the standard setup (or the first one) so the stage never starts empty
   useEffect(() => {
     let cancelled = false;
+    // the 3D code, flightcase, person and studio light start downloading now, alongside the catalog
+    preloadStatic();
     fetch("/api/configurator/catalog")
       .then(async (r) => {
         if (!r.ok) throw new Error((await r.json().catch(() => ({})))?.error ?? "The configurator is not available right now.");
@@ -244,11 +247,14 @@ export function useConfigurator() {
         setChestSize(c.chestSizes[Math.min(3, c.chestSizes.length - 1)] ?? "");
         // a link with a design in it (#design=...) opens that design; otherwise the standard setup
         const linked = designFromLocation();
+        const first = c.setups?.find((s) => /standard/i.test(s.id)) ?? c.setups?.[0];
+        // the pipes of what opens first, now (before the calculation is back); the rest of the library when idle
+        preloadPipes((linked ?? first)?.ranks.map((r) => r.template) ?? []);
+        preloadPipesIdle(c.ranks.map((r) => r.template));
         if (linked) {
           loadDesign(linked, c);
           return;
         }
-        const first = c.setups?.find((s) => /standard/i.test(s.id)) ?? c.setups?.[0];
         if (first) loadSetup(first, c);
       })
       .catch((e: Error) => !cancelled && setCatalogError(e.message));

@@ -24,6 +24,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { DesignsIsland } from "./DesignsIsland";
+import { useAssetProgress } from "./preload";
 import { PlacementPanel } from "@/modules/configurator/ui/PlacementPanel";
 import { PhotoViewer } from "@/modules/configurator/ui/PhotoViewer";
 import {
@@ -45,7 +46,7 @@ import { money, useConfigurator, type Configurator } from "./useConfigurator";
 
 const StudioViewer = dynamic(() => import("./StudioViewer"), {
   ssr: false,
-  loading: () => <StageMessage text="Loading the 3D view" />,
+  loading: () => <LoadingChest />,
 });
 
 type Tab = "ranks" | "chest" | "finish" | "quote";
@@ -70,14 +71,59 @@ const dockButton = clsx(
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
 );
 
-function StageMessage({ text }: { text: string }) {
+/**
+ * The loading card in the middle of the stage, before the 3D is there: the same card as the 3D's own progress card
+ * (StudioViewer), so the visitor sees one card whose text moves on: loading the configurator, building the chest,
+ * loading the 3D with a percentage. Here the bar runs without a percentage (nothing to count yet).
+ */
+function StageMessage({ text, pct }: { text: string; pct?: number }) {
+  const reduce = useReducedMotion();
   return (
-    <div className="absolute inset-0 grid place-items-center">
-      <div className="flex flex-col items-center gap-4">
-        <div className="h-28 w-44 animate-pulse rounded-2xl bg-ink/5 motion-reduce:animate-none" />
-        <p className="text-sm text-ink-muted">{text}</p>
+    <div
+      className="absolute inset-0 grid place-items-center"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="w-64 text-center">
+        <p className="text-sm font-semibold text-ink">{text}</p>
+        <div
+          className="relative mt-3 h-1 overflow-hidden rounded-full bg-ink/10"
+          aria-hidden
+        >
+          {pct === undefined ? (
+            <motion.div
+              className="absolute inset-y-0 w-1/3 rounded-full bg-ink/70"
+              initial={{ x: "-100%" }}
+              animate={reduce ? { x: "100%" } : { x: ["-100%", "300%"] }}
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : { duration: 1.3, ease: "easeInOut", repeat: Infinity }
+              }
+            />
+          ) : (
+            <div
+              className="h-full rounded-full bg-ink transition-[width] duration-300 ease-out"
+              style={{ width: `${Math.max(4, pct)}%` }}
+            />
+          )}
+        </div>
+        <p className="mt-2 text-xs text-ink-muted">
+          {pct === undefined ? "One moment" : `${pct}%`}
+        </p>
       </div>
     </div>
+  );
+}
+
+/** "Loading your chest in 3D" with the real progress of the 3D files the first chest needs (see preload.ts). */
+function LoadingChest() {
+  const p = useAssetProgress();
+  return (
+    <StageMessage
+      text="Loading your chest in 3D"
+      pct={p.started ? p.pct : undefined}
+    />
   );
 }
 
@@ -159,6 +205,40 @@ function Island({
   );
 }
 
+/** True only once `on` has lasted `ms`: a quick recalculation does not flash a message. */
+function useDelayedFlag(on: boolean, ms: number) {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    if (!on) {
+      const id = window.setTimeout(() => setLate(false), 0);
+      return () => window.clearTimeout(id);
+    }
+    const id = window.setTimeout(() => setLate(true), ms);
+    return () => window.clearTimeout(id);
+  }, [on, ms]);
+  return on && late;
+}
+
+/** Grey placeholders in the shape of the islands, while the catalog loads: the layout does not jump. */
+function Skeleton({
+  className,
+  width,
+}: {
+  className?: string;
+  width?: number;
+}) {
+  return (
+    <div
+      aria-hidden
+      style={width ? { width } : undefined}
+      className={clsx(
+        "animate-pulse rounded-full bg-ink/10 motion-reduce:animate-none",
+        className,
+      )}
+    />
+  );
+}
+
 function Setups({ c }: { c: Configurator }) {
   const setups = c.catalog?.setups ?? [];
   if (setups.length === 0) return null;
@@ -218,6 +298,7 @@ export function ConfiguratorStudio({
   const [showPerson, setShowPerson] = useState(true);
   const panelRef = useRef<HTMLDivElement>(null);
   const { catalog, build, result, view, busy, error, ranks, placing } = c;
+  const slowBusy = useDelayedFlag(busy, 300);
   const showPhoto = !!(result?.photoUrl && view === "photo");
   const setup = catalog?.setups?.find((s) => s.id === c.startFrom);
   const configName = c.designName ?? (setup ? setup.name : "Your own chest");
@@ -276,7 +357,7 @@ export function ConfiguratorStudio({
             </div>
           ) : (
             <div
-              className="absolute inset-0 lg:top-24 lg:bottom-28 [&>div]:aspect-auto [&>div]:h-full [&>div]:rounded-none [&>div>div:last-child]:hidden"
+              className="absolute inset-0 lg:top-24 lg:bottom-28"
               // The stage sits in a page with sections below: a plain scroll wheel scrolls the page. Zoom with
               // Ctrl/Cmd + wheel; a trackpad pinch arrives as Ctrl + wheel, so pinching zooms as before.
               onWheelCapture={(e) => {
@@ -314,7 +395,7 @@ export function ConfiguratorStudio({
             </div>
           </div>
         ) : (
-          <StageMessage text="Building your chest" />
+          <LoadingChest />
         )}
 
         {build && !showPhoto && (
@@ -328,7 +409,7 @@ export function ConfiguratorStudio({
           className="pointer-events-none absolute inset-x-0 top-14 flex justify-center px-4 lg:top-28"
         >
           <AnimatePresence>
-            {busy && build && (
+            {slowBusy && build && (
               <motion.span
                 key="busy"
                 initial={{ opacity: 0, y: -6 }}
@@ -413,6 +494,20 @@ export function ConfiguratorStudio({
         >
           <Setups c={c} />
         </Island>
+      )}
+      {!catalog && (
+        <div
+          aria-hidden
+          className={clsx(
+            "order-2 flex gap-2 self-start p-2 lg:absolute lg:top-8",
+            title ? "lg:right-8" : "lg:left-1/2 lg:-translate-x-1/2",
+            island,
+          )}
+        >
+          {[72, 56, 64, 128, 112, 120].map((w, i) => (
+            <Skeleton key={i} className="h-9" width={w} />
+          ))}
+        </div>
       )}
 
       {/* tools: a dock on the left edge (a row under the 3D on a phone) */}
@@ -621,6 +716,25 @@ export function ConfiguratorStudio({
       )}
 
       {/* the choices, right */}
+      {!catalog && (
+        <div
+          aria-hidden
+          className={clsx(
+            "order-6 hidden flex-col gap-5 p-4 lg:absolute lg:top-28 lg:right-8 lg:bottom-8 lg:flex lg:w-[380px]",
+            island,
+          )}
+        >
+          <Skeleton className="h-14 w-full rounded-2xl" />
+          <Skeleton className="h-5 w-32" />
+          <Skeleton className="h-4 w-56" />
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="space-y-3 pt-2">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-2 w-full" />
+            </div>
+          ))}
+        </div>
+      )}
       {catalog && (
         <Island
           as="aside"
