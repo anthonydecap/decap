@@ -100,7 +100,10 @@ export async function POST(req: Request) {
   const choice = readRequest(parsed.data);
   const res = configure(catalog.templates as Template[], choice);
   const id = createHash("md5").update(choiceKey(choice) + finishKey(parsed.data.finish) + optionsKey(parsed.data.options)).digest("hex");
-  const quote = makeQuote(prices, res.quoteInput, { x: choice.chestX, y: choice.chestY }, 0, parsed.data.options);
+  const quote = makeQuote(prices, res.quoteInput, { x: choice.chestX, y: choice.chestY }, 0, {
+    ...(parsed.data.options ?? {}),
+    velvet: parsed.data.finish?.sides === "velvet", // [2026-12-03] surcharge for velvet sides
+  });
   const { quoteInput, ...placed } = res;
   void quoteInput;
 
