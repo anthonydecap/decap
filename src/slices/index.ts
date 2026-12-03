@@ -27,6 +27,7 @@ export const components = {
   site_gallery: dynamic(() => import("./siteGallery")),
   contact_form: dynamic(() => import("./contactForm")),
   organ_composer: dynamic(() => import("./organComposer")),
+  smart_valve_module_configurator: dynamic(() => import("./smartValveModuleConfigurator")),
 
   content_artists: dynamic(() => import("./contentArtists")),
   home_artists: dynamic(() => import("./homeArtists")),

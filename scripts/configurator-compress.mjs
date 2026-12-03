@@ -11,8 +11,13 @@
  * and configurator_person_glb.py (PipeCreator repo) write the uncompressed .glb's; run this afterwards:
  *   node scripts/configurator-compress.mjs
  * Default files: public/configurator/pipes/*.glb, public/configurator/flightcase/parts.glb, public/configurator/person.glb.
+ *
+ * Textures: the pipe libraries reference the shared wood textures by file (wood_<hash>.png, written by the export). When a
+ * wood_<hash>.webp lies next to it (made once from the PNG; Anthony's conversion, 2026-12-03), the .glb is switched to the
+ * WebP (EXT_texture_webp, a fifth of the bytes) and the PNG is removed. A new texture hash without a .webp stays PNG and is
+ * reported: convert it once (any PNG -> WebP tool, quality ~85) and run again.
  */
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MeshoptEncoder } from "meshoptimizer";
@@ -81,13 +86,40 @@ function sameData(back, src, p) {
   return true;
 }
 
+/** wood_<hash>.png -> wood_<hash>.webp when that file exists; returns true when the JSON changed */
+function webpTextures(path, json) {
+  let changed = false;
+  for (const [i, im] of (json.images ?? []).entries()) {
+    if (!im.uri || !im.uri.toLowerCase().endsWith(".png")) continue;
+    const webp = im.uri.slice(0, -4) + ".webp";
+    if (!existsSync(join(dirname(path), webp))) {
+      console.log(`${path}: no ${webp} next to ${im.uri}: texture stays PNG (convert it once, then run again)`);
+      continue;
+    }
+    const png = join(dirname(path), im.uri);
+    im.uri = webp;
+    im.mimeType = "image/webp";
+    for (const t of json.textures ?? []) if (t.source === i) t.extensions = { ...(t.extensions ?? {}), EXT_texture_webp: { source: i } };
+    json.extensionsUsed = [...new Set([...(json.extensionsUsed ?? []), "EXT_texture_webp"])];
+    json.extensionsRequired = [...new Set([...(json.extensionsRequired ?? []), "EXT_texture_webp"])];
+    if (!check && existsSync(png)) unlinkSync(png);
+    changed = true;
+  }
+  return changed;
+}
+
 function compress(path) {
   const before = statSync(path).size;
   const { json, bin } = readGlb(readFileSync(path));
   if ((json.extensionsUsed ?? []).includes(EXT)) {
-    console.log(`${path}: already compressed (${(before / 1e6).toFixed(2)} MB)`);
+    if (webpTextures(path, json)) {
+      const out = writeGlb(json, bin);
+      console.log(`${path}: already compressed, textures switched to WebP (${(out.length / 1e6).toFixed(2)} MB${check ? ", not written" : ""})`);
+      if (!check) writeFileSync(path, out);
+    } else console.log(`${path}: already compressed (${(before / 1e6).toFixed(2)} MB)`);
     return;
   }
+  webpTextures(path, json);
   if ((json.buffers ?? []).length !== 1 || json.buffers[0].uri) throw new Error(`${path}: expected one GLB buffer`);
   const views = json.bufferViews ?? [];
   const accs = json.accessors ?? [];

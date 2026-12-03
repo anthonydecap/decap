@@ -79,9 +79,8 @@ function useFigure(): FigureInfo | null {
   const [fig, setFig] = useState<FigureInfo | null>(null);
   useEffect(() => {
     let dead = false;
-    const loader = new GLTFLoader();
-    loader.setMeshoptDecoder(MeshoptDecoder); // [2026-12-03] person.glb is compressed (scripts/configurator-compress.mjs)
-    loader.load(
+    // [2026-12-03, website] person.glb is meshopt-compressed
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
       FIGURE_URL,
       (g) => {
         if (dead) return;
@@ -513,6 +512,7 @@ export default function OrganViewer({
   look = DEFAULT_LOOK,
   onlyNodes = null,
   onCapture,
+  showFigure,
 }: {
   url?: string;
   build?: OrganBuild;
@@ -521,11 +521,15 @@ export default function OrganViewer({
   onlyNodes?: NodeRange;
   /** receives a function that returns the current 3D view as a PNG data URL ('Print image') */
   onCapture?: (fn: () => string | null) => void;
+  /** [2026-12-03, website] the person for scale shown or not, set from outside (the website's tool dock); when given,
+   *  the viewer's own "Person for scale" button is left out. Not given = the viewer's own button, as before. */
+  showFigure?: boolean;
 }) {
   const [info, setInfo] = useState<SceneInfo | null>(null);
   const [reset, setReset] = useState(0);
   const fig = useFigure();
-  const [showFig, setShowFig] = useState(true);
+  const [ownShowFig, setShowFig] = useState(true);
+  const showFig = showFigure ?? ownShowFig;
   // the person: on the floor at the LEFT of the chest as the start view shows it, FIGURE_BACK behind the chest front,
   // facing the same way as the organ. "Front" = the chest side the start camera looks at (the dominant horizontal axis).
   const figPlace = useMemo(() => {
@@ -600,7 +604,7 @@ export default function OrganViewer({
         <WheelZoom reset={reset} />
         {onCapture && <Capture register={onCapture} />}
       </Canvas>
-      {info && fig && (
+      {info && fig && showFigure === undefined && (
         <button
           type="button"
           onClick={() => setShowFig((v) => !v)}

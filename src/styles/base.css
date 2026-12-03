@@ -27,3 +27,22 @@
   animation-delay: 0.2s;
   animation-fill-mode: both;
 }
+
+/* Moving photo wall (site hero "Photo collage"): each column holds its photos twice, so moving
+   by half its height lands exactly on the start again. */
+@keyframes wall-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes wall-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+/* Scroll hint under the big logo of the photo wall: the wheel of the mouse icon rolls down. */
+@keyframes scroll-wheel {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { transform: translate(-50%, 12px); opacity: 0; }
+  100% { transform: translate(-50%, 12px); opacity: 0; }
+}

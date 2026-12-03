@@ -34,8 +34,8 @@ const ABACHI_MM = 100; // T3D_Engine.HoutTextuurLaden: abachi texture width at t
 const VELVET_MM = 1500;
 const BLACK = new THREE.Color().setRGB(0.0018, 0.0018, 0.0018); // $FF060606 in linear light, as in PipeCreator's .glb
 
-const loader = new GLTFLoader();
-loader.setMeshoptDecoder(MeshoptDecoder); // [2026-12-03] the libraries are compressed (scripts/configurator-compress.mjs)
+// [2026-12-03, website] the .glb files in public/configurator are meshopt-compressed (EXT_meshopt_compression)
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const gltfCache = new Map<string, Promise<GLTF>>();
 function loadGltf(url: string): Promise<GLTF> {
   let p = gltfCache.get(url);

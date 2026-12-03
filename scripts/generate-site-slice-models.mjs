@@ -24,9 +24,9 @@ export const SITE_SLICES = {
   siteHero: sliceModel({
     id: "site_hero",
     name: "SiteHero",
-    description: "Page hero (H1) with intro, two buttons and an image. Split, centered or full-bleed.",
+    description: "Page hero (H1) with intro, two buttons and an image. Split, centered, full-bleed, video showcase or photo collage.",
     primary: {
-      layout: select("Layout", ["Split", "Centered", "Full-bleed image", "Video showcase"]),
+      layout: select("Layout", ["Split", "Centered", "Full-bleed image", "Video showcase", "Photo collage"]),
       eyebrow: text("Eyebrow"),
       title: text("Title (H1)"),
       intro: rich("Intro"),
@@ -50,6 +50,11 @@ export const SITE_SLICES = {
       slow_zoom: bool("Effect: slow zoom (Ken Burns)"),
       tone: TONE(),
     },
+    items: {
+      photo: image("Collage photo (Photo collage layout: 3 to 7 photos, first = the biggest)"),
+      photo_brief: BRIEF("photo"),
+      mux_video: text("Mux video instead of the photo (optional, short silent loop; the photo stays as poster)", "https://stream.mux.com/….m3u8 or playback ID"),
+    },
   }),
 
   siteTextMedia: sliceModel({
@@ -57,6 +62,7 @@ export const SITE_SLICES = {
     name: "SiteTextMedia",
     description: "Text next to an image or a short looping video clip, with optional bullet points and a link.",
     primary: {
+      style: select("Style", ["Standard", "Showcase"]),
       eyebrow: text("Eyebrow"),
       title: text("Title"),
       body: rich("Body", RICH_BODY),
@@ -108,7 +114,7 @@ export const SITE_SLICES = {
     id: "site_timeline",
     name: "SiteTimeline",
     description: "History timeline: year, title, text and optional photo. Highlighted entries stand out.",
-    primary: { ...header(), tone: TONE() },
+    primary: { style: select("Style", ["Standard", "Showcase"]), ...header(), tone: TONE() },
     items: {
       year: text("Year", "1933"),
       title: text("Title"),
@@ -153,6 +159,7 @@ export const SITE_SLICES = {
     name: "SiteCta",
     description: "Closing call to action with optional price, two buttons and an image.",
     primary: {
+      style: select("Style", ["Standard", "Showcase"]),
       eyebrow: text("Eyebrow"),
       title: text("Title"),
       body: rich("Text"),

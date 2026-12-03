@@ -1,20 +1,20 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useCallback, useEffect, useRef, useState } from "react";
+import { type FC, useState } from "react";
 import { isFilled } from "@prismicio/client";
 import { PrismicNextImage } from "@prismicio/next";
 import { type SliceComponentProps } from "@prismicio/react";
 import clsx from "clsx";
-import { Container } from "@/components/Container";
 import { MediaPlaceholder } from "@/components/MediaSlot";
-import { SectionHeader, SiteLink, toneFromSelect } from "@/lib/site-ui";
-import { useUiCopy } from "@/lib/ui-copy";
+import { ShowcaseBlock, ShowcaseHeader } from "@/components/Showcase";
+import { SiteLink } from "@/lib/site-ui";
 
 /*
- * Apple-style photo cards with a label and one line over the photo. Up to four cards form one row
- * inside the site container on desktop (same gaps and corners as the homepage tiles); below
- * desktop, or with more cards, they swipe in a snapping row with arrow buttons.
+ * "Where they play", in the home page's Showcase style: a dark rounded block with a centered
+ * header and the places as tall photo panels side by side. Desktop: the panel under the mouse
+ * (or keyboard focus) widens and shows its line; the others narrow to a strip with their label.
+ * Phones and tablets: the places one under the other. A place with a link opens it as a whole.
  */
 
 const POSITION: Record<string, string> = {
@@ -25,114 +25,145 @@ const POSITION: Record<string, string> = {
   Right: "object-right",
 };
 
-function Arrow({ dir, disabled, onClick }: { dir: "prev" | "next"; disabled: boolean; onClick: () => void }) {
-  const t = useUiCopy();
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={dir === "prev" ? t.previous : t.next}
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink transition hover:bg-line disabled:opacity-35"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true" className={clsx("h-5 w-5", dir === "prev" && "rotate-180")}>
-        <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </button>
+function Photo({ item, sizes }: { item: any; sizes: string }) {
+  return isFilled.image(item.image) ? (
+    <PrismicNextImage
+      field={item.image}
+      fill
+      sizes={sizes}
+      className={clsx(
+        "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none",
+        POSITION[item.image_position] ?? "object-center",
+      )}
+      fallbackAlt=""
+    />
+  ) : (
+    <MediaPlaceholder
+      tone="dark"
+      brief={item.image_brief || item.title || item.eyebrow || "Photo"}
+    />
   );
 }
 
-function Card({ item }: { item: any }) {
-  const inner = (
-    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl bg-neutral-900">
-      {isFilled.image(item.image) ? (
-        <>
-          <PrismicNextImage
-            field={item.image}
-            fill
-            sizes="(min-width: 1024px) 25vw, 80vw"
-            className={clsx("object-cover transition-transform duration-700 ease-out group-hover:scale-105", POSITION[item.image_position] ?? "object-center")}
-            fallbackAlt=""
-          />
-          <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/65 via-black/25 to-transparent" />
-        </>
-      ) : (
-        <MediaPlaceholder tone="dark" brief={item.image_brief || item.title || item.eyebrow || "Photo"} />
-      )}
-      <div className="absolute inset-x-0 top-0 p-6 text-left sm:p-7">
-        {item.eyebrow && <p className="text-sm font-semibold text-white/85">{item.eyebrow}</p>}
-        {item.title && <p className="site-heading mt-1.5 text-xl leading-snug text-white sm:text-2xl lg:text-xl xl:text-2xl">{item.title}</p>}
-      </div>
-    </div>
-  );
+/** A place as a link when it has one, else a plain box; same look either way. */
+function Shell({
+  item,
+  className,
+  children,
+  ...rest
+}: {
+  item: any;
+  className: string;
+  children: React.ReactNode;
+} & React.HTMLAttributes<HTMLElement>) {
   return isFilled.link(item.link) ? (
-    <SiteLink field={item.link} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-      {inner}
+    <SiteLink
+      field={item.link}
+      className={clsx(
+        className,
+        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
+      )}
+      {...(rest as any)}
+    >
+      {children}
     </SiteLink>
   ) : (
-    <div className="group">{inner}</div>
+    <div className={className} {...rest}>
+      {children}
+    </div>
   );
 }
 
 const SiteCarousel: FC<SliceComponentProps<any>> = ({ slice }) => {
   const p = slice.primary;
-  const items: any[] = (slice.items || []).filter((i: any) => i?.title || i?.eyebrow || isFilled.image(i?.image));
-  const track = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
-
-  const update = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
-  }, []);
-
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [update]);
-
-  const scroll = (dir: 1 | -1) => {
-    const el = track.current;
-    const card = el?.querySelector("li");
-    if (!el || !card) return;
-    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + 16), behavior: "smooth" });
-  };
-
+  const items: any[] = (slice.items || []).filter(
+    (i: any) => i?.title || i?.eyebrow || isFilled.image(i?.image),
+  );
+  const [open, setOpen] = useState(0);
   if (!items.length) return null;
-  const tone = toneFromSelect(p.tone);
-
-  // Up to four cards: one neat row inside the container on desktop. More: a scrolling row.
-  const fits = items.length <= 4;
-  const cols = ["", "lg:grid-cols-1", "lg:grid-cols-2", "lg:grid-cols-3", "lg:grid-cols-4"][Math.min(items.length, 4)];
 
   return (
-    <section data-tone={tone === "page" ? undefined : tone} className="bg-page py-16 text-ink sm:py-24 lg:py-28">
-      <Container>
-        <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
+    <ShowcaseBlock tone="dark">
+      <ShowcaseHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
-        <div className={clsx("mt-12 flex justify-end gap-3 lg:mt-16", fits ? "lg:hidden" : "hidden sm:flex")}>
-          <Arrow dir="prev" disabled={edge.start} onClick={() => scroll(-1)} />
-          <Arrow dir="next" disabled={edge.end} onClick={() => scroll(1)} />
-        </div>
+      {/* Desktop: panels that widen on hover or focus. */}
+      <div className="mt-14 hidden h-[34rem] gap-3 lg:flex">
+        {items.map((item, i) => {
+          const isOpen = i === open;
+          return (
+            <Shell
+              key={i}
+              item={item}
+              onMouseEnter={() => setOpen(i)}
+              onFocus={() => setOpen(i)}
+              className={clsx(
+                "group relative min-w-0 basis-0 overflow-hidden rounded-2xl bg-neutral-900 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                isOpen ? "grow-[4]" : "grow",
+              )}
+            >
+              <Photo item={item} sizes="(min-width: 1280px) 700px, 60vw" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              {/* Closed: the label, upright along the strip. */}
+              <p
+                aria-hidden={isOpen || undefined}
+                className={clsx(
+                  "absolute bottom-6 left-5 rotate-180 whitespace-nowrap text-lg font-semibold text-white transition-opacity duration-300 [writing-mode:vertical-rl]",
+                  isOpen ? "opacity-0" : "opacity-100 delay-200",
+                )}
+              >
+                {item.eyebrow || item.title}
+              </p>
+              {/* Open: label and line. A fixed width, so the text doesn't reflow while the panel grows. */}
+              <div
+                className={clsx(
+                  "absolute bottom-0 left-0 w-[30rem] max-w-full p-8 text-left transition-[opacity,transform] duration-500",
+                  isOpen
+                    ? "translate-y-0 opacity-100 delay-200"
+                    : "translate-y-3 opacity-0",
+                )}
+              >
+                {item.eyebrow && (
+                  <p className="text-lg font-semibold text-white/85">
+                    {item.eyebrow}
+                  </p>
+                )}
+                {item.title && (
+                  <p className="site-heading mt-1.5 text-3xl leading-tight text-white [text-wrap:balance]">
+                    {item.title}
+                  </p>
+                )}
+              </div>
+            </Shell>
+          );
+        })}
+      </div>
 
-        {/* Same container, gaps and corners as the homepage tiles; swipes below desktop. */}
-        <ul
-          ref={track}
-          onScroll={update}
-          className={clsx(
-            "mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden",
-            fits && clsx("lg:mt-16 lg:grid lg:overflow-visible", cols),
-          )}
-        >
-          {items.map((item, i) => (
-            <li key={i} className={clsx("w-[78%] flex-none snap-start sm:w-[44%]", fits ? "lg:w-auto" : "lg:w-[31%]")}>
-              <Card item={item} />
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
+      {/* Phones and tablets: one under the other. */}
+      <div className="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:hidden">
+        {items.map((item, i) => (
+          <Shell
+            key={i}
+            item={item}
+            className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-900"
+          >
+            <Photo item={item} sizes="(min-width: 640px) 50vw, 100vw" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-left sm:p-6">
+              {item.eyebrow && (
+                <p className="text-base font-semibold text-white/85">
+                  {item.eyebrow}
+                </p>
+              )}
+              {item.title && (
+                <p className="site-heading mt-1 text-2xl leading-tight text-white">
+                  {item.title}
+                </p>
+              )}
+            </div>
+          </Shell>
+        ))}
+      </div>
+    </ShowcaseBlock>
   );
 };
 
