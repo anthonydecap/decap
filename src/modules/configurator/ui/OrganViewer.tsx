@@ -10,6 +10,7 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { buildOrganScene, PIPECREATOR_VIEW, type OrganBuild } from "../three/organScene";
 
 /**
@@ -78,7 +79,9 @@ function useFigure(): FigureInfo | null {
   const [fig, setFig] = useState<FigureInfo | null>(null);
   useEffect(() => {
     let dead = false;
-    new GLTFLoader().load(
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder); // [2026-12-03] person.glb is compressed (scripts/configurator-compress.mjs)
+    loader.load(
       FIGURE_URL,
       (g) => {
         if (dead) return;

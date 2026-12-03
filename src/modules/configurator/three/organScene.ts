@@ -12,6 +12,7 @@
  */
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { buildChest, type V3 } from "./flightcase";
 
 export type OrganBuild = {
@@ -34,6 +35,7 @@ const VELVET_MM = 1500;
 const BLACK = new THREE.Color().setRGB(0.0018, 0.0018, 0.0018); // $FF060606 in linear light, as in PipeCreator's .glb
 
 const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder); // [2026-12-03] the libraries are compressed (scripts/configurator-compress.mjs)
 const gltfCache = new Map<string, Promise<GLTF>>();
 function loadGltf(url: string): Promise<GLTF> {
   let p = gltfCache.get(url);
