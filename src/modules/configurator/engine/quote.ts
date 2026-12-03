@@ -52,7 +52,7 @@ export function makeQuote(
   add(`Chest ${size} mm incl. 1 blower`, 1, size in bySize ? bySize[size] : (prices.chestWithBlower ?? 10000));
   // [2026-12-02] options per chest (u_Prijs: TFlightCase.Deksel/Hoes; the same texts)
   if (options?.lid) add("Transport lid (two parts)", 1, prices.lid ?? 1200);
-  if (options?.cover) add("Protective cover", 1, prices.cover ?? 600);
+  if (options?.cover) add("Protective cover", 1, prices.cover ?? 1000);
   // [2026-12-03] Tony: 3000 more for velvet sides (u_Prijs: KastAfwerking 3)
   if (options?.velvet) add("Velvet sides", 1, prices.velvet ?? 3000);
   add("Extra blower", extraBlowers, prices.extraBlower ?? 500);
