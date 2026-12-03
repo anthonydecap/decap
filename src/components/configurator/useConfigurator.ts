@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Catalog, CatalogRank, ConfigureResponse, Finish, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
+import type { Catalog, CatalogRank, ChestOptions, ConfigureResponse, Finish, PlacedRow, RowSpec, Setup } from "@/modules/configurator/api";
+import { designFromLocation, type Design, type DesignChoice } from "@/modules/configurator/ui/designStore";
 import type { NodeRange, ViewerLabel } from "@/modules/configurator/ui/OrganViewer";
 import type { OrganBuild } from "@/modules/configurator/three/organScene";
 import { downloadBlob } from "@/modules/configurator/ui/pdfExport";
@@ -9,8 +10,9 @@ import { makeSheetPdf, printSheet, type SheetData } from "./exportSheet";
 
 /**
  * State and actions of the chest configurator (website UI, src/components/configurator). The calculation, the 3D and
- * the PDF are Tony's module (src/modules/configurator); this hook is the same flow as its ConfiguratorApp, with one
- * change: every choice calculates again by itself (no "Show my chest" button), and the page opens on a standard setup.
+ * the design store are Tony's module (src/modules/configurator); this hook is the same flow as its ConfiguratorApp
+ * (every choice calculates again by itself; options with a surcharge; the lid in 3D; My designs), except that the page
+ * opens on a standard setup, or on the design in the link (#design=...).
  */
 
 export type RankChoice = { template: string; from: number; to: number; rows?: RowSpec[]; y?: number };
@@ -50,10 +52,14 @@ export function lineLabel(item: string) {
     .replace(/(\d+)x(\d+) mm/, "$1 x $2 mm");
 }
 
-function buildBody(rs: RankChoice[], chest: ChestSpec, finish?: Finish) {
+/** The lid of the flightcase in the 3D: none, the back part only, or both parts (closed). */
+export type LidView = "open" | "back" | "closed";
+
+function buildBody(rs: RankChoice[], chest: ChestSpec, finish?: Finish, options?: ChestOptions) {
   return {
     chest,
     ...(finish ? { finish } : {}),
+    ...(options && (options.lid || options.cover) ? { options } : {}),
     ranks: rs.map((r) => {
       const rows = r.rows && r.rows.length > 0 ? r.rows : undefined;
       const placement = rows || r.y ? { ...(r.y ? { y: r.y } : {}), ...(rows ? { rows } : {}) } : undefined;
@@ -86,6 +92,12 @@ export function useConfigurator() {
   const [enquiryNr, setEnquiryNr] = useState("");
   const [startFrom, setStartFrom] = useState<string | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
+  // options with a surcharge (transport lid, protective cover): in a ref too, so calculate sends the latest choice
+  const [options, setOptions] = useState<ChestOptions>({});
+  const optionsRef = useRef<ChestOptions>({});
+  const [lid, setLid] = useState<{ back: boolean; front: boolean }>({ back: false, front: false });
+  const [designName, setDesignName] = useState<string | null>(null); // the saved design on screen, if one was opened
+  const [notice, setNotice] = useState("");
 
   const finishRef = useRef<Finish>(DEFAULT_FINISH);
   const lastBody = useRef("");
@@ -103,7 +115,7 @@ export function useConfigurator() {
 
   const calculate = useCallback(async (rs: RankChoice[], chest: ChestSpec) => {
     if (rs.length === 0) return;
-    const body = JSON.stringify(buildBody(rs, chest, finishRef.current));
+    const body = JSON.stringify(buildBody(rs, chest, finishRef.current, optionsRef.current));
     const seq = editSeq.current;
     lastBody.current = body;
     setBusy(true);
@@ -168,6 +180,51 @@ export function useConfigurator() {
       setPlacing(null);
       setEnquiryState("idle");
       setStartFrom(s.id);
+      setDesignName(null);
+      setNotice("");
+      schedule(rs, chest, 0);
+    },
+    [catalog, schedule],
+  );
+
+  /** Opens a saved design (My designs, a file or a link): chest, ranks, placement, finish, options and lid as saved,
+   *  calculated at once. A rank whose template left the library is skipped, with a notice (as Tony's ConfiguratorApp). */
+  const loadDesign = useCallback(
+    (d: Design, cat: Catalog | null = catalog) => {
+      if (!cat) return;
+      const templates = new Set(cat.ranks.map((r) => r.template));
+      const rs: RankChoice[] = d.ranks
+        .filter((r) => templates.has(r.template))
+        .map((r) => ({ template: r.template, from: r.from, to: r.to, rows: r.rows?.length ? r.rows : undefined, y: r.y }));
+      const missing = d.ranks.length - rs.length;
+      let chest: ChestSpec = { size: cat.chestSizes[0] ?? "" };
+      if ("size" in d.chest && cat.chestSizes.includes(d.chest.size)) {
+        setChestSize(d.chest.size);
+        setUseCustom(false);
+        chest = { size: d.chest.size };
+      } else if ("x" in d.chest) {
+        setCustomChest({ x: d.chest.x, y: d.chest.y });
+        setUseCustom(true);
+        chest = { x: d.chest.x, y: d.chest.y };
+      }
+      const f: Finish = { sides: d.finish.sides, panel: d.finish.panel, velvet: d.finish.velvet, stain: d.finish.stain };
+      setFinish(f);
+      finishRef.current = f;
+      const o: ChestOptions = { lid: !!d.options?.lid, cover: !!d.options?.cover };
+      setOptions(o);
+      optionsRef.current = o;
+      setLid({ back: !!d.lid?.back, front: !!d.lid?.front });
+      editSeq.current += 1;
+      setRanks(rs);
+      setPlacing(null);
+      setEnquiryState("idle");
+      setStartFrom(null);
+      setDesignName(d.name);
+      setNotice(
+        missing > 0
+          ? `${missing} rank${missing === 1 ? "" : "s"} of this design ${missing === 1 ? "is" : "are"} no longer in the library and ${missing === 1 ? "was" : "were"} left out.`
+          : "",
+      );
       schedule(rs, chest, 0);
     },
     [catalog, schedule],
@@ -185,6 +242,12 @@ export function useConfigurator() {
         if (cancelled) return;
         setCatalog(c);
         setChestSize(c.chestSizes[Math.min(3, c.chestSizes.length - 1)] ?? "");
+        // a link with a design in it (#design=...) opens that design; otherwise the standard setup
+        const linked = designFromLocation();
+        if (linked) {
+          loadDesign(linked, c);
+          return;
+        }
         const first = c.setups?.find((s) => /standard/i.test(s.id)) ?? c.setups?.[0];
         if (first) loadSetup(first, c);
       })
@@ -201,6 +264,8 @@ export function useConfigurator() {
     setPlacing(null);
     setEnquiryState("idle");
     setStartFrom("blank");
+    setDesignName(null);
+    setNotice("");
     schedule([], chestNow);
   }
 
@@ -254,6 +319,26 @@ export function useConfigurator() {
     schedule(ranks, chestNow, 0); // the 3D shows the finish at once; this updates the estimate
   }
 
+  /** Another option (lid / cover): recalculate like a finish change. Ordering the lid shows it closed in the 3D,
+   *  dropping it takes it away. */
+  function changeOptions(o: ChestOptions) {
+    if (!!o.lid !== !!options.lid) setLid({ back: !!o.lid, front: !!o.lid });
+    setOptions(o);
+    optionsRef.current = o;
+    schedule(ranks, chestNow, 0);
+  }
+
+  const lidView: LidView = lid.back && lid.front ? "closed" : lid.back || lid.front ? "back" : "open";
+  function setLidView(v: LidView) {
+    setLid({ back: v !== "open", front: v === "closed" });
+  }
+
+  /** What My designs saves: the choice on screen, never the calculated result (Tony's DesignChoice). */
+  const choice: DesignChoice | null = useMemo(
+    () => (ranks.length > 0 ? { chest: chestNow, ranks, finish, lid, options } : null),
+    [ranks, chestNow, finish, lid, options],
+  );
+
   function togglePlacing(i: number) {
     setPlacing((p) => (p === i ? null : i));
     setView("3d");
@@ -287,7 +372,8 @@ export function useConfigurator() {
     const stain = catalog?.finishes?.stains.find((s) => s.name === (finish.stain ?? "Natural"));
     return {
       chest: { x: result.placement.chest.x, y: result.placement.chest.y },
-      ranks: result.ranks.map((r) => ({ template: r.template ?? "", pipes: r.pipes.map((p) => ({ midi: p.midi, x: p.x, z: p.z })) })),
+      ranks: result.ranks.map((r) => ({ template: r.template ?? "", pipes: r.pipes.map((p) => ({ midi: p.midi, x: p.x, z: p.z, top: p.top })) })),
+      lid,
       finish: {
         sides: finish.sides,
         velvetColor: velvet?.color,
@@ -295,7 +381,7 @@ export function useConfigurator() {
         stain: stain && (stain.strength ?? 0) > 0 ? { color: stain.color, strength: stain.strength ?? 0 } : undefined,
       },
     };
-  }, [result, finish, catalog]);
+  }, [result, finish, catalog, lid]);
 
   const onlyNodes: NodeRange = useMemo(() => {
     if (!onlyRank || placing === null || !result?.ranks?.[placing]) return null;
@@ -305,9 +391,11 @@ export function useConfigurator() {
   }, [onlyRank, placing, result]);
 
   const finishText = useMemo(() => {
-    const sides = finish.sides === "velvet" ? `velvet ${finish.velvet ?? ""}`.trim() : finish.sides === "wood" ? "abachi" : "black";
-    return `Sides ${sides}, panel ${finish.panel === "wood" ? "abachi" : "black"}, pipes ${(finish.stain ?? "Natural").toLowerCase()}`;
+    const sides = finish.sides === "velvet" ? `velvet ${finish.velvet ?? ""}`.trim() : finish.sides === "wood" ? "wood" : "black";
+    return `Sides ${sides}, panel ${finish.panel === "wood" ? "wood" : "black"}, pipes ${(finish.stain ?? "Natural").toLowerCase()}`;
   }, [finish]);
+
+  const optionsText = [options.lid && "transport lid (two parts)", options.cover && "protective cover"].filter(Boolean).join(", ");
 
   const summary = useMemo(() => {
     if (!result) return "";
@@ -318,12 +406,14 @@ export function useConfigurator() {
     return [
       `Chest ${result.placement.chest.x} x ${result.placement.chest.y} mm`,
       `Finish: ${finishText}`,
+      ...(optionsText ? [`Options: ${optionsText}`] : []),
+      ...(designName ? [`Saved design: ${designName}`] : []),
       ...lines,
       `${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`,
       `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`,
       `Configuration ${result.id}`,
     ].join("\n");
-  }, [result, ranks, byTemplate, finishText]);
+  }, [result, ranks, byTemplate, finishText, optionsText, designName]);
 
   const onCapture = useCallback((fn: () => string | null) => {
     captureRef.current = fn;
@@ -340,7 +430,7 @@ export function useConfigurator() {
     const stain = catalog?.finishes?.stains.find((s) => s.name === (finish.stain ?? "Natural"));
     const stainIsNatural = !stain || (stain.strength ?? 0) === 0;
     return {
-      title: setup ? setup.name : "Your own chest",
+      title: designName ?? (setup ? setup.name : "Your own chest"),
       subtitle: `${result.placement.chest.x} x ${result.placement.chest.y} mm chest, ${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`,
       date: today(),
       id: result.id,
@@ -350,6 +440,8 @@ export function useConfigurator() {
         { label: "Pipes", value: String(result.placement.pipes) },
         { label: "smARTvalves", value: String(result.placement.smv) },
         { label: "Blower", value: `${result.placement.blowers} in the chest` },
+        ...(options.lid ? [{ label: "Transport lid", value: "Two parts" }] : []),
+        ...(options.cover ? [{ label: "Protective cover", value: "Yes" }] : []),
       ],
       ranks: ranks.map((r) => {
         const cat = byTemplate.get(r.template);
@@ -363,9 +455,9 @@ export function useConfigurator() {
         finish.sides === "velvet"
           ? { label: "Chest sides", value: `Velvet, ${(velvet?.name ?? "").toLowerCase()}`, color: velvet?.color ?? "#5c1020" }
           : finish.sides === "wood"
-            ? { label: "Chest sides", value: "Abachi", color: ABACHI, wood: true }
+            ? { label: "Chest sides", value: "Wood", color: ABACHI, wood: true }
             : { label: "Chest sides", value: "Black", color: "#161616" },
-        finish.panel === "wood" ? { label: "Pipe panel", value: "Abachi", color: ABACHI, wood: true } : { label: "Pipe panel", value: "Black", color: "#161616" },
+        finish.panel === "wood" ? { label: "Pipe panel", value: "Wood", color: ABACHI, wood: true } : { label: "Pipe panel", value: "Black", color: "#161616" },
         { label: "Pipes", value: stainIsNatural ? "Natural abachi" : `${stain!.name} stain`, color: stainIsNatural ? ABACHI : stain!.color, wood: true },
       ],
       quote: q.lines.map((l) => ({ item: `${lineLabel(l.item)}${l.qty > 1 ? ` x ${l.qty}` : ""}`, amount: money(l.total, q.currency) })),
@@ -465,6 +557,16 @@ export function useConfigurator() {
     enquiryNr,
     pdfBusy,
     printBusy,
+    options,
+    changeOptions,
+    lidView,
+    setLidView,
+    choice,
+    loadDesign,
+    designName,
+    notice,
+    setNotice,
+    captureView: () => captureRef.current?.() ?? null,
     loadSetup,
     startBlank,
     addRank,

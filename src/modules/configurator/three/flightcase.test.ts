@@ -2,10 +2,20 @@
  * The chest built here must be the chest PipeCreator's 3D engine draws (u_FlightCase + u_3DEngine).
  * fixtures/delphi-chests.json = per chest size the area and vertex count of every material and every placement of the
  * black parts, recorded from models made by PipeCreator (tools/configurator_record_chest_fixtures.py).
+ * [2026-12-02] A fixture may carry the lid: `lid` = which parts were shown ({back, front}) and `highestPipe` = the top of
+ * the highest pipe above the panel (the API's 'top'), as the recorder asked the render server (?lid=back,front).
  */
 import { describe, expect, it } from "vitest";
 import { buildChest, type V3 } from "./flightcase";
 import chests from "./fixtures/delphi-chests.json";
+
+type Fixture = {
+  chest: [number, number];
+  lid?: { back: boolean; front: boolean };
+  highestPipe?: number;
+  materials: Record<string, { area: number; vertices: number }>;
+  placements: (string | number)[][];
+};
 
 /** Python round(): half to even */
 function pyRound(v: number): number {
@@ -23,9 +33,10 @@ function area(a: V3, b: V3, c: V3) {
 }
 
 describe("chest = PipeCreator's chest", () => {
-  for (const f of chests as unknown as { chest: [number, number]; materials: Record<string, { area: number; vertices: number }>; placements: (string | number)[][] }[]) {
-    it(`${f.chest[0]} x ${f.chest[1]} mm`, () => {
-      const g = buildChest(f.chest[0], f.chest[1], 30);
+  for (const f of chests as unknown as Fixture[]) {
+    const lidText = f.lid ? ` lid ${[f.lid.back && "back", f.lid.front && "front"].filter(Boolean).join("+") || "none"}` : "";
+    it(`${f.chest[0]} x ${f.chest[1]} mm${lidText}`, () => {
+      const g = buildChest(f.chest[0], f.chest[1], 30, false, f.lid ? { ...f.lid, highestPipe: f.highestPipe ?? 0 } : undefined);
       for (const [mat, want] of Object.entries(f.materials)) {
         const tris: [V3, V3, V3][] = [];
         for (const q of g.quads) if (q.mat === mat) tris.push([q.p[0], q.p[1], q.p[2]], [q.p[0], q.p[2], q.p[3]]);

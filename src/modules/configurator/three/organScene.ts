@@ -12,17 +12,21 @@
  */
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { buildChest, type V3 } from "./flightcase";
 
 export type OrganBuild = {
   chest: { x: number; y: number };
-  ranks: { template: string; pipes: { midi: number; x: number; z: number }[] }[];
+  /** top = the pipe's height above the panel (the API's 'top'); it sets the height of the lid */
+  ranks: { template: string; pipes: { midi: number; x: number; z: number; top?: number }[] }[];
   finish: {
     sides: "black" | "wood" | "velvet";
     velvetColor?: string; // CSS colour
     panel: "black" | "wood";
     stain?: { color: string; strength: number }; // strength 0..100 (0 = natural)
   };
+  /** [2026-12-02] the lid of the flightcase: which of its two parts to show (default none) */
+  lid?: { back: boolean; front: boolean };
 };
 
 const PANEL_Z = 30; // the pipe panel of a configurator chest (u_Configurator: PPnl.Size.Z := 30)
@@ -30,7 +34,8 @@ const ABACHI_MM = 100; // T3D_Engine.HoutTextuurLaden: abachi texture width at t
 const VELVET_MM = 1500;
 const BLACK = new THREE.Color().setRGB(0.0018, 0.0018, 0.0018); // $FF060606 in linear light, as in PipeCreator's .glb
 
-const loader = new GLTFLoader();
+// [2026-12-03, website] the .glb files in public/configurator are meshopt-compressed (EXT_meshopt_compression)
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const gltfCache = new Map<string, Promise<GLTF>>();
 function loadGltf(url: string): Promise<GLTF> {
   let p = gltfCache.get(url);
@@ -278,8 +283,10 @@ export async function buildOrganScene(b: OrganBuild): Promise<THREE.Group> {
     }
   }
 
-  // ---- the chest
-  const chest = buildChest(pnlX, pnlY, PANEL_Z);
+  // ---- the chest (+ the lid parts that are switched on; its height follows the highest pipe, as PipeCreator's engine)
+  let highestPipe = 0;
+  for (const rk of b.ranks) for (const p of rk.pipes) highestPipe = Math.max(highestPipe, p.top ?? 0);
+  const chest = buildChest(pnlX, pnlY, PANEL_Z, false, { back: !!b.lid?.back, front: !!b.lid?.front, highestPipe });
   const sideWood = b.finish.sides === "wood";
   const sideVelvet = b.finish.sides === "velvet";
   const panelWood = b.finish.panel === "wood";

@@ -1,6 +1,10 @@
 "use client";
 
-import OrganViewer, { DEFAULT_LOOK, type NodeRange, type ViewerLabel } from "@/modules/configurator/ui/OrganViewer";
+import OrganViewer, {
+  DEFAULT_LOOK,
+  type NodeRange,
+  type ViewerLabel,
+} from "@/modules/configurator/ui/OrganViewer";
 import type { OrganBuild } from "@/modules/configurator/three/organScene";
 
 /**
@@ -9,6 +13,12 @@ import type { OrganBuild } from "@/modules/configurator/three/organScene";
  */
 const LOOK = { ...DEFAULT_LOOK, bg: "transparent" };
 
-export default function StudioViewer(props: { build: OrganBuild; labels: ViewerLabel[]; onlyNodes: NodeRange; onCapture: (fn: () => string | null) => void }) {
+export default function StudioViewer(props: {
+  build: OrganBuild;
+  labels: ViewerLabel[];
+  onlyNodes: NodeRange;
+  onCapture: (fn: () => string | null) => void;
+  showFigure: boolean;
+}) {
   return <OrganViewer {...props} look={LOOK} />;
 }

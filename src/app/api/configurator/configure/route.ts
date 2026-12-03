@@ -68,7 +68,15 @@ const Body = z.object({
       stain: z.string().max(40).optional(),
     })
     .optional(),
+  // [2026-12-02] options with a surcharge: transport lid (two parts), protective cover
+  options: z.object({ lid: z.boolean().optional(), cover: z.boolean().optional() }).optional(),
 });
+
+/** The options part of the configuration id, as u_ApiServer adds it (nothing when none is ordered). */
+function optionsKey(o: z.infer<typeof Body>["options"]): string {
+  if (!o?.lid && !o?.cover) return "";
+  return `|O${o.lid ? 1 : 0}${o.cover ? 1 : 0}`;
+}
 
 const WINDOW_MS = 60 * 1000;
 const MAX_PER_WINDOW = 120; // live placement changes call this often
@@ -91,8 +99,8 @@ export async function POST(req: Request) {
 
   const choice = readRequest(parsed.data);
   const res = configure(catalog.templates as Template[], choice);
-  const id = createHash("md5").update(choiceKey(choice) + finishKey(parsed.data.finish)).digest("hex");
-  const quote = makeQuote(prices, res.quoteInput, { x: choice.chestX, y: choice.chestY });
+  const id = createHash("md5").update(choiceKey(choice) + finishKey(parsed.data.finish) + optionsKey(parsed.data.options)).digest("hex");
+  const quote = makeQuote(prices, res.quoteInput, { x: choice.chestX, y: choice.chestY }, 0, parsed.data.options);
   const { quoteInput, ...placed } = res;
   void quoteInput;
 
