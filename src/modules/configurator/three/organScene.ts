@@ -12,6 +12,7 @@
  */
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { buildChest, type V3 } from "./flightcase";
 
 export type OrganBuild = {
@@ -33,7 +34,8 @@ const ABACHI_MM = 100; // T3D_Engine.HoutTextuurLaden: abachi texture width at t
 const VELVET_MM = 1500;
 const BLACK = new THREE.Color().setRGB(0.0018, 0.0018, 0.0018); // $FF060606 in linear light, as in PipeCreator's .glb
 
-const loader = new GLTFLoader();
+// [2026-12-03, website] the .glb files in public/configurator are meshopt-compressed (EXT_meshopt_compression)
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const gltfCache = new Map<string, Promise<GLTF>>();
 function loadGltf(url: string): Promise<GLTF> {
   let p = gltfCache.get(url);
