@@ -633,7 +633,7 @@ export function ConfiguratorStudio({
               c={c}
               onClose={() => setShowDesigns(false)}
               className={clsx(
-                "max-h-[70dvh] overflow-y-auto lg:max-h-[min(560px,70dvh)]",
+                "scrollbar-quiet max-h-[70dvh] overflow-y-auto lg:max-h-[min(560px,70dvh)]",
                 island,
               )}
             />
@@ -693,7 +693,7 @@ export function ConfiguratorStudio({
       {result && placing !== null && result.ranks?.[placing] && (
         <div
           className={clsx(
-            "order-5 max-h-[60dvh] overflow-y-auto lg:absolute lg:right-[436px] lg:bottom-32 lg:left-8 lg:z-10 lg:max-h-[42%]",
+            "order-5 scrollbar-quiet max-h-[60dvh] overflow-y-auto lg:absolute lg:right-[436px] lg:bottom-32 lg:left-8 lg:z-10 lg:max-h-[42%]",
             island,
             "[&>section]:rounded-none [&>section]:border-0 [&>section]:bg-transparent",
           )}
@@ -792,7 +792,7 @@ export function ConfiguratorStudio({
             id="cfg-panel"
             role="tabpanel"
             aria-labelledby={`cfg-tab-${tab}`}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            className="scrollbar-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
