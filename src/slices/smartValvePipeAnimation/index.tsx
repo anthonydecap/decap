@@ -24,7 +24,6 @@ import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import { BrandText } from "@/components/BrandText";
 import { PipeSmoke } from "./PipeSmoke";
-import { ValveAir } from "./ValveAir";
 
 /*
  * The pipe with a live jet of smoke out of its mouth, next to two valves to choose from.
@@ -439,8 +438,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
               >
                 {/* Behind the pipe image: the smARTvalve at the bottom is backlit in orange, as hard
                     as it is open (--valve-glow), so the valve and the underside of the chest stand
-                    out against the light. And the air that is drawn into the valve on its way to
-                    the pipe. Both follow the same opening as the jet. */}
+                    out against the light. It follows the same opening as the jet. */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute left-[16%] top-[80%] h-[27%] w-[68%] lg:top-[78%] lg:h-[38%] bg-[radial-gradient(closest-side,rgba(234,88,12,0.6),rgba(234,88,12,0.22)_45%,transparent)] blur-xl"
@@ -450,11 +448,6 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                   aria-hidden="true"
                   className="pointer-events-none absolute left-[36%] top-[89%] h-[14%] w-[28%] bg-[radial-gradient(closest-side,rgba(253,186,116,0.75),rgba(249,115,22,0.4)_55%,transparent)] blur-md"
                   style={{ opacity: "var(--valve-glow, 0)" }}
-                />
-                <ValveAir
-                  power={power}
-                  active={isInView}
-                  className="pointer-events-none absolute left-0 top-[79%] h-[40%] w-full mix-blend-screen lg:top-[74%] lg:h-[50%]"
                 />
                 <Image
                   src="/images/pipepanel_v3.png"
