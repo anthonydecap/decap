@@ -19,12 +19,22 @@ export type SheetData = {
   totals: { label: string; amount: string }[]; // excl. VAT, VAT
   total: { label: string; amount: string }; // incl. VAT
   note: string;
+  /** the header, the band, the link and the document title; default the smARTvalve chest (CHEST_BRAND) */
+  brand?: SheetBrand;
+};
+
+/** What makes a sheet the chest's or the pipes': the label top right, the coloured band, the link in the footer. */
+export type SheetBrand = { heading: string; docTitle: string; link: string; bar: string[]; imageAlt: string };
+
+export const CHEST_BRAND: SheetBrand = {
+  heading: "smARTvalve chest configuration",
+  docTitle: "Decap smARTvalve chest",
+  link: "decap.be/configurator",
+  bar: ["#3b82f6", "#a855f7", "#ec4899", "#ef4444", "#f97316", "#eab308"], // the smARTvalve gradient (globals.css)
+  imageAlt: "Your chest in 3D",
 };
 
 const CONTACT = ["Decap Herentals", "Langepad 51C, 2200 Herentals, Belgium", "+32 14 22 44 94", "info@decap.be"];
-const LINK = "decap.be/configurator";
-/** The smARTvalve gradient (globals.css --gradient-smartvalve). */
-const GRADIENT = ["#3b82f6", "#a855f7", "#ec4899", "#ef4444", "#f97316", "#eab308"];
 const INK = "#0a0a0a";
 const MUTED = "#5f5f5f";
 const LINE = "#e2e2e2";
@@ -103,8 +113,9 @@ function swatchCss(f: SheetData["finish"][number]) {
 }
 
 function sheetHtml(d: SheetData, imageJpeg: string) {
+  const B = d.brand ?? CHEST_BRAND;
   const logo = `<svg viewBox="0 0 129 22" class="logo" aria-label="Decap">${LETTERS.map((p) => `<path d="${p}"/>`).join("")}</svg>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Decap smARTvalve chest - ${esc(d.title)}</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(B.docTitle)} - ${esc(d.title)}</title>
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -115,7 +126,7 @@ header{display:flex;justify-content:space-between;align-items:flex-end}
 .logo{height:5mm;fill:${INK}}
 .meta{text-align:right;font-size:8.5pt;line-height:1.45;color:${MUTED}}
 .meta b{color:${INK};font-weight:700}
-.rule{height:1mm;border-radius:1mm;margin:4.5mm 0 7mm;background:linear-gradient(to right,${GRADIENT.join(",")})}
+.rule{height:1mm;border-radius:1mm;margin:4.5mm 0 7mm;background:linear-gradient(to right,${B.bar.join(",")})}
 h1{font-size:25pt;line-height:1.05;letter-spacing:-.02em;font-weight:700}
 .sub{margin-top:2mm;font-size:10.5pt;color:${MUTED}}
 .hero{flex:none;margin-top:5mm;width:100%;aspect-ratio:1.8;border-radius:4mm;overflow:hidden}
@@ -142,10 +153,10 @@ footer{margin-top:auto;padding-top:3.5mm;border-top:.25mm solid ${LINE};display:
 footer b{color:${INK}}
 footer .r{text-align:right}
 </style></head><body><div class="page">
-<header>${logo}<div class="meta"><b>smARTvalve chest configuration</b><br>${esc(d.date)}</div></header>
+<header>${logo}<div class="meta"><b>${esc(B.heading)}</b><br>${esc(d.date)}</div></header>
 <div class="rule"></div>
 <h1>${esc(d.title)}</h1><p class="sub">${esc(d.subtitle)}</p>
-<div class="hero"><img src="${imageJpeg}" alt="Your chest in 3D"></div>
+<div class="hero"><img src="${imageJpeg}" alt="${esc(B.imageAlt)}"></div>
 <div class="cols">
 <div>
 <div class="group"><h2>YOUR CONFIGURATION</h2>${d.specs.map((s) => `<div class="row"><span>${esc(s.label)}</span><b>${esc(s.value)}</b></div>`).join("")}</div>
@@ -160,7 +171,7 @@ ${d.quote.map((q) => `<div class="q"><span>${esc(q.item)}</span><span>${esc(q.am
 <p class="note">${esc(d.note)}</p>
 </div>
 </div>
-<footer><div><b>${esc(CONTACT[0])}</b><br>${esc(CONTACT[1])}<br>${esc(CONTACT[2])}, ${esc(CONTACT[3])}</div><div class="r">Configuration ${esc(d.id)}<br>Continue or ask us about it at <b>${LINK}</b></div></footer>
+<footer><div><b>${esc(CONTACT[0])}</b><br>${esc(CONTACT[1])}<br>${esc(CONTACT[2])}, ${esc(CONTACT[3])}</div><div class="r">Configuration ${esc(d.id)}<br>Continue or ask us about it at <b>${esc(B.link)}</b></div></footer>
 </div></body></html>`;
 }
 
@@ -269,6 +280,9 @@ function roundedRect(x: number, y: number, w: number, h: number, r: number) {
 }
 
 export async function makeSheetPdf(d: SheetData): Promise<Blob> {
+  const B = d.brand ?? CHEST_BRAND;
+  const GRADIENT = B.bar.length > 1 ? B.bar : [B.bar[0] ?? INK, B.bar[0] ?? INK];
+  const LINK = B.link;
   const W = 595.28;
   const H = 841.89;
   const M = 44;
@@ -306,7 +320,7 @@ export async function makeSheetPdf(d: SheetData): Promise<Blob> {
   const logoH = 14;
   const k = logoH / 22;
   c.push(`${rgb(INK)} rg ${LETTERS.map((p) => svgPathToPdf(p, M, y, k)).join(" ")} f*`);
-  text("smARTvalve chest configuration", W - M, y - 7, 8.5, { bold: true, align: "right" });
+  text(B.heading, W - M, y - 7, 8.5, { bold: true, align: "right" });
   text(d.date, W - M, y - 18.5, 8.5, { color: MUTED, align: "right" });
   y -= logoH + 12;
 
@@ -471,7 +485,7 @@ export async function makeSheetPdf(d: SheetData): Promise<Blob> {
     8,
     `<< /Type /Annot /Subtype /Link /Rect [${linkAnnot.x0.toFixed(2)} ${linkAnnot.y0.toFixed(2)} ${linkAnnot.x1.toFixed(2)} ${linkAnnot.y1.toFixed(2)}] /Border [0 0 0] /A << /S /URI /URI (https://${LINK}) >> >>`,
   );
-  obj(9, `<< /Title (${pdfText(`Decap smARTvalve chest - ${d.title}`)}) /Author (Decap Herentals) /Creator (decap.be configurator) >>`);
+  obj(9, `<< /Title (${pdfText(`${B.docTitle} - ${d.title}`)}) /Author (Decap Herentals) /Creator (decap.be configurator) >>`);
   const xref = length;
   let table = "xref\n0 10\n0000000000 65535 f \n";
   for (let n = 1; n <= 9; n++) table += `${String(offsets[n]).padStart(10, "0")} 00000 n \n`;

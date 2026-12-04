@@ -42,7 +42,7 @@ const ALIGNS: { value: RowAlign; label: string }[] = [
 ];
 
 /** A small picture of a row: seven pipes, their heights in the order they stand. */
-function Bars({ bars }: { bars: number[] }) {
+export function Bars({ bars }: { bars: number[] }) {
   return (
     <svg viewBox="0 0 28 22" className="h-5 w-7" aria-hidden>
       {bars.map((h, i) => (

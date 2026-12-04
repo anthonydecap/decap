@@ -33,7 +33,7 @@ export const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 /** Short descriptions for the rank library (from the standard setups in the catalog). */
-const RANK_NOTES: Record<string, string> = {
+export const RANK_NOTES: Record<string, string> = {
   Bourdon: "Stopped wooden flutes: round and warm",
   Flute: "Open wooden flutes: clear and bright",
   Violins: "Wooden string pipes: thin and singing",
@@ -89,7 +89,7 @@ function Tile({
   );
 }
 
-function Swatch({
+export function Swatch({
   color,
   label,
   checked,
@@ -131,7 +131,7 @@ function Swatch({
 /* ---------- ranks ---------- */
 
 /** Two handles on one track: lowest and highest note of a rank. Keyboard: arrows per note on each handle. */
-function NoteRange({
+export function NoteRange({
   cat,
   from,
   to,

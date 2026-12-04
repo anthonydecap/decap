@@ -28,6 +28,7 @@ export const components = {
   contact_form: dynamic(() => import("./contactForm")),
   organ_composer: dynamic(() => import("./organComposer")),
   smart_valve_module_configurator: dynamic(() => import("./smartValveModuleConfigurator")),
+  pipe_rank_configurator: dynamic(() => import("./pipeRankConfigurator")),
 
   content_artists: dynamic(() => import("./contentArtists")),
   home_artists: dynamic(() => import("./homeArtists")),
