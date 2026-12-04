@@ -25,7 +25,7 @@ import {
 } from "@phosphor-icons/react";
 import { DesignsIsland } from "./DesignsIsland";
 import { useAssetProgress } from "./preload";
-import { PlacementPanel } from "@/modules/configurator/ui/PlacementPanel";
+import { PlaceRankPanel } from "./PlaceRankPanel";
 import { PhotoViewer } from "@/modules/configurator/ui/PhotoViewer";
 import {
   ChestPanel,
@@ -34,7 +34,7 @@ import {
   RanksPanel,
   focusRing,
 } from "./panels";
-import { money, useConfigurator, type Configurator } from "./useConfigurator";
+import { money, rankName, useConfigurator, type Configurator } from "./useConfigurator";
 
 /**
  * The smARTvalve chest configurator (website UI): a full-width stage inside the site, the 3D in the centre on the page
@@ -254,7 +254,7 @@ function Setups({ c }: { c: Configurator }) {
     <div
       role="radiogroup"
       aria-label="Start from a standard setup"
-      className="flex min-w-0 gap-1 overflow-x-auto p-1 [scrollbar-width:none]"
+      className="flex min-w-0 flex-wrap justify-center gap-1 p-1 lg:flex-nowrap lg:justify-start lg:overflow-x-auto lg:[scrollbar-width:none]"
     >
       {setups.map((s) => (
         <button
@@ -309,6 +309,14 @@ export function ConfiguratorStudio({
     open: "Lid off",
   } as const;
   const Heading = headingAs;
+  // arranging a rank's pipes: the editor takes the place of the tabs in the choices panel, so the 3D stays free
+  const placed = placing !== null ? result?.ranks?.[placing] : undefined;
+  const placingCat = placing !== null ? c.byTemplate.get(ranks[placing]?.template ?? "") : undefined;
+  const placingName = placingCat ? rankName(placingCat) : (placed?.name ?? "");
+  useEffect(() => {
+    if (placing === null) return;
+    panelRef.current?.scrollTo({ top: 0 });
+  }, [placing]);
 
   function openTab(t: Tab) {
     setTab(t);
@@ -689,32 +697,6 @@ export function ConfiguratorStudio({
         </div>
       )}
 
-      {/* placing a rank: the row panel as an island above the summary */}
-      {result && placing !== null && result.ranks?.[placing] && (
-        <div
-          className={clsx(
-            "order-5 scrollbar-quiet max-h-[60dvh] overflow-y-auto lg:absolute lg:right-[436px] lg:bottom-32 lg:left-8 lg:z-10 lg:max-h-[42%]",
-            island,
-            "[&>section]:rounded-none [&>section]:border-0 [&>section]:bg-transparent",
-          )}
-        >
-          <PlacementPanel
-            rank={result.ranks[placing]}
-            rows={c.placingRows}
-            showNumbers={c.showNumbers}
-            onToggleNumbers={c.setShowNumbers}
-            onlyThisRank={c.onlyRank}
-            onToggleOnly={c.setOnlyRank}
-            onChange={(rows) => c.changeRows(placing, rows)}
-            onClose={() => c.setPlacing(null)}
-            busy={busy}
-            info={result.warnings
-              .filter((w) => w.startsWith(result.ranks[placing].name))
-              .join(" ")}
-          />
-        </div>
-      )}
-
       {/* the choices, right */}
       {!catalog && (
         <div
@@ -749,7 +731,8 @@ export function ConfiguratorStudio({
           <div
             role="tablist"
             aria-label="Choices"
-            className="m-2 grid grid-cols-4 gap-1 rounded-2xl bg-page/60 p-1"
+            hidden={!!placed}
+            className="m-2 grid grid-cols-4 gap-1 rounded-2xl bg-page/60 p-1 [&[hidden]]:hidden"
           >
             {TABS.map(({ id, label, Icon }) => (
               <button
@@ -795,6 +778,29 @@ export function ConfiguratorStudio({
             className="scrollbar-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain"
           >
             <AnimatePresence mode="wait" initial={false}>
+              {placed && placing !== null ? (
+                <motion.div
+                  key="placing"
+                  initial={reduce ? false : { opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, x: 12 }}
+                  transition={{ duration: 0.2, ease: EASE }}
+                >
+                  <PlaceRankPanel
+                    rank={placed}
+                    name={placingName}
+                    rows={c.placingRows}
+                    showNumbers={c.showNumbers}
+                    onToggleNumbers={c.setShowNumbers}
+                    onlyThisRank={c.onlyRank}
+                    onToggleOnly={c.setOnlyRank}
+                    onChange={(rows) => c.changeRows(placing, rows)}
+                    onDone={() => c.setPlacing(null)}
+                    busy={busy}
+                    info={result!.warnings.filter((w) => w.startsWith(placed.name)).join(" ")}
+                  />
+                </motion.div>
+              ) : (
               <motion.div
                 key={tab}
                 initial={reduce ? false : { opacity: 0, y: 8 }}
@@ -807,6 +813,7 @@ export function ConfiguratorStudio({
                 {tab === "finish" && <FinishPanel c={c} />}
                 {tab === "quote" && <QuotePanel c={c} />}
               </motion.div>
+              )}
             </AnimatePresence>
           </div>
         </Island>
