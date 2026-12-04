@@ -74,6 +74,8 @@ const SMARTVALVE_CURVES = [
   "M 0 65 C 14 65 22 22 36 22 Q 46 -4 56 22 T 76 22 T 96 22 T 116 22 T 136 22 T 156 22 C 172 22 182 65 200 65",
   // Straight open, then a long fade-out instead of a cut-off.
   "M 0 65 C 6 65 8 12 18 12 C 60 12 110 58 200 65",
+  // Sawtooth: four times a steady rise to fully open, then shut at once.
+  "M 0 65 L 10 65 L 55 15 L 55 65 L 100 15 L 100 65 L 145 15 L 145 65 L 190 15 L 190 65 L 200 65",
 ] as const;
 
 /** The same shape on the server and on first paint; after that each note picks another one. */
