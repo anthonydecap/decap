@@ -338,6 +338,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
   const traditionalMarker = useRef<SVGGElement>(null);
   const smartvalveReveal = useRef<SVGRectElement>(null);
   const smartvalveMarker = useRef<SVGGElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   // The clock: plays the chosen valve's curve and passes its height on as the valve's opening.
   useEffect(() => {
@@ -359,7 +360,13 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
         );
         marker.style.opacity = withMarker ? "1" : "0";
       }
-      return Math.max(0, (CLOSED - y) / (CLOSED - OPEN));
+      const open = Math.max(0, (CLOSED - y) / (CLOSED - OPEN));
+      // The valve under the chest glows as hard as it is open: it is the valve doing the work.
+      stageRef.current?.style.setProperty(
+        "--valve-glow",
+        Math.min(1.3, open).toFixed(3),
+      );
+      return open;
     };
 
     // Reduced motion: the whole curve, and the jet as one still image of an open valve.
@@ -425,7 +432,17 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
               {/* The stage has the proportions of the pipe image, so a position in % is a position
                   in the image. Three layers: the whole pipe, the smoke, and on top the part of the
                   pipe from the lower lip down, so the smoke comes out from behind that lip. */}
-              <div className="relative mx-auto aspect-[1417/1890] w-full max-w-[300px] lg:max-w-[450px]">
+              <div
+                ref={stageRef}
+                className="relative mx-auto aspect-[1417/1890] w-full max-w-[300px] lg:max-w-[450px]"
+              >
+                {/* The orange glow of the smARTvalve at the bottom of the image, behind the pipe:
+                    a halo around the valve. Its strength (--valve-glow) follows the valve's opening. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[22%] top-[80%] h-[30%] w-[56%] bg-[radial-gradient(closest-side,rgba(249,115,22,0.85),rgba(249,115,22,0.3)_45%,transparent)] blur-md"
+                  style={{ opacity: "calc(var(--valve-glow, 0) * 0.9)" }}
+                />
                 <Image
                   src="/images/pipepanel_v3.png"
                   alt=""
@@ -457,6 +474,12 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 450px, 300px"
+                />
+                {/* And over the valve itself, so the valve looks lit from within. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[40%] top-[90.5%] h-[10%] w-[20%] rounded-full bg-[radial-gradient(closest-side,rgba(253,186,116,0.95),rgba(249,115,22,0.5)_55%,transparent)] mix-blend-screen"
+                  style={{ opacity: "calc(var(--valve-glow, 0) * 0.8)" }}
                 />
               </div>
             </FadeIn>
