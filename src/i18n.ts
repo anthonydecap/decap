@@ -36,6 +36,12 @@ export const DEFAULT_PRISMIC_LANG: PrismicLocale = "en-us";
 /** URL segments used as first path segment (e.g. `/en`, `/fr`). */
 export const LOCALE_PATH_PREFIXES = Object.values(PRISMIC_TO_URL_LOCALE);
 
+/**
+ * Languages offered in the language switcher: the ones that have content in Prismic. Other
+ * locales still route (their pages fall back to English) but are not offered.
+ */
+export const SWITCHER_LOCALES: readonly UrlLocale[] = ["en", "fr", "nl"];
+
 /** True when pathname is exactly `/en`, `/fr`, etc. (localized home). */
 export function isLocaleHomePathname(pathname: string): boolean {
   const segments = pathname.replace(/\/$/, "").split("/").filter(Boolean);
