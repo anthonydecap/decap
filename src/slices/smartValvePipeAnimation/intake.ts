@@ -5,7 +5,7 @@
  * from the sides spirals into the valve's inlet at the centre of the canvas, faster as it gets
  * closer, with fine turbulence so it frays into wisps. Smoke enters in uneven streaks on an arc
  * around the inlet and disappears into it. Because it is one continuous field (not separate
- * puffs), it reads as smoke, and it is drawn with the same look as the jet.
+ * puffs), it reads as smoke. It is drawn as light, in the colour of the valve's glow.
  *
  * The flow is given, not solved (no pressure solve is needed for a simple inflow), which keeps
  * this cheap. `open` is how far the valve is open: it sets how fast the air moves and how much
@@ -23,19 +23,19 @@ export type Intake = {
 /** How the inflow behaves and looks. Lengths are in canvas heights; the inlet is the centre. */
 const LOOK = {
   /** Speed of the air a tenth of a canvas height from the inlet, valve fully open (heights/s). */
-  speed: 0.95,
+  speed: 0.8,
   /** How much the air turns around the inlet on its way in (0 = straight in). */
   whirl: 0.5,
   /** Fine turbulence that frays the smoke. */
-  turbulence: 0.16,
+  turbulence: 0.13,
   /** Smoke added on the arc (density per second), valve fully open. */
-  rate: 3.4,
+  rate: 1.5,
   /** How fast the smoke thins out (per second), and how much faster with the valve closed. */
   fade: 0.7,
-  closedFade: 2.4,
+  closedFade: 4.5,
   /** Opacity of the smoke when drawn, and the most it may hide. */
-  density: 1.5,
-  maxOpacity: 0.55,
+  density: 1.25,
+  maxOpacity: 0.8,
 };
 
 const VERTEX = `#version 300 es
@@ -110,11 +110,12 @@ void main() {
   // New smoke: on an arc below and beside the inlet, in streaks that come and go.
   float angle = atan(p.y, p.x);
   float below = smoothstep(0.35, -0.2, p.y / r);
-  float arc = smoothstep(0.24, 0.36, r) * (1.0 - smoothstep(0.38, 0.47, r));
-  // Thin threads with gaps between them, not an even fan: smoke is stringy.
-  float threads = pow(noise(vec2(angle * 5.0, uTime * 0.6)), 3.0) * 3.2;
-  float fine = pow(noise(vec2(angle * 14.0 + 5.0, uTime * 1.1 + r * 6.0)), 2.0) * 1.2;
-  float streaks = threads * (0.35 + fine);
+  // It comes in from far out, softly (no visible start), in a few long thin threads that shift
+  // slowly, so each thread is one unbroken stream all the way to the inlet.
+  float arc = smoothstep(0.2, 0.42, r) * (1.0 - smoothstep(0.42, 0.5, r));
+  float threads = pow(noise(vec2(angle * 9.0, uTime * 0.16)), 5.0) * 7.0;
+  float fine = 0.3 + 1.3 * pow(noise(vec2(angle * 26.0 + 5.0, uTime * 0.3)), 2.0);
+  float streaks = threads * fine;
   smoke += arc * below * streaks * uRate * uOpen * uDt;
 
   // Gone into the inlet, and drained at the edge of the canvas.
@@ -124,26 +125,23 @@ void main() {
   fragColor = vec4(smoke, 0.0, 0.0, 1.0);
 }`,
 
-  /** The same look as the jet: cool where thin, white where thick, a soft relief, soft edges. */
+  /**
+   * Draw the smoke as light: it is lit by the valve's glow, orange where it is thin and warm
+   * white where it is dense, brighter close to the valve. The canvas is blended onto the page
+   * as light (screen), so the smoke never covers what is behind it and runs into the glow.
+   */
   draw: `${HEAD}
 uniform sampler2D uSmoke;
-uniform vec2 uTexel;
 uniform float uDensity;
 uniform float uMaxOpacity;
 void main() {
   float d = max(texture(uSmoke, vUv).x, 0.0);
-  float l = texture(uSmoke, vUv - vec2(uTexel.x, 0.0)).x;
-  float r = texture(uSmoke, vUv + vec2(uTexel.x, 0.0)).x;
-  float t = texture(uSmoke, vUv + vec2(0.0, uTexel.y)).x;
-  float b = texture(uSmoke, vUv - vec2(0.0, uTexel.y)).x;
-  vec3 normal = normalize(vec3(l - r, b - t, 0.3));
-  float lit = clamp(dot(normal, normalize(vec3(-0.45, 0.55, 0.7))), 0.0, 1.0);
-  float thickness = d * uDensity;
-  float alpha = uMaxOpacity * (1.0 - exp(-thickness));
-  vec3 color = mix(vec3(0.7, 0.78, 0.92), vec3(1.0), smoothstep(0.0, 1.2, thickness));
-  color *= mix(0.78, 1.06, lit);
+  float r = length(fromInlet());
+  float lit = 1.0 - exp(-d * uDensity);
+  vec3 color = mix(vec3(1.0, 0.56, 0.22), vec3(1.0, 0.95, 0.86), smoothstep(0.1, 0.85, lit));
+  color *= 0.7 + 0.6 * (1.0 - smoothstep(0.04, 0.4, r));
   // No visible edge: the smoke fades out away from the inlet.
-  alpha *= 1.0 - smoothstep(0.34, 0.49, length(fromInlet()));
+  float alpha = uMaxOpacity * lit * (1.0 - smoothstep(0.3, 0.49, r));
   fragColor = vec4(color * alpha, alpha);
 }`,
 } as const;
@@ -352,11 +350,6 @@ export function createIntake(canvas: HTMLCanvasElement): Intake | null {
       gl.bindTexture(gl.TEXTURE_2D, read.texture);
       gl.uniform1i(uniforms.uSmoke ?? null, 0);
       gl.uniform1f(uniforms.uAspect ?? null, read.width / read.height);
-      gl.uniform2f(
-        uniforms.uTexel ?? null,
-        1.5 / read.width,
-        1.5 / read.height,
-      );
       gl.uniform1f(uniforms.uDensity ?? null, LOOK.density);
       gl.uniform1f(uniforms.uMaxOpacity ?? null, LOOK.maxOpacity);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

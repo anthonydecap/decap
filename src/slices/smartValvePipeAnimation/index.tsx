@@ -454,7 +454,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                 <ValveAir
                   power={power}
                   active={isInView}
-                  className="pointer-events-none absolute left-[15%] top-[84%] h-[30%] w-[70%] lg:top-[82%] lg:h-[34%]"
+                  className="pointer-events-none absolute left-0 top-[79%] h-[40%] w-full mix-blend-screen lg:top-[74%] lg:h-[50%]"
                 />
                 <Image
                   src="/images/pipepanel_v3.png"
