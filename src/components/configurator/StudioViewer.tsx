@@ -26,7 +26,10 @@ export default function StudioViewer(props: {
   onlyNodes: NodeRange;
   onCapture: (fn: () => string | null) => void;
   showFigure: boolean;
+  /** the text on the first-load card (default: the chest) */
+  loadingText?: string;
 }) {
+  const { loadingText = "Loading your chest in 3D", ...viewer } = props;
   const { active, progress, total } = useProgress();
   const assets = useAssetProgress();
   const reduce = useReducedMotion();
@@ -63,7 +66,7 @@ export default function StudioViewer(props: {
           ready || reduce ? "scale-100" : "scale-[0.985]",
         )}
       >
-        <OrganViewer {...props} look={LOOK} />
+        <OrganViewer {...viewer} look={LOOK} />
       </div>
 
       <AnimatePresence>
@@ -79,7 +82,7 @@ export default function StudioViewer(props: {
           >
             <div className="w-64 text-center">
               <p className="text-sm font-semibold text-ink">
-                Loading your chest in 3D
+                {loadingText}
               </p>
               <div
                 className="mt-3 h-1 overflow-hidden rounded-full bg-ink/10"

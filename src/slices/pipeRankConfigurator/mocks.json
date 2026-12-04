@@ -1,0 +1,24 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "value": "Configure",
+        "type": "Text"
+      },
+      "title": {
+        "__TYPE__": "FieldContent",
+        "value": "Put your rank together",
+        "type": "Text"
+      },
+      "tone": {
+        "__TYPE__": "FieldContent",
+        "value": "Default",
+        "type": "Select"
+      }
+    },
+    "items": []
+  }
+]

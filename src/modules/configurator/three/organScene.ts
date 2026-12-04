@@ -27,6 +27,11 @@ export type OrganBuild = {
   };
   /** [2026-12-02] the lid of the flightcase: which of its two parts to show (default none) */
   lid?: { back: boolean; front: boolean };
+  /** [2026-12-04, website] loose pipes (the pipe configurator on the organ pipes page): no chest, no flightcase parts,
+   *  the pipes stand on the floor. chest x/y then only set the drawing's origin (x = 0 left, y = 0 at the back). */
+  noChest?: boolean;
+  /** [2026-12-04, website] start view: direction from the target to the eye (scene axes); default PIPECREATOR_VIEW */
+  view?: [number, number, number];
 };
 
 const PANEL_Z = 30; // the pipe panel of a configurator chest (u_Configurator: PPnl.Size.Z := 30)
@@ -234,7 +239,7 @@ export async function buildOrganScene(b: OrganBuild): Promise<THREE.Group> {
   root.name = "Organ";
   const templates = [...new Set(b.ranks.map((r) => r.template))];
   const [parts, ...libs] = await Promise.all([
-    loadGltf("/configurator/flightcase/parts.glb"),
+    b.noChest ? null : loadGltf("/configurator/flightcase/parts.glb"),
     ...templates.map((t) => loadGltf(`/configurator/pipes/${t}.glb`)),
   ]);
   const libOf = new Map(templates.map((t, i) => [t, libs[i]]));
@@ -275,12 +280,17 @@ export async function buildOrganScene(b: OrganBuild): Promise<THREE.Group> {
       pipe.name = `pipe:${node}`;
       pipe.userData.name = `pipe:${node}`;
       pipe.scale.setScalar(1000); // the library is in metres
-      pipe.position.copy(pt([p.x - pnlX / 2, p.z, PANEL_Z]));
+      pipe.position.copy(pt([p.x - pnlX / 2, p.z, b.noChest ? 0 : PANEL_Z]));
       pipe.traverse((o) => {
         if (o instanceof THREE.Mesh) o.material = pipeMaterial(o.material as THREE.Material);
       });
       root.add(pipe);
     }
+  }
+
+  if (b.noChest || !parts) {
+    root.updateMatrixWorld(true);
+    return root;
   }
 
   // ---- the chest (+ the lid parts that are switched on; its height follows the highest pipe, as PipeCreator's engine)

@@ -104,6 +104,9 @@
             "smart_valve_module_configurator": {
               "type": "SharedSlice"
             },
+            "pipe_rank_configurator": {
+              "type": "SharedSlice"
+            },
             "home_landing": {
               "type": "SharedSlice"
             },

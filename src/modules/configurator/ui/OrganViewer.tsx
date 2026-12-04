@@ -181,8 +181,10 @@ function BuiltOrgan({ build, look, onInfo, onlyNodes }: { build: OrganBuild; loo
   useEffect(() => {
     if (!scene) return;
     const info = prepareScene(scene, gl, look);
-    onInfo({ ...info, viewDir: PIPECREATOR_VIEW.clone(), fov: 45 });
-  }, [scene, gl, look, onInfo]);
+    // [2026-12-04, website] a build may bring its own start view (the pipe row on the organ pipes page looks from the front)
+    const viewDir = build.view ? new THREE.Vector3(...build.view).normalize() : PIPECREATOR_VIEW.clone();
+    onInfo({ ...info, viewDir, fov: 45 });
+  }, [scene, gl, look, onInfo, build.view]);
   return scene ? <primitive object={scene} /> : null;
 }
 

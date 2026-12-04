@@ -138,6 +138,15 @@ export default {
       ],
     },
     {
+      type: "pipe_rank_configurator",
+      primary: {
+        eyebrow: "Configure",
+        title: "Put your rank together",
+        intro: "Choose a rank and its range, and see the pipes in 3D. Then ask us for a quote.",
+        tone: "Tinted",
+      },
+    },
+    {
       type: "site_faq",
       primary: {
         title: "Ordering pipes",
