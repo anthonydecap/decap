@@ -3,28 +3,47 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Air being drawn into the smARTvalve: small specks of light that come from below and from the
- * sides and are pulled into the valve's inlet, on a canvas that sits BEHIND the pipe image (so
- * they disappear behind the valve as they go in). The air goes through the valve to the pipe:
- * the further the valve is open (`power`, the same value that drives the jet), the more specks
- * and the faster they move. Closed valve: no new specks, the last ones drift and fade.
+ * Air being drawn into the smARTvalve, made visible the same way as the jet at the top: as
+ * smoke. Soft, pale wisps come from below and from the sides and whirl into the valve's inlet,
+ * on a canvas that sits BEHIND the pipe image (so they disappear behind the valve as they go
+ * in). The air goes through the valve to the pipe: the further the valve is open (`power`, the
+ * same value that drives the jet), the more wisps and the faster they move. Closed valve: no
+ * new wisps, the last ones drift and fade.
  * Only runs while `active` and the tab is visible. Reduced motion: nothing is drawn.
  */
 
-type Speck = {
+type Wisp = {
   x: number;
   y: number;
   vx: number;
   vy: number;
   age: number;
   life: number;
+  /** Radius of the puff, in CSS pixels. */
   size: number;
-  warm: number;
+  /** How dense this puff is (0-1). */
+  density: number;
 };
 
 /** Where the air goes in, as a fraction of the canvas (the underside of the valve). */
 const INLET = { x: 0.5, y: 0.5 };
-const MAX_SPECKS = 90;
+const MAX_WISPS = 280;
+
+/** One soft puff of smoke: the pale, cool white of the jet, fading to nothing at its edge. */
+function puffSprite(): HTMLCanvasElement {
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 64;
+  const ctx = sprite.getContext("2d");
+  if (ctx) {
+    const fade = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    fade.addColorStop(0, "rgba(244, 246, 250, 1)");
+    fade.addColorStop(0.35, "rgba(214, 222, 236, 0.55)");
+    fade.addColorStop(1, "rgba(190, 202, 224, 0)");
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, 64, 64);
+  }
+  return sprite;
+}
 
 export function ValveAir({
   power,
@@ -55,12 +74,13 @@ export function ValveAir({
     if (!canvas || !ctx) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const specks: Speck[] = [];
+    const sprite = puffSprite();
+    const wisps: Wisp[] = [];
     let width = 0;
     let height = 0;
     let frame = 0;
     let last = 0;
-    let owed = 0; // specks still to be born (a fraction carries over between frames)
+    let owed = 0; // wisps still to be born (a fraction carries over between frames)
 
     const measure = () => {
       const box = canvas.getBoundingClientRect();
@@ -83,69 +103,66 @@ export function ValveAir({
       const iy = INLET.y * height;
       const reach = Math.min(width * 0.5, height * 0.5);
 
-      // New specks: on an arc below and beside the inlet, at rest.
-      owed += open * 55 * dt;
-      while (owed >= 1 && specks.length < MAX_SPECKS) {
+      // New wisps: on an arc below and beside the inlet, nearly at rest.
+      owed += open * 180 * dt;
+      while (owed >= 1 && wisps.length < MAX_WISPS) {
         owed -= 1;
         const angle = Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25; // around straight down
         const distance = reach * (0.45 + Math.random() * 0.55);
-        specks.push({
+        wisps.push({
           x: ix + Math.cos(angle) * distance,
           y: iy + Math.sin(angle) * distance,
           vx: (Math.random() - 0.5) * 6,
           vy: (Math.random() - 0.5) * 6,
           age: 0,
           life: 0.9 + Math.random() * 0.9,
-          size: 0.6 + Math.random() * 1.1,
-          warm: Math.random(),
+          size: reach * (0.035 + Math.random() * 0.075),
+          density: 0.35 + Math.random() * 0.65,
         });
       }
       if (owed > 2) owed = 2;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "lighter";
-      for (let i = specks.length - 1; i >= 0; i--) {
-        const s = specks[i];
-        s.age += dt;
-        const dx = ix - s.x;
-        const dy = iy - s.y;
+      for (let i = wisps.length - 1; i >= 0; i--) {
+        const w = wisps[i];
+        w.age += dt;
+        const dx = ix - w.x;
+        const dy = iy - w.y;
         const distance = Math.hypot(dx, dy) || 1;
-        // Pulled towards the inlet, harder as the valve opens and as it gets close; a little
-        // swirl so the paths curve in instead of running straight.
+        // Pulled towards the inlet, harder as the valve opens and as it gets close; with a swirl,
+        // so the air whirls in instead of running straight.
         const pull =
           (60 + 520 * open) *
           (0.35 + 0.65 * (1 - Math.min(1, distance / reach)));
-        s.vx += ((dx / distance) * pull + (-dy / distance) * pull * 0.22) * dt;
-        s.vy += ((dy / distance) * pull + (dx / distance) * pull * 0.22) * dt;
+        w.vx += ((dx / distance) * pull + (-dy / distance) * pull * 0.22) * dt;
+        w.vy += ((dy / distance) * pull + (dx / distance) * pull * 0.22) * dt;
         const drag = Math.exp(-2.2 * dt);
-        s.vx *= drag;
-        s.vy *= drag;
-        s.x += s.vx * dt;
-        s.y += s.vy * dt;
-        if (s.age > s.life || distance < 5) {
-          specks.splice(i, 1);
+        w.vx *= drag;
+        w.vy *= drag;
+        w.x += w.vx * dt;
+        w.y += w.vy * dt;
+        if (w.age > w.life || distance < 5) {
+          wisps.splice(i, 1);
           continue;
         }
         // Fades in at birth, out at the end of its life and as it reaches the inlet.
-        const alpha =
-          Math.min(1, s.age / 0.2) *
-          Math.min(1, (s.life - s.age) / 0.3) *
-          Math.min(1, distance / (reach * 0.22)) *
-          0.85;
-        const speed = Math.hypot(s.vx, s.vy);
-        // A short streak along its path: faster air draws longer lines.
-        const tail = Math.min(14, speed * 0.035);
-        ctx.strokeStyle = `rgba(255, ${Math.round(170 + 60 * s.warm)}, ${Math.round(110 + 90 * s.warm)}, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = s.size;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(
-          s.x - (s.vx / (speed || 1)) * tail,
-          s.y - (s.vy / (speed || 1)) * tail,
-        );
-        ctx.stroke();
+        const fade =
+          Math.min(1, w.age / 0.25) *
+          Math.min(1, (w.life - w.age) / 0.35) *
+          Math.min(1, distance / (reach * 0.2));
+        const speed = Math.hypot(w.vx, w.vy);
+        // Smoke in fast air is drawn out along its path, and thins as it narrows into the inlet.
+        const stretch = 1 + Math.min(2.2, speed * 0.012);
+        const radius = w.size * (0.45 + 0.55 * Math.min(1, distance / reach));
+        ctx.globalAlpha = 0.17 * w.density * fade;
+        ctx.save();
+        ctx.translate(w.x, w.y);
+        ctx.rotate(Math.atan2(w.vy, w.vx));
+        ctx.scale(stretch, 1);
+        ctx.drawImage(sprite, -radius, -radius, radius * 2, radius * 2);
+        ctx.restore();
       }
+      ctx.globalAlpha = 1;
       frame = requestAnimationFrame(tick);
     };
 
