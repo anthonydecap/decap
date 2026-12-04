@@ -74,6 +74,8 @@ const SMARTVALVE_CURVES = [
   "M 0 65 C 14 65 22 22 36 22 Q 46 -4 56 22 T 76 22 T 96 22 T 116 22 T 136 22 T 156 22 C 172 22 182 65 200 65",
   // Straight open, then a long fade-out instead of a cut-off.
   "M 0 65 C 6 65 8 12 18 12 C 60 12 110 58 200 65",
+  // Sawtooth: four times a steady rise to fully open, then shut at once.
+  "M 0 65 L 10 65 L 55 15 L 55 65 L 100 15 L 100 65 L 145 15 L 145 65 L 190 15 L 190 65 L 200 65",
 ] as const;
 
 /** The same shape on the server and on first paint; after that each note picks another one. */
@@ -336,6 +338,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
   const traditionalMarker = useRef<SVGGElement>(null);
   const smartvalveReveal = useRef<SVGRectElement>(null);
   const smartvalveMarker = useRef<SVGGElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   // The clock: plays the chosen valve's curve and passes its height on as the valve's opening.
   useEffect(() => {
@@ -357,7 +360,13 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
         );
         marker.style.opacity = withMarker ? "1" : "0";
       }
-      return Math.max(0, (CLOSED - y) / (CLOSED - OPEN));
+      const open = Math.max(0, (CLOSED - y) / (CLOSED - OPEN));
+      // The valve under the chest is backlit as hard as it is open: it is the valve doing the work.
+      stageRef.current?.style.setProperty(
+        "--valve-glow",
+        Math.min(1.3, open).toFixed(3),
+      );
+      return open;
     };
 
     // Reduced motion: the whole curve, and the jet as one still image of an open valve.
@@ -423,7 +432,23 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
               {/* The stage has the proportions of the pipe image, so a position in % is a position
                   in the image. Three layers: the whole pipe, the smoke, and on top the part of the
                   pipe from the lower lip down, so the smoke comes out from behind that lip. */}
-              <div className="relative mx-auto aspect-[1417/1890] w-full max-w-[300px] lg:max-w-[450px]">
+              <div
+                ref={stageRef}
+                className="relative mx-auto aspect-[1417/1890] w-full max-w-[300px] lg:max-w-[450px]"
+              >
+                {/* Behind the pipe image: the smARTvalve at the bottom is backlit in orange, as hard
+                    as it is open (--valve-glow), so the valve and the underside of the chest stand
+                    out against the light. It follows the same opening as the jet. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[16%] top-[80%] h-[27%] w-[68%] lg:top-[78%] lg:h-[38%] bg-[radial-gradient(closest-side,rgba(234,88,12,0.6),rgba(234,88,12,0.22)_45%,transparent)] blur-xl"
+                  style={{ opacity: "var(--valve-glow, 0)" }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[36%] top-[89%] h-[14%] w-[28%] bg-[radial-gradient(closest-side,rgba(253,186,116,0.75),rgba(249,115,22,0.4)_55%,transparent)] blur-md"
+                  style={{ opacity: "var(--valve-glow, 0)" }}
+                />
                 <Image
                   src="/images/pipepanel_v3.png"
                   alt=""
