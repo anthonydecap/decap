@@ -24,6 +24,7 @@ import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import { BrandText } from "@/components/BrandText";
 import { PipeSmoke } from "./PipeSmoke";
+import { ValveAir } from "./ValveAir";
 
 /*
  * The pipe with a live jet of smoke out of its mouth, next to two valves to choose from.
@@ -175,15 +176,6 @@ function heightsOf(path: string): Float32Array {
 }
 
 const TRADITIONAL_HEIGHTS = heightsOf(TRADITIONAL_CURVE);
-
-/** The pipe image as a mask (the same optimised file the page already shows). */
-const PIPE_MASK_URL = `url("/_next/image?url=${encodeURIComponent("/images/pipepanel_v3.png")}&w=1080&q=75")`;
-const PIPE_MASK = {
-  maskImage: PIPE_MASK_URL,
-  WebkitMaskImage: PIPE_MASK_URL,
-  maskSize: "100% 100%",
-  WebkitMaskSize: "100% 100%",
-} as const;
 
 /** Seconds for one note: the curve is played, then the valve rests closed for a moment. */
 const NOTE = 3.4;
@@ -370,7 +362,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
         marker.style.opacity = withMarker ? "1" : "0";
       }
       const open = Math.max(0, (CLOSED - y) / (CLOSED - OPEN));
-      // The valve under the chest glows as hard as it is open: it is the valve doing the work.
+      // The valve under the chest is backlit as hard as it is open: it is the valve doing the work.
       stageRef.current?.style.setProperty(
         "--valve-glow",
         Math.min(1.3, open).toFixed(3),
@@ -445,12 +437,24 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                 ref={stageRef}
                 className="relative mx-auto aspect-[1417/1890] w-full max-w-[300px] lg:max-w-[450px]"
               >
-                {/* The smARTvalve at the bottom of the image lights up as hard as it is open
-                    (--valve-glow). Behind the pipe: only a faint bloom in the air under the chest. */}
+                {/* Behind the pipe image: the smARTvalve at the bottom is backlit in orange, as hard
+                    as it is open (--valve-glow), so the valve and the underside of the chest stand
+                    out against the light. And the air that is drawn into the valve on its way to
+                    the pipe. Both follow the same opening as the jet. */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-[30%] top-[86%] h-[22%] w-[40%] bg-[radial-gradient(closest-side,rgba(249,115,22,0.5),transparent)] blur-lg"
-                  style={{ opacity: "calc(var(--valve-glow, 0) * 0.55)" }}
+                  className="pointer-events-none absolute left-[16%] top-[80%] h-[27%] w-[68%] lg:top-[78%] lg:h-[38%] bg-[radial-gradient(closest-side,rgba(249,115,22,0.75),rgba(249,115,22,0.28)_45%,transparent)] blur-xl"
+                  style={{ opacity: "var(--valve-glow, 0)" }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[36%] top-[89%] h-[14%] w-[28%] bg-[radial-gradient(closest-side,rgba(254,215,170,0.95),rgba(251,146,60,0.5)_55%,transparent)] blur-md"
+                  style={{ opacity: "var(--valve-glow, 0)" }}
+                />
+                <ValveAir
+                  power={power}
+                  active={isInView}
+                  className="pointer-events-none absolute left-[15%] top-[84%] h-[30%] w-[70%] lg:top-[82%] lg:h-[34%]"
                 />
                 <Image
                   src="/images/pipepanel_v3.png"
@@ -484,20 +488,6 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                   fill
                   sizes="(min-width: 1024px) 450px, 300px"
                 />
-                {/* The light itself, on the objects: these layers are masked with the pipe image, so
-                    the light only falls on the valve and the chest and never floats outside them. */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 mix-blend-screen"
-                  style={{ ...PIPE_MASK, opacity: "var(--valve-glow, 0)" }}
-                >
-                  {/* Light spilling up the underside and the front of the wind chest. */}
-                  <span className="absolute inset-0 bg-[radial-gradient(ellipse_34%_13%_at_50%_93%,rgba(249,115,22,0.5),rgba(249,115,22,0.12)_60%,transparent)]" />
-                  {/* The valve's body catching the light. */}
-                  <span className="absolute inset-0 bg-[radial-gradient(ellipse_9%_5%_at_50%_95.4%,rgba(253,186,116,0.5),rgba(249,115,22,0.22)_60%,transparent)]" />
-                  {/* The source: a lit ring on the seam between the collar and the body. */}
-                  <span className="absolute left-[43.6%] top-[95.25%] h-[0.5%] w-[12.8%] rounded-full bg-[linear-gradient(to_right,transparent,#fdba74_18%,#fff7ed_50%,#fdba74_82%,transparent)] blur-[0.5px]" />
-                </span>
               </div>
             </FadeIn>
           </div>
