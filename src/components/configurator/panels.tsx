@@ -202,7 +202,7 @@ export function RanksPanel({ c }: { c: Configurator }) {
     <>
       <Group
         title="Your ranks"
-        hint="A rank is one register: a row of pipes, one pipe per note. Drag the handles to set its range."
+        hint="A rank is one register: a row of pipes, one pipe per note. Drag the handles to set its range; Arrange pipes changes how they stand on the chest."
       >
         {ranks.length === 0 ? (
           <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-muted">
@@ -232,15 +232,15 @@ export function RanksPanel({ c }: { c: Configurator }) {
                         onClick={() => c.togglePlacing(i)}
                         aria-pressed={placing === i}
                         className={clsx(
-                          "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+                          "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
                           placing === i
-                            ? "bg-ink text-page"
-                            : "text-ink-muted hover:bg-page hover:text-ink",
+                            ? "border-ink bg-ink text-page"
+                            : "border-line text-ink hover:border-ink-muted hover:bg-page",
                           focusRing,
                         )}
                       >
                         <ArrowsOutCardinal size={18} aria-hidden />
-                        {placing === i ? "Placing" : "Place pipes"}
+                        Arrange pipes
                       </button>
                       <button
                         type="button"
