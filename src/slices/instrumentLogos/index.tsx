@@ -42,7 +42,7 @@ const InstrumentLogos: FC<SliceComponentProps<any>> = ({ slice }) => {
                     <PrismicNextImage
                       field={item.logo}
                       className="max-h-full w-auto object-contain"
-                      alt=""
+                      fallbackAlt=""
                     />
                   ) : (
                     <span className="text-sm font-medium text-neutral-500">

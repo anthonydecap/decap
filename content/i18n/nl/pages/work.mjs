@@ -124,8 +124,6 @@ export default {
         body: "Woonkamer, bar, danszaal of podium: beschrijf de ruimte en de muziek. We antwoorden met vragen en een eerste idee.",
         primary_cta_label: "Beschrijf uw project",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Stel uw orgel samen",
-        secondary_cta_link: "/organ-composer",
         tone: "Dark band",
       },
     },

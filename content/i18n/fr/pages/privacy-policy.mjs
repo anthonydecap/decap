@@ -34,7 +34,7 @@ export default {
         {
           question: "Ce que nous collectons via le formulaire de contact",
           answer:
-            "Lorsque vous envoyez une demande, nous recevons :\n\n- votre nom\n- votre adresse e-mail\n- votre numéro de téléphone, si vous le donnez\n- votre localisation, si vous la donnez\n- le sujet et votre message\n\nLe formulaire nous est envoyé par e-mail via Resend, un prestataire de services e-mail qui traite le message pour notre compte. Resend peut traiter des données en dehors de l'Union européenne, par exemple aux États-Unis ; ces transferts reposent sur les garanties exigées par le RGPD.\n\nLes messages destinés à l'Atelier Frank Decap, envoyés depuis la [page Frank Decap](/frank-decap), parviennent à Frank Decap, qui dirige une entreprise distincte et traite lui-même ces messages.",
+            "Lorsque vous envoyez une demande, nous recevons :\n\n- votre nom\n- votre adresse e-mail\n- votre numéro de téléphone, si vous le donnez\n- votre localisation, si vous la donnez\n- le sujet et votre message\n\nLe formulaire nous est envoyé par e-mail via Resend, un prestataire de services e-mail qui traite le message pour notre compte. Resend peut traiter des données en dehors de l'Union européenne, par exemple aux États-Unis ; ces transferts reposent sur les garanties exigées par le RGPD.\n\nLes messages destinés à l'Atelier Frank Decap, envoyés depuis la page Frank Decap, parviennent à Frank Decap, qui dirige une entreprise distincte et traite lui-même ces messages.",
         },
         {
           question: "Pourquoi nous les utilisons, et sur quelle base légale",

@@ -17,10 +17,8 @@ export default {
         title: "Echte dansorgels, gebouwd in Herentals",
         intro:
           "Decap Herentals bouwt dansorgels: orgels om op te dansen, met een dynamiek en volumeregeling die geen enkel mechanisch orgel heeft. Vertrek van onze beproefde modules of laat elk detail voor u maken. Pijpen, digitale klank of beide, met de frontinstrumenten die Decap-orgels sinds 1933 dragen. Decap-orgels spelen over de hele wereld, van Japan tot de VS en Australië.",
-        primary_cta_label: "Stel uw orgel samen",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Vraag een adviesgesprek aan",
-        secondary_cta_link: "/contact",
+        primary_cta_label: "Vraag een adviesgesprek aan",
+        primary_cta_link: "/contact",
         note: "Decap Herentals sinds 1933. Vierde generatie, één werkplaats, orgels over de hele wereld.",
         image_brief:
           "A finished Decap dance organ façade, shot straight on from chest height with the whole front in frame, lights on, room lights dimmed; portrait 4:5",
@@ -41,8 +39,6 @@ export default {
           tag: "Modulair",
           title: "Opgebouwd uit onze modules",
           body: "Kies uit beproefde modules: toonschaal, registers, frontinstrumenten en façade. U krijgt een goed getest ontwerp en een duidelijk beeld van het resultaat voordat de productie start.",
-          link_label: "Begin in de Organ Composer",
-          link: "/organ-composer",
           image_brief: "Existing 3D render of a modular Decap dance organ, front three-quarter view, plain background, 4:3",
         },
         {
@@ -56,9 +52,7 @@ export default {
         {
           tag: "Restaureren of uitbreiden",
           title: "Uw bestaande orgel",
-          body: "Historische boek- en rolorgels worden gerestaureerd door Atelier Frank Decap, de broer van Tony. Onze MIDI-ombouwunits voegen MIDI toe terwijl het boek of de rol blijft werken.",
-          link_label: "Atelier Frank Decap",
-          link: "/frank-decap",
+          body: "Historische boek- en rolorgels worden met de hand gerestaureerd. Onze MIDI-ombouwunits voegen MIDI toe terwijl het boek of de rol blijft werken.",
           image_brief: "An open historic book organ in the workshop, key frame and tubing visible, warm side light, 4:3",
         },
       ],
@@ -287,7 +281,7 @@ export default {
       items: [
         {
           title: "Adviesgesprek",
-          body: "Vertel ons waar het orgel zal spelen, wie zal luisteren en van welke muziek u houdt. We vragen naar de ruimte, het transport en het budget, en stellen een aanpak voor: modulair, op maat of een mix. Met de [Organ Composer](/organ-composer) stuurt u ons snel een vertrekpunt.",
+          body: "Vertel ons waar het orgel zal spelen, wie zal luisteren en van welke muziek u houdt. We vragen naar de ruimte, het transport en het budget, en stellen een aanpak voor: modulair, op maat of een mix.",
           image_brief: "Tony Decap at a workbench talking with a visitor, organ parts in the background, 4:3",
         },
         {
@@ -352,7 +346,7 @@ export default {
         {
           question: "Kunnen jullie mijn oude orgel restaureren of er MIDI aan toevoegen?",
           answer:
-            "Restauratie gebeurt door [Atelier Frank Decap](/frank-decap), de broer van Tony. Onze [MIDI-ombouwunits](/midi-conversion) voegen MIDI toe aan boek- en rolorgels terwijl het boek of de rol blijft werken.",
+            "Ja. Historische orgels worden met de hand gerestaureerd, en onze [MIDI-ombouwunits](/midi-conversion) voegen MIDI toe aan boek- en rolorgels terwijl het boek of de rol blijft werken.",
         },
         {
           question: "Zijn jullie hetzelfde bedrijf als Gebroeders Decap in Antwerpen?",
@@ -365,12 +359,10 @@ export default {
       type: "site_cta",
       primary: {
         eyebrow: "Plant u een orgel?",
-        title: "Begin met een ontwerp en enkele keuzes",
-        body: "Kies een basisontwerp in de Organ Composer en vertel ons waar het orgel zal spelen. We antwoorden met vragen en een eerste idee, vrijblijvend.",
-        primary_cta_label: "Stel uw orgel samen",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Contacteer de werkplaats",
-        secondary_cta_link: "/contact",
+        title: "Vertel ons over uw orgel",
+        body: "Vertel ons waar het orgel zal spelen en van welke muziek u houdt. We antwoorden met vragen en een eerste idee, vrijblijvend.",
+        primary_cta_label: "Contacteer de werkplaats",
+        primary_cta_link: "/contact",
         tone: "Dark band",
       },
     },

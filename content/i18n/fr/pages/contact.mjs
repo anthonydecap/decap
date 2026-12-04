@@ -36,7 +36,7 @@ export default {
         success_body: "Nous lisons chaque message à l'atelier et répondons personnellement.",
         aside_title: "L'atelier",
         aside_body:
-          "**Decap Herentals**, Langepad 51C, 2200 Herentals, Belgique\n\n**Téléphone :** +32 14 22 44 94\n\n**E-mail :** [info@decap.be](mailto:info@decap.be)\n\nDECAP TONY BV · BE 0450.352.984\n\nVous faites restaurer un orgue historique ? Contactez directement l'[Atelier Frank Decap](/frank-decap).",
+          "**Decap Herentals**, Langepad 51C, 2200 Herentals, Belgique\n\n**Téléphone :** +32 14 22 44 94\n\n**E-mail :** [info@decap.be](mailto:info@decap.be)\n\nDECAP TONY BV · BE 0450.352.984\n\nVous faites restaurer un orgue historique ? Parlez-nous-en via le formulaire.",
       },
     },
     {
@@ -58,9 +58,9 @@ export default {
             "Oui, nous expédions dans le monde entier. Des orgues et instruments Decap jouent au Japon, aux États-Unis, en Australie, en Asie et dans toute l'Europe. Le transport et l'installation dépendent du projet et font partie de votre devis.",
         },
         {
-          question: "Qui restaure les orgues historiques ?",
+          question: "Pouvez-vous restaurer un orgue historique ?",
           answer:
-            "La restauration est le travail de l'Atelier Frank Decap, l'entreprise distincte de Frank, le frère de Tony. Utilisez le formulaire de [sa page](/frank-decap) pour que votre message lui parvienne directement.",
+            "Oui. Décrivez l'orgue dans le formulaire : la marque ou le facteur, le nombre de touches, carton ou rouleau, et son état.",
         },
       ],
     },

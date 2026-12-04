@@ -5,7 +5,7 @@ export default {
   lang: "fr-fr",
   title: "Stephan Eicher und die Automaten",
   theme: "decap",
-  meta_title: "Stephan Eicher und die Automaten | Decap Herentals",
+  meta_title: "Instruments automatiques pour Stephan Eicher | Decap Herentals",
   meta_description:
     "Des instruments acoustiques automatiques de Decap Herentals pour Stephan Eicher und die Automaten et l'album Ode. Joués en MIDI, avec des nuances.",
   fields: {

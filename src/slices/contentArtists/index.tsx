@@ -63,7 +63,7 @@ const ContentArtists: FC<ContentArtistsProps> = ({ slice }) => {
                             <PrismicNextImage
                               field={artist.artist_portrait}
                               className="h-full w-full object-cover transition-all duration-500 ease-in-out grayscale group-hover:grayscale-0"
-                              alt=""
+                              fallbackAlt=""
                             />
                           )}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

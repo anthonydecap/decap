@@ -4,12 +4,12 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { prismicLinkHref, urlLangFromPathname, type LinkLike } from "@/lib/prismic-link";
+import { prismicLinkHref, toTranslatedPath, urlLangFromPathname, type LinkLike } from "@/lib/prismic-link";
 import { Container } from "./Container";
 import { FadeIn } from "./FadeIn";
 import { Logo } from "./Logo";
 import { defaultFooterSections } from "@/lib/site-nav";
-import { openCookieSettings } from "./Analytics";
+import { openCookieSettings } from "@/lib/consent";
 import { useUiCopy } from "@/lib/ui-copy";
 import { PrismicNextImage } from "@prismicio/next";
 import { PrismicRichText } from "@prismicio/react";
@@ -24,6 +24,8 @@ type FooterSection = {
 };
 
 interface FooterSettings {
+  /** Page uids without a translation in this language: linked to English directly. */
+  untranslated?: string[];
   data?: {
     footer_sections?: FooterSection[];
     company_name?: string;
@@ -38,7 +40,7 @@ interface FooterSettings {
 }
 
 
-function Navigation({ sections }: { sections: FooterSection[] }) {
+function Navigation({ sections, untranslated }: { sections: FooterSection[]; untranslated?: string[] }) {
   const pathname = usePathname();
   const urlLang = urlLangFromPathname(pathname);
 
@@ -54,7 +56,7 @@ function Navigation({ sections }: { sections: FooterSection[] }) {
               {section.section_links.map((link, linkIndex) => (
                 <li key={linkIndex} className="mt-4">
                   <Link
-                    href={prismicLinkHref(link.link_url, "#", urlLang)}
+                    href={toTranslatedPath(prismicLinkHref(link.link_url, "#", urlLang), untranslated)}
                     className="transition hover:text-ink"
                   >
                     {link.link_text}
@@ -98,7 +100,7 @@ export function Footer({
       <Container>
         <FadeIn>
         <div className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-2">
-          <Navigation sections={footerSections} />
+          <Navigation sections={footerSections} untranslated={settings?.untranslated} />
           <div className="flex lg:justify-end">
             <address className="max-w-sm text-sm not-italic text-ink-muted">
               <h2 className="font-display text-sm font-semibold tracking-wider text-ink">
@@ -129,9 +131,9 @@ export function Footer({
           </div>
         </div>
         <div className="mt-24 mb-20 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t border-line pt-12">
-          <Link href="/" aria-label="Home">
+          <Link href={`/${urlLangFromPathname(pathname ?? "/")}`} aria-label="Home">
             {logo && isFilled.image(logo) ? (
-              <PrismicNextImage field={logo} className="h-8 w-auto" alt="" />
+              <PrismicNextImage field={logo} className="h-8 w-auto" fallbackAlt="" />
             ) : (
               <Logo className="h-6" />
             )}

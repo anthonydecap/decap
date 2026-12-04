@@ -35,7 +35,7 @@ export default {
         success_body: "We read every message in the workshop and reply personally.",
         aside_title: "The workshop",
         aside_body:
-          "**Decap Herentals**, Langepad 51C, 2200 Herentals, Belgium\n\n**Phone:** +32 14 22 44 94\n\n**Email:** [info@decap.be](mailto:info@decap.be)\n\nDECAP TONY BV · BE 0450.352.984\n\nRestoring a historic organ? Contact [Atelier Frank Decap](/frank-decap) directly.",
+          "**Decap Herentals**, Langepad 51C, 2200 Herentals, Belgium\n\n**Phone:** +32 14 22 44 94\n\n**Email:** [info@decap.be](mailto:info@decap.be)\n\nDECAP TONY BV · BE 0450.352.984\n\nRestoring a historic organ? Tell us about it with the form.",
       },
     },
     {
@@ -57,9 +57,9 @@ export default {
             "Yes, we ship worldwide. Decap organs and instruments play in Japan, the US, Australia, Asia and across Europe. Shipping and installation depend on the project and are part of your quote.",
         },
         {
-          question: "Who restores historic organs?",
+          question: "Can you restore a historic organ?",
           answer:
-            "Restoration is the work of Atelier Frank Decap, the separate business of Tony's brother Frank. Use the form on [his page](/frank-decap) so your message reaches him directly.",
+            "Yes. Describe the organ in the form: the make or builder, the number of keys, book or roll, and its condition.",
         },
       ],
     },

@@ -36,7 +36,7 @@ export default {
         success_body: "Wir lesen jede Nachricht in der Werkstatt und antworten persönlich.",
         aside_title: "Die Werkstatt",
         aside_body:
-          "**Decap Herentals**, Langepad 51C, 2200 Herentals, Belgien\n\n**Telefon:** +32 14 22 44 94\n\n**E-Mail:** [info@decap.be](mailto:info@decap.be)\n\nDECAP TONY BV · BE 0450.352.984\n\nSie möchten eine historische Orgel restaurieren lassen? Wenden Sie sich direkt an [Atelier Frank Decap](/frank-decap).",
+          "**Decap Herentals**, Langepad 51C, 2200 Herentals, Belgien\n\n**Telefon:** +32 14 22 44 94\n\n**E-Mail:** [info@decap.be](mailto:info@decap.be)\n\nDECAP TONY BV · BE 0450.352.984\n\nSie möchten eine historische Orgel restaurieren lassen? Schreiben Sie uns über das Formular.",
       },
     },
     {
@@ -58,9 +58,9 @@ export default {
             "Ja, wir liefern weltweit. Decap-Orgeln und -Instrumente spielen in Japan, den USA, Australien, Asien und in ganz Europa. Versand und Installation hängen vom Projekt ab und sind Teil Ihres Angebots.",
         },
         {
-          question: "Wer restauriert historische Orgeln?",
+          question: "Können Sie eine historische Orgel restaurieren?",
           answer:
-            "Die Restaurierung ist die Arbeit von Atelier Frank Decap, dem eigenständigen Betrieb von Tonys Bruder Frank. Nutzen Sie das Formular auf [seiner Seite](/frank-decap), dann erreicht Ihre Nachricht ihn direkt.",
+            "Ja. Beschreiben Sie die Orgel im Formular: Marke oder Erbauer, Anzahl der Tasten, Notenbuch oder Notenrolle und ihren Zustand.",
         },
       ],
     },

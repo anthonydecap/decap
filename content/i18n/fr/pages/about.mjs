@@ -167,14 +167,12 @@ export default {
       type: "site_text_media",
       primary: {
         eyebrow: "Restauration",
-        title: "Frank Decap et son Atelier",
+        title: "Des orgues historiques, restaurés à la main",
         body:
-          "Frank Decap est le frère de Tony. Il dirige sa propre entreprise, l'Atelier Frank Decap : un maître artisan qui se consacre à la restauration d'orgues, en travaillant comme le faisaient les générations précédentes de la famille.\n\nFrank installe aussi nos modules de conversion MIDI : un orgue à cartons restauré peut ainsi jouer à partir de cartons et en MIDI. Les demandes de restauration lui parviennent directement via sa page sur ce site.",
+          "Les orgues historiques sont restaurés à la main sur le même site, comme le faisaient les générations précédentes de la famille.\n\nUn orgue à cartons restauré peut aussi recevoir nos modules de conversion MIDI : il joue alors à partir de cartons et en MIDI.",
         media_side: "Image right",
         aspect: "Portrait 4:5",
-        cta_label: "Atelier Frank Decap",
-        cta_link: "/frank-decap",
-        image_brief: "Frank Decap restoring the bellows of a historic organ in his atelier, warm light, portrait 4:5",
+        image_brief: "A historic organ being restored in the workshop, warm light, portrait 4:5",
         tone: "Tinted",
       },
     },

@@ -33,7 +33,7 @@ const InstrumentBanner: FC<SliceComponentProps<any>> = ({ slice }) => {
         <PrismicNextImage
           field={p.image}
           className="absolute inset-0 h-full w-full object-cover"
-          alt=""
+          fallbackAlt=""
         />
       ) : null}
 

@@ -50,7 +50,7 @@ export default function Product({ slice }: SliceComponentProps<any>) {
                   field={product_image}
                   className="rounded-2xl bg-gray-50 object-cover"
                   priority
-                  alt=""
+                  fallbackAlt=""
                 />
               ) : (
                 <div className="flex aspect-square items-center justify-center rounded-2xl bg-gray-200">

@@ -14,7 +14,7 @@ import clsx from 'clsx'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { PrismicNextImage } from '@prismicio/next'
 import { ImageField, isFilled } from '@prismicio/client'
-import { prismicLinkHref, type LinkLike } from '@/lib/prismic-link'
+import { prismicLinkHref, toTranslatedPath, type LinkLike } from '@/lib/prismic-link'
 import { Container } from './Container'
 import { Logo, Logomark } from './Logo'
 import { Offices } from './Offices'
@@ -90,7 +90,7 @@ function HeaderContent({
             <PrismicNextImage
               field={logo}
               className={clsx('h-8 w-auto', invert && 'brightness-0 invert')}
-              alt=""
+              fallbackAlt=""
             />
           ) : (
             <>
@@ -186,9 +186,11 @@ function NavigationItem({
 function Navigation({
   items,
   urlLang,
+  untranslated,
 }: {
   items: Array<{ label: string; link: LinkLike }>
   urlLang: UrlLocale
+  untranslated?: string[]
 }) {
   // Organize items into rows of 2
   const rows = []
@@ -203,7 +205,7 @@ function Navigation({
           {row.map((item, itemIndex) => (
             <NavigationItem
               key={itemIndex}
-              href={prismicLinkHref(item.link, '#', urlLang)}
+              href={toTranslatedPath(prismicLinkHref(item.link, '#', urlLang), untranslated)}
             >
               {item.label}
             </NavigationItem>
@@ -215,6 +217,8 @@ function Navigation({
 }
 
 export interface Settings {
+  /** Page uids without a translation in this language: linked to English directly. */
+  untranslated?: string[]
   data?: {
     navigation?: Array<{ label: string; link: LinkLike }>
     contact_button_text?: string
@@ -325,7 +329,7 @@ function HeaderInner({
                 }}
               />
             </div>
-            <Navigation items={navigationItems} urlLang={urlLang} />
+            <Navigation items={navigationItems} urlLang={urlLang} untranslated={settings?.untranslated} />
             <div className="relative bg-menu before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-menu-line">
               <Container>
                 <div className="grid grid-cols-1 gap-y-10 pt-10 pb-16 sm:grid-cols-2 sm:pt-16">
@@ -334,6 +338,7 @@ function HeaderInner({
                       {ui.workshop}
                     </h2>
                     <Offices
+                      atelierName={ui.restoration}
                       atelierLine={ui.atelier}
                       invert
                       className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2"

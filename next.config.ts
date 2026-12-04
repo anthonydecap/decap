@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   // version in the background. Without this they are revalidated on every load (max-age=0).
   async headers() {
     return [
+      // Preview deployments (*.vercel.app) stay out of search engines; only production is indexed.
+      ...(process.env.VERCEL_ENV === "preview"
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+        : []),
       {
         source: "/configurator/:path+", // files only: not the language redirect of /configurator itself
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],

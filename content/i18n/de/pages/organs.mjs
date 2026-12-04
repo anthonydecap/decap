@@ -17,10 +17,8 @@ export default {
         title: "Echte Tanzorgeln, gebaut in Herentals",
         intro:
           "Decap Herentals baut Tanzorgeln: Orgeln, zu denen Menschen tanzen, mit einer Dynamik und Lautstärkeregelung, die keine mechanische Orgel hat. Sie starten mit unseren bewährten Modulen oder lassen jedes Detail nach Maß fertigen. Pfeifen, digitaler Klang oder beides, mit den Frontinstrumenten, die Decap-Orgeln seit 1933 tragen. Decap-Orgeln spielen auf der ganzen Welt, von Japan bis in die USA und nach Australien.",
-        primary_cta_label: "Orgel zusammenstellen",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Beratung anfragen",
-        secondary_cta_link: "/contact",
+        primary_cta_label: "Beratung anfragen",
+        primary_cta_link: "/contact",
         note: "Decap Herentals seit 1933. Vierte Generation, eine Werkstatt, Orgeln auf der ganzen Welt.",
         image_brief:
           "A finished Decap dance organ façade, shot straight on from chest height with the whole front in frame, lights on, room lights dimmed; portrait 4:5",
@@ -41,8 +39,6 @@ export default {
           tag: "Modular",
           title: "Aus unseren Modulen gebaut",
           body: "Sie wählen aus bewährten Modulen: Skala, Register, Frontinstrumente und Fassade. Sie erhalten einen gut erprobten Entwurf und sehen das Ergebnis, bevor die Produktion beginnt.",
-          link_label: "Im Organ Composer starten",
-          link: "/organ-composer",
           image_brief: "Existing 3D render of a modular Decap dance organ, front three-quarter view, plain background, 4:3",
         },
         {
@@ -56,9 +52,7 @@ export default {
         {
           tag: "Restaurieren oder nachrüsten",
           title: "Ihre vorhandene Orgel",
-          body: "Historische Orgeln mit Notenbuch oder Notenrolle restauriert Atelier Frank Decap, das Atelier von Tonys Bruder. Unsere MIDI-Umbaueinheiten ergänzen MIDI, während Notenbuch oder Notenrolle weiter funktionieren.",
-          link_label: "Atelier Frank Decap",
-          link: "/frank-decap",
+          body: "Historische Orgeln mit Notenbuch oder Notenrolle werden von Hand restauriert. Unsere MIDI-Umbaueinheiten ergänzen MIDI, während Notenbuch oder Notenrolle weiter funktionieren.",
           image_brief: "An open historic book organ in the workshop, key frame and tubing visible, warm side light, 4:3",
         },
       ],
@@ -287,7 +281,7 @@ export default {
       items: [
         {
           title: "Beratung",
-          body: "Erzählen Sie uns, wo die Orgel spielen wird, wer zuhört und welche Musik Sie lieben. Wir fragen nach Raum, Transport und Budget und schlagen einen Weg vor: modular, maßgefertigt oder eine Mischung. Mit dem [Organ Composer](/organ-composer) schicken Sie uns schnell einen Ausgangspunkt.",
+          body: "Erzählen Sie uns, wo die Orgel spielen wird, wer zuhört und welche Musik Sie lieben. Wir fragen nach Raum, Transport und Budget und schlagen einen Weg vor: modular, maßgefertigt oder eine Mischung.",
           image_brief: "Tony Decap at a workbench talking with a visitor, organ parts in the background, 4:3",
         },
         {
@@ -352,7 +346,7 @@ export default {
         {
           question: "Können Sie meine alte Orgel restaurieren oder mit MIDI nachrüsten?",
           answer:
-            "Die Restaurierung übernimmt [Atelier Frank Decap](/frank-decap), das Atelier von Tonys Bruder. Unsere [MIDI-Umbaueinheiten](/midi-conversion) rüsten Orgeln mit Notenbuch oder Notenrolle mit MIDI nach, während Notenbuch oder Notenrolle weiter funktionieren.",
+            "Ja. Historische Orgeln werden von Hand restauriert, und unsere [MIDI-Umbaueinheiten](/midi-conversion) rüsten Orgeln mit Notenbuch oder Notenrolle mit MIDI nach, während Notenbuch oder Notenrolle weiter funktionieren.",
         },
         {
           question: "Sind Sie dasselbe Unternehmen wie Gebroeders Decap in Antwerpen?",
@@ -365,12 +359,10 @@ export default {
       type: "site_cta",
       primary: {
         eyebrow: "Sie planen eine Orgel?",
-        title: "Beginnen Sie mit einem Entwurf und ein paar Entscheidungen",
-        body: "Wählen Sie im Organ Composer einen Ausgangsentwurf und sagen Sie uns, wo die Orgel spielen wird. Wir antworten mit Fragen und einer ersten Idee, unverbindlich.",
-        primary_cta_label: "Orgel zusammenstellen",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Werkstatt kontaktieren",
-        secondary_cta_link: "/contact",
+        title: "Erzählen Sie uns von Ihrer Orgel",
+        body: "Erzählen Sie uns, wo die Orgel spielen wird und welche Musik Sie lieben. Wir antworten mit Fragen und einer ersten Idee, unverbindlich.",
+        primary_cta_label: "Werkstatt kontaktieren",
+        primary_cta_link: "/contact",
         tone: "Dark band",
       },
     },

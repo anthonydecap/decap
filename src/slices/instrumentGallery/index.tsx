@@ -89,7 +89,7 @@ const InstrumentGallery: FC<SliceComponentProps<any>> = ({ slice }) => {
                     <PrismicNextImage
                       field={item.image}
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      alt=""
+                      fallbackAlt=""
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                     <div className="relative z-10 mt-auto flex h-full flex-col justify-end p-6 lg:p-8">

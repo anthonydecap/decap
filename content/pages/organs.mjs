@@ -16,10 +16,8 @@ export default {
         title: "Real dance organs, built in Herentals",
         intro:
           "Decap Herentals builds dance organs: organs made for people to dance to, with dynamics and volume control no mechanical organ has. Start from our proven modules or have every detail made for you. Pipes, digital sound or both, with the front instruments Decap organs have carried since 1933. Decap organs play all over the world, from Japan to the US and Australia.",
-        primary_cta_label: "Compose your organ",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Request a consultation",
-        secondary_cta_link: "/contact",
+        primary_cta_label: "Request a consultation",
+        primary_cta_link: "/contact",
         note: "Decap Herentals since 1933. Fourth generation, one workshop, organs all over the world.",
         image_brief:
           "A finished Decap dance organ façade, shot straight on from chest height with the whole front in frame, lights on, room lights dimmed; portrait 4:5",
@@ -40,8 +38,6 @@ export default {
           tag: "Modular",
           title: "Built from our modules",
           body: "Pick from proven modules: scale, ranks, front instruments and façade. You get a well-tested design and a clear picture of the result before production starts.",
-          link_label: "Start in the Organ Composer",
-          link: "/organ-composer",
           image_brief: "Existing 3D render of a modular Decap dance organ, front three-quarter view, plain background, 4:3",
         },
         {
@@ -55,9 +51,7 @@ export default {
         {
           tag: "Restore or upgrade",
           title: "Your existing organ",
-          body: "Historic book and roll organs are restored by Atelier Frank Decap, Tony's brother. Our MIDI conversion units add MIDI while the book or roll keeps working.",
-          link_label: "Atelier Frank Decap",
-          link: "/frank-decap",
+          body: "Historic book and roll organs are restored by hand. Our MIDI conversion units add MIDI while the book or roll keeps working.",
           image_brief: "An open historic book organ in the workshop, key frame and tubing visible, warm side light, 4:3",
         },
       ],
@@ -286,7 +280,7 @@ export default {
       items: [
         {
           title: "Consultation",
-          body: "Tell us where the organ will play, who will listen and what music you love. We ask about the room, transport and budget, and suggest a route: modular, bespoke or a mix. The [Organ Composer](/organ-composer) is a quick way to send us a starting point.",
+          body: "Tell us where the organ will play, who will listen and what music you love. We ask about the room, transport and budget, and suggest a route: modular, bespoke or a mix.",
           image_brief: "Tony Decap at a workbench talking with a visitor, organ parts in the background, 4:3",
         },
         {
@@ -351,7 +345,7 @@ export default {
         {
           question: "Can you restore my old organ or add MIDI to it?",
           answer:
-            "Restoration is done by [Atelier Frank Decap](/frank-decap), Tony's brother. Our [MIDI conversion units](/midi-conversion) add MIDI to book and roll organs while the book or roll keeps working.",
+            "Yes. Historic organs are restored by hand, and our [MIDI conversion units](/midi-conversion) add MIDI to book and roll organs while the book or roll keeps working.",
         },
         {
           question: "Are you the same company as Gebroeders Decap in Antwerp?",
@@ -364,12 +358,10 @@ export default {
       type: "site_cta",
       primary: {
         eyebrow: "Planning an organ?",
-        title: "Start with a design and a few choices",
-        body: "Pick a starting design in the Organ Composer and tell us where the organ will play. We reply with questions and a first idea, without obligation.",
-        primary_cta_label: "Compose your organ",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Contact the workshop",
-        secondary_cta_link: "/contact",
+        title: "Tell us about your organ",
+        body: "Tell us where the organ will play and what music you love. We reply with questions and a first idea, without obligation.",
+        primary_cta_label: "Contact the workshop",
+        primary_cta_link: "/contact",
         tone: "Dark band",
       },
     },

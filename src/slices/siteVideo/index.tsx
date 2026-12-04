@@ -8,6 +8,7 @@ import { type SliceComponentProps } from "@prismicio/react";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import { MediaPlaceholder, MediaSlot } from "@/components/MediaSlot";
 import { MuxPlayer, muxPlaybackId } from "@/components/MuxPlayer";
+import { useVideoConsent, videoProvider } from "@/components/VideoConsent";
 import { Section, SectionHeader, toneFromSelect } from "@/lib/site-ui";
 import { useUiCopy } from "@/lib/ui-copy";
 
@@ -29,6 +30,7 @@ const SiteVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
   const t = useUiCopy();
   const [active, setActive] = useState(false);
   const video = isFilled.embed(p.video) ? (p.video as any) : null;
+  const { requestPlay, notice } = useVideoConsent(videoProvider(video?.embed_url, video?.provider_name), () => setActive(true));
   // The plain Mux link field wins; a Mux link pasted in the embed field works too.
   const muxId = muxPlaybackId(p.mux_video) ?? muxPlaybackId(video?.embed_url);
   if (!muxId && !video && !p.video_brief) return null;
@@ -86,7 +88,7 @@ const SiteVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
         {canPlay && (
           <button
             type="button"
-            onClick={() => setActive(true)}
+            onClick={requestPlay}
             aria-label={t.playVideo(title)}
             className={clsx(
               "group absolute inset-0 flex items-center justify-center transition focus-visible:outline-none",
@@ -100,6 +102,7 @@ const SiteVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
             </span>
           </button>
         )}
+        {notice}
       </>
     );
   }

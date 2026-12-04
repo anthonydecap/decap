@@ -1,4 +1,3 @@
-import type { BlogPost } from "@/lib/blog-utils";
 import type { PageTheme } from "@/lib/brand";
 import {
   DEFAULT_PRISMIC_LANG,
@@ -10,13 +9,12 @@ import {
 } from "@/i18n";
 
 export type SliceZoneContext = {
-  /** URL path segment for links (`/en/blog/...`). */
+  /** URL path segment for links (`/en/work/...`). */
   urlLang: UrlLocale;
   /** Prismic API locale (`en-us`). */
   prismicLang: PrismicLocale;
   /** @deprecated Use `urlLang`. Kept so older context shapes still work. */
   lang?: UrlLocale;
-  relatedPosts?: BlogPost[];
   /** The page style the slices render in (Prismic `page.theme`). */
   theme?: PageTheme;
 };

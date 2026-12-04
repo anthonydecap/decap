@@ -57,7 +57,7 @@ const SmartValveEndorsees: FC<SmartValveEndorseesProps> = ({ slice }) => {
                     <PrismicNextImage
                       field={item.logo}
                       className="max-h-full w-auto object-contain"
-                      alt=""
+                      fallbackAlt=""
                     />
                   ) : (
                     <span className="text-neutral-500 text-sm font-medium">

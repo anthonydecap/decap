@@ -66,11 +66,6 @@ async function fetchDocumentForRoute(parsed: ParsedLocalizedPath) {
     case "project":
       if (!parsed.uid) return null;
       return prismicGetByUID(client, "project", parsed.uid, { lang: prismicLang });
-    case "blog_post":
-      if (!parsed.uid) return null;
-      return prismicGetByUID(client, "blog", parsed.uid, { lang: prismicLang });
-    case "blog_overview":
-      return client.getSingle("blog_overview", { lang: prismicLang });
     default:
       return null;
   }

@@ -34,7 +34,7 @@ export default {
         {
           question: "Was wir über das Anfrageformular erheben",
           answer:
-            "Wenn Sie eine Anfrage senden, erhalten wir:\n\n- Ihren Namen\n- Ihre E-Mail-Adresse\n- Ihre Telefonnummer, falls Sie sie angeben\n- Ihren Standort, falls Sie ihn angeben\n- das Thema und Ihre Nachricht\n\nDas Formular wird uns per E-Mail über Resend zugestellt, einen E-Mail-Dienstleister, der die Nachricht in unserem Auftrag verarbeitet. Resend kann Daten außerhalb der Europäischen Union verarbeiten, etwa in den Vereinigten Staaten. Solche Übermittlungen stützen sich auf die Garantien, die die DSGVO vorschreibt.\n\nNachrichten an Atelier Frank Decap, gesendet über die [Seite von Frank Decap](/frank-decap), gehen an Frank Decap, der einen eigenständigen Betrieb führt und diese Nachrichten selbst bearbeitet.",
+            "Wenn Sie eine Anfrage senden, erhalten wir:\n\n- Ihren Namen\n- Ihre E-Mail-Adresse\n- Ihre Telefonnummer, falls Sie sie angeben\n- Ihren Standort, falls Sie ihn angeben\n- das Thema und Ihre Nachricht\n\nDas Formular wird uns per E-Mail über Resend zugestellt, einen E-Mail-Dienstleister, der die Nachricht in unserem Auftrag verarbeitet. Resend kann Daten außerhalb der Europäischen Union verarbeiten, etwa in den Vereinigten Staaten. Solche Übermittlungen stützen sich auf die Garantien, die die DSGVO vorschreibt.\n\nNachrichten an Atelier Frank Decap, gesendet über die Seite von Frank Decap, gehen an Frank Decap, der einen eigenständigen Betrieb führt und diese Nachrichten selbst bearbeitet.",
         },
         {
           question: "Wozu wir sie nutzen und auf welcher Rechtsgrundlage",

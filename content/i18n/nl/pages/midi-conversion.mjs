@@ -19,8 +19,6 @@ export default {
           "Speel MIDI op uw boek- of rolorgel zonder het orgelboek op te geven. Onze dubbelventielunit zit tussen het klavier en de hoofdwindlade, zodat de oorspronkelijke werking volledig intact blijft. Boek en MIDI kunnen zelfs tegelijk spelen.",
         primary_cta_label: "Vraag een offerte aan",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Installatie door Atelier Frank Decap",
-        secondary_cta_link: "/frank-decap",
         image_brief:
           "One Decap MIDI unit on a plain dark worktop, valves and tube connectors facing the camera, shot from slightly above; 4:3",
       },
@@ -108,14 +106,12 @@ export default {
       type: "site_text_media",
       primary: {
         eyebrow: "Wie installeert",
-        title: "Atelier Frank Decap, of uw eigen orgelbouwer",
+        title: "Installatie in Herentals, of door uw eigen orgelbouwer",
         body:
-          "U koopt de MIDI-units bij Decap Herentals. [Atelier Frank Decap](/frank-decap), de zaak van Tony's broer Frank, installeert ze, en restaureert ook historische orgels als het uwe meer nodig heeft dan MIDI. U kunt de units ook laten installeren door uw eigen orgelbouwer.",
+          "U koopt de MIDI-units bij Decap Herentals. Ze kunnen op dezelfde site in Herentals geïnstalleerd worden, samen met een restauratie als uw orgel meer nodig heeft dan MIDI. U kunt de units ook laten installeren door uw eigen orgelbouwer.",
         media_side: "Image left",
         aspect: "Landscape 4:3",
-        cta_label: "Over Atelier Frank Decap",
-        cta_link: "/frank-decap",
-        image_brief: "Frank Decap working inside an open book organ in his workshop, warm light, 4:3",
+        image_brief: "An open book organ in the workshop, warm light, 4:3",
       },
     },
     {
@@ -157,7 +153,7 @@ export default {
         },
         {
           question: "Wie installeert de units?",
-          answer: "[Atelier Frank Decap](/frank-decap) installeert Decap MIDI-units. Uw eigen orgelbouwer kan ze ook installeren.",
+          answer: "Ze kunnen in Herentals geïnstalleerd worden, op dezelfde site. Uw eigen orgelbouwer kan ze ook installeren.",
         },
       ],
     },
@@ -169,8 +165,6 @@ export default {
         body: "Stuur ons het merk, het aantal toetsen en of het boeken of rollen speelt. We antwoorden met het aantal units dat u nodig hebt en een offerte.",
         primary_cta_label: "Vraag een offerte aan",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Vraag Frank naar de installatie",
-        secondary_cta_link: "/frank-decap",
         tone: "Dark band",
       },
     },

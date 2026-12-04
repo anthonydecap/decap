@@ -40,7 +40,7 @@ function AccessoryCard({ item }: { item: AccessoryItem }) {
           <PrismicNextImage
             field={item.custom_image}
             className="absolute inset-0 h-full w-full object-contain p-8 transition-transform duration-700 group-hover:scale-105"
-            alt=""
+            fallbackAlt=""
           />
         </div>
       ) : null}

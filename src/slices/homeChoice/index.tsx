@@ -99,7 +99,7 @@ function PanelImage({
           <PrismicNextImage
             field={item.choice_image}
             className="h-full w-full object-cover object-center"
-            alt=""
+            fallbackAlt=""
           />
         ) : (
           <div className="h-full w-full bg-neutral-900" />

@@ -32,7 +32,7 @@ const HomeFeature: FC<SliceComponentProps<any>> = ({ slice }) => {
                   field={p.illustration}
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className={clsx("h-auto w-full object-contain", illustrationClass(theme, p.illustration_style))}
-                  alt=""
+                  fallbackAlt=""
                 />
               </div>
             </FadeIn>

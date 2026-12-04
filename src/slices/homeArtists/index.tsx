@@ -60,7 +60,7 @@ const HomeArtists: FC<HomeArtistsProps> = ({ slice }) => {
                     <PrismicNextImage
                       field={artist.artist_portrait}
                       className="h-full w-full object-cover"
-                      alt=""
+                      fallbackAlt=""
                     />
                   ) : (
                     <MediaPlaceholder
@@ -120,7 +120,7 @@ const HomeArtists: FC<HomeArtistsProps> = ({ slice }) => {
                         <PrismicNextImage
                           field={artist.artist_portrait}
                           className="h-full w-full object-cover"
-                          alt=""
+                          fallbackAlt=""
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                       </>

@@ -20,6 +20,7 @@ import { buildDocument, sanitizeExisting } from "./build-document.mjs";
 import { loadContent } from "./check.mjs";
 import { SETTINGS_LANGS, localizedSettingsData, siteUpdates } from "./site-updates.mjs";
 import imageMap from "../../content/images.mjs";
+import { altFor } from "../../content/image-alts.mjs";
 
 const repo = process.env.PRISMIC_REPOSITORY ?? "decap";
 const writeToken = process.env.PRISMIC_WRITE_TOKEN;
@@ -127,6 +128,7 @@ const homeArtists = find("page", "home", "en-us")?.data.slices?.find((s) => s.sl
 function applyImages(doc) {
   for (const [slot, img] of Object.entries(imageMap[doc.uid] ?? {})) {
     const [si, ii] = slot.split(".").map(Number);
+    const alt = altFor(img.alt, doc.lang);
     const slice = doc.data.slices[si];
     const target = ii === undefined ? slice?.primary : slice?.items?.[ii];
     if (!target) {
@@ -136,18 +138,18 @@ function applyImages(doc) {
     }
     if (img.artist) {
       const portrait = homeArtists.find((a) => a.artist_name === img.artist)?.artist_portrait;
-      if (portrait?.url) target.image = { ...portrait, alt: img.alt };
+      if (portrait?.url) target.image = { ...portrait, alt };
       else console.log(`  ⚠ ${doc.uid} ${slot}: no portrait for ${img.artist}`);
     } else if (img.file) {
       // A local photo (content/media, not committed): uploaded once, then reused by filename.
       const filename = img.file.split("/").pop();
       const existing = existingAssets.get(filename);
-      if (existing) target.image = assetField(existing, img.alt);
+      if (existing) target.image = assetField(existing, alt);
       else if (existsSync(join(import.meta.dirname, "..", "..", img.file))) {
         // One upload per file per run, however often the photo is used.
         if (!localUploads.has(filename)) {
           const blob = new Blob([readFileSync(join(import.meta.dirname, "..", "..", img.file))], { type: "image/jpeg" });
-          localUploads.set(filename, migration.createAsset(blob, filename, { alt: img.alt }));
+          localUploads.set(filename, migration.createAsset(blob, filename, { alt }));
         }
         target.image = localUploads.get(filename);
       }
@@ -155,7 +157,7 @@ function applyImages(doc) {
     } else {
       const filename = decodeURIComponent(img.url.split("/").pop());
       const existing = existingAssets.get(filename);
-      target.image = existing ? assetField(existing, img.alt) : migration.createAsset(img.url, filename, { alt: img.alt });
+      target.image = existing ? assetField(existing, alt) : migration.createAsset(img.url, filename, { alt });
     }
   }
 }

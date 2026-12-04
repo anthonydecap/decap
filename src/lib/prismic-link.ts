@@ -60,7 +60,17 @@ export function prismicLinkHref(
   return fallback === "#" ? fallback : localizeAppPath(fallback, urlLang);
 }
 
-/** Resolve locale from a pathname (`/fr/blog` → `fr`). */
+/**
+ * A localized path to a page that has no translation in that language (`/fr/pipes` while only
+ * `/en/pipes` exists) points straight to the English page, so menu and footer links never redirect.
+ */
+export function toTranslatedPath(href: string, untranslated?: readonly string[]): string {
+  if (!untranslated?.length) return href;
+  const m = href.match(/^\/([a-z]{2})\/([^/?#]+)(.*)$/);
+  return m && m[1] !== DEFAULT_URL_LANG && untranslated.includes(m[2]) ? `/${DEFAULT_URL_LANG}/${m[2]}${m[3]}` : href;
+}
+
+/** Resolve locale from a pathname (`/fr/work` → `fr`). */
 export function urlLangFromPathname(pathname: string): UrlLocale {
   const first = pathname.split("/").filter(Boolean)[0] ?? "";
   return resolveUrlLang(first);

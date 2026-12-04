@@ -25,12 +25,13 @@ function Office({
   )
 }
 
-/** The workshop on the Langepad, home of Decap Herentals and Atelier Frank Decap. */
+/** The workshop on the Langepad: Decap Herentals, and organ restoration on the same site. */
 export function Offices({
   invert = false,
+  atelierName = 'Restoration',
   atelierLine = 'Organ restoration, on the same site',
   ...props
-}: React.ComponentPropsWithoutRef<'ul'> & { invert?: boolean; atelierLine?: string }) {
+}: React.ComponentPropsWithoutRef<'ul'> & { invert?: boolean; atelierName?: string; atelierLine?: string }) {
   return (
     <ul role="list" {...props}>
       <li>
@@ -41,7 +42,7 @@ export function Offices({
         </Office>
       </li>
       <li>
-        <Office name="Atelier Frank Decap" invert={invert}>
+        <Office name={atelierName} invert={invert}>
           {atelierLine}
         </Office>
       </li>
