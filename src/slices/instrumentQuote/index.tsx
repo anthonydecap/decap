@@ -26,7 +26,7 @@ const InstrumentQuote: FC<SliceComponentProps<any>> = ({ slice }) => {
                   <PrismicNextImage
                     field={author_image}
                     className="h-12 w-12 rounded-full object-cover"
-                    alt=""
+                    fallbackAlt=""
                   />
                 )}
                 <div className="text-left">

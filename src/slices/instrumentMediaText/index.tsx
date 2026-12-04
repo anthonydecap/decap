@@ -41,7 +41,7 @@ const InstrumentMediaText: FC<SliceComponentProps<any>> = ({ slice }) => {
                 <PrismicNextImage
                   field={p.image}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  alt=""
+                  fallbackAlt=""
                 />
               ) : (
                 <div className="absolute inset-0 border border-neutral-800 bg-neutral-900" />

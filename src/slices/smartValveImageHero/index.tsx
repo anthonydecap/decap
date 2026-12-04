@@ -82,9 +82,9 @@ const SmartValveImageHero: FC<SmartValveImageHeroProps> = ({ slice }) => {
       <Container className="relative z-10 text-center text-white">
         <div className="max-w-6xl mx-auto space-y-8">
           {title && (
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
+            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
               {title}
-            </h1>
+            </h2>
           )}
 
           {subtitle && (

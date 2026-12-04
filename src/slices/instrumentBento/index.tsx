@@ -20,7 +20,7 @@ function BentoCell({ item }: { item: any }) {
           <PrismicNextImage
             field={item.image}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            alt=""
+            fallbackAlt=""
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
         </div>

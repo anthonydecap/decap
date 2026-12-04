@@ -81,6 +81,12 @@ export function legacyRedirects(): Redirect[] {
     add(`/:lang(nl|fr|de)${from}`, to);
   }
 
+  // The Journal (blog) was removed (2026-12): its posts and overview go to the home page.
+  rules.push({ source: "/:lang(en|fr|nl|de)/blog/:slug*", destination: "/:lang", permanent: true });
+
+  // The Organ Composer was taken off the site (2026-12): its old links go to the Organs page.
+  rules.push({ source: "/:lang(en|fr|nl|de)/organ-composer", destination: "/:lang/organs", permanent: true });
+
   // Everything else on orchestrionix.com: the Orchestrionix page on decap.be.
   rules.push({ source: "/:path*", destination: `${CANONICAL}/en/orchestrionix`, permanent: true, has: [{ type: "host", value: ORCHESTRIONIX_HOST }] });
   return rules;

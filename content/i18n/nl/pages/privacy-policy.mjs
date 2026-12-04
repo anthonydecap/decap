@@ -34,7 +34,7 @@ export default {
         {
           question: "Wat we via het contactformulier verzamelen",
           answer:
-            "Wanneer u een vraag stuurt, ontvangen we:\n\n- uw naam\n- uw e-mailadres\n- uw telefoonnummer, als u het opgeeft\n- uw locatie, als u die opgeeft\n- het onderwerp en uw bericht\n\nHet formulier wordt per e-mail naar ons verstuurd via Resend, een e-maildienst die het bericht in onze opdracht verwerkt. Resend kan gegevens buiten de Europese Unie verwerken, bijvoorbeeld in de Verenigde Staten; zulke doorgiften steunen op de waarborgen die de AVG vereist.\n\nBerichten voor Atelier Frank Decap, verstuurd vanaf de [pagina van Frank Decap](/frank-decap), gaan naar Frank Decap, die een aparte zaak heeft en die berichten zelf behandelt.",
+            "Wanneer u een vraag stuurt, ontvangen we:\n\n- uw naam\n- uw e-mailadres\n- uw telefoonnummer, als u het opgeeft\n- uw locatie, als u die opgeeft\n- het onderwerp en uw bericht\n\nHet formulier wordt per e-mail naar ons verstuurd via Resend, een e-maildienst die het bericht in onze opdracht verwerkt. Resend kan gegevens buiten de Europese Unie verwerken, bijvoorbeeld in de Verenigde Staten; zulke doorgiften steunen op de waarborgen die de AVG vereist.\n\nBerichten voor Atelier Frank Decap, verstuurd vanaf de pagina van Frank Decap, gaan naar Frank Decap, die een aparte zaak heeft en die berichten zelf behandelt.",
         },
         {
           question: "Waarom we ze gebruiken, en op welke rechtsgrond",

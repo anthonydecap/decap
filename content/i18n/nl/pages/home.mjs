@@ -34,8 +34,6 @@ export default {
           "tagline": "Orgels om op te dansen, uit onze werkplaats in Herentals. Modulair of volledig op maat.",
           "primary_label": "Meer info",
           "primary_link": "/organs",
-          "secondary_label": "Stel uw orgel samen",
-          "secondary_link": "/organ-composer",
           "image_fit": "Cover",
           "image_position": "Bottom",
           "overlay": "Strong",
@@ -106,17 +104,13 @@ export default {
         {
           "size": "Half",
           "style": "Atelier",
-          "eyebrow": "Atelier Frank Decap",
+          "eyebrow": "Restauratie",
           "title": "Historische orgels, met de hand gerestaureerd.",
           "tagline": "Restauratie en MIDI-installatie, op hetzelfde terrein in Herentals.",
-          "primary_label": "Meer info",
-          "primary_link": "/frank-decap",
-          "secondary_label": "Stuur foto's van uw orgel",
-          "secondary_link": "/frank-decap#contact-form",
           "image_fit": "Cover",
           "image_position": "Center",
           "overlay": "Strong",
-          "image_brief": "Frank Decap at work in his atelier"
+          "image_brief": "Organ restoration in progress in the workshop"
         },
         {
           "size": "Half",
@@ -257,11 +251,9 @@ export default {
       "primary": {
         "eyebrow": "Plant u een orgel?",
         "title": "Vertel ons waar het zal spelen",
-        "body": "Kies een basisontwerp en enkele opties in de Organ Composer. We antwoorden met vragen en een eerste idee, vrijblijvend.",
-        "primary_cta_label": "Stel uw orgel samen",
-        "primary_cta_link": "/organ-composer",
-        "secondary_cta_label": "Contacteer de werkplaats",
-        "secondary_cta_link": "/contact",
+        "body": "Vertel ons waar het orgel zal spelen en van welke muziek u houdt. We antwoorden met vragen en een eerste idee, vrijblijvend.",
+        "primary_cta_label": "Contacteer de werkplaats",
+        "primary_cta_link": "/contact",
         "tone": "Dark band"
       }
     }

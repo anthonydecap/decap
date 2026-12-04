@@ -4,6 +4,7 @@ import { repositoryName } from "@/prismicio";
 import { Header } from "@/components/Header";
 import { MotionLayout } from "@/components/MotionLayout";
 import { getSettings, defaultSettings } from "@/lib/prismic-settings";
+import { untranslatedPageUids } from "@/lib/untranslated-pages";
 import { resolveUrlLang } from "@/i18n";
 import "../globals.css";
 
@@ -16,7 +17,9 @@ export default async function LangLayout({
 }) {
   const { lang } = await params;
   const urlLang = resolveUrlLang(lang);
-  const settings = (await getSettings(urlLang)) || defaultSettings;
+  const baseSettings = (await getSettings(urlLang)) || defaultSettings;
+  // Menu and footer link straight to English for pages not translated into this language yet.
+  const settings = { ...baseSettings, untranslated: await untranslatedPageUids(urlLang) };
 
   return (
     <>

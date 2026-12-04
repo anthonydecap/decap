@@ -132,7 +132,7 @@ function ImageCrossfade({
               fill
               sizes="(min-width: 1280px) 65vw, (min-width: 1024px) 70vw, 100vw"
               className="object-cover object-center"
-              alt=""
+              fallbackAlt=""
               priority={isFirstSlide && index === 0}
               loading={isFirstSlide && index === 0 ? "eager" : undefined}
             />

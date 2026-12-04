@@ -164,12 +164,6 @@
             "stylized_image": {
               "type": "SharedSlice"
             },
-            "smart_valve_blogs": {
-              "type": "SharedSlice"
-            },
-            "smart_valve_blogs_advanced": {
-              "type": "SharedSlice"
-            },
             "product": {
               "type": "SharedSlice"
             },

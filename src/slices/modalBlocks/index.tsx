@@ -85,7 +85,7 @@ const Modal: FC<{
             <PrismicNextImage
               field={image}
               className="w-full rounded-xl object-cover"
-              alt=""
+              fallbackAlt=""
             />
           </div>
         )}
@@ -158,7 +158,7 @@ const ModalBlocks: FC<ModalBlocksProps> = ({ slice }) => {
                         field={item.background_image}
                         className="h-full w-full object-cover"
                         priority={index < 3}
-                        alt=""
+                        fallbackAlt=""
                       />
                       {/* Overlay */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

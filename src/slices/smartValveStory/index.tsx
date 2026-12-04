@@ -62,6 +62,8 @@ function isDarkBackground(color?: string | null): boolean {
 }
 
 const components: JSXMapSerializer = {
+  // The page has one h1 (its hero): a "Heading 1" in this section renders as h2.
+  heading1: ({ children }) => <h2>{children}</h2>,
   hyperlink: ({ node, children }) => (
     <PrismicNextLink field={node.data} className="underline underline-offset-4">
       {children}

@@ -1,11 +1,9 @@
 import { Metadata } from "next";
 
-import { asText } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
 
 import {
   DEFAULT_PRISMIC_LANG,
-  LOCALE_OG,
   prismicLangToUrl,
   resolveUrlLang,
   urlLangToPrismic,
@@ -15,8 +13,9 @@ import { createSliceContext } from "@/lib/slice-context";
 import { fallbackToDefaultLocale, withFallbackParams } from "@/lib/locale-fallback";
 import { resolvePageTheme } from "@/lib/brand";
 import { PageThemeScope } from "@/components/PageThemeScope";
-import { buildLocaleMetadataAlternates } from "@/lib/locale-alternates";
 import { existingLocalePathsFromDocument } from "@/lib/locale-path";
+import { HIDDEN_PAGE_UIDS } from "@/lib/hidden-pages";
+import { prismicMetadata } from "@/lib/prismic-metadata";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
 export const revalidate = 3600;
@@ -63,16 +62,9 @@ export async function generateMetadata({
 
   const localePaths = existingLocalePathsFromDocument(page);
 
-  return {
-    title: asText(page.data.title),
-    description: page.data.meta_description,
-    alternates: buildLocaleMetadataAlternates(localePaths, urlLang),
-    openGraph: {
-      title: page.data.meta_title ?? undefined,
-      images: [{ url: page.data.meta_image.url ?? "" }],
-      locale: LOCALE_OG[urlLang],
-    },
-  };
+  const metadata = prismicMetadata(page, urlLang, localePaths);
+  // Hidden pages: reachable by URL, but kept out of search results.
+  return HIDDEN_PAGE_UIDS.has(uid) ? { ...metadata, robots: { index: false, follow: false } } : metadata;
 }
 
 export async function generateStaticParams() {

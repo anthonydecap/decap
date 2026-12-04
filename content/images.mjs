@@ -33,7 +33,7 @@ export default {
     },
     "1.5": {
       "file": "content/media/decap-frank-decap-organ-restoration-workshop-in-warm-light.jpg",
-      "alt": "Restoration in progress in Atelier Frank Decap"
+      "alt": "Restoration in progress in the workshop"
     },
     "1.6": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Virtual-Organ-5-1.png",
@@ -170,24 +170,6 @@ export default {
       "alt": "Close-up of Brass Core on a trumpet"
     }
   },
-  "organ-composer": {
-    "1.0": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/10/Model_V02_2023-Oct-16_11-15-28PM-000_CustomizedView27364077015.png",
-      "alt": "Render of a modular Decap dance organ"
-    },
-    "1.1": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/10/ST.ORG_._SAMENBOUW_INSTRUMENTEN-001_OrigineelSteven_2023-Aug-16_09-45-31PM-000_CustomizedView4140936227.png",
-      "alt": "Render of a modular Decap dance organ with a name panel"
-    },
-    "1.2": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/10/cb0efde8-a27a-48f1-afd3-afb5a1fb60d2.png",
-      "alt": "Render of the bespoke organ Isabella"
-    },
-    "1.3": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/10/Trailer_2023-Oct-07_10-13-09PM-000_CustomizedView1077535285-1.png",
-      "alt": "Render of a bespoke Decap orchestrion"
-    }
-  },
   "organ-pipes": {
     "0": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/08/20221008_mohaibalazs_074-3-2.png",
@@ -262,8 +244,8 @@ export default {
       "alt": "Historic Decap orchestrion façade with the Decap name"
     },
     "5": {
-      "file": "content/media/decap-tony-decap-and-frank-decap-brothers.jpg",
-      "alt": "Tony Decap and Frank Decap, brothers, in DECAP jackets"
+      "file": "content/media/decap-frank-decap-organ-restoration-workshop-in-warm-light.jpg",
+      "alt": "Restoration in progress: organ parts on the workbench in warm light"
     },
     "6": {
       "file": "content/media/decap-topside-of-a-valve-panel.jpg",

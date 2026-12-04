@@ -1,10 +1,8 @@
 import { type Metadata } from "next";
 
-import { asText } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
 
 import {
-  LOCALE_OG,
   LOCALE_PATH_PREFIXES,
   DEFAULT_PRISMIC_LANG,
   resolveUrlLang,
@@ -16,10 +14,9 @@ import { createSliceContext } from "@/lib/slice-context";
 import { fallbackToDefaultLocale } from "@/lib/locale-fallback";
 import { resolvePageTheme } from "@/lib/brand";
 import { PageThemeScope } from "@/components/PageThemeScope";
-import {
-  buildLocaleMetadataAlternates,
-} from "@/lib/locale-alternates";
 import { existingLocalePathsFromDocument } from "@/lib/locale-path";
+import { OrganizationJsonLd } from "@/components/OrganizationJsonLd";
+import { prismicMetadata } from "@/lib/prismic-metadata";
 import { createClient, repositoryName } from "@/prismicio";
 import { components } from "@/slices";
 /** ISR: refresh Prismic HTML hourly; webhook calls `revalidateTag("prismic")` on publish. */
@@ -74,6 +71,7 @@ export default async function Home({ params }: { params: Promise<Params> }) {
 
   return (
     <PageThemeScope theme={theme}>
+      <OrganizationJsonLd urlLang={urlLang} description={home.data.meta_description} />
       <SliceZone
         slices={home.data.slices}
         components={components}
@@ -107,14 +105,5 @@ export async function generateMetadata({
 
   const localePaths = existingLocalePathsFromDocument(home);
 
-  return {
-    title: asText(home.data.title),
-    description: home.data.meta_description,
-    alternates: buildLocaleMetadataAlternates(localePaths, urlLang),
-    openGraph: {
-      title: home.data.meta_title ?? undefined,
-      images: [{ url: home.data.meta_image.url ?? "" }],
-      locale: LOCALE_OG[urlLang],
-    },
-  };
+  return prismicMetadata(home, urlLang, localePaths);
 }

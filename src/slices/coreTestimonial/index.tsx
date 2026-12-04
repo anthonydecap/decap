@@ -49,7 +49,7 @@ const CoreTestimonial: FC<SliceComponentProps<any>> = ({ slice }) => {
                     <PrismicNextImage
                       field={client_logo}
                       className="h-8 w-auto"
-                      alt=""
+                      fallbackAlt=""
                     />
                   )}
                   {client_name && (

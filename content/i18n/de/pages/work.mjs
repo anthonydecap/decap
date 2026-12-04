@@ -124,8 +124,6 @@ export default {
         body: "Wohnzimmer, Bar, Tanzsaal oder Bühne: Beschreiben Sie den Raum und die Musik. Wir antworten mit Fragen und einer ersten Idee.",
         primary_cta_label: "Projekt beschreiben",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Orgel zusammenstellen",
-        secondary_cta_link: "/organ-composer",
         tone: "Dark band",
       },
     },

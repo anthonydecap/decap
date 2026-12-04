@@ -19,8 +19,6 @@ export default {
           "Jouez en MIDI sur votre orgue à cartons ou à rouleaux sans renoncer au carton. Notre module à double soupape se place entre le clavier de lecture et le sommier principal : le fonctionnement d'origine reste entièrement intact. Carton et MIDI peuvent même jouer en même temps.",
         primary_cta_label: "Demander un devis",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Installation par l'Atelier Frank Decap",
-        secondary_cta_link: "/frank-decap",
         image_brief:
           "One Decap MIDI unit on a plain dark worktop, valves and tube connectors facing the camera, shot from slightly above; 4:3",
       },
@@ -108,14 +106,12 @@ export default {
       type: "site_text_media",
       primary: {
         eyebrow: "Qui installe",
-        title: "L'Atelier Frank Decap, ou votre propre facteur d'orgues",
+        title: "Installation à Herentals, ou par votre propre facteur d'orgues",
         body:
-          "Vous achetez les modules MIDI chez Decap Herentals. L'[Atelier Frank Decap](/frank-decap), dirigé par Frank, le frère de Tony, les installe, et restaure aussi les orgues historiques si le vôtre a besoin de plus que du MIDI. Vous pouvez aussi faire installer les modules par votre propre facteur d'orgues.",
+          "Vous achetez les modules MIDI chez Decap Herentals. Ils peuvent être installés sur le même site à Herentals, avec une restauration si votre orgue a besoin de plus que du MIDI. Vous pouvez aussi faire installer les modules par votre propre facteur d'orgues.",
         media_side: "Image left",
         aspect: "Landscape 4:3",
-        cta_label: "À propos de l'Atelier Frank Decap",
-        cta_link: "/frank-decap",
-        image_brief: "Frank Decap working inside an open book organ in his workshop, warm light, 4:3",
+        image_brief: "An open book organ in the workshop, warm light, 4:3",
       },
     },
     {
@@ -157,7 +153,7 @@ export default {
         },
         {
           question: "Qui installe les modules ?",
-          answer: "L'[Atelier Frank Decap](/frank-decap) installe les modules MIDI Decap. Votre propre facteur d'orgues peut aussi les installer.",
+          answer: "Ils peuvent être installés à Herentals, sur le même site. Votre propre facteur d'orgues peut aussi les installer.",
         },
       ],
     },
@@ -169,8 +165,6 @@ export default {
         body: "Envoyez-nous la marque, le nombre de touches et s'il joue des cartons ou des rouleaux. Nous vous répondons avec le nombre de modules nécessaires et un devis.",
         primary_cta_label: "Demander un devis",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Interroger Frank sur l'installation",
-        secondary_cta_link: "/frank-decap",
         tone: "Dark band",
       },
     },

@@ -63,7 +63,7 @@ function BentoImageLayer({
               className="h-full w-full object-cover"
               style={filterStyle}
               priority={index < 2}
-              alt=""
+              fallbackAlt=""
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />

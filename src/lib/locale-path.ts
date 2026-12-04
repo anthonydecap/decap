@@ -9,8 +9,6 @@ import {
 export type LocalizedRouteKind =
   | "home"
   | "page"
-  | "blog_overview"
-  | "blog_post"
   | "project"
   | "other";
 
@@ -18,7 +16,7 @@ export type ParsedLocalizedPath = {
   urlLang: UrlLocale;
   kind: LocalizedRouteKind;
   uid?: string;
-  /** Path without locale prefix, e.g. `/blog/my-post` */
+  /** Path without locale prefix, e.g. `/work/pat-metheny` */
   pathWithoutLocale: string;
 };
 
@@ -30,15 +28,7 @@ export function pathForPage(urlLang: UrlLocale, uid: string): string {
   return `/${urlLang}/${uid}`;
 }
 
-export function pathForBlogOverview(urlLang: UrlLocale): string {
-  return `/${urlLang}/blog`;
-}
-
-export function pathForBlogPost(urlLang: UrlLocale, uid: string): string {
-  return `/${urlLang}/blog/${uid}`;
-}
-
-/** Replaces the locale segment in a pathname (`/en/blog` → `/fr/blog`). */
+/** Replaces the locale segment in a pathname (`/en/work` → `/fr/work`). */
 export function swapUrlLangInPathname(
   pathname: string,
   targetUrlLang: UrlLocale,
@@ -72,22 +62,6 @@ export function parseLocalizedPath(pathname: string): ParsedLocalizedPath | null
       kind: "project",
       uid: rest[1],
       pathWithoutLocale: `/work/${rest[1]}`,
-    };
-  }
-
-  if (rest[0] === "blog") {
-    if (rest.length === 1) {
-      return {
-        urlLang,
-        kind: "blog_overview",
-        pathWithoutLocale: "/blog",
-      };
-    }
-    return {
-      urlLang,
-      kind: "blog_post",
-      uid: rest[1],
-      pathWithoutLocale: `/blog/${rest[1]}`,
     };
   }
 
@@ -161,12 +135,6 @@ function pathForPrismicRef(ref: {
   }
   if (ref.type === "project") {
     return `/${urlLang}/work/${ref.uid}`;
-  }
-  if (ref.type === "blog") {
-    return pathForBlogPost(urlLang, ref.uid);
-  }
-  if (ref.type === "blog_overview") {
-    return pathForBlogOverview(urlLang);
   }
 
   return pathForHome(urlLang);

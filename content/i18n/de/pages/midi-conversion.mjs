@@ -19,8 +19,6 @@ export default {
           "Spielen Sie MIDI auf Ihrer Orgel mit Notenbuch oder Notenrolle, ohne auf das Notenbuch zu verzichten. Unsere Einheit mit doppelt schaltenden Ventilen sitzt zwischen Tastenrahmen und Hauptwindlade. Der ursprüngliche Betrieb bleibt vollständig erhalten. Notenbuch und MIDI können sogar gleichzeitig spielen.",
         primary_cta_label: "Angebot anfragen",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Einbau durch Atelier Frank Decap",
-        secondary_cta_link: "/frank-decap",
         image_brief:
           "One Decap MIDI unit on a plain dark worktop, valves and tube connectors facing the camera, shot from slightly above; 4:3",
       },
@@ -108,14 +106,12 @@ export default {
       type: "site_text_media",
       primary: {
         eyebrow: "Wer einbaut",
-        title: "Atelier Frank Decap oder Ihr eigener Orgelbauer",
+        title: "Einbau in Herentals oder durch Ihren eigenen Orgelbauer",
         body:
-          "Die MIDI-Einheiten kaufen Sie bei Decap Herentals. [Atelier Frank Decap](/frank-decap), die Werkstatt von Tonys Bruder Frank, baut sie ein und restauriert auch historische Orgeln, wenn Ihre mehr braucht als MIDI. Sie können die Einheiten auch von Ihrem eigenen Orgelbauer einbauen lassen.",
+          "Die MIDI-Einheiten kaufen Sie bei Decap Herentals. Sie können auf demselben Gelände in Herentals eingebaut werden, zusammen mit einer Restaurierung, wenn Ihre Orgel mehr braucht als MIDI. Sie können die Einheiten auch von Ihrem eigenen Orgelbauer einbauen lassen.",
         media_side: "Image left",
         aspect: "Landscape 4:3",
-        cta_label: "Über Atelier Frank Decap",
-        cta_link: "/frank-decap",
-        image_brief: "Frank Decap working inside an open book organ in his workshop, warm light, 4:3",
+        image_brief: "An open book organ in the workshop, warm light, 4:3",
       },
     },
     {
@@ -157,7 +153,7 @@ export default {
         },
         {
           question: "Wer baut die Einheiten ein?",
-          answer: "[Atelier Frank Decap](/frank-decap) baut Decap MIDI-Einheiten ein. Auch Ihr eigener Orgelbauer kann sie einbauen.",
+          answer: "Sie können in Herentals eingebaut werden, auf demselben Gelände. Auch Ihr eigener Orgelbauer kann sie einbauen.",
         },
       ],
     },
@@ -169,8 +165,6 @@ export default {
         body: "Schicken Sie uns Hersteller, Anzahl der Tasten und ob sie mit Notenbüchern oder Notenrollen spielt. Sie erhalten von uns die Anzahl der nötigen Einheiten und ein Angebot.",
         primary_cta_label: "Angebot anfragen",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Frank zum Einbau fragen",
-        secondary_cta_link: "/frank-decap",
         tone: "Dark band",
       },
     },

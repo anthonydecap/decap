@@ -1,12 +1,10 @@
 /** Work case study (Prismic "project"), e.g. /en/work/pat-metheny. Same page builder as Page. */
 import { Metadata } from "next";
 
-import { asText } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
 
 import {
   DEFAULT_PRISMIC_LANG,
-  LOCALE_OG,
   prismicLangToUrl,
   resolveUrlLang,
   urlLangToPrismic,
@@ -16,8 +14,8 @@ import { createSliceContext } from "@/lib/slice-context";
 import { fallbackToDefaultLocale, withFallbackParams } from "@/lib/locale-fallback";
 import { resolvePageTheme } from "@/lib/brand";
 import { PageThemeScope } from "@/components/PageThemeScope";
-import { buildLocaleMetadataAlternates } from "@/lib/locale-alternates";
 import { existingLocalePathsFromDocument } from "@/lib/locale-path";
+import { prismicMetadata } from "@/lib/prismic-metadata";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
 export const revalidate = 3600;
@@ -64,16 +62,7 @@ export async function generateMetadata({
 
   const localePaths = existingLocalePathsFromDocument(page);
 
-  return {
-    title: asText(page.data.title),
-    description: page.data.meta_description,
-    alternates: buildLocaleMetadataAlternates(localePaths, urlLang),
-    openGraph: {
-      title: page.data.meta_title ?? undefined,
-      images: [{ url: page.data.meta_image.url ?? "" }],
-      locale: LOCALE_OG[urlLang],
-    },
-  };
+  return prismicMetadata(page, urlLang, localePaths);
 }
 
 export async function generateStaticParams() {

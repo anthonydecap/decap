@@ -18,8 +18,6 @@ export default {
           "Play MIDI on your book or roll organ without giving up the book. Our double-valve unit sits between the key frame and the main chest, so the original operation stays completely intact. Book and MIDI can even play at the same time.",
         primary_cta_label: "Request a quote",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Installation by Atelier Frank Decap",
-        secondary_cta_link: "/frank-decap",
         image_brief:
           "One Decap MIDI unit on a plain dark worktop, valves and tube connectors facing the camera, shot from slightly above; 4:3",
       },
@@ -107,14 +105,12 @@ export default {
       type: "site_text_media",
       primary: {
         eyebrow: "Who installs",
-        title: "Atelier Frank Decap, or your own organ builder",
+        title: "Installation in Herentals, or by your own organ builder",
         body:
-          "You buy the MIDI units from Decap Herentals. [Atelier Frank Decap](/frank-decap), run by Tony's brother Frank, installs them, and restores historic organs too if yours needs more than MIDI. You can also have the units installed by your own organ builder.",
+          "You buy the MIDI units from Decap Herentals. They can be installed on the same site in Herentals, together with a restoration if your organ needs more than MIDI. You can also have the units installed by your own organ builder.",
         media_side: "Image left",
         aspect: "Landscape 4:3",
-        cta_label: "About Atelier Frank Decap",
-        cta_link: "/frank-decap",
-        image_brief: "Frank Decap working inside an open book organ in his workshop, warm light, 4:3",
+        image_brief: "An open book organ in the workshop, warm light, 4:3",
       },
     },
     {
@@ -156,7 +152,7 @@ export default {
         },
         {
           question: "Who installs the units?",
-          answer: "[Atelier Frank Decap](/frank-decap) installs Decap MIDI units. Your own organ builder can install them too.",
+          answer: "They can be installed in Herentals, on the same site. Your own organ builder can install them too.",
         },
       ],
     },
@@ -168,8 +164,6 @@ export default {
         body: "Send us the make, the number of keys and whether it plays books or rolls. We reply with the number of units you need and a quote.",
         primary_cta_label: "Request a quote",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Ask Frank about installation",
-        secondary_cta_link: "/frank-decap",
         tone: "Dark band",
       },
     },

@@ -34,8 +34,6 @@ export default {
           "tagline": "Orgeln, zu denen man tanzt, aus unserer Werkstatt in Herentals. Modular oder ganz nach Maß.",
           "primary_label": "Mehr erfahren",
           "primary_link": "/organs",
-          "secondary_label": "Orgel zusammenstellen",
-          "secondary_link": "/organ-composer",
           "image_fit": "Cover",
           "image_position": "Bottom",
           "overlay": "Strong",
@@ -106,17 +104,13 @@ export default {
         {
           "size": "Half",
           "style": "Atelier",
-          "eyebrow": "Atelier Frank Decap",
+          "eyebrow": "Restaurierung",
           "title": "Historische Orgeln, von Hand restauriert.",
           "tagline": "Restaurierung und MIDI-Einbau, auf demselben Gelände in Herentals.",
-          "primary_label": "Mehr erfahren",
-          "primary_link": "/frank-decap",
-          "secondary_label": "Fotos Ihrer Orgel senden",
-          "secondary_link": "/frank-decap#contact-form",
           "image_fit": "Cover",
           "image_position": "Center",
           "overlay": "Strong",
-          "image_brief": "Frank Decap at work in his atelier"
+          "image_brief": "Organ restoration in progress in the workshop"
         },
         {
           "size": "Half",
@@ -257,11 +251,9 @@ export default {
       "primary": {
         "eyebrow": "Sie planen eine Orgel?",
         "title": "Sagen Sie uns, wo sie spielen wird",
-        "body": "Wählen Sie im Organ Composer einen Ausgangsentwurf und ein paar Optionen. Wir antworten mit Fragen und einer ersten Idee, unverbindlich.",
-        "primary_cta_label": "Orgel zusammenstellen",
-        "primary_cta_link": "/organ-composer",
-        "secondary_cta_label": "Werkstatt kontaktieren",
-        "secondary_cta_link": "/contact",
+        "body": "Erzählen Sie uns, wo die Orgel spielen wird und welche Musik Sie lieben. Wir antworten mit Fragen und einer ersten Idee, unverbindlich.",
+        "primary_cta_label": "Werkstatt kontaktieren",
+        "primary_cta_link": "/contact",
         "tone": "Dark band"
       }
     }

@@ -47,7 +47,7 @@ const FeatureBlocks: FC<FeatureBlocksProps> = ({ slice }) => {
                     field={background_image}
                     className="w-full h-full object-cover"
                     priority
-                    alt=""
+                    fallbackAlt=""
                   />
                 ) : (
                   <div 

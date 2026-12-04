@@ -46,7 +46,7 @@ const HomeHero: FC<SliceComponentProps<any>> = ({ slice }) => {
                   priority
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className={clsx("h-auto w-full object-contain", illustrationClass(theme, p.illustration_style))}
-                  alt=""
+                  fallbackAlt=""
                 />
               </div>
             </FadeIn>

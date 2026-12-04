@@ -17,7 +17,7 @@ type LanguageSwitcherProps = {
 /** Pages backed by a Prismic document (UID may differ per locale). */
 function needsPrismicAlternates(pathname: string): boolean {
   const kind = parseLocalizedPath(pathname)?.kind;
-  return kind === "home" || kind === "page" || kind === "project" || kind === "blog_post" || kind === "blog_overview";
+  return kind === "home" || kind === "page" || kind === "project";
 }
 
 function GlobeIcon(props: React.ComponentPropsWithoutRef<"svg">) {

@@ -33,7 +33,7 @@ export default {
         {
           question: "What we collect through the enquiry form",
           answer:
-            "When you send an enquiry, we receive:\n\n- your name\n- your email address\n- your phone number, if you give it\n- your location, if you give it\n- the topic and your message\n\nThe form is sent to us by email through Resend, an email service provider that processes the message on our behalf. Resend may process data outside the European Union, such as in the United States; such transfers rely on the safeguards the GDPR requires.\n\nMessages for Atelier Frank Decap, sent from the [Frank Decap page](/frank-decap), go to Frank Decap, who runs a separate business and handles those messages himself.",
+            "When you send an enquiry, we receive:\n\n- your name\n- your email address\n- your phone number, if you give it\n- your location, if you give it\n- the topic and your message\n\nThe form is sent to us by email through Resend, an email service provider that processes the message on our behalf. Resend may process data outside the European Union, such as in the United States; such transfers rely on the safeguards the GDPR requires.\n\nMessages for Atelier Frank Decap, sent from the Frank Decap page, go to Frank Decap, who runs a separate business and handles those messages himself.",
         },
         {
           question: "Why we use it, and on what legal basis",

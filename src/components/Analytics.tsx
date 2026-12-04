@@ -4,75 +4,83 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import clsx from "clsx";
+import { onOpenCookieSettings, readConsent, saveConsent, useConsent, type Consent } from "@/lib/consent";
 import { localizeAppPath, urlLangFromPathname } from "@/lib/prismic-link";
 import { useUiCopy } from "@/lib/ui-copy";
 
 /**
- * Google Analytics with a consent banner. Nothing from Google loads until the visitor accepts;
- * the choice is remembered in localStorage. The footer's "Cookie settings" button reopens the
- * banner by dispatching `decap:cookie-settings`.
+ * Cookie banner and Google Analytics. The banner shows on the first visit and again from the
+ * footer's "Cookie settings". Nothing from Google loads until the visitor allows statistics;
+ * YouTube and Vimeo load only with "External videos" allowed (or from the notice on the video).
  *
- * Set NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXX). Without it, neither banner nor script render.
+ * Google Analytics needs NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXX); without it the banner leaves the
+ * statistics option out.
  */
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const STORAGE_KEY = "decap-analytics-consent";
-type Consent = "granted" | "denied" | null;
 
-function readConsent(): Consent {
-  try {
-    const v = window.localStorage.getItem(STORAGE_KEY);
-    return v === "granted" || v === "denied" ? v : null;
-  } catch {
-    return null;
-  }
-}
+/** Keeps the old import working: the footer reopens the banner through this. */
+export { openCookieSettings } from "@/lib/consent";
 
-function saveConsent(v: "granted" | "denied") {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, v);
-  } catch {
-    // Private mode or blocked storage: the choice lasts for this page view only.
-  }
-}
-
-export function openCookieSettings() {
-  window.dispatchEvent(new Event("decap:cookie-settings"));
+function Toggle({ label, description, checked, disabled, onChange }: { label: string; description: string; checked: boolean; disabled?: boolean; onChange?: (v: boolean) => void }) {
+  return (
+    <label className={clsx("flex items-start justify-between gap-4 py-3", disabled ? "cursor-default" : "cursor-pointer")}>
+      <span>
+        <span className="block text-sm font-semibold text-neutral-950">{label}</span>
+        <span className="mt-0.5 block text-sm text-neutral-600">{description}</span>
+      </span>
+      <input
+        type="checkbox"
+        role="switch"
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange?.(e.target.checked)}
+        className="peer sr-only"
+      />
+      <span
+        aria-hidden="true"
+        className={clsx(
+          "relative mt-0.5 h-6 w-11 flex-none rounded-full transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-neutral-950",
+          checked ? "bg-neutral-950" : "bg-neutral-300",
+          disabled && "opacity-50",
+        )}
+      >
+        <span className={clsx("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition", checked ? "left-5.5" : "left-0.5")} />
+      </span>
+    </label>
+  );
 }
 
 export function Analytics() {
-  const [consent, setConsent] = useState<Consent>(null);
-  const [ready, setReady] = useState(false);
+  const consent = useConsent();
   const [open, setOpen] = useState(false);
+  const [details, setDetails] = useState(false);
+  const [draft, setDraft] = useState<Consent>({ statistics: false, videos: false });
   const pathname = usePathname() ?? "/";
   const t = useUiCopy().cookie;
 
   useEffect(() => {
-    const stored = readConsent();
-    // Reading localStorage must wait until mount (it does not exist during server rendering).
+    // First visit: ask. localStorage only exists in the browser, so this waits until mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setConsent(stored);
-    setOpen(stored === null);
-    setReady(true);
-    const reopen = () => setOpen(true);
-    window.addEventListener("decap:cookie-settings", reopen);
-    return () => window.removeEventListener("decap:cookie-settings", reopen);
+    if (readConsent() === null) setOpen(true);
+    return onOpenCookieSettings(() => {
+      setDraft(readConsent() ?? { statistics: false, videos: false });
+      setDetails(true);
+      setOpen(true);
+    });
   }, []);
 
-  if (!GA_ID || !ready) return null;
-
-  const choose = (v: "granted" | "denied") => {
+  const choose = (v: Consent) => {
     saveConsent(v);
-    setConsent(v);
     setOpen(false);
+    setDetails(false);
     // Withdrawing consent after GA loaded: stop collection now; the script is gone on next load.
-    if (v === "denied" && typeof window.gtag === "function") {
-      window.gtag("consent", "update", { analytics_storage: "denied" });
-    }
+    if (!v.statistics && typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: "denied" });
   };
 
   return (
     <>
-      {consent === "granted" && (
+      {GA_ID && consent?.statistics && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
           <Script id="ga-init" strategy="afterInteractive">
@@ -84,12 +92,15 @@ export function Analytics() {
       {open && (
         <div
           role="dialog"
-          aria-live="polite"
-          aria-label="Cookie choice"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-lg rounded-2xl border border-neutral-200 bg-white p-5 text-neutral-950 shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6"
+          aria-modal="false"
+          aria-labelledby="cookie-title"
+          className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-h-[85vh] max-w-lg overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 text-neutral-950 shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6"
         >
-          <p className="text-sm leading-relaxed text-neutral-700">
-            {t.text}{" "}
+          <h2 id="cookie-title" className="font-display text-base font-semibold">
+            {t.title}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+            {GA_ID ? t.textAnalytics : t.text}{" "}
             <Link
               href={localizeAppPath("/privacy-policy", urlLangFromPathname(pathname))}
               className="font-medium text-neutral-950 underline underline-offset-4"
@@ -97,21 +108,52 @@ export function Analytics() {
               {t.privacy}
             </Link>
           </p>
-          <div className="mt-4 flex gap-3">
+
+          {details && (
+            <div className="mt-3 divide-y divide-neutral-200 border-y border-neutral-200">
+              <Toggle label={t.necessary} description={t.necessaryText} checked disabled />
+              {GA_ID && (
+                <Toggle label={t.statistics} description={t.statisticsText} checked={draft.statistics} onChange={(v) => setDraft({ ...draft, statistics: v })} />
+              )}
+              <Toggle label={t.videos} description={t.videosText} checked={draft.videos} onChange={(v) => setDraft({ ...draft, videos: v })} />
+            </div>
+          )}
+
+          <div className="mt-4 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => choose("granted")}
+              onClick={() => choose({ statistics: !!GA_ID, videos: true })}
               className="rounded-full bg-neutral-950 px-5 py-2 text-sm font-semibold text-white transition hover:bg-neutral-800"
             >
-              {t.accept}
+              {t.acceptAll}
             </button>
             <button
               type="button"
-              onClick={() => choose("denied")}
+              onClick={() => choose({ statistics: false, videos: false })}
               className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-semibold text-neutral-950 transition hover:border-neutral-950"
             >
-              {t.decline}
+              {t.necessaryOnly}
             </button>
+            {details ? (
+              <button
+                type="button"
+                onClick={() => choose({ statistics: !!GA_ID && draft.statistics, videos: draft.videos })}
+                className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-semibold text-neutral-950 transition hover:border-neutral-950"
+              >
+                {t.save}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setDraft(readConsent() ?? { statistics: false, videos: false });
+                  setDetails(true);
+                }}
+                className="px-2 py-2 text-sm font-semibold text-neutral-950 underline underline-offset-4"
+              >
+                {t.choose}
+              </button>
+            )}
           </div>
         </div>
       )}

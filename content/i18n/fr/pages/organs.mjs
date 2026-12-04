@@ -17,10 +17,8 @@ export default {
         title: "De vrais orgues de danse, construits à Herentals",
         intro:
           "Decap Herentals construit des orgues de danse : des orgues faits pour danser, avec une dynamique et un réglage du volume qu'aucun orgue mécanique ne possède. Partez de nos modules éprouvés ou faites réaliser chaque détail pour vous. À tuyaux, numériques ou les deux, avec les instruments de façade que portent les orgues Decap depuis 1933. Les orgues Decap jouent partout dans le monde, du Japon aux États-Unis et à l'Australie.",
-        primary_cta_label: "Composer votre orgue",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Demander une consultation",
-        secondary_cta_link: "/contact",
+        primary_cta_label: "Demander une consultation",
+        primary_cta_link: "/contact",
         note: "Decap Herentals depuis 1933. Quatrième génération, un seul atelier, des orgues partout dans le monde.",
         image_brief:
           "A finished Decap dance organ façade, shot straight on from chest height with the whole front in frame, lights on, room lights dimmed; portrait 4:5",
@@ -41,8 +39,6 @@ export default {
           tag: "Modulaire",
           title: "Construit à partir de nos modules",
           body: "Choisissez parmi des modules éprouvés : échelle, jeux, instruments de façade et façade. Vous obtenez une conception bien rodée et une image claire du résultat avant le début de la production.",
-          link_label: "Commencer dans l'Organ Composer",
-          link: "/organ-composer",
           image_brief: "Existing 3D render of a modular Decap dance organ, front three-quarter view, plain background, 4:3",
         },
         {
@@ -56,9 +52,7 @@ export default {
         {
           tag: "Restaurer ou améliorer",
           title: "Votre orgue existant",
-          body: "Les orgues historiques à cartons et à rouleaux sont restaurés par l'Atelier Frank Decap, le frère de Tony. Nos modules de conversion MIDI ajoutent le MIDI tout en conservant le fonctionnement du carton ou du rouleau.",
-          link_label: "Atelier Frank Decap",
-          link: "/frank-decap",
+          body: "Les orgues historiques à cartons et à rouleaux sont restaurés à la main. Nos modules de conversion MIDI ajoutent le MIDI tout en conservant le fonctionnement du carton ou du rouleau.",
           image_brief: "An open historic book organ in the workshop, key frame and tubing visible, warm side light, 4:3",
         },
       ],
@@ -287,7 +281,7 @@ export default {
       items: [
         {
           title: "Consultation",
-          body: "Dites-nous où l'orgue jouera, qui l'écoutera et quelle musique vous aimez. Nous vous interrogeons sur la salle, le transport et le budget, et nous proposons une voie : modulaire, sur mesure ou un mélange des deux. L'[Organ Composer](/organ-composer) est un moyen rapide de nous envoyer un point de départ.",
+          body: "Dites-nous où l'orgue jouera, qui l'écoutera et quelle musique vous aimez. Nous vous interrogeons sur la salle, le transport et le budget, et nous proposons une voie : modulaire, sur mesure ou un mélange des deux.",
           image_brief: "Tony Decap at a workbench talking with a visitor, organ parts in the background, 4:3",
         },
         {
@@ -352,7 +346,7 @@ export default {
         {
           question: "Pouvez-vous restaurer mon ancien orgue ou y ajouter le MIDI ?",
           answer:
-            "La restauration est assurée par l'[Atelier Frank Decap](/frank-decap), le frère de Tony. Nos [modules de conversion MIDI](/midi-conversion) ajoutent le MIDI aux orgues à cartons et à rouleaux tout en conservant le fonctionnement du carton ou du rouleau.",
+            "Oui. Les orgues historiques sont restaurés à la main, et nos [modules de conversion MIDI](/midi-conversion) ajoutent le MIDI aux orgues à cartons et à rouleaux tout en conservant le fonctionnement du carton ou du rouleau.",
         },
         {
           question: "Êtes-vous la même entreprise que Gebroeders Decap à Anvers ?",
@@ -365,12 +359,10 @@ export default {
       type: "site_cta",
       primary: {
         eyebrow: "Un projet d'orgue ?",
-        title: "Commencez par un modèle et quelques choix",
-        body: "Choisissez un modèle de départ dans l'Organ Composer et dites-nous où l'orgue jouera. Nous vous répondons avec des questions et une première idée, sans engagement.",
-        primary_cta_label: "Composer votre orgue",
-        primary_cta_link: "/organ-composer",
-        secondary_cta_label: "Contacter l'atelier",
-        secondary_cta_link: "/contact",
+        title: "Parlez-nous de votre orgue",
+        body: "Dites-nous où l'orgue jouera et quelle musique vous aimez. Nous vous répondons avec des questions et une première idée, sans engagement.",
+        primary_cta_label: "Contacter l'atelier",
+        primary_cta_link: "/contact",
         tone: "Dark band",
       },
     },

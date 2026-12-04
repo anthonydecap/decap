@@ -166,14 +166,12 @@ export default {
       type: "site_text_media",
       primary: {
         eyebrow: "Restoration",
-        title: "Frank Decap and his Atelier",
+        title: "Historic organs, restored by hand",
         body:
-          "Frank Decap is Tony's brother. He runs his own business, Atelier Frank Decap, as a master craftsman dedicated to organ restoration, working the way earlier generations of the family did.\n\nFrank also installs our MIDI conversion units, so a restored book organ can play from books and from MIDI. Restoration enquiries go straight to him through his page on this site.",
+          "Historic organs are restored by hand on the same site, the way earlier generations of the family worked.\n\nA restored book organ can also get our MIDI conversion units, so it plays from books and from MIDI.",
         media_side: "Image right",
         aspect: "Portrait 4:5",
-        cta_label: "Atelier Frank Decap",
-        cta_link: "/frank-decap",
-        image_brief: "Frank Decap restoring the bellows of a historic organ in his atelier, warm light, portrait 4:5",
+        image_brief: "A historic organ being restored in the workshop, warm light, portrait 4:5",
         tone: "Tinted",
       },
     },

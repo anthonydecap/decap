@@ -1,14 +1,13 @@
 import { Metadata } from "next";
-import { asText } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
-import { DEFAULT_PRISMIC_LANG, LOCALE_OG, resolveUrlLang, urlLangToPrismic } from "@/i18n";
+import { DEFAULT_PRISMIC_LANG, resolveUrlLang, urlLangToPrismic } from "@/i18n";
 import { PageThemeScope } from "@/components/PageThemeScope";
 import { resolvePageTheme } from "@/lib/brand";
-import { buildLocaleMetadataAlternates } from "@/lib/locale-alternates";
 import { fallbackToDefaultLocale } from "@/lib/locale-fallback";
 import { existingLocalePathsFromDocument } from "@/lib/locale-path";
 import { prismicGetByUID } from "@/lib/prismic-get-by-uid";
 import { createSliceContext } from "@/lib/slice-context";
+import { prismicMetadata } from "@/lib/prismic-metadata";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
 
@@ -40,10 +39,5 @@ export default async function SoftwarePage({ params }: { params: Promise<{ lang:
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { urlLang, page } = await getPage((await params).lang);
   if (!page) return {};
-  return {
-    title: page.data.meta_title || asText(page.data.title),
-    description: page.data.meta_description,
-    alternates: buildLocaleMetadataAlternates(existingLocalePathsFromDocument(page), urlLang),
-    openGraph: { title: page.data.meta_title ?? undefined, images: [{ url: page.data.meta_image?.url ?? "" }], locale: LOCALE_OG[urlLang] },
-  };
+  return prismicMetadata(page, urlLang, existingLocalePathsFromDocument(page));
 }

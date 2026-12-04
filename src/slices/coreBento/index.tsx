@@ -178,7 +178,7 @@ const CoreBento: FC<SliceComponentProps<any>> = ({ slice }) => {
                           field={item.item_image}
                           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                           priority={index < 2}
-                          alt=""
+                          fallbackAlt=""
                         />
                       ) : (
                         <img
@@ -228,7 +228,7 @@ const CoreBento: FC<SliceComponentProps<any>> = ({ slice }) => {
                               field={item.item_image}
                               className="absolute inset-0 h-full w-full object-contain p-6 transition-transform duration-700 group-hover:scale-105"
                               priority={index < 2}
-                              alt=""
+                              fallbackAlt=""
                             />
                           ) : (
                             <img

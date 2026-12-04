@@ -10,9 +10,12 @@ import {
 } from "@prismicio/react";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
+import { useVideoConsent } from "@/components/VideoConsent";
 import clsx from "clsx";
 
 const components: JSXMapSerializer = {
+  // The page has one h1 (its hero): a "Heading 1" in this section renders as h2.
+  heading1: ({ children }) => <h2>{children}</h2>,
   hyperlink: ({ node, children }) => {
     return <PrismicNextLink field={node.data}>{children}</PrismicNextLink>;
   },
@@ -125,7 +128,7 @@ const VideoModal: FC<{
         <div className="relative w-full h-full rounded-2xl overflow-hidden bg-black shadow-2xl">
           <div className="absolute inset-0">
             <iframe
-              src={`https://www.youtube.com/embed/${videoId}?${embedParams}`}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?${embedParams}`}
               title="YouTube video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -145,6 +148,7 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
   const videoId = getYouTubeVideoId(youtube_url);
   const bgColor = background_color || "#0a0a0a";
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { requestPlay, notice } = useVideoConsent("YouTube", () => setIsModalOpen(true));
 
   const customThumbnail = thumbnail_image?.url;
   const youtubeThumbnail = videoId ? getYouTubeThumbnail(videoId) : null;
@@ -173,14 +177,14 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
             <div className="relative overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900 group cursor-pointer transition-[border-color,box-shadow] duration-200 hover:border-neutral-700 hover:shadow-xl hover:shadow-blue-500/5 h-full flex flex-col">
               {videoId && thumbnailUrl ? (
                 <button
-                  onClick={() => setIsModalOpen(true)}
+                  onClick={requestPlay}
                   className="relative w-full h-full flex-1 overflow-hidden bg-neutral-950 min-h-[400px]"
                   aria-label="Play video"
                 >
                   {/* Thumbnail Image - GPU accelerated */}
                   <img
                     src={thumbnailUrl}
-                    alt="Video thumbnail"
+                    alt={thumbnail_image?.alt ?? ""}
                     className="w-full h-full object-cover will-change-transform"
                     style={{
                       transform: 'scale(1)',
@@ -293,6 +297,7 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
                   <p className="text-neutral-500 text-sm">Add a YouTube URL or video ID in Prismic</p>
                 </div>
               )}
+              {notice}
             </div>
           </FadeIn>
         </div>

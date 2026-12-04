@@ -124,8 +124,6 @@ export default {
         body: "Salon, bar, salle de danse ou scène : décrivez la salle et la musique. Nous vous répondons avec des questions et une première idée.",
         primary_cta_label: "Décrire votre projet",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Composer votre orgue",
-        secondary_cta_link: "/organ-composer",
         tone: "Dark band",
       },
     },

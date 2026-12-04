@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getLocaleAlternatePaths } from "@/lib/locale-alternates";
 /**
- * Resolves EN/FR paths for the language switcher (blog posts with different UIDs per locale).
+ * Resolves EN/FR paths for the language switcher (documents with different UIDs per locale).
  * SEO hreflang is still set in each page's `generateMetadata`.
  */
 export async function GET(request: NextRequest) {

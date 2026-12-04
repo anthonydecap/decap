@@ -167,14 +167,12 @@ export default {
       type: "site_text_media",
       primary: {
         eyebrow: "Restauratie",
-        title: "Frank Decap en zijn atelier",
+        title: "Historische orgels, met de hand gerestaureerd",
         body:
-          "Frank Decap is de broer van Tony. Hij heeft een eigen zaak, Atelier Frank Decap, en legt zich als meestervakman toe op orgelrestauratie, op de manier waarop vorige generaties van de familie werkten.\n\nFrank installeert ook onze MIDI-ombouwunits, zodat een gerestaureerd boekorgel zowel van boeken als via MIDI kan spelen. Vragen over restauratie gaan rechtstreeks naar hem via zijn pagina op deze site.",
+          "Historische orgels worden op dezelfde site met de hand gerestaureerd, zoals vorige generaties van de familie werkten.\n\nEen gerestaureerd boekorgel kan ook onze MIDI-ombouwunits krijgen, zodat het van boeken en via MIDI speelt.",
         media_side: "Image right",
         aspect: "Portrait 4:5",
-        cta_label: "Atelier Frank Decap",
-        cta_link: "/frank-decap",
-        image_brief: "Frank Decap restoring the bellows of a historic organ in his atelier, warm light, portrait 4:5",
+        image_brief: "A historic organ being restored in the workshop, warm light, portrait 4:5",
         tone: "Tinted",
       },
     },

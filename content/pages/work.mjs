@@ -123,8 +123,6 @@ export default {
         body: "Living room, bar, dance hall or stage: describe the room and the music. We reply with questions and a first idea.",
         primary_cta_label: "Describe your project",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Compose your organ",
-        secondary_cta_link: "/organ-composer",
         tone: "Dark band",
       },
     },

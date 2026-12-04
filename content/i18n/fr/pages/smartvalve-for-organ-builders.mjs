@@ -6,7 +6,7 @@ export default {
   title: "smARTvalve pour facteurs d'orgues",
   theme: "smartvalve",
   meta_title: "Soupape proportionnelle pour tuyaux d'orgue | smARTvalve",
-  meta_description: "smARTvalve : une soupape proportionnelle avec son propre capteur et processeur. Pression corrigée 2 000 fois par seconde, de 0 à 400 % de la pression d'harmonisation, en MIDI.",
+  meta_description: "smARTvalve : soupape proportionnelle avec capteur et processeur. Pression corrigée 2 000 fois par seconde, de 0 à 400 % de la pression d'harmonisation.",
   slices: [
     {
       type: "site_hero",

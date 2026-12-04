@@ -34,8 +34,6 @@ export default {
           "tagline": "Des orgues faits pour danser, sortis de notre atelier de Herentals. Modulaires ou entièrement sur mesure.",
           "primary_label": "En savoir plus",
           "primary_link": "/organs",
-          "secondary_label": "Composer votre orgue",
-          "secondary_link": "/organ-composer",
           "image_fit": "Cover",
           "image_position": "Bottom",
           "overlay": "Strong",
@@ -106,17 +104,13 @@ export default {
         {
           "size": "Half",
           "style": "Atelier",
-          "eyebrow": "Atelier Frank Decap",
+          "eyebrow": "Restauration",
           "title": "Des orgues historiques, restaurés à la main.",
           "tagline": "Restauration et installation MIDI, sur le même site à Herentals.",
-          "primary_label": "En savoir plus",
-          "primary_link": "/frank-decap",
-          "secondary_label": "Envoyez des photos de votre orgue",
-          "secondary_link": "/frank-decap#contact-form",
           "image_fit": "Cover",
           "image_position": "Center",
           "overlay": "Strong",
-          "image_brief": "Frank Decap at work in his atelier"
+          "image_brief": "Organ restoration in progress in the workshop"
         },
         {
           "size": "Half",
@@ -257,11 +251,9 @@ export default {
       "primary": {
         "eyebrow": "Un projet d'orgue ?",
         "title": "Dites-nous où il jouera",
-        "body": "Choisissez un modèle de départ et quelques options dans l'Organ Composer. Nous vous répondons avec des questions et une première idée, sans engagement.",
-        "primary_cta_label": "Composer votre orgue",
-        "primary_cta_link": "/organ-composer",
-        "secondary_cta_label": "Contacter l'atelier",
-        "secondary_cta_link": "/contact",
+        "body": "Dites-nous où l'orgue jouera et quelle musique vous aimez. Nous vous répondons avec des questions et une première idée, sans engagement.",
+        "primary_cta_label": "Contacter l'atelier",
+        "primary_cta_link": "/contact",
         "tone": "Dark band"
       }
     }

@@ -33,8 +33,6 @@ export default {
           "tagline": "Organs made to dance to, from our Herentals workshop. Modular or fully bespoke.",
           "primary_label": "Learn more",
           "primary_link": "/organs",
-          "secondary_label": "Compose your organ",
-          "secondary_link": "/organ-composer",
           "image_fit": "Cover",
           "image_position": "Bottom",
           "overlay": "Strong",
@@ -105,17 +103,13 @@ export default {
         {
           "size": "Half",
           "style": "Atelier",
-          "eyebrow": "Atelier Frank Decap",
+          "eyebrow": "Restoration",
           "title": "Historic organs, restored by hand.",
           "tagline": "Restoration and MIDI installation, on the same site in Herentals.",
-          "primary_label": "Learn more",
-          "primary_link": "/frank-decap",
-          "secondary_label": "Send photos of your organ",
-          "secondary_link": "/frank-decap#contact-form",
           "image_fit": "Cover",
           "image_position": "Center",
           "overlay": "Strong",
-          "image_brief": "Frank Decap at work in his atelier"
+          "image_brief": "Organ restoration in progress in the workshop"
         },
         {
           "size": "Half",
@@ -256,11 +250,9 @@ export default {
       "primary": {
         "eyebrow": "Planning an organ?",
         "title": "Tell us where it will play",
-        "body": "Pick a starting design and a few options in the Organ Composer. We reply with questions and a first idea, without obligation.",
-        "primary_cta_label": "Compose your organ",
-        "primary_cta_link": "/organ-composer",
-        "secondary_cta_label": "Contact the workshop",
-        "secondary_cta_link": "/contact",
+        "body": "Tell us where the organ will play and what music you love. We reply with questions and a first idea, without obligation.",
+        "primary_cta_label": "Contact the workshop",
+        "primary_cta_link": "/contact",
         "tone": "Dark band"
       }
     }
