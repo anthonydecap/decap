@@ -19,6 +19,7 @@ import {
   isShowcase,
 } from "@/components/Showcase";
 import { useUiCopy } from "@/lib/ui-copy";
+import { showsMedia } from "@/lib/media-placeholders";
 
 /**
  * Showcase (home page): a light rounded block with the milestones as a row of cards you scroll
@@ -72,7 +73,7 @@ function ShowcaseTimeline({ p, entries }: { p: any; entries: any[] }) {
       >
         {entries.map((entry, i) => {
           const dark = !!entry.highlight;
-          const showMedia = isFilled.image(entry.image) || !!entry.image_brief;
+          const showMedia = showsMedia(isFilled.image(entry.image), entry.image_brief);
           return (
             <li
               key={i}
@@ -158,7 +159,7 @@ const SiteTimeline: FC<SliceComponentProps<any>> = ({ slice }) => {
             const left = i % 2 === 0;
             const highlight = !!entry.highlight;
             const showMedia =
-              isFilled.image(entry.image) || !!entry.image_brief;
+              showsMedia(isFilled.image(entry.image), entry.image_brief);
 
             return (
               <li

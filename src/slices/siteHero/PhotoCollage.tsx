@@ -16,6 +16,7 @@ import { MuxVideoLayer, resolveMuxHlsUrl } from "@/lib/mux-video";
 import { Eyebrow, SiteButton, SiteRichText } from "@/lib/site-ui";
 import { LogoDock } from "./LogoDock";
 import { useUiCopy } from "@/lib/ui-copy";
+import { showsMedia } from "@/lib/media-placeholders";
 
 /*
  * "Photo collage" hero: a moving wall of photos. The whole window is filled with columns of
@@ -214,7 +215,7 @@ export function PhotoCollage({ p, items }: { p: any; items: any[] }) {
   };
   const videos = useWallVideos();
   const photos = items
-    .filter((it) => isFilled.image(it.photo) || it.photo_brief || it.mux_video)
+    .filter((it) => showsMedia(isFilled.image(it.photo), it.photo_brief) || it.mux_video)
     .slice(0, MAX);
   while (photos.length < 3) photos.push({ photo_brief: "" });
 

@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { showsMedia } from "@/lib/media-placeholders";
 import { type FC } from "react";
 import { isFilled } from "@prismicio/client";
 import { type SliceComponentProps } from "@prismicio/react";
@@ -49,6 +50,8 @@ const SiteTextMedia: FC<SliceComponentProps<any>> = ({ slice }) => {
   const muxUrl = resolveMuxHlsUrl(p.mux_video);
   const videoUrl = isFilled.link(p.video) ? (p.video as any).url : null;
   const brief = p.image_brief || `Image for “${p.title || "this section"}”`;
+  // No image, film or video (production): the text alone, no empty column.
+  const hasMedia = !!muxUrl || !!videoUrl || showsMedia(isFilled.image(p.image), brief);
 
   // The image, a Mux stream or an mp4: shared by both styles.
   const media = (
@@ -121,7 +124,7 @@ const SiteTextMedia: FC<SliceComponentProps<any>> = ({ slice }) => {
         <div className="mt-8 flex justify-center">
           <SiteButton field={p.cta_link} label={p.cta_label} variant="text" />
         </div>
-        <div className="mx-auto mt-14 max-w-4xl">{media}</div>
+        {hasMedia && <div className="mx-auto mt-14 max-w-4xl">{media}</div>}
       </ShowcaseBlock>
     );
   }
@@ -130,11 +133,13 @@ const SiteTextMedia: FC<SliceComponentProps<any>> = ({ slice }) => {
     <Section tone={toneFromSelect(p.tone)}>
       <FadeInStagger
         faster
-        className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+        className={clsx("grid items-center gap-12 lg:gap-20", hasMedia ? "lg:grid-cols-2" : "max-w-3xl")}
       >
-        <FadeIn className={clsx(imageLeft ? "lg:order-1" : "lg:order-2")}>
-          {media}
-        </FadeIn>
+        {hasMedia && (
+          <FadeIn className={clsx(imageLeft ? "lg:order-1" : "lg:order-2")}>
+            {media}
+          </FadeIn>
+        )}
 
         <FadeIn className={clsx(imageLeft ? "lg:order-2" : "lg:order-1")}>
           {p.eyebrow && <Eyebrow>{p.eyebrow}</Eyebrow>}
