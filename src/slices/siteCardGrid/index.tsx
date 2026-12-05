@@ -9,6 +9,7 @@ import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import { MediaSlot } from "@/components/MediaSlot";
 import { BrandText } from "@/components/BrandText";
 import { Section, SectionHeader, SiteButton, SiteLink, cardClass, siteRichText, toneFromSelect } from "@/lib/site-ui";
+import { showsMedia } from "@/lib/media-placeholders";
 
 const COLUMNS: Record<string, string> = {
   "2": "sm:grid-cols-2",
@@ -61,7 +62,7 @@ const SiteCardGrid: FC<SliceComponentProps<any>> = ({ slice }) => {
             const linked = isFilled.link(item.link);
             const body = (
               <>
-                {withImages && (
+                {withImages && showsMedia(isFilled.image(item.image), item.image_brief || item.title) && (
                   <MediaSlot
                     field={item.image}
                     brief={item.image_brief || `Photo for “${item.title || "this card"}”`}

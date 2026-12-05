@@ -8,8 +8,9 @@ import clsx from "clsx";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import { MediaSlot } from "@/components/MediaSlot";
 import { Section, SectionHeader, SiteRichText, toneFromSelect } from "@/lib/site-ui";
+import { showsMedia } from "@/lib/media-placeholders";
 
-const hasMedia = (item: any) => isFilled.image(item?.image) || !!item?.image_brief;
+const hasMedia = (item: any) => showsMedia(isFilled.image(item?.image), item?.image_brief);
 const stepNumber = (i: number) => String(i + 1).padStart(2, "0");
 
 /**

@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { useUiCopy } from "@/lib/ui-copy";
 import { isFilled, type ImageField } from "@prismicio/client";
 import { PrismicNextImage } from "@prismicio/next";
+import { SHOW_MEDIA_PLACEHOLDERS } from "@/lib/media-placeholders";
 
 /**
  * An image from Prismic, or, while it is still empty, a typographic placeholder that says
@@ -44,6 +45,8 @@ export function MediaSlot({
   backdrop?: boolean;
 }) {
   const filled = !!field && isFilled.image(field);
+  // On the production site an empty slot shows nothing (see lib/media-placeholders.ts).
+  if (!filled && !SHOW_MEDIA_PLACEHOLDERS) return null;
   // Portrait images (e.g. an Accordion Pedestal) in a landscape slot are shown whole, not cropped.
   const portrait = filled && field.dimensions && field.dimensions.height > field.dimensions.width * 1.15;
   const contain = fit === "contain" || (fit === "auto" && portrait);
@@ -68,6 +71,7 @@ export function MediaSlot({
 
 export function MediaPlaceholder({ brief, tone, kind = "Photo" }: { brief: string; tone?: "light" | "dark"; kind?: "Photo" | "Video" | "Audio" }) {
   const t = useUiCopy();
+  if (!SHOW_MEDIA_PLACEHOLDERS) return null;
   const label = kind === "Audio" ? t.audioToCome : kind === "Video" ? t.videoToCome : t.photoToCome;
   return (
     <div

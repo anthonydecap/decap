@@ -11,6 +11,7 @@ import { MuxPlayer, muxPlaybackId } from "@/components/MuxPlayer";
 import { useVideoConsent, videoProvider } from "@/components/VideoConsent";
 import { Section, SectionHeader, toneFromSelect } from "@/lib/site-ui";
 import { useUiCopy } from "@/lib/ui-copy";
+import { SHOW_MEDIA_PLACEHOLDERS } from "@/lib/media-placeholders";
 
 /** Privacy-friendly player URL for YouTube or Vimeo, or null for other providers. */
 function playerUrl(embedUrl: string): string | null {
@@ -33,7 +34,7 @@ const SiteVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
   const { requestPlay, notice } = useVideoConsent(videoProvider(video?.embed_url, video?.provider_name), () => setActive(true));
   // The plain Mux link field wins; a Mux link pasted in the embed field works too.
   const muxId = muxPlaybackId(p.mux_video) ?? muxPlaybackId(video?.embed_url);
-  if (!muxId && !video && !p.video_brief) return null;
+  if (!muxId && !video && !(SHOW_MEDIA_PLACEHOLDERS && p.video_brief)) return null;
 
   const title = (video?.provider_name !== "Mux" && video?.title) || p.title || t.video;
   const src = video?.embed_url ? playerUrl(video.embed_url) : null;

@@ -11,6 +11,7 @@ import { HeroMedia } from "./HeroMedia";
 import { VideoShowcase } from "./VideoShowcase";
 import { PhotoCollage } from "./PhotoCollage";
 import { Eyebrow, SiteButton, SiteRichText, toneFromSelect } from "@/lib/site-ui";
+import { showsMedia } from "@/lib/media-placeholders";
 
 const SHAPE: Record<string, string> = {
   "Portrait 4:5": "aspect-[4/5]",
@@ -81,13 +82,17 @@ const SiteHero: FC<SliceComponentProps<any>> = ({ slice }) => {
         {layout === "Centered" ? (
           <FadeInStagger faster>
             <FadeIn className="mx-auto max-w-3xl text-center">{copy}</FadeIn>
-            {(p.image?.url || p.image_brief || video) && (
+            {(showsMedia(!!p.image?.url || !!video, p.image_brief)) && (
               <FadeIn className="mt-16 lg:mt-20">
                 <HeroMedia p={p} video={video} brief={brief} aspect={SHAPE[p.image_shape] ?? "aspect-[16/9]"} sizes="(min-width: 1280px) 1216px, 100vw" priority />
               </FadeIn>
             )}
           </FadeInStagger>
         ) : (
+          !showsMedia(!!p.image?.url || !!video, brief) ? (
+            // No photo (production): the copy alone, at a readable width.
+            <FadeIn className="max-w-3xl">{copy}</FadeIn>
+          ) : (
           <FadeInStagger faster className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn>{copy}</FadeIn>
             <FadeIn>
@@ -100,6 +105,7 @@ const SiteHero: FC<SliceComponentProps<any>> = ({ slice }) => {
               />
             </FadeIn>
           </FadeInStagger>
+          )
         )}
       </Container>
     </section>

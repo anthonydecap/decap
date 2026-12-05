@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { showsMedia } from "@/lib/media-placeholders";
 import { type FC } from "react";
 import { isFilled } from "@prismicio/client";
 import { type SliceComponentProps } from "@prismicio/react";
@@ -23,7 +24,7 @@ import {
 /** Closing call to action: copy, optional price and buttons, centered or next to an image. */
 const SiteCta: FC<SliceComponentProps<any>> = ({ slice }) => {
   const p = slice.primary;
-  const hasImage = isFilled.image(p.image) || !!p.image_brief;
+  const hasImage = showsMedia(isFilled.image(p.image), p.image_brief);
   const hasButtons =
     (p.primary_cta_label && isFilled.link(p.primary_cta_link)) ||
     (p.secondary_cta_label && isFilled.link(p.secondary_cta_link));

@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // The webshop is hidden on the production site until SHOP_PUBLIC=true (see src/lib/shop-visibility.ts).
   env: {
     SHOP_HIDDEN: process.env.VERCEL_ENV === "production" && process.env.SHOP_PUBLIC !== "true" ? "1" : "0",
+    // Empty photo slots ("Photo to come") only on previews and locally (see src/lib/media-placeholders.ts).
+    SHOW_MEDIA_PLACEHOLDERS: process.env.VERCEL_ENV === "production" ? "0" : "1",
   },
   // Old orchestrionix.com / decap.be URLs → new pages (see src/lib/legacy-redirects.ts).
   async redirects() {
