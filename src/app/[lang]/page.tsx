@@ -70,14 +70,18 @@ export default async function Home({ params }: { params: Promise<Params> }) {
   const theme = resolvePageTheme(home.data.theme);
 
   return (
-    <PageThemeScope theme={theme}>
+    <>
+      <PageThemeScope theme={theme}>
+        <SliceZone
+          slices={home.data.slices}
+          components={components}
+          context={createSliceContext(urlLang, { theme })}
+        />
+      </PageThemeScope>
+      {/* Outside the theme scope: the header colour follows the first section (globals.css,
+          ":first-child"), so nothing may come before the hero. */}
       <OrganizationJsonLd urlLang={urlLang} description={home.data.meta_description} />
-      <SliceZone
-        slices={home.data.slices}
-        components={components}
-        context={createSliceContext(urlLang, { theme })}
-      />
-    </PageThemeScope>
+    </>
   );
 }
 
