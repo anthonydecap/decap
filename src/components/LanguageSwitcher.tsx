@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
-import { LOCALE_HTML_LANG, LOCALE_NAMES, LOCALE_PATH_PREFIXES, resolveUrlLang, type UrlLocale } from "@/i18n";
+import { LOCALE_HTML_LANG, LOCALE_NAMES, SWITCHER_LOCALES, resolveUrlLang, type UrlLocale } from "@/i18n";
 import type { LocaleAlternatePaths } from "@/lib/locale-alternates";
 import { defaultPathsForPathname, parseLocalizedPath } from "@/lib/locale-path";
 
@@ -100,7 +100,7 @@ export function LanguageSwitcher({ invert = false, className }: LanguageSwitcher
           role="menu"
           className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-neutral-200 bg-white p-1.5 shadow-xl"
         >
-          {(LOCALE_PATH_PREFIXES as readonly UrlLocale[]).map((lang) => {
+          {SWITCHER_LOCALES.map((lang) => {
             const active = lang === currentLang;
             return (
               <li key={lang} role="none">

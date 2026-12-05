@@ -29,6 +29,12 @@ const dry = args.includes("--dry");
 const updatesOnly = args.includes("--updates-only");
 /** Skip the translated menus/footers (e.g. when a translated settings draft already exists in Prismic). */
 const noSettings = args.includes("--no-settings");
+/**
+ * French and Dutch now come from scripts/content/translate-locales.mjs (translations of the live
+ * English pages, 2026-12). The older translated content files in content/i18n would overwrite
+ * them, so they are skipped unless this flag is given on purpose.
+ */
+const withTranslations = args.includes("--with-old-translations");
 const only = args.filter((a) => !a.startsWith("--"));
 if (!writeToken && !dry) throw new Error("PRISMIC_WRITE_TOKEN is missing (put it in .env.local)");
 
@@ -165,6 +171,10 @@ function applyImages(doc) {
 for (const { content } of await loadContent()) {
   if (only.length && !only.includes(content.uid)) continue;
   const doc = buildDocument(content);
+  if (doc.lang !== "en-us" && !withTranslations) {
+    plan.push(`skip   ${doc.type}/${doc.uid} [${doc.lang}]: translations come from translate-locales.mjs`);
+    continue;
+  }
   if (!repoLangs.has(doc.lang)) {
     plan.push(`skip   ${doc.type}/${doc.uid} [${doc.lang}]: add this language in Prismic first`);
     continue;
@@ -215,7 +225,7 @@ if (!only.length) {
 }
 
 // Menu and footer per language: update the translated settings, or create them linked to English.
-if (!only.length && !noSettings) {
+if (!only.length && !noSettings && withTranslations) {
   const enSettings = existing.find((d) => d.type === "settings" && d.lang === "en-us");
   for (const lang of SETTINGS_LANGS) {
     if (!translationLangs.has(lang)) continue;
