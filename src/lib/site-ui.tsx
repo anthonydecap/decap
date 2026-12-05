@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { isFilled, type LinkField } from "@prismicio/client";
 import { PrismicRichText, type JSXMapSerializer } from "@prismicio/react";
 import { prismicLinkHref, urlLangFromPathname } from "@/lib/prismic-link";
+import { isHiddenShopLink } from "@/lib/shop-visibility";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import { BrandText } from "@/components/BrandText";
@@ -137,6 +138,8 @@ export function SiteLink({
 >) {
   const urlLang = urlLangFromPathname(usePathname() ?? "/");
   const href = prismicLinkHref(field, "#", urlLang);
+  // The shop is hidden: the link's text stays, as plain text.
+  if (isHiddenShopLink(href)) return <>{children}</>;
   const external = /^[a-z][a-z0-9+.-]*:/i.test(href);
   if (external) {
     const newTab = field?.target === "_blank" || field?.link_type === "Media";
@@ -197,6 +200,8 @@ export function SiteButton({
   className?: string;
 }) {
   if (!label || !field || !isFilled.link(field)) return null;
+  // The shop is hidden: no button to it.
+  if (isHiddenShopLink((field as { url?: string }).url)) return null;
   return (
     <SiteLink
       field={field}

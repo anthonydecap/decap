@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
+  // The webshop is hidden on the production site until SHOP_PUBLIC=true (see src/lib/shop-visibility.ts).
+  env: {
+    SHOP_HIDDEN: process.env.VERCEL_ENV === "production" && process.env.SHOP_PUBLIC !== "true" ? "1" : "0",
+  },
   // Old orchestrionix.com / decap.be URLs → new pages (see src/lib/legacy-redirects.ts).
   async redirects() {
     return legacyRedirects();

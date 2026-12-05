@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { createLocaleRedirect, pathnameHasLocale } from "@/i18n";
 import { auth0 } from "@/modules/shop/auth/auth0";
+import { SHOP_HIDDEN, isShopPath } from "@/lib/shop-visibility";
 
 /** Paths that must not be treated as `/:lang` (matcher excludes these so proxy did not run). */
 function shouldSkipLocaleRedirect(pathname: string): boolean {
@@ -62,6 +63,14 @@ export async function proxy(request: NextRequest) {
 
   if (!pathnameHasLocale(request)) {
     return createLocaleRedirect(request);
+  }
+
+  // The shop is hidden on the production site: its pages go to the home page, a software product
+  // page to the software overview (temporary redirects: the shop comes back).
+  if (SHOP_HIDDEN && isShopPath(pathname)) {
+    const lang = pathname.split("/")[1];
+    const to = /^\/[a-z]{2}\/software\//.test(pathname) ? `/${lang}/software` : `/${lang}`;
+    return NextResponse.redirect(new URL(to, request.url), 307);
   }
 
   if (usesShopSession(pathname)) {
