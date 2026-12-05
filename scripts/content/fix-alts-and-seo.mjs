@@ -39,14 +39,6 @@ const SEO = {
     meta_description:
       "smARTvalve gives every organ pipe its own valve and processor: shape the wind, play dynamics and vibrato per pipe, from a console, MIDI controller or DAW.",
   },
-  "project/stephan-eicher/fr-fr": {
-    // Was the same as the English title.
-    meta_title: "Instruments automatiques pour Stephan Eicher | Decap Herentals",
-  },
-  "page/smartvalve-for-organ-builders/fr-fr": {
-    meta_description:
-      "smARTvalve : soupape proportionnelle avec capteur et processeur. Pression corrigée 2 000 fois par seconde, de 0 à 400 % de la pression d'harmonisation.",
-  },
 };
 
 const read = prismic.createClient(repo);

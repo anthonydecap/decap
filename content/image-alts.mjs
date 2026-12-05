@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 /**
  * Alt text for images that were placed in Prismic without one, and French alt text for the
  * French pages. Used by scripts/content/fix-image-alts.mjs (fills empty alts on the live
@@ -178,5 +181,16 @@ export const ALT_FR = {
   "smARTvalves with their electronics": "Des smARTvalves avec leur électronique",
 };
 
-/** The alt for a page in this language: French pages get the French text when there is one. */
-export const altFor = (alt, lang) => (lang === "fr-fr" && alt ? ALT_FR[alt] ?? alt : alt);
+/** Translations of the live English pages (scripts/content/translate-locales.mjs), keyed by the English text. */
+const TRANSLATIONS = Object.fromEntries(
+  ["fr-fr", "nl-be"].map((lang) => {
+    const file = join(import.meta.dirname, "translations", `${lang}.json`);
+    return [lang, existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}];
+  }),
+);
+
+/** The alt for a page in this language: the French or Dutch text when there is one. */
+export const altFor = (alt, lang) => {
+  if (!alt || lang === "en-us") return alt;
+  return TRANSLATIONS[lang]?.[alt] ?? (lang === "fr-fr" ? ALT_FR[alt] : undefined) ?? alt;
+};
