@@ -19,6 +19,8 @@ export function PianoRange({
   to,
   onChange,
   name,
+  lowestLabel = "lowest note",
+  highestLabel = "highest note",
 }: {
   /** the lowest and highest note the rank has */
   low: number;
@@ -27,6 +29,9 @@ export function PianoRange({
   to: number;
   onChange: (from: number, to: number) => void;
   name: string;
+  /** the handles' names for screen readers, in the visitor's language */
+  lowestLabel?: string;
+  highestLabel?: string;
 }) {
   const notes = Array.from({ length: high - low + 1 }, (_, i) => low + i);
   const whites = notes.filter((n) => !isBlack(n));
@@ -74,7 +79,7 @@ export function PianoRange({
       <button
         type="button"
         role="slider"
-        aria-label={`${name}, ${end === "from" ? "lowest" : "highest"} note`}
+        aria-label={`${name}, ${end === "from" ? lowestLabel : highestLabel}`}
         aria-valuemin={low}
         aria-valuemax={high}
         aria-valuenow={v}

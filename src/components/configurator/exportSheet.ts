@@ -21,6 +21,29 @@ export type SheetData = {
   note: string;
   /** the header, the band, the link and the document title; default the smARTvalve chest (CHEST_BRAND) */
   brand?: SheetBrand;
+  /** the sheet's fixed words in the visitor's language; default English (SHEET_TEXT) */
+  text?: SheetText;
+};
+
+/** The sheet's own headings and footer words. */
+export type SheetText = {
+  configuration: string;
+  ranks: string;
+  finish: string;
+  estimate: string;
+  configId: string;
+  continueAt: string;
+  country: string;
+};
+
+export const SHEET_TEXT: SheetText = {
+  configuration: "YOUR CONFIGURATION",
+  ranks: "RANKS",
+  finish: "FINISH",
+  estimate: "ESTIMATE",
+  configId: "Configuration",
+  continueAt: "Continue or ask us about it at ",
+  country: "Belgium",
 };
 
 /** What makes a sheet the chest's or the pipes': the label top right, the coloured band, the link in the footer. */
@@ -34,7 +57,8 @@ export const CHEST_BRAND: SheetBrand = {
   imageAlt: "Your chest in 3D",
 };
 
-const CONTACT = ["Decap Herentals", "Langepad 51C, 2200 Herentals, Belgium", "+32 14 22 44 94", "info@decap.be"];
+/** Name, address (the country comes from SheetText), phone, email. */
+const contact = (country: string) => ["Decap Herentals", `Langepad 51C, 2200 Herentals, ${country}`, "+32 14 22 44 94", "info@decap.be"];
 const INK = "#0a0a0a";
 const MUTED = "#5f5f5f";
 const LINE = "#e2e2e2";
@@ -114,6 +138,8 @@ function swatchCss(f: SheetData["finish"][number]) {
 
 function sheetHtml(d: SheetData, imageJpeg: string) {
   const B = d.brand ?? CHEST_BRAND;
+  const T = d.text ?? SHEET_TEXT;
+  const CONTACT = contact(T.country);
   const logo = `<svg viewBox="0 0 129 22" class="logo" aria-label="Decap">${LETTERS.map((p) => `<path d="${p}"/>`).join("")}</svg>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(B.docTitle)} - ${esc(d.title)}</title>
 <style>
@@ -159,19 +185,19 @@ footer .r{text-align:right}
 <div class="hero"><img src="${imageJpeg}" alt="${esc(B.imageAlt)}"></div>
 <div class="cols">
 <div>
-<div class="group"><h2>YOUR CONFIGURATION</h2>${d.specs.map((s) => `<div class="row"><span>${esc(s.label)}</span><b>${esc(s.value)}</b></div>`).join("")}</div>
-<div class="group"><h2>RANKS</h2>${d.ranks.map((r) => `<div class="row rank"><span><b>${esc(r.name)}</b><small>${esc(r.range)}</small></span><span>${esc(r.pipes)}</span></div>`).join("")}</div>
-<div class="group"><h2>FINISH</h2>${d.finish.map((f) => `<div class="row"><span>${esc(f.label)}</span><b><i class="sw" style="background:${swatchCss(f)}"></i>${esc(f.value)}</b></div>`).join("")}</div>
+<div class="group"><h2>${esc(T.configuration)}</h2>${d.specs.map((s) => `<div class="row"><span>${esc(s.label)}</span><b>${esc(s.value)}</b></div>`).join("")}</div>
+<div class="group"><h2>${esc(T.ranks)}</h2>${d.ranks.map((r) => `<div class="row rank"><span><b>${esc(r.name)}</b><small>${esc(r.range)}</small></span><span>${esc(r.pipes)}</span></div>`).join("")}</div>
+<div class="group"><h2>${esc(T.finish)}</h2>${d.finish.map((f) => `<div class="row"><span>${esc(f.label)}</span><b><i class="sw" style="background:${swatchCss(f)}"></i>${esc(f.value)}</b></div>`).join("")}</div>
 </div>
 <div>
-<h2>ESTIMATE</h2>
+<h2>${esc(T.estimate)}</h2>
 ${d.quote.map((q) => `<div class="q"><span>${esc(q.item)}</span><span>${esc(q.amount)}</span></div>`).join("")}
 <div style="border-top:.25mm solid ${LINE};margin-top:0;padding-top:1.5mm">${d.totals.map((t) => `<div class="t"><span>${esc(t.label)}</span><span>${esc(t.amount)}</span></div>`).join("")}</div>
 <div class="total"><span>${esc(d.total.label)}</span><b>${esc(d.total.amount)}</b></div>
 <p class="note">${esc(d.note)}</p>
 </div>
 </div>
-<footer><div><b>${esc(CONTACT[0])}</b><br>${esc(CONTACT[1])}<br>${esc(CONTACT[2])}, ${esc(CONTACT[3])}</div><div class="r">Configuration ${esc(d.id)}<br>Continue or ask us about it at <b>${esc(B.link)}</b></div></footer>
+<footer><div><b>${esc(CONTACT[0])}</b><br>${esc(CONTACT[1])}<br>${esc(CONTACT[2])}, ${esc(CONTACT[3])}</div><div class="r">${esc(T.configId)} ${esc(d.id)}<br>${esc(T.continueAt)}<b>${esc(B.link)}</b></div></footer>
 </div></body></html>`;
 }
 
@@ -198,11 +224,17 @@ export async function printSheet(d: SheetData) {
 
 /* ---------------- PDF ---------------- */
 
+/**
+ * French and other locales format numbers with a narrow no-break space ("5 735 €"), which WinAnsi does not have:
+ * every kind of space becomes a plain one (also for measuring the text).
+ */
+const pdfSpaces = (s: string) => s.replace(/[\u00a0\u2007\u2009\u202f]/g, " ");
+
 /** WinAnsi bytes for a PDF string: the euro sign and typographic marks mapped, ( ) \ escaped, the rest as '?'. */
 const WINANSI: Record<string, number> = { "€": 0x80, "‘": 0x91, "’": 0x92, "“": 0x93, "”": 0x94, "•": 0x95, "–": 0x96, "—": 0x97 };
 function pdfText(s: string): string {
   let out = "";
-  for (const ch of s) {
+  for (const ch of pdfSpaces(s)) {
     const code = WINANSI[ch] ?? ch.charCodeAt(0);
     if (ch === "(" || ch === ")" || ch === "\\") out += "\\" + ch;
     else if (code < 32 || code > 255) out += "?";
@@ -216,7 +248,7 @@ let measureCtx: CanvasRenderingContext2D | null = null;
 function textWidth(s: string, size: number, bold: boolean) {
   measureCtx ??= document.createElement("canvas").getContext("2d");
   measureCtx!.font = `${bold ? "bold " : ""}100px Arial, Helvetica, sans-serif`;
-  return (measureCtx!.measureText(s).width / 100) * size;
+  return (measureCtx!.measureText(pdfSpaces(s)).width / 100) * size;
 }
 
 function rgb(hex: string) {
@@ -281,6 +313,8 @@ function roundedRect(x: number, y: number, w: number, h: number, r: number) {
 
 export async function makeSheetPdf(d: SheetData): Promise<Blob> {
   const B = d.brand ?? CHEST_BRAND;
+  const T = d.text ?? SHEET_TEXT;
+  const CONTACT = contact(T.country);
   const GRADIENT = B.bar.length > 1 ? B.bar : [B.bar[0] ?? INK, B.bar[0] ?? INK];
   const LINK = B.link;
   const W = 595.28;
@@ -376,9 +410,9 @@ export async function makeSheetPdf(d: SheetData): Promise<Blob> {
     hline(L, ly, colW);
     ly -= 18;
   };
-  rowsLeft("YOUR CONFIGURATION", d.specs);
+  rowsLeft(T.configuration, d.specs);
   // ranks: name bold, range and pipes
-  head("RANKS", L, ly);
+  head(T.ranks, L, ly);
   ly -= 8;
   for (const r of d.ranks) {
     hline(L, ly, colW);
@@ -390,13 +424,13 @@ export async function makeSheetPdf(d: SheetData): Promise<Blob> {
   hline(L, ly, colW);
   ly -= 18;
   rowsLeft(
-    "FINISH",
+    T.finish,
     d.finish.map((f) => ({ label: f.label, value: f.value, swatch: f })),
   );
 
   // right: the estimate
   let ry = y;
-  head("ESTIMATE", R, ry);
+  head(T.estimate, R, ry);
   ry -= 8;
   for (const q of d.quote) {
     hline(R, ry, colW);
@@ -437,8 +471,8 @@ export async function makeSheetPdf(d: SheetData): Promise<Blob> {
   text(CONTACT[0], M, fy, 7.8, { bold: true });
   text(CONTACT[1], M, fy - 10.5, 7.8, { color: MUTED });
   text(`${CONTACT[2]}, ${CONTACT[3]}`, M, fy - 21, 7.8, { color: MUTED });
-  text(`Configuration ${d.id}`, W - M, fy, 7.8, { color: MUTED, align: "right" });
-  const cont = "Continue or ask us about it at ";
+  text(`${T.configId} ${d.id}`, W - M, fy, 7.8, { color: MUTED, align: "right" });
+  const cont = T.continueAt;
   text(LINK, W - M, fy - 10.5, 7.8, { bold: true, align: "right" });
   text(cont, W - M - textWidth(LINK, 7.8, true), fy - 10.5, 7.8, { color: MUTED, align: "right" });
 
