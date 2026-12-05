@@ -453,7 +453,7 @@ function Effects({ look }: { look: ViewerLook }) {
 /** Wheel zoom, eased, PROPORTIONAL to the wheel delta but capped per event: a standard notch (deltaY 100..120) = ~10%;
  *  high-resolution / smooth-scrolling mice send many small events per notch (Windows gives them to the FOCUSED window
  *  only: "perfect without focus, too coarse with focus") and those add up to the same ~10%; a huge delta is capped. */
-function WheelZoom({ reset }: { reset: number }) {
+function WheelZoom({ reset, modifierOnly = false }: { reset: number; modifierOnly?: boolean }) {
   const get = useThree((s) => s.get);
   const goal = useRef<number | null>(null);
   useEffect(() => {
@@ -465,10 +465,17 @@ function WheelZoom({ reset }: { reset: number }) {
       const { camera, controls } = get();
       const c = controls as OrbitControlsImpl | null;
       if (!c) return;
+      // [2026-12-05, website] embedded in a long page: a plain wheel scrolls the page; Ctrl/Cmd + wheel (and a trackpad
+      // pinch, which the browser sends as Ctrl + wheel) zooms. OrbitControls must not get the plain wheel either.
+      if (modifierOnly && !e.ctrlKey && !e.metaKey) {
+        e.stopPropagation();
+        return;
+      }
       e.preventDefault();
       e.stopPropagation(); // OrbitControls (on the parent) must not zoom too: its zoom stays enabled for pinch on touch screens
       let d = e.deltaY;
       if (e.deltaMode === 1) d *= 33; // lines (Firefox)
+      if (modifierOnly && e.ctrlKey && Math.abs(d) < 40) d *= 4; // a trackpad pinch sends small deltas
       else if (e.deltaMode === 2) d *= 400; // pages
       d = THREE.MathUtils.clamp(d, -120, 120);
       const now = goal.current ?? camera.position.distanceTo(c.target);
@@ -477,7 +484,7 @@ function WheelZoom({ reset }: { reset: number }) {
     };
     el.addEventListener("wheel", onWheel, { passive: false, capture: true });
     return () => el.removeEventListener("wheel", onWheel, { capture: true });
-  }, [get]);
+  }, [get, modifierOnly]);
   useFrame(() => {
     const g = goal.current;
     if (g === null) return;
@@ -497,6 +504,23 @@ function WheelZoom({ reset }: { reset: number }) {
   return null;
 }
 
+/** [2026-12-05, website] Embedded in a long page on a touch screen: one finger scrolls the page, two fingers turn and
+ *  zoom (OrbitControls sets touch-action: none on the canvas, which would trap the page's scrolling). */
+function TouchScroll() {
+  const get = useThree((s) => s.get);
+  const controls = useThree((s) => s.controls);
+  useEffect(() => {
+    // after OrbitControls has connected: it sets touch-action: none on the element it listens to (R3F's event source,
+    // the div around the canvas), which blocks the page's scrolling for everything inside it
+    if (!controls) return;
+    const { gl, events } = get();
+    for (const el of [gl.domElement, events.connected as HTMLElement | undefined]) if (el?.style) el.style.touchAction = "pan-y";
+  }, [controls, get]);
+  return null;
+}
+/** [2026-12-05, website] embedded: no one-finger turning (one finger scrolls the page), two fingers turn and zoom. */
+const EMBEDDED_TOUCHES = { ONE: -1 as unknown as THREE.TOUCH, TWO: THREE.TOUCH.DOLLY_ROTATE };
+
 function ToneMapping({ look }: { look: ViewerLook }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
@@ -515,6 +539,7 @@ export default function OrganViewer({
   onlyNodes = null,
   onCapture,
   showFigure,
+  embedded = false,
 }: {
   url?: string;
   build?: OrganBuild;
@@ -526,8 +551,22 @@ export default function OrganViewer({
   /** [2026-12-03, website] the person for scale shown or not, set from outside (the website's tool dock); when given,
    *  the viewer's own "Person for scale" button is left out. Not given = the viewer's own button, as before. */
   showFigure?: boolean;
+  /** [2026-12-05, website] the viewer sits in a long page (the organ pipes page): the wheel and one finger scroll the
+   *  page; Ctrl/Cmd + wheel, a pinch or two fingers turn and zoom. Not given = the configurator page, as before. */
+  embedded?: boolean;
 }) {
   const [info, setInfo] = useState<SceneInfo | null>(null);
+  // [2026-12-05, website] no rendering while the viewer is off screen: the effects run every frame and would keep the
+  // GPU busy (and the rest of the page janky) while the visitor reads elsewhere
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver((e) => setOnScreen(e.some((x) => x.isIntersecting)), { rootMargin: "100px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [reset, setReset] = useState(0);
   const fig = useFigure();
   const [ownShowFig, setShowFig] = useState(true);
@@ -569,8 +608,8 @@ export default function OrganViewer({
   );
   const lift = info ? info.box.getSize(new THREE.Vector3()).y * 0.02 : 10;
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl" style={{ background: look.bg }} onDoubleClick={() => setReset((n) => n + 1)}>
-      <Canvas shadows="soft" camera={{ position: [1600, 1100, 2400], fov: 32, near: 1, far: 100000 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
+    <div ref={boxRef} className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl" style={{ background: look.bg }} onDoubleClick={() => setReset((n) => n + 1)}>
+      <Canvas frameloop={onScreen ? "always" : "never"} shadows="soft" camera={{ position: [1600, 1100, 2400], fov: 32, near: 1, far: 100000 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
         <ToneMapping look={look} />
         <Effects look={look} />
         <Suspense fallback={null}>
@@ -602,8 +641,18 @@ export default function OrganViewer({
             </Html>
           ))}
         </Suspense>
-        <OrbitControls makeDefault enablePan screenSpacePanning panSpeed={0.8} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.03} />
-        <WheelZoom reset={reset} />
+        <OrbitControls
+          makeDefault
+          enablePan
+          screenSpacePanning
+          panSpeed={0.8}
+          enableDamping
+          dampingFactor={0.08}
+          maxPolarAngle={Math.PI / 2 - 0.03}
+          {...(embedded ? { touches: EMBEDDED_TOUCHES } : {})}
+        />
+        <WheelZoom reset={reset} modifierOnly={embedded} />
+        {embedded && <TouchScroll />}
         {onCapture && <Capture register={onCapture} />}
       </Canvas>
       {info && fig && showFigure === undefined && (

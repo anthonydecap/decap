@@ -28,6 +28,8 @@ export default function StudioViewer(props: {
   showFigure: boolean;
   /** the text on the first-load card (default: the chest) */
   loadingText?: string;
+  /** in a long page: the wheel and one finger scroll the page (see OrganViewer) */
+  embedded?: boolean;
 }) {
   const { loadingText = "Loading your chest in 3D", ...viewer } = props;
   const { active, progress, total } = useProgress();
