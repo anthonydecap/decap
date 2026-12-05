@@ -320,7 +320,7 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
         {/* the 3D in the open: on a phone a box of its own, on a desktop the free middle of the stage */}
         <div className="relative order-2 h-[320px] sm:h-[400px] lg:absolute lg:inset-auto lg:top-16 lg:right-[340px] lg:bottom-48 lg:left-28 lg:h-auto">
           {near && build && (
-            <StudioViewer build={build} labels={NO_LABELS} onlyNodes={null} onCapture={onCapture} showFigure={false} loadingText={t.loading} />
+            <StudioViewer build={build} labels={NO_LABELS} onlyNodes={null} onCapture={onCapture} showFigure={false} loadingText={t.loading} embedded />
           )}
           {/* a change is waiting for the 3D (debounced): a quiet chip, the old row stays until the new one is there */}
           <div
@@ -337,7 +337,8 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
             </span>
           </div>
           <p className="pointer-events-none absolute inset-x-0 bottom-1 px-4 text-center text-xs text-ink-muted">
-            {t.viewHint}
+            <span className="pointer-coarse:hidden">{t.viewHint}</span>
+            <span className="hidden pointer-coarse:inline">{t.viewHintTouch}</span>
           </p>
         </div>
 
