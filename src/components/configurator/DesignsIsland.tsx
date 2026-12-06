@@ -17,6 +17,7 @@ import {
 } from "@/modules/configurator/ui/designStore";
 import { focusRing } from "./panels";
 import type { Configurator } from "./useConfigurator";
+import { useCfgCopy } from "./copy";
 
 /**
  * My designs (website UI): save the chest on screen under a name to continue later, open a saved one, take one along as
@@ -26,6 +27,8 @@ import type { Configurator } from "./useConfigurator";
  */
 export function DesignsIsland({ c, onClose, className }: { c: Configurator; onClose: () => void; className?: string }) {
   // the island only appears after a click (never server-rendered), so the list can be read at once
+  const t = useCfgCopy().designs;
+  const { locale } = useCfgCopy();
   const [designs, setDesigns] = useState<Design[]>(() => (typeof window === "undefined" ? [] : listDesigns()));
   const [name, setName] = useState(c.designName ?? "");
   const [msg, setMsg] = useState("");
@@ -34,14 +37,14 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
 
   async function save() {
     if (!c.choice || !canSave) return;
-    const n = name.trim() || `Design ${new Date().toLocaleDateString("en-GB")}`;
-    if (designs.some((d) => d.name === n) && !window.confirm(`Replace the saved design "${n}"?`)) return;
+    const n = name.trim() || t.defaultName(new Date().toLocaleDateString(locale));
+    if (designs.some((d) => d.name === n) && !window.confirm(t.replace(n))) return;
     const png = c.captureView();
     const thumb = png ? await makeThumb(png) : undefined;
     if (saveDesign({ v: 1, name: n, savedAt: new Date().toISOString(), ...c.choice, thumb })) {
-      setMsg(`Saved "${n}" in this browser.`);
+      setMsg(t.saved(n));
       setDesigns(listDesigns());
-    } else setMsg("This browser does not allow saving (a private window, or storage is full). Download the design as a file instead.");
+    } else setMsg(t.cannotSave);
   }
 
   function download(d: Design) {
@@ -51,7 +54,7 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
     a.download = designFileName(d);
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    setMsg(`Downloaded "${d.name}".`);
+    setMsg(t.downloaded(d.name));
   }
 
   async function copyLink(d: Design) {
@@ -59,17 +62,17 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
     const link = designLink({ chest, ranks, finish, lid, options }, n);
     try {
       await navigator.clipboard.writeText(link);
-      setMsg("Link copied. Whoever opens it sees this design.");
+      setMsg(t.linkCopied);
     } catch {
-      window.prompt("Copy this link:", link);
+      window.prompt(t.copyPrompt, link);
     }
   }
 
   function openFile(f: File | undefined) {
     if (!f) return;
-    void f.text().then((t) => {
-      const d = designFromJson(t);
-      if (!d) return setMsg("That file is not a Decap chest design.");
+    void f.text().then((json) => {
+      const d = designFromJson(json);
+      if (!d) return setMsg(t.notADesign);
       c.loadDesign(d);
       onClose();
     });
@@ -77,23 +80,23 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
   }
 
   function remove(d: Design) {
-    if (!window.confirm(`Delete the saved design "${d.name}"?`)) return;
+    if (!window.confirm(t.confirmDelete(d.name))) return;
     deleteDesign(d.name);
     setDesigns(listDesigns());
-    setMsg(`Deleted "${d.name}".`);
+    setMsg(t.deleted(d.name));
   }
 
   const iconButton = clsx("grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-ink-muted transition-colors hover:bg-page hover:text-ink", focusRing);
   const chestText = (ch: Design["chest"]) => ("size" in ch ? ch.size.replace("x", " x ") : `${ch.x} x ${ch.y}`);
 
   return (
-    <section aria-label="My designs" className={className}>
+    <section aria-label={t.title} className={className}>
       <div className="flex items-start justify-between gap-3 px-5 pt-5">
         <div>
-          <h3 className="text-base font-semibold text-ink">My designs</h3>
-          <p className="mt-1 text-sm text-ink-muted">Save this chest to continue later. Designs stay in this browser; a file or a link takes one elsewhere.</p>
+          <h3 className="text-base font-semibold text-ink">{t.title}</h3>
+          <p className="mt-1 text-sm text-ink-muted">{t.intro}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close My designs" className={iconButton}>
+        <button type="button" onClick={onClose} aria-label={t.close} className={iconButton}>
           <X size={18} aria-hidden />
         </button>
       </div>
@@ -106,16 +109,16 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
         }}
       >
         <label className="min-w-0 flex-1 text-sm font-medium text-ink">
-          Design name
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Living room, 3 ranks" maxLength={60} className={clsx(fieldClass, "mt-2 py-2.5")} />
+          {t.name}
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePlaceholder} maxLength={60} className={clsx(fieldClass, "mt-2 py-2.5")} />
         </label>
         <button
           type="submit"
           disabled={!canSave}
-          title={canSave ? "Save this design in this browser" : "Your chest appears first"}
+          title={canSave ? t.saveTitle : t.saveFirst}
           className={clsx("inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full bg-ink px-5 text-sm font-semibold text-page transition hover:opacity-90 disabled:opacity-40", focusRing)}
         >
-          Save
+          {t.save}
         </button>
       </form>
 
@@ -125,7 +128,7 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
 
       <div className="mt-4 border-t border-line">
         {designs.length === 0 ? (
-          <p className="px-5 py-5 text-sm text-ink-muted">No saved designs in this browser yet.</p>
+          <p className="px-5 py-5 text-sm text-ink-muted">{t.none}</p>
         ) : (
           <ul className="divide-y divide-line">
             {designs.map((d) => (
@@ -137,7 +140,7 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
                     onClose();
                   }}
                   className={clsx("flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-page", focusRing)}
-                  title={`Open "${d.name}"`}
+                  title={t.open(d.name)}
                 >
                   {d.thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -148,18 +151,18 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
                   <span className="min-w-0">
                     <span className="line-clamp-2 block font-semibold break-words text-ink">{d.name}</span>
                     <span className="block truncate text-sm text-ink-muted">
-                      {chestText(d.chest)} mm, {d.ranks.length} rank{d.ranks.length === 1 ? "" : "s"},{" "}
-                      {new Date(d.savedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                      {chestText(d.chest)} mm, {t.ranks(d.ranks.length)},{" "}
+                      {new Date(d.savedAt).toLocaleDateString(locale, { day: "numeric", month: "short" })}
                     </span>
                   </span>
                 </button>
-                <button type="button" onClick={() => download(d)} aria-label={`Download "${d.name}" as a file`} title="Download as a file" className={iconButton}>
+                <button type="button" onClick={() => download(d)} aria-label={t.download(d.name)} title={t.downloadTitle} className={iconButton}>
                   <DownloadSimple size={18} aria-hidden />
                 </button>
-                <button type="button" onClick={() => void copyLink(d)} aria-label={`Copy a link to "${d.name}"`} title="Copy a link" className={iconButton}>
+                <button type="button" onClick={() => void copyLink(d)} aria-label={t.copyLink(d.name)} title={t.copyLinkTitle} className={iconButton}>
                   <LinkSimple size={18} aria-hidden />
                 </button>
-                <button type="button" onClick={() => remove(d)} aria-label={`Delete "${d.name}"`} title="Delete" className={iconButton}>
+                <button type="button" onClick={() => remove(d)} aria-label={t.remove(d.name)} title={t.removeTitle} className={iconButton}>
                   <Trash size={18} aria-hidden />
                 </button>
               </li>
@@ -171,7 +174,7 @@ export function DesignsIsland({ c, onClose, className }: { c: Configurator; onCl
       <div className="border-t border-line p-3">
         <label className={clsx("flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium text-ink transition-colors hover:bg-page", "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink")}>
           <FolderOpen size={18} aria-hidden />
-          Open a design file
+          {t.openFile}
           <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => openFile(e.target.files?.[0])} />
         </label>
       </div>

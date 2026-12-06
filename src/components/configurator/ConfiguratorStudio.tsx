@@ -35,6 +35,7 @@ import {
   focusRing,
 } from "./panels";
 import { money, rankName, useConfigurator, type Configurator } from "./useConfigurator";
+import { useCfgCopy } from "./copy";
 
 /**
  * The smARTvalve chest configurator (website UI): a full-width stage inside the site, the 3D in the centre on the page
@@ -50,11 +51,12 @@ const StudioViewer = dynamic(() => import("./StudioViewer"), {
 });
 
 type Tab = "ranks" | "chest" | "finish" | "quote";
-const TABS: { id: Tab; label: string; Icon: typeof Stack }[] = [
-  { id: "ranks", label: "Ranks", Icon: Stack },
-  { id: "chest", label: "Chest", Icon: Cube },
-  { id: "finish", label: "Finish", Icon: Palette },
-  { id: "quote", label: "Estimate", Icon: Receipt },
+// the labels come from copy.ts (tabs), in the visitor's language
+const TABS: { id: Tab; Icon: typeof Stack }[] = [
+  { id: "ranks", Icon: Stack },
+  { id: "chest", Icon: Cube },
+  { id: "finish", Icon: Palette },
+  { id: "quote", Icon: Receipt },
 ];
 
 /** A soft pool of light on the page background, in the page's own colours: the chest stands on the page, not in a box. */
@@ -78,6 +80,7 @@ const dockButton = clsx(
  */
 function StageMessage({ text, pct }: { text: string; pct?: number }) {
   const reduce = useReducedMotion();
+  const t = useCfgCopy();
   return (
     <div
       className="absolute inset-0 grid place-items-center"
@@ -109,7 +112,7 @@ function StageMessage({ text, pct }: { text: string; pct?: number }) {
           )}
         </div>
         <p className="mt-2 text-xs text-ink-muted">
-          {pct === undefined ? "One moment" : `${pct}%`}
+          {pct === undefined ? t.loading.moment : `${pct}%`}
         </p>
       </div>
     </div>
@@ -119,9 +122,10 @@ function StageMessage({ text, pct }: { text: string; pct?: number }) {
 /** "Loading your chest in 3D" with the real progress of the 3D files the first chest needs (see preload.ts). */
 function LoadingChest() {
   const p = useAssetProgress();
+  const t = useCfgCopy();
   return (
     <StageMessage
-      text="Loading your chest in 3D"
+      text={t.loading.chest3d}
       pct={p.started ? p.pct : undefined}
     />
   );
@@ -140,12 +144,13 @@ function Price({
   const ref = useRef<HTMLSpanElement>(null);
   const shown = useRef(value);
   const reduce = useReducedMotion();
+  const { locale } = useCfgCopy();
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (reduce || shown.current === value) {
       shown.current = value;
-      el.textContent = money(value, currency);
+      el.textContent = money(value, currency, locale);
       return;
     }
     const controls = animate(shown.current, value, {
@@ -153,14 +158,14 @@ function Price({
       ease: EASE,
       onUpdate: (v) => {
         shown.current = v;
-        el.textContent = money(Math.round(v), currency);
+        el.textContent = money(Math.round(v), currency, locale);
       },
     });
     return () => controls.stop();
-  }, [value, currency, reduce]);
+  }, [value, currency, reduce, locale]);
   return (
     <span ref={ref} className={className}>
-      {money(value, currency)}
+      {money(value, currency, locale)}
     </span>
   );
 }
@@ -240,6 +245,7 @@ function Skeleton({
 }
 
 function Setups({ c }: { c: Configurator }) {
+  const t = useCfgCopy();
   const setups = c.catalog?.setups ?? [];
   if (setups.length === 0) return null;
   const pill = (on: boolean) =>
@@ -253,7 +259,7 @@ function Setups({ c }: { c: Configurator }) {
   return (
     <div
       role="radiogroup"
-      aria-label="Start from a standard setup"
+      aria-label={t.setups.label}
       className="flex min-w-0 flex-wrap justify-center gap-1 p-1 lg:flex-nowrap lg:justify-start lg:overflow-x-auto lg:[scrollbar-width:none]"
     >
       {setups.map((s) => (
@@ -262,11 +268,11 @@ function Setups({ c }: { c: Configurator }) {
           type="button"
           role="radio"
           aria-checked={c.startFrom === s.id}
-          title={s.description}
+          title={t.setups.names[s.id]?.[1] ?? s.description}
           onClick={() => c.loadSetup(s)}
           className={pill(c.startFrom === s.id)}
         >
-          {s.name}
+          {t.setups.names[s.id]?.[0] ?? s.name}
         </button>
       ))}
       <button
@@ -276,7 +282,7 @@ function Setups({ c }: { c: Configurator }) {
         onClick={c.startBlank}
         className={pill(c.startFrom === "blank")}
       >
-        Blank chest
+        {t.setups.blank}
       </button>
     </div>
   );
@@ -292,6 +298,7 @@ export function ConfiguratorStudio({
   headingAs?: "h1" | "h2";
 }) {
   const c = useConfigurator();
+  const t = useCfgCopy();
   const reduce = useReducedMotion();
   const [tab, setTab] = useState<Tab>("ranks");
   const [showDesigns, setShowDesigns] = useState(false);
@@ -301,18 +308,14 @@ export function ConfiguratorStudio({
   const slowBusy = useDelayedFlag(busy, 300);
   const showPhoto = !!(result?.photoUrl && view === "photo");
   const setup = catalog?.setups?.find((s) => s.id === c.startFrom);
-  const configName = c.designName ?? (setup ? setup.name : "Your own chest");
+  const configName = c.designName ?? (setup ? (t.setups.names[setup.id]?.[0] ?? setup.name) : t.ownChest);
   const LID_NEXT = { closed: "back", back: "open", open: "closed" } as const;
-  const LID_LABEL = {
-    closed: "Lid on",
-    back: "Half lid",
-    open: "Lid off",
-  } as const;
+  const LID_LABEL = t.dock.lid;
   const Heading = headingAs;
   // arranging a rank's pipes: the editor takes the place of the tabs in the choices panel, so the 3D stays free
   const placed = placing !== null ? result?.ranks?.[placing] : undefined;
   const placingCat = placing !== null ? c.byTemplate.get(ranks[placing]?.template ?? "") : undefined;
-  const placingName = placingCat ? rankName(placingCat) : (placed?.name ?? "");
+  const placingName = placingCat ? (t.shared.rankNames[rankName(placingCat)] ?? rankName(placingCat)) : (placed?.name ?? "");
   useEffect(() => {
     if (placing === null) return;
     panelRef.current?.scrollTo({ top: 0 });
@@ -334,11 +337,7 @@ export function ConfiguratorStudio({
       <div className="mx-auto flex max-w-xl gap-3 px-6 py-24 text-ink-muted">
         <WarningCircle size={24} className="shrink-0 text-ink" aria-hidden />
         <p>
-          {c.catalogError} Please try again later, or ask us directly at{" "}
-          <a href="mailto:info@decap.be" className="text-ink underline">
-            info@decap.be
-          </a>
-          .
+          {t.errors.unavailable} {t.unavailable("info@decap.be")}
         </p>
       </div>
     );
@@ -352,7 +351,7 @@ export function ConfiguratorStudio({
       {/* the stage: the 3D in the centre, over the full width */}
       <div className="relative order-3 h-[58dvh] min-h-[340px] lg:absolute lg:inset-0 lg:h-auto">
         {!catalog ? (
-          <StageMessage text="Loading the configurator" />
+          <StageMessage text={t.loading.configurator} />
         ) : build ? (
           showPhoto ? (
             <div className="absolute inset-0 grid place-items-center p-6 lg:px-[420px] lg:py-24">
@@ -385,10 +384,10 @@ export function ConfiguratorStudio({
           <div className="absolute inset-0 grid place-items-center px-6 text-center">
             <div className="max-w-sm">
               <p className="text-xl font-semibold text-ink">
-                Your chest is empty
+                {t.empty.title}
               </p>
               <p className="mt-2 text-sm text-ink-muted">
-                Pick a standard setup, or add the ranks you want one by one.
+                {t.empty.body}
               </p>
               <button
                 type="button"
@@ -398,7 +397,7 @@ export function ConfiguratorStudio({
                   focusRing,
                 )}
               >
-                Add a rank
+                {t.empty.add}
               </button>
             </div>
           </div>
@@ -408,7 +407,7 @@ export function ConfiguratorStudio({
 
         {build && !showPhoto && (
           <p className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-xs text-ink-muted lg:right-[412px] lg:bottom-32">
-            Drag to turn, pinch or Ctrl + scroll to zoom, double-click to reset
+            {t.viewHint}
           </p>
         )}
 
@@ -425,7 +424,7 @@ export function ConfiguratorStudio({
                 exit={{ opacity: 0 }}
                 className={clsx("px-4 py-2 text-sm text-ink", island)}
               >
-                Updating your chest
+                {t.loading.updating}
               </motion.span>
             )}
             {!busy && !error && c.notice && (
@@ -440,11 +439,11 @@ export function ConfiguratorStudio({
                 )}
               >
                 <Info size={18} aria-hidden />
-                {c.notice}
+                {c.notice.startsWith("missing:") ? t.designs.missing(Number(c.notice.slice(8))) : c.notice}
                 <button
                   type="button"
                   onClick={() => c.setNotice("")}
-                  aria-label="Close this message"
+                  aria-label={t.closeMessage}
                   className={clsx(
                     "grid size-9 cursor-pointer place-items-center rounded-full hover:bg-page",
                     focusRing,
@@ -466,7 +465,7 @@ export function ConfiguratorStudio({
                 )}
               >
                 <WarningCircle size={18} aria-hidden />
-                {error}
+                {error === "calc" ? t.errors.calc : t.errors.generic}
               </motion.span>
             )}
           </AnimatePresence>
@@ -523,7 +522,7 @@ export function ConfiguratorStudio({
         <Island
           from={{ x: -10 }}
           delay={0.25}
-          label="Tools"
+          label={t.dock.tools}
           className={clsx(
             "order-4 flex items-center justify-center gap-1 self-center p-1 lg:absolute lg:top-1/2 lg:left-8 lg:-translate-y-1/2 lg:flex-col",
             island,
@@ -542,7 +541,7 @@ export function ConfiguratorStudio({
                 )}
               >
                 <Cube size={20} aria-hidden />
-                {v === "3d" ? "3D" : "Photo"}
+                {v === "3d" ? t.dock.view3d : t.dock.photo}
               </button>
             ))}
           <button
@@ -553,22 +552,22 @@ export function ConfiguratorStudio({
               dockButton,
               showDesigns && "bg-ink text-page hover:bg-ink",
             )}
-            title="Save this design to continue later, or open a saved one"
+            title={t.dock.designsTitle}
           >
             <BookmarkSimple
               size={20}
               weight={showDesigns ? "fill" : "regular"}
               aria-hidden
             />
-            Designs
+            {t.dock.designs}
           </button>
           {c.options.lid && !showPhoto && (
             <button
               type="button"
               onClick={() => c.setLidView(LID_NEXT[c.lidView])}
               className={dockButton}
-              title="Put the transport lid on, half on (back part) or off"
-              aria-label={`Transport lid: ${LID_LABEL[c.lidView].toLowerCase()}. Change`}
+              title={t.dock.lidTitle}
+              aria-label={t.dock.lidAria(LID_LABEL[c.lidView].toLowerCase())}
             >
               <Archive
                 size={20}
@@ -584,19 +583,15 @@ export function ConfiguratorStudio({
               aria-pressed={showPerson}
               onClick={() => setShowPerson((v) => !v)}
               className={dockButton}
-              title="A person of 1.78 m next to the chest, to show the real size"
-              aria-label={
-                showPerson
-                  ? "Hide the person for scale"
-                  : "Show the person for scale"
-              }
+              title={t.dock.personTitle}
+              aria-label={showPerson ? t.dock.personHide : t.dock.personShow}
             >
               <PersonSimple
                 size={20}
                 weight={showPerson ? "fill" : "regular"}
                 aria-hidden
               />
-              {showPerson ? "Person" : "No person"}
+              {showPerson ? t.dock.person : t.dock.noPerson}
             </button>
           )}
           {!showPhoto && (
@@ -606,20 +601,20 @@ export function ConfiguratorStudio({
                 onClick={c.printImage}
                 disabled={c.printBusy}
                 className={dockButton}
-                title="Print your configuration sheet"
+                title={t.dock.printTitle}
               >
                 <Printer size={20} aria-hidden />
-                Print
+                {t.dock.print}
               </button>
               <button
                 type="button"
                 onClick={c.exportPdf}
                 disabled={c.pdfBusy}
                 className={dockButton}
-                title="Save your configuration sheet as a PDF"
+                title={t.dock.pdfTitle}
               >
                 <FilePdf size={20} aria-hidden />
-                {c.pdfBusy ? "Saving" : "PDF"}
+                {c.pdfBusy ? t.dock.pdfSaving : t.dock.pdf}
               </button>
             </>
           )}
@@ -656,7 +651,7 @@ export function ConfiguratorStudio({
             from={{ y: 12 }}
             delay={0.3}
             as="section"
-            label="Summary"
+            label={t.summary.label}
             className={clsx(
               "flex flex-wrap items-center gap-x-6 gap-y-3 py-3 pr-3 pl-6 lg:pointer-events-auto xl:flex-nowrap",
               island,
@@ -665,8 +660,7 @@ export function ConfiguratorStudio({
             <div className="min-w-0">
               <p className="truncate font-semibold text-ink">{configName}</p>
               <p className="text-sm whitespace-nowrap text-ink-muted">
-                {result.placement.chest.x} x {result.placement.chest.y} mm,{" "}
-                {result.placement.pipes} pipes
+                {t.summary.line(result.placement.chest.x, result.placement.chest.y, result.placement.pipes)}
               </p>
             </div>
             <div className="ml-auto text-right lg:ml-0">
@@ -679,7 +673,7 @@ export function ConfiguratorStudio({
                 )}
               />
               <p className="text-sm whitespace-nowrap text-ink-muted">
-                estimate excl. VAT
+                {t.summary.estimateExcl}
               </p>
             </div>
             <button
@@ -691,7 +685,7 @@ export function ConfiguratorStudio({
                 focusRing,
               )}
             >
-              Ask about this chest
+              {t.summary.ask}
             </button>
           </Island>
         </div>
@@ -720,7 +714,7 @@ export function ConfiguratorStudio({
       {catalog && (
         <Island
           as="aside"
-          label="Your choices"
+          label={t.choices}
           from={{ x: 16 }}
           delay={0.2}
           className={clsx(
@@ -730,11 +724,11 @@ export function ConfiguratorStudio({
         >
           <div
             role="tablist"
-            aria-label="Choices"
+            aria-label={t.choicesTabs}
             hidden={!!placed}
             className="m-2 grid grid-cols-4 gap-1 rounded-2xl bg-page/60 p-1 [&[hidden]]:hidden"
           >
-            {TABS.map(({ id, label, Icon }) => (
+            {TABS.map(({ id, Icon }) => (
               <button
                 key={id}
                 id={`cfg-tab-${id}`}
@@ -766,7 +760,7 @@ export function ConfiguratorStudio({
                   aria-hidden
                   className="relative"
                 />
-                <span className="relative">{label}</span>
+                <span className="relative">{t.tabs[id]}</span>
               </button>
             ))}
           </div>

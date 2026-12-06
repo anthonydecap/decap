@@ -14,7 +14,8 @@ import { makeSheetPdf, printSheet, type SheetData } from "./exportSheet";
 import { PianoRange } from "./PianoRange";
 import { Bars } from "./PlaceRankPanel";
 import { Swatch, focusRing } from "./panels";
-import { ABACHI, noteName, rankName } from "./useConfigurator";
+import { ABACHI, rankName } from "./useConfigurator";
+import { NoteNamesChoice, useNotes } from "./noteNames";
 
 /**
  * The pipe configurator (organ pipes page): one rank of loose pipes at a time, no chest. Built like the chest
@@ -149,6 +150,8 @@ function Island({ children, className, label }: { children: ReactNode; className
 
 export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseRank[]; pricing: LoosePricing; stains: LooseStain[] }) {
   const t = useUiCopy().pipes;
+  // note names in the visitor's convention, always with the MIDI number ("C4 (60)"), as PipeCreator (Tony's notes.ts)
+  const notes = useNotes();
   const urlLang = urlLangFromPathname(usePathname() ?? "/");
   const metres = metresIn(t.locale);
   const money = moneyIn(t.locale);
@@ -189,7 +192,9 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
   const tallest = Math.max(...inRange.map((p) => p.h));
   const shortest = Math.min(...inRange.map((p) => p.h));
   const rowLength = inRange.reduce((s, p) => s + p.w, 0) + GAP * Math.max(0, count - 1);
-  const rangeText = t.range(noteName(from), noteName(to));
+  const rangeText = t.range(notes.label(from), notes.label(to));
+  // the lowest frequency: unambiguous in every convention ("from 65 Hz")
+  const rangeWithHz = `${rangeText}, ${t.fromHz(notes.hz(from))}`;
   const excl = count * rank.price;
   const incl = excl * (1 + pricing.vatPct / 100);
   const [shapeLabel] = t.shapes[shape];
@@ -197,7 +202,7 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
   const message = t.message(
     [
       `${t.rank}${t.colon}${name}`,
-      `${t.rangeLabel}${t.colon}${rangeText} (MIDI ${from}-${to})`,
+      `${t.rangeLabel}${t.colon}${rangeWithHz}`,
       `${t.pipesLabel}${t.colon}${count}`,
       `${t.stain}${t.colon}${stainText}`,
       `${t.estimateOnSite}${t.colon}${money(excl, pricing.currency)} ${t.exclVat}`,
@@ -216,13 +221,13 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
       image: png,
       specs: [
         { label: t.rank, value: name },
-        { label: t.rangeLabel, value: `${rangeText} (MIDI ${from}-${to})` },
+        { label: t.rangeLabel, value: rangeWithHz },
         { label: t.pipesLabel, value: String(count) },
         { label: t.sheet.tallest, value: metres(tallest) },
         { label: t.sheet.smallest, value: metres(shortest) },
         { label: t.inOneRow, value: `${metres(rowLength)}, ${shapeLabel.toLowerCase()}` },
       ],
-      ranks: [{ name, range: rangeText, pipes: t.pipesCount(count) }],
+      ranks: [{ name, range: rangeWithHz, pipes: t.pipesCount(count) }],
       finish: [{ label: t.pipesLabel, value: stainText, color: !stain || stain.strength === 0 ? ABACHI : stain.color, wood: true }],
       quote: [{ item: t.sheet.quoteLine(name, count), amount: money(excl, pricing.currency) }],
       totals: [
@@ -260,7 +265,7 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
     if (!d) return;
     setBusy("pdf");
     try {
-      const file = `${t.sheet.file}-${name}-${noteName(from)}-${noteName(to)}`
+      const file = `${t.sheet.file}-${name}-${notes.name(from)}-${notes.name(to)}`
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
@@ -396,11 +401,14 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
 
         {/* the range as a keyboard, bottom */}
         <Island label={t.rangeLabel} className="order-4 p-4 sm:p-5 lg:absolute lg:right-0 lg:bottom-0 lg:left-0">
-          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="text-sm font-semibold text-ink">
-              {t.rangeLabel} <span className="font-normal text-ink-muted">· {rangeText}, {t.pipesCount(count)}</span>
-            </h3>
-            <p className="text-xs text-ink-muted">{t.keysHint}</p>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <div>
+              <h3 className="text-sm font-semibold text-ink">
+                {t.rangeLabel} <span className="font-normal text-ink-muted">· {rangeWithHz}, {t.pipesCount(count)}</span>
+              </h3>
+              <p className="mt-0.5 text-xs text-ink-muted">{t.keysHint}</p>
+            </div>
+            <NoteNamesChoice label={t.noteNames} labels={t.middleC} />
           </div>
           <PianoRange low={rank.noteLow} high={rank.noteHigh} from={from} to={to} name={name} lowestLabel={t.lowest} highestLabel={t.highest} onChange={(f, t) => setRange((x) => ({ ...x, [rank.template]: [f, t] }))} />
         </Island>
@@ -484,7 +492,7 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
             topics={[t.topic]}
             defaultTopic={t.topic}
             submitLabel={t.request}
-            details={{ Rank: name, Range: `${rangeText} (MIDI ${from}-${to})`, Pipes: String(count), Estimate: `${money(excl, pricing.currency)} ${t.exclVat}` }}
+            details={{ Rank: name, Range: rangeWithHz, Pipes: String(count), Estimate: `${money(excl, pricing.currency)} ${t.exclVat}` }}
             success={<p className="text-sm text-ink">{t.thanks}</p>}
           />
         </Island>

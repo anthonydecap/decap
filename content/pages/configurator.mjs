@@ -88,7 +88,7 @@ export default {
         {
           question: "Can I place the pipes myself?",
           answer:
-            "Yes. Choose \"Place pipes\" on a rank to arrange its pipes on the chest in rows, shapes and your own order, and watch the result in 3D.",
+            "Yes. Choose \"Arrange pipes\" on a rank to arrange its pipes on the chest in rows, shapes and your own order, and watch the result in 3D.",
         },
       ],
     },
