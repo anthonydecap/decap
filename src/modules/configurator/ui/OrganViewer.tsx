@@ -410,7 +410,10 @@ function Effects({ look }: { look: ViewerLook }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
-  const size = useThree((s) => s.size);
+  // [2026-12-06, website] only the pixel size: R3F's size also carries the canvas's position on the page, and resizing
+  // the composer whenever that changed (every scroll step in Safari) reallocated its render targets (flicker, GPU work)
+  const width = useThree((s) => s.size.width);
+  const height = useThree((s) => s.size.height);
   // the composer is ours (not a hook value): kept in a ref, built/disposed with the renderer, scene and camera
   const fx = useRef<{ c: EffectComposer; ao: GTAOPass } | null>(null);
   useEffect(() => {
@@ -433,8 +436,8 @@ function Effects({ look }: { look: ViewerLook }) {
     const f = fx.current;
     if (!f) return;
     f.c.setPixelRatio(gl.getPixelRatio());
-    f.c.setSize(size.width, size.height);
-  }, [gl, size, scene, camera]);
+    f.c.setSize(width, height);
+  }, [gl, width, height, scene, camera]);
   useEffect(() => {
     const f = fx.current;
     if (!f) return;
@@ -481,6 +484,7 @@ function WheelZoom({ reset, modifierOnly = false }: { reset: number; modifierOnl
       const now = goal.current ?? camera.position.distanceTo(c.target);
       const next = now * Math.exp(d * 0.0009); // 100 -> x1.094, 120 -> x1.114
       goal.current = THREE.MathUtils.clamp(next, c.minDistance, c.maxDistance);
+      get().invalidate(); // [2026-12-06, website] on demand (embedded): the zoom asks for its own frames
     };
     el.addEventListener("wheel", onWheel, { passive: false, capture: true });
     return () => el.removeEventListener("wheel", onWheel, { capture: true });
@@ -500,7 +504,22 @@ function WheelZoom({ reset, modifierOnly = false }: { reset: number; modifierOnl
     offset.setLength(d + (g - d) * 0.22);
     camera.position.copy(c.target).add(offset);
     c.update();
+    get().invalidate();
   });
+  return null;
+}
+
+/** [2026-12-06, website] Rendering on demand (embedded): a frame is drawn only when something changes. OrbitControls asks
+ *  for frames while it turns and eases out, the wheel zoom too; this asks for a few when the scene or the view is set up
+ *  (a new row, a stain, the start view, a reset), so shadows and ambient occlusion settle on the new picture. */
+function RenderOnChange({ deps }: { deps: unknown[] }) {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    invalidate();
+    const ids = [60, 200, 600].map((ms) => window.setTimeout(() => invalidate(), ms));
+    return () => ids.forEach((id) => window.clearTimeout(id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [invalidate, ...deps]);
   return null;
 }
 
@@ -609,7 +628,7 @@ export default function OrganViewer({
   const lift = info ? info.box.getSize(new THREE.Vector3()).y * 0.02 : 10;
   return (
     <div ref={boxRef} className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl" style={{ background: look.bg }} onDoubleClick={() => setReset((n) => n + 1)}>
-      <Canvas frameloop={onScreen ? "always" : "never"} shadows="soft" camera={{ position: [1600, 1100, 2400], fov: 32, near: 1, far: 100000 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
+      <Canvas frameloop={!onScreen ? "never" : embedded ? "demand" : "always"} resize={{ scroll: false }} shadows="soft" camera={{ position: [1600, 1100, 2400], fov: 32, near: 1, far: 100000 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
         <ToneMapping look={look} />
         <Effects look={look} />
         <Suspense fallback={null}>
@@ -652,6 +671,7 @@ export default function OrganViewer({
           {...(embedded ? { touches: EMBEDDED_TOUCHES } : {})}
         />
         <WheelZoom reset={reset} modifierOnly={embedded} />
+        {embedded && <RenderOnChange deps={[info, frame, reset, look, onlyNodes, showFig, onScreen]} />}
         {embedded && <TouchScroll />}
         {onCapture && <Capture register={onCapture} />}
       </Canvas>
