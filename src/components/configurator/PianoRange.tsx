@@ -2,7 +2,7 @@
 
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
 import clsx from "clsx";
-import { noteName } from "./useConfigurator";
+import { useNotes } from "./noteNames";
 
 /**
  * Choosing a range on a keyboard: every note of the rank is a key; the keys in the range are lit, the others dimmed.
@@ -40,6 +40,7 @@ export function PianoRange({
   /** centre of a key, % from the left */
   const centre = (n: number) => (isBlack(n) ? whitesBelow(n) * W : (whitesBelow(n) + 0.5) * W);
   const drag = useRef<"from" | "to" | null>(null);
+  const { name: noteName, label } = useNotes();
 
   function set(end: "from" | "to", n: number) {
     if (end === "from") onChange(Math.max(low, Math.min(n, to - 1)), to);
@@ -83,12 +84,12 @@ export function PianoRange({
         aria-valuemin={low}
         aria-valuemax={high}
         aria-valuenow={v}
-        aria-valuetext={noteName(v)}
+        aria-valuetext={label(v)}
         onKeyDown={key(end)}
-        className="absolute top-0 -translate-x-1/2 cursor-grab rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-page tabular-nums shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="absolute top-0 -translate-x-1/2 cursor-grab rounded-full whitespace-nowrap bg-ink px-2.5 py-1 text-xs font-semibold text-page tabular-nums shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         style={{ left: `${centre(v)}%` }}
       >
-        {noteName(v)}
+        {label(v)}
       </button>
     );
   };

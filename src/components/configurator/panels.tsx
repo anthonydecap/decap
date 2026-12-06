@@ -18,11 +18,12 @@ import {
   ABACHI,
   lineLabel,
   money,
-  noteName,
   pipeCount,
   rankName,
   type Configurator,
 } from "./useConfigurator";
+import { NoteNamesChoice, useNotes } from "./noteNames";
+import { useCfgCopy } from "./copy";
 
 /*
  * The four panels of the configurator sidebar. Shape rule: panels and the frame 16px (rounded-2xl), option tiles and
@@ -31,13 +32,6 @@ import {
 
 export const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
-
-/** Short descriptions for the rank library (from the standard setups in the catalog). */
-export const RANK_NOTES: Record<string, string> = {
-  Bourdon: "Stopped wooden flutes: round and warm",
-  Flute: "Open wooden flutes: clear and bright",
-  Violins: "Wooden string pipes: thin and singing",
-};
 
 function Group({
   title,
@@ -144,6 +138,8 @@ export function NoteRange({
   onChange: (from: number, to: number) => void;
   name: string;
 }) {
+  const { label } = useNotes();
+  const t = useCfgCopy();
   const span = cat.noteHigh - cat.noteLow || 1;
   const pct = (n: number) => ((n - cat.noteLow) / span) * 100;
   const thumb =
@@ -164,8 +160,8 @@ export function NoteRange({
         />
         <input
           type="range"
-          aria-label={`${name}, lowest note`}
-          aria-valuetext={noteName(from)}
+          aria-label={`${name}, ${t.shared.lowest}`}
+          aria-valuetext={label(from)}
           min={cat.noteLow}
           max={cat.noteHigh}
           value={from}
@@ -176,8 +172,8 @@ export function NoteRange({
         />
         <input
           type="range"
-          aria-label={`${name}, highest note`}
-          aria-valuetext={noteName(to)}
+          aria-label={`${name}, ${t.shared.highest}`}
+          aria-valuetext={label(to)}
           min={cat.noteLow}
           max={cat.noteHigh}
           value={to}
@@ -188,8 +184,8 @@ export function NoteRange({
         />
       </div>
       <div className="flex justify-between text-sm text-ink-muted">
-        <span>{noteName(from)}</span>
-        <span>{noteName(to)}</span>
+        <span>{label(from)}</span>
+        <span>{label(to)}</span>
       </div>
     </div>
   );
@@ -197,23 +193,27 @@ export function NoteRange({
 
 export function RanksPanel({ c }: { c: Configurator }) {
   const { catalog, ranks, byTemplate, result, placing } = c;
+  const { label } = useNotes();
+  const t = useCfgCopy();
+  /** a rank's name in the visitor's language */
+  const nameOf = (r: Pick<CatalogRank, "name">) => t.shared.rankNames[rankName(r)] ?? rankName(r);
   if (!catalog) return null;
   return (
     <>
       <Group
-        title="Your ranks"
-        hint="A rank is one register: a row of pipes, one pipe per note. Drag the handles to set its range; Arrange pipes changes how they stand on the chest."
+        title={t.ranks.title}
+        hint={t.ranks.hint}
       >
         {ranks.length === 0 ? (
           <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-muted">
-            No ranks yet. Add one from the library below.
+            {t.ranks.none}
           </p>
         ) : (
           <ul className="divide-y divide-line border-y border-line">
             {ranks.map((r, i) => {
               const cat = byTemplate.get(r.template);
               if (!cat) return null;
-              const name = rankName(cat);
+              const name = nameOf(cat);
               const canPlace = !!(result?.ok && result.ranks?.[i]);
               return (
                 <li key={i} className="py-4">
@@ -221,8 +221,8 @@ export function RanksPanel({ c }: { c: Configurator }) {
                     <div className="min-w-0">
                       <p className="font-semibold text-ink">{name}</p>
                       <p className="text-sm text-ink-muted">
-                        {pipeCount(r, cat)} pipes
-                        {r.rows ? ", placed by you" : ""}
+                        {t.ranks.pipes(pipeCount(r, cat))}
+                        {r.rows ? t.ranks.placedByYou : ""}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
@@ -240,13 +240,13 @@ export function RanksPanel({ c }: { c: Configurator }) {
                         )}
                       >
                         <ArrowsOutCardinal size={18} aria-hidden />
-                        Arrange pipes
+                        {t.ranks.arrange}
                       </button>
                       <button
                         type="button"
                         onClick={() => c.removeRank(i)}
-                        aria-label={`Remove ${name}`}
-                        title={`Remove ${name}`}
+                        aria-label={t.ranks.remove(name)}
+                        title={t.ranks.remove(name)}
                         className={clsx(
                           "grid size-11 cursor-pointer place-items-center rounded-full text-ink-muted transition-colors hover:bg-page hover:text-ink",
                           focusRing,
@@ -279,7 +279,7 @@ export function RanksPanel({ c }: { c: Configurator }) {
               )}
             >
               <Info size={20} className="shrink-0 text-ink" aria-hidden />
-              <span className="flex-1">How the pipes were placed</span>
+              <span className="flex-1">{t.ranks.how}</span>
               <CaretDown
                 size={16}
                 className="transition-transform group-open:rotate-180"
@@ -293,12 +293,13 @@ export function RanksPanel({ c }: { c: Configurator }) {
             </ul>
           </details>
         )}
+        <NoteNamesChoice className="mt-4" label={t.shared.noteNames} labels={t.shared.middleC} />
       </Group>
 
-      <Group title="Add a rank">
+      <Group title={t.ranks.add}>
         <ul className="space-y-2">
           {catalog.ranks.map((r) => {
-            const name = rankName(r);
+            const name = nameOf(r);
             return (
               <li key={r.template}>
                 <button
@@ -312,13 +313,12 @@ export function RanksPanel({ c }: { c: Configurator }) {
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold text-ink">{name}</span>
                     <span className="block text-sm text-ink-muted">
-                      {RANK_NOTES[name] ??
-                        `${r.noteHigh - r.noteLow + 1} notes`}
-                      , {noteName(r.noteLow)} to {noteName(r.noteHigh)}
+                      {t.shared.rankNotes[rankName(r)] ?? t.ranks.notes(r.noteHigh - r.noteLow + 1)}
+                      , {t.shared.range(label(r.noteLow), label(r.noteHigh))}
                     </span>
                   </span>
                   <Plus size={20} className="shrink-0 text-ink" aria-hidden />
-                  <span className="sr-only">Add</span>
+                  <span className="sr-only">{t.ranks.addSr}</span>
                 </button>
               </li>
             );
@@ -354,6 +354,7 @@ function Footprint({ x, y, maxX }: { x: number; y: number; maxX: number }) {
 
 export function ChestPanel({ c }: { c: Configurator }) {
   const { catalog, chestSize, useCustom, customChest, result } = c;
+  const t = useCfgCopy();
   if (!catalog) return null;
   const maxX = Math.max(
     ...catalog.chestSizes.map((s) => parseSize(s).x),
@@ -364,12 +365,12 @@ export function ChestPanel({ c }: { c: Configurator }) {
   return (
     <>
       <Group
-        title="Chest size"
-        hint="Width by depth of the pipe panel, in millimetres."
+        title={t.chest.size}
+        hint={t.chest.sizeHint}
       >
         <div
           role="radiogroup"
-          aria-label="Chest size"
+          aria-label={t.chest.size}
           className="grid grid-cols-2 gap-3"
         >
           {catalog.chestSizes.map((s) => {
@@ -387,14 +388,14 @@ export function ChestPanel({ c }: { c: Configurator }) {
           <Tile checked={useCustom} onSelect={() => c.chooseCustom()}>
             <Footprint x={customChest.x} y={customChest.y} maxX={maxX} />
             <span className="mt-3 block font-semibold text-ink">
-              Custom size
+              {t.chest.custom}
             </span>
           </Tile>
         </div>
         {useCustom && (
           <div className="mt-5 grid grid-cols-2 gap-3">
             <label className="block text-sm font-medium text-ink">
-              Width (mm)
+              {t.chest.width}
               <input
                 type="number"
                 inputMode="numeric"
@@ -409,7 +410,7 @@ export function ChestPanel({ c }: { c: Configurator }) {
               />
             </label>
             <label className="block text-sm font-medium text-ink">
-              Depth (mm)
+              {t.chest.depth}
               <input
                 type="number"
                 inputMode="numeric"
@@ -424,7 +425,7 @@ export function ChestPanel({ c }: { c: Configurator }) {
               />
             </label>
             <p className="col-span-2 text-sm text-ink-muted">
-              Between 200 and 4000 mm wide, 200 and 2000 mm deep.
+              {t.chest.customHint}
             </p>
           </div>
         )}
@@ -435,8 +436,7 @@ export function ChestPanel({ c }: { c: Configurator }) {
               className="mt-0.5 shrink-0 text-ink"
               aria-hidden
             />
-            These ranks need {result.placement.depthNeeded} mm of depth. Choose
-            a deeper chest or fewer notes.
+            {t.chest.tooShallow(result.placement.depthNeeded)}
           </p>
         )}
       </Group>
@@ -488,23 +488,24 @@ function OptionTile({
 /** Transport lid and protective cover: extras with a surcharge, shown as separate lines in the estimate. */
 function OptionsGroup({ c }: { c: Configurator }) {
   const o = c.options;
+  const t = useCfgCopy();
   return (
     <Group
-      title="Transport and protection"
-      hint="Extras for the road. The estimate shows what they add."
+      title={t.chest.options}
+      hint={t.chest.optionsHint}
     >
       <div className="space-y-3">
         <OptionTile
           checked={!!o.lid}
           onToggle={(v) => c.changeOptions({ ...o, lid: v })}
-          title="Transport lid"
-          body="A lid in two parts over the pipes, latched to the chest and to each other, with handles. Open or close it in the 3D view."
+          title={t.chest.lid}
+          body={t.chest.lidBody}
         />
         <OptionTile
           checked={!!o.cover}
           onToggle={(v) => c.changeOptions({ ...o, cover: v })}
-          title="Protective cover"
-          body="A soft cover over the chest to protect the finish. Recommended with velvet sides."
+          title={t.chest.cover}
+          body={t.chest.coverBody}
         />
       </div>
     </Group>
@@ -515,27 +516,30 @@ function OptionsGroup({ c }: { c: Configurator }) {
 
 export function FinishPanel({ c }: { c: Configurator }) {
   const { catalog, finish } = c;
+  const t = useCfgCopy();
   const fin = catalog?.finishes;
+  const velvetName = (n?: string) => (n ? (t.finish.velvetNames[n] ?? n) : "");
+  const stainName = (n: string) => t.shared.stainNames[n] ?? n;
   if (!fin)
     return (
-      <Group title="Finish">The finishes are not available right now.</Group>
+      <Group title={t.finish.title}>{t.finish.unavailable}</Group>
     );
   const velvet =
     fin.velvet.find((v) => v.name === finish.velvet) ?? fin.velvet[0];
   const stain = finish.stain ?? "Natural";
   return (
     <>
-      <Group title="Chest sides">
+      <Group title={t.finish.sides}>
         <div
           role="radiogroup"
-          aria-label="Chest sides"
+          aria-label={t.finish.sides}
           className="grid grid-cols-3 gap-3"
         >
           {(
             [
-              ["black", "Black", "#161616", false],
-              ["wood", "Wood", ABACHI, true],
-              ["velvet", "Velvet", velvet?.color ?? "#5c1020", false],
+              ["black", t.finish.black, "#161616", false],
+              ["wood", t.finish.wood, ABACHI, true],
+              ["velvet", t.finish.velvet, velvet?.color ?? "#5c1020", false],
             ] as const
           ).map(([k, label, color, wood]) => (
             <Tile
@@ -576,21 +580,21 @@ export function FinishPanel({ c }: { c: Configurator }) {
         {finish.sides === "velvet" && (
           <div className="mt-5">
             <p className="text-sm text-ink-muted">
-              Velvet colour:{" "}
+              {t.finish.velvetColour}:{" "}
               <span className="font-semibold text-ink">
-                {finish.velvet ?? velvet?.name}
+                {velvetName(finish.velvet ?? velvet?.name)}
               </span>
             </p>
             <div
               role="radiogroup"
-              aria-label="Velvet colour"
+              aria-label={t.finish.velvetColour}
               className="mt-2 flex flex-wrap gap-1"
             >
               {fin.velvet.map((v) => (
                 <Swatch
                   key={v.name}
                   color={v.color}
-                  label={v.name}
+                  label={velvetName(v.name)}
                   checked={(finish.velvet ?? velvet?.name) === v.name}
                   onSelect={() => c.changeFinish({ ...finish, velvet: v.name })}
                 />
@@ -600,16 +604,16 @@ export function FinishPanel({ c }: { c: Configurator }) {
         )}
       </Group>
 
-      <Group title="Pipe panel">
+      <Group title={t.finish.panel}>
         <div
           role="radiogroup"
-          aria-label="Pipe panel"
+          aria-label={t.finish.panel}
           className="grid grid-cols-2 gap-3"
         >
           {(
             [
-              ["black", "Black", "#161616", false],
-              ["wood", "Wood", ABACHI, true],
+              ["black", t.finish.black, "#161616", false],
+              ["wood", t.finish.wood, ABACHI, true],
             ] as const
           ).map(([k, label, color, wood]) => (
             <Tile
@@ -632,13 +636,13 @@ export function FinishPanel({ c }: { c: Configurator }) {
         </div>
       </Group>
 
-      <Group title="Pipes">
+      <Group title={t.finish.pipes}>
         <p className="text-sm text-ink-muted">
-          Stain: <span className="font-semibold text-ink">{stain}</span>
+          {t.finish.stain}: <span className="font-semibold text-ink">{stainName(stain)}</span>
         </p>
         <div
           role="radiogroup"
-          aria-label="Pipe stain"
+          aria-label={t.finish.pipeStain}
           className="mt-2 flex flex-wrap gap-1"
         >
           {fin.stains.map((s, i) => (
@@ -646,7 +650,7 @@ export function FinishPanel({ c }: { c: Configurator }) {
               key={s.name}
               color={i === 0 ? ABACHI : s.color}
               texture
-              label={s.name}
+              label={stainName(s.name)}
               checked={stain === s.name}
               onSelect={() => c.changeFinish({ ...finish, stain: s.name })}
             />
@@ -661,16 +665,19 @@ export function FinishPanel({ c }: { c: Configurator }) {
 
 export function QuotePanel({ c }: { c: Configurator }) {
   const { result, enquiryState, enquiryNr } = c;
+  const { middleC } = useNotes();
+  const t = useCfgCopy();
   const [sentTo, setSentTo] = useState("");
   if (!result) {
-    return <Group title="Estimate">Add a rank to see the estimate.</Group>;
+    return <Group title={t.quote.title}>{t.quote.empty}</Group>;
   }
   const q = result.quote;
+  const fmt = (v: number) => money(v, q.currency, t.locale);
   return (
     <>
       <Group
-        title="Estimate"
-        hint={`${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves, ${result.placement.chests} chest with ${result.placement.blowers} blower.`}
+        title={t.quote.title}
+        hint={t.quote.hint(result.placement.pipes, result.placement.smv, result.placement.chests, result.placement.blowers)}
       >
         <dl className="divide-y divide-line border-y border-line text-sm">
           {q.lines.map((l, i) => (
@@ -679,43 +686,42 @@ export function QuotePanel({ c }: { c: Configurator }) {
               className="flex items-baseline justify-between gap-4 py-3"
             >
               <dt className="text-ink-muted">
-                {lineLabel(l.item)}
+                {lineLabel(l.item, middleC, t)}
                 {l.qty > 1 && <span className="ml-1">x {l.qty}</span>}
               </dt>
-              <dd className="text-ink">{money(l.total, q.currency)}</dd>
+              <dd className="text-ink">{fmt(l.total)}</dd>
             </div>
           ))}
         </dl>
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex justify-between">
-            <dt className="text-ink-muted">Total excl. VAT</dt>
+            <dt className="text-ink-muted">{t.quote.totalExcl}</dt>
             <dd className="font-semibold text-ink">
-              {money(q.totalExcl, q.currency)}
+              {fmt(q.totalExcl)}
             </dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-ink-muted">VAT {q.vatPct}%</dt>
-            <dd className="text-ink-muted">{money(q.vat, q.currency)}</dd>
+            <dt className="text-ink-muted">{t.quote.vat(q.vatPct)}</dt>
+            <dd className="text-ink-muted">{fmt(q.vat)}</dd>
           </div>
           <div className="flex justify-between border-t border-line pt-3 text-base">
-            <dt className="font-semibold text-ink">Total incl. VAT</dt>
+            <dt className="font-semibold text-ink">{t.quote.totalIncl}</dt>
             <dd className="font-semibold text-ink">
-              {money(q.totalIncl, q.currency)}
+              {fmt(q.totalIncl)}
             </dd>
           </div>
         </dl>
         <p className="mt-4 text-sm text-ink-muted">
-          This is an estimate, not a binding offer. Decap confirms the final
-          price in your quote.
+          {t.quote.note}
         </p>
         <p className="mt-1 text-xs break-all text-ink-muted">
-          Configuration {result.id}
+          {t.quote.configuration(result.id)}
         </p>
       </Group>
 
       <Group
-        title="Ask about this chest"
-        hint="Send us this configuration with your question. We reply personally."
+        title={t.quote.ask}
+        hint={t.quote.askHint}
       >
         {enquiryState === "sent" ? (
           <div className="flex gap-3 rounded-xl bg-page px-4 py-4 text-sm">
@@ -727,10 +733,9 @@ export function QuotePanel({ c }: { c: Configurator }) {
             />
             <p className="text-ink-muted">
               <span className="block font-semibold text-ink">
-                Thank you, your question is on its way
+                {t.quote.thanks}
               </span>
-              We received it{enquiryNr ? ` as ${enquiryNr}` : ""}
-              {sentTo ? ` and will reply to ${sentTo}` : ""}.
+              {t.quote.received(enquiryNr, sentTo)}
             </p>
           </div>
         ) : (
@@ -751,7 +756,7 @@ export function QuotePanel({ c }: { c: Configurator }) {
               aria-hidden
             />
             <label className="block text-sm font-medium text-ink">
-              Name
+              {t.quote.name}
               <input
                 name="name"
                 required
@@ -760,7 +765,7 @@ export function QuotePanel({ c }: { c: Configurator }) {
               />
             </label>
             <label className="block text-sm font-medium text-ink">
-              Email
+              {t.quote.email}
               <input
                 name="email"
                 type="email"
@@ -770,8 +775,8 @@ export function QuotePanel({ c }: { c: Configurator }) {
               />
             </label>
             <label className="block text-sm font-medium text-ink">
-              Phone{" "}
-              <span className="font-normal text-ink-muted">(optional)</span>
+              {t.quote.phone}{" "}
+              <span className="font-normal text-ink-muted">{t.quote.optional}</span>
               <input
                 name="phone"
                 type="tel"
@@ -780,13 +785,13 @@ export function QuotePanel({ c }: { c: Configurator }) {
               />
             </label>
             <label className="block text-sm font-medium text-ink">
-              Your question{" "}
-              <span className="font-normal text-ink-muted">(optional)</span>
+              {t.quote.question}{" "}
+              <span className="font-normal text-ink-muted">{t.quote.optional}</span>
               <textarea
                 name="message"
                 rows={4}
                 className={clsx(fieldClass, "mt-2")}
-                placeholder="Where will the chest stand, what will it play, any wishes?"
+                placeholder={t.quote.placeholder}
               />
             </label>
             <button
@@ -797,11 +802,11 @@ export function QuotePanel({ c }: { c: Configurator }) {
                 focusRing,
               )}
             >
-              {enquiryState === "sending" ? "Sending" : "Send question"}
+              {enquiryState === "sending" ? t.quote.sending : t.quote.send}
             </button>
             {enquiryState === "error" && (
               <p role="alert" className="text-sm text-ink">
-                Your question could not be sent. Try again, or mail us at{" "}
+                {t.quote.failed}{" "}
                 <a href="mailto:info@decap.be" className="underline">
                   info@decap.be
                 </a>

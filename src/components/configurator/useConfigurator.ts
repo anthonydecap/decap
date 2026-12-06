@@ -6,8 +6,11 @@ import { designFromLocation, type Design, type DesignChoice } from "@/modules/co
 import type { NodeRange, ViewerLabel } from "@/modules/configurator/ui/OrganViewer";
 import type { OrganBuild } from "@/modules/configurator/three/organScene";
 import { downloadBlob } from "@/modules/configurator/ui/pdfExport";
-import { makeSheetPdf, printSheet, type SheetData } from "./exportSheet";
+import { CHEST_BRAND, makeSheetPdf, printSheet, type SheetData } from "./exportSheet";
 import { preloadPipes, preloadPipesIdle, preloadStatic } from "./preload";
+import { noteHz, noteLabel as noteLabelOf, noteName, rangeLabel } from "@/modules/configurator/notes";
+import { useNotes } from "./noteNames";
+import { cfgCopy, useCfgCopy, type Cfg } from "./copy";
 
 /**
  * State and actions of the chest configurator (website UI, src/components/configurator). The calculation, the 3D and
@@ -25,13 +28,12 @@ export const DEFAULT_FINISH: Finish = { sides: "black", panel: "black", stain: "
 /** Swatch colour for natural (unstained) abachi. */
 export const ABACHI = "#d9b98a";
 
-const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-export function noteName(n: number) {
-  return `${NOTE_NAMES[n % 12]}${Math.floor(n / 12) - 1}`;
-}
+/** [2026-12-06] Note names are Tony's helper (src/modules/configurator/notes.ts): the octave convention is the visitor's
+ *  choice (noteNames.tsx), and on screen a name always comes with its MIDI number, "C4 (60)". */
+export { noteName };
 
-export function money(v: number, currency: string) {
-  return new Intl.NumberFormat("en-BE", { style: "currency", currency, maximumFractionDigits: 0 }).format(v);
+export function money(v: number, currency: string, locale = "en-BE") {
+  return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(v);
 }
 
 /** "DecapBourdon" -> "Bourdon": the catalog names carry the brand, the UI does not need it twice. */
@@ -43,14 +45,29 @@ export function pipeCount(r: RankChoice, cat: CatalogRank) {
   return Math.max(0, Math.min(r.to, cat.noteHigh) - Math.max(r.from, cat.noteLow) + 1);
 }
 
-/** Quote lines come from the engine ("DecapBourdon 36-96 (Decap_StandardStoppedFlute)"): readable names and notes. */
-export function lineLabel(item: string) {
-  return item
-    .replace(/\s*\(Decap_[^)]*\)/g, "")
-    .replace(/\bDecap(?=[A-Z])/g, "")
-    .replace(/\b(\d{2,3})-(\d{2,3})\b/, (_, a: string, b: string) => `${noteName(Number(a))} to ${noteName(Number(b))}`)
-    .replace(/\bsmartvalve\b/gi, "smARTvalve")
-    .replace(/(\d+)x(\d+) mm/, "$1 x $2 mm");
+/** Quote lines come from the engine ("DecapBourdon 36-96 (Decap_StandardStoppedFlute)"): readable names and notes, the
+ *  range with its MIDI numbers and the lowest frequency, which no convention can make ambiguous:
+ *  "Bourdon C2 (36) to C7 (96), from 65 Hz". */
+export function lineLabel(item: string, middleC = 4, t: Cfg = cfgCopy("en")) {
+  const clean = item.replace(/\s*\(Decap_[^)]*\)/g, "").replace(/\bDecap(?=[A-Z])/g, "").trim();
+  // [2026-12-06] the engine's fixed lines (English in Tony's quote.ts) in the visitor's language
+  const chest = /^Chest (\d+)x(\d+) mm incl\. 1 blower$/.exec(clean);
+  if (chest) return t.quote.lines.chest(`${chest[1]} x ${chest[2]}`);
+  const fixed: Record<string, string> = {
+    "Transport lid (two parts)": t.quote.lines.lid,
+    "Protective cover": t.quote.lines.cover,
+    "Velvet sides": t.quote.lines.velvet,
+    "Extra blower": t.quote.lines.blower,
+  };
+  if (fixed[clean]) return fixed[clean];
+  // a rank: "Bourdon 36-96" -> its name in the visitor's language, the range with MIDI numbers and the lowest frequency
+  const rank = /^(.*?)\s*\b(\d{2,3})-(\d{2,3})\b$/.exec(clean);
+  if (rank) {
+    const a = Number(rank[2]);
+    const name = t.shared.rankNames[rank[1]] ?? rank[1];
+    return `${name} ${t.shared.range(noteLabelOf(a, middleC), noteLabelOf(Number(rank[3]), middleC))}, ${t.shared.fromHz(Math.round(noteHz(a)))}`;
+  }
+  return clean.replace(/\bsmartvalve\b/gi, "smARTvalve").replace(/(\d+)x(\d+) mm/, "$1 x $2 mm");
 }
 
 /** The lid of the flightcase in the 3D: none, the back part only, or both parts (closed). */
@@ -75,6 +92,8 @@ function toRowSpec(r: PlacedRow): RowSpec {
 }
 
 export function useConfigurator() {
+  const { middleC } = useNotes();
+  const t = useCfgCopy();
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [catalogError, setCatalogError] = useState("");
   const [ranks, setRanks] = useState<RankChoice[]>([]);
@@ -124,7 +143,8 @@ export function useConfigurator() {
     try {
       const res = await fetch("/api/configurator/configure", { method: "POST", headers: { "content-type": "application/json" }, body });
       const data = (await res.json()) as Result & { error?: string };
-      if (!res.ok) throw new Error(data.error ?? "We could not calculate this chest. Change a choice and it will try again.");
+      // errors are kept as a code; the screen shows them in the visitor's language (copy.ts errors)
+      if (!res.ok) throw new Error("calc");
       if (lastBody.current === body) {
         setResult(data);
         // A rank placed by hand takes over the rows as the engine really placed them (as PipeCreator's "Place rank").
@@ -133,7 +153,7 @@ export function useConfigurator() {
         }
       }
     } catch (e) {
-      if (lastBody.current === body) setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      if (lastBody.current === body) setError(e instanceof Error && e.message === "calc" ? "calc" : "generic");
     } finally {
       if (lastBody.current === body) setBusy(false);
     }
@@ -221,11 +241,8 @@ export function useConfigurator() {
       setEnquiryState("idle");
       setStartFrom(null);
       setDesignName(d.name);
-      setNotice(
-        missing > 0
-          ? `${missing} rank${missing === 1 ? "" : "s"} of this design ${missing === 1 ? "is" : "are"} no longer in the library and ${missing === 1 ? "was" : "were"} left out.`
-          : "",
-      );
+      // a code, shown in the visitor's language by the screen (copy.ts designs.missing)
+      setNotice(missing > 0 ? `missing:${missing}` : "");
       schedule(rs, chest, 0);
     },
     [catalog, schedule],
@@ -238,7 +255,7 @@ export function useConfigurator() {
     preloadStatic();
     fetch("/api/configurator/catalog")
       .then(async (r) => {
-        if (!r.ok) throw new Error((await r.json().catch(() => ({})))?.error ?? "The configurator is not available right now.");
+        if (!r.ok) throw new Error("unavailable");
         return (await r.json()) as Catalog;
       })
       .then((c) => {
@@ -257,7 +274,7 @@ export function useConfigurator() {
         }
         if (first) loadSetup(first, c);
       })
-      .catch((e: Error) => !cancelled && setCatalogError(e.message));
+      .catch(() => !cancelled && setCatalogError("unavailable"));
     return () => {
       cancelled = true;
     };
@@ -407,7 +424,7 @@ export function useConfigurator() {
     if (!result) return "";
     const lines = ranks.map((r) => {
       const cat = byTemplate.get(r.template);
-      return `${cat ? rankName(cat) : r.template}: ${noteName(r.from)} to ${noteName(r.to)} (MIDI ${r.from}-${r.to})`;
+      return `${cat ? rankName(cat) : r.template}: ${rangeLabel(r.from, r.to, middleC)}, from ${Math.round(noteHz(r.from))} Hz`;
     });
     return [
       `Chest ${result.placement.chest.x} x ${result.placement.chest.y} mm`,
@@ -419,60 +436,85 @@ export function useConfigurator() {
       `Estimate ${money(result.quote.totalExcl, result.quote.currency)} excl. VAT`,
       `Configuration ${result.id}`,
     ].join("\n");
-  }, [result, ranks, byTemplate, finishText, optionsText, designName]);
+  }, [result, ranks, byTemplate, finishText, optionsText, designName, middleC]);
 
   const onCapture = useCallback((fn: () => string | null) => {
     captureRef.current = fn;
   }, []);
 
-  const today = () => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const today = () => new Date().toLocaleDateString(t.locale, { day: "numeric", month: "long", year: "numeric" });
+  const fmt = (v: number, currency: string) => money(v, currency, t.locale);
+  /** a setup's name in the visitor's language (the catalog's own name when there is no translation) */
+  const setupName = (s: Setup) => t.setups.names[s.id]?.[0] ?? s.name;
 
-  /** Everything the configuration sheet (print and PDF) shows, with the 3D view as it is on screen now. */
+  /** Everything the configuration sheet (print and PDF) shows, with the 3D view as it is on screen now, in the
+   *  visitor's language. */
   function sheetData(png: string): SheetData | null {
     if (!result?.ok) return null;
     const q = result.quote;
+    const sh = t.sheet;
     const setup = catalog?.setups?.find((s) => s.id === startFrom);
     const velvet = catalog?.finishes?.velvet.find((v) => v.name === finish.velvet) ?? catalog?.finishes?.velvet[0];
     const stain = catalog?.finishes?.stains.find((s) => s.name === (finish.stain ?? "Natural"));
     const stainIsNatural = !stain || (stain.strength ?? 0) === 0;
+    const velvetName = velvet ? (t.finish.velvetNames[velvet.name] ?? velvet.name) : "";
+    const { x, y } = result.placement.chest;
     return {
-      title: designName ?? (setup ? setup.name : "Your own chest"),
-      subtitle: `${result.placement.chest.x} x ${result.placement.chest.y} mm chest, ${result.placement.pipes} pipes, ${result.placement.smv} smARTvalves`,
+      title: designName ?? (setup ? setupName(setup) : t.ownChest),
+      subtitle: sh.subtitle(x, y, result.placement.pipes, result.placement.smv),
       date: today(),
       id: result.id,
       image: png,
       specs: [
-        { label: "Chest", value: `${result.placement.chest.x} x ${result.placement.chest.y} mm` },
-        { label: "Pipes", value: String(result.placement.pipes) },
-        { label: "smARTvalves", value: String(result.placement.smv) },
-        { label: "Blower", value: `${result.placement.blowers} in the chest` },
-        ...(options.lid ? [{ label: "Transport lid", value: "Two parts" }] : []),
-        ...(options.cover ? [{ label: "Protective cover", value: "Yes" }] : []),
+        { label: sh.chest, value: `${x} x ${y} mm` },
+        { label: sh.pipes, value: String(result.placement.pipes) },
+        { label: sh.smv, value: String(result.placement.smv) },
+        { label: sh.blower, value: sh.blowerValue(result.placement.blowers) },
+        ...(options.lid ? [{ label: sh.lid, value: sh.lidValue }] : []),
+        ...(options.cover ? [{ label: sh.cover, value: sh.yes }] : []),
       ],
       ranks: ranks.map((r) => {
         const cat = byTemplate.get(r.template);
+        const n = cat ? rankName(cat) : r.template;
         return {
-          name: cat ? rankName(cat) : r.template,
-          range: `${noteName(r.from)} to ${noteName(r.to)}`,
-          pipes: `${cat ? pipeCount(r, cat) : r.to - r.from + 1} pipes`,
+          name: t.shared.rankNames[n] ?? n,
+          range: `${t.shared.range(noteLabelOf(r.from, middleC), noteLabelOf(r.to, middleC))}, ${t.shared.fromHz(Math.round(noteHz(r.from)))}`,
+          pipes: t.ranks.pipes(cat ? pipeCount(r, cat) : r.to - r.from + 1),
         };
       }),
       finish: [
         finish.sides === "velvet"
-          ? { label: "Chest sides", value: `Velvet, ${(velvet?.name ?? "").toLowerCase()}`, color: velvet?.color ?? "#5c1020" }
+          ? { label: sh.sides, value: sh.velvetOf(velvetName.toLowerCase()), color: velvet?.color ?? "#5c1020" }
           : finish.sides === "wood"
-            ? { label: "Chest sides", value: "Wood", color: ABACHI, wood: true }
-            : { label: "Chest sides", value: "Black", color: "#161616" },
-        finish.panel === "wood" ? { label: "Pipe panel", value: "Wood", color: ABACHI, wood: true } : { label: "Pipe panel", value: "Black", color: "#161616" },
-        { label: "Pipes", value: stainIsNatural ? "Natural abachi" : `${stain!.name} stain`, color: stainIsNatural ? ABACHI : stain!.color, wood: true },
+            ? { label: sh.sides, value: t.finish.wood, color: ABACHI, wood: true }
+            : { label: sh.sides, value: t.finish.black, color: "#161616" },
+        finish.panel === "wood"
+          ? { label: sh.panel, value: t.finish.wood, color: ABACHI, wood: true }
+          : { label: sh.panel, value: t.finish.black, color: "#161616" },
+        {
+          label: sh.pipes,
+          value: stainIsNatural ? t.shared.naturalWood : t.shared.stainOf(t.shared.stainNames[stain!.name] ?? stain!.name),
+          color: stainIsNatural ? ABACHI : stain!.color,
+          wood: true,
+        },
       ],
-      quote: q.lines.map((l) => ({ item: `${lineLabel(l.item)}${l.qty > 1 ? ` x ${l.qty}` : ""}`, amount: money(l.total, q.currency) })),
+      quote: q.lines.map((l) => ({ item: `${lineLabel(l.item, middleC, t)}${l.qty > 1 ? ` x ${l.qty}` : ""}`, amount: fmt(l.total, q.currency) })),
       totals: [
-        { label: "Total excl. VAT", amount: money(q.totalExcl, q.currency) },
-        { label: `VAT ${q.vatPct}%`, amount: money(q.vat, q.currency) },
+        { label: t.quote.totalExcl, amount: fmt(q.totalExcl, q.currency) },
+        { label: t.quote.vat(q.vatPct), amount: fmt(q.vat, q.currency) },
       ],
-      total: { label: "Total incl. VAT", amount: money(q.totalIncl, q.currency) },
-      note: "This is an estimate, not a binding offer. Decap confirms the final price in your quote.",
+      total: { label: t.quote.totalIncl, amount: fmt(q.totalIncl, q.currency) },
+      note: t.quote.note,
+      brand: { ...CHEST_BRAND, heading: sh.heading, docTitle: sh.docTitle, imageAlt: sh.imageAlt, link: `decap.be/${t.lang}/configurator` },
+      text: {
+        configuration: t.shared.sheet.configuration,
+        ranks: t.shared.sheet.ranks,
+        finish: t.shared.sheet.finish,
+        estimate: t.shared.sheet.estimate,
+        configId: t.shared.sheet.configId,
+        continueAt: t.shared.sheet.continueAt,
+        country: t.shared.sheet.country,
+      },
     };
   }
 
@@ -498,8 +540,8 @@ export function useConfigurator() {
     setPdfBusy(true);
     try {
       const blob = await makeSheetPdf(data);
-      const name = data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      downloadBlob(blob, `decap-smartvalve-chest-${name}-${result?.id.slice(0, 6) ?? ""}.pdf`);
+      const name = data.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      downloadBlob(blob, `${t.sheet.file}-${name}-${result?.id.slice(0, 6) ?? ""}.pdf`);
     } catch (e) {
       console.error("export pdf:", e);
     } finally {

@@ -11,6 +11,7 @@ import OrganViewer, {
 } from "@/modules/configurator/ui/OrganViewer";
 import type { OrganBuild } from "@/modules/configurator/three/organScene";
 import { useAssetProgress } from "./preload";
+import { useCfgCopy } from "./copy";
 
 /**
  * Tony's 3D viewer with Tony's lighting, but a transparent background (the stage draws its own), plus the loading
@@ -31,7 +32,8 @@ export default function StudioViewer(props: {
   /** in a long page: the wheel and one finger scroll the page (see OrganViewer) */
   embedded?: boolean;
 }) {
-  const { loadingText = "Loading your chest in 3D", ...viewer } = props;
+  const t = useCfgCopy();
+  const { loadingText = t.loading.chest3d, ...viewer } = props;
   const { active, progress, total } = useProgress();
   const assets = useAssetProgress();
   const reduce = useReducedMotion();
@@ -118,7 +120,7 @@ export default function StudioViewer(props: {
                   style={{ width: `${pct}%` }}
                 />
               </span>
-              Loading pipes
+              {t.loading.pipes}
             </span>
           </motion.div>
         )}
