@@ -5,35 +5,38 @@ import { type FC, useCallback, useEffect, useMemo, useRef, useState } from "reac
 import { isFilled } from "@prismicio/client";
 import { type SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowsOut, X } from "@phosphor-icons/react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, X } from "@phosphor-icons/react";
 import clsx from "clsx";
-import { FadeIn } from "@/components/FadeIn";
 import { Section, SectionHeader, SiteLink, toneFromSelect } from "@/lib/site-ui";
 import { useUiCopy } from "@/lib/ui-copy";
+import { SHOW_MEDIA_PLACEHOLDERS } from "@/lib/media-placeholders";
 
 /*
- * The work, shown like a showroom: one instrument at a time on a large stage, with the whole
- * collection as an index beside it (desktop) or a strip of thumbnails under it (mobile).
- * Cut-outs stand on a floor with a soft shadow; real photos fill the stage. Filters come from the
- * labels; the stage opens full screen.
+ * The work as a photographer's portfolio: every photo at its own shape, in justified rows that fill the width
+ * (pure CSS, so it is right on the first paint and at every width), with a small numbered caption under each.
+ * Hovering one photo quiets the rest. Filters are plain words with their count; a photo opens full screen with
+ * a counter, arrows, swipe and keyboard.
+ *
+ * Cut-outs (renders on transparency, or a "Whole, …" fit) sit on a plain backdrop with room around them; real
+ * photos fill their frame edge to edge.
  */
 
-/** "Whole, …" fits from Prismic: always a cut-out on a stage; the dark one on a dark stage. */
+/** "Whole, …" fits from Prismic: always a cut-out; the dark one on a dark backdrop. */
 const DARK_FIT = "Whole, dark backdrop";
 const isWholeFit = (fit?: string) => typeof fit === "string" && fit.startsWith("Whole");
 
 /**
- * Which images are cut-outs (transparent edges), checked on a 24 px copy of each image, so a
- * transparent PNG is never cropped, whatever its Fit says. Unknown until checked: shown whole.
+ * Which images are cut-outs (transparent edges), checked on a 24 px copy of each image, so a transparent PNG is
+ * never cropped, whatever its Fit says. Unknown until checked: treated as a cut-out (shown whole).
  */
 function useCutouts(items: any[]) {
   const [cutouts, setCutouts] = useState<Record<string, boolean>>({});
   useEffect(() => {
     let cancelled = false;
     for (const item of items) {
-      const url: string = item.image.url;
-      if (url in cutouts) continue;
+      const url: string | undefined = item.image?.url;
+      if (!url || url in cutouts) continue;
       const probe = new Image();
       probe.crossOrigin = "anonymous";
       probe.onload = () => {
@@ -67,264 +70,172 @@ function useCutouts(items: any[]) {
   return cutouts;
 }
 
+/** The frame's shape: the photo's own, kept between a tall portrait and a wide panorama. */
 const ratio = (item: any) => {
   const d = item.image?.dimensions;
-  return d?.width && d?.height ? d.width / d.height : 4 / 3;
+  const r = d?.width && d?.height ? d.width / d.height : 4 / 3;
+  return Math.min(Math.max(r, 0.6), 2.4);
 };
+
+/**
+ * The labels (Realisation, Design, …) stay in Prismic but are hidden on the site for now: no filters, no label in
+ * the captions or full screen. Set to true to show them again.
+ */
+const SHOW_LABELS = false;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const nameOf = (it: any) => it.title || it.image?.alt || it.label || "";
 
 const SiteGallery: FC<SliceComponentProps<any>> = ({ slice }) => {
   const p = slice.primary;
   const t = useUiCopy();
-  const items: any[] = useMemo(() => (slice.items || []).filter((i: any) => isFilled.image(i?.image)), [slice.items]);
+  const reduce = useReducedMotion();
+  // Empty photo slots show their brief on previews and locally (a shot list), never in production
+  const items: any[] = useMemo(
+    () => (slice.items || []).filter((i: any) => isFilled.image(i?.image) || (SHOW_MEDIA_PLACEHOLDERS && i?.image_brief)),
+    [slice.items],
+  );
+  const photos = useMemo(() => items.filter((i) => isFilled.image(i.image)), [items]);
   const labels = useMemo(() => [...new Set(items.map((i) => i.label).filter(Boolean))] as string[], [items]);
-  const cutouts = useCutouts(items);
+  const cutouts = useCutouts(photos);
   const [filter, setFilter] = useState<string | null>(null);
-  const [active, setActive] = useState(0);
-  const [open, setOpen] = useState(false);
-  const strip = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
 
-  const shown = filter ? items.filter((i) => i.label === filter) : items;
   if (!items.length) return null;
-  const current = shown.includes(items[active]) ? active : items.indexOf(shown[0]);
-  const position = shown.indexOf(items[current]);
-  const item = items[current];
+  const shown = filter ? items.filter((i) => i.label === filter) : items;
+  const viewable = shown.filter((i) => isFilled.image(i.image));
   const hasHeader = !!(p.eyebrow || p.title || isFilled.richText(p.intro));
-  const many = shown.length > 1;
 
-  const select = (index: number) => {
-    setActive(index);
-    // Keep the chosen thumbnail in view on mobile
-    strip.current
-      ?.querySelector<HTMLElement>(`[data-index="${index}"]`)
-      ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-  };
-  const step = (dir: number) => select(items.indexOf(shown[(position + dir + shown.length) % shown.length]));
-  const choose = (next: string | null) => {
-    setFilter(next);
-    const list = next ? items.filter((i) => i.label === next) : items;
-    if (!list.includes(items[active])) setActive(items.indexOf(list[0]));
-  };
-
-  /** How an item sits on the stage */
   const look = (it: any) => {
     const cutout = isWholeFit(it.fit) || cutouts[it.image.url] !== false;
-    return {
-      cutout,
-      dark: it.fit === DARK_FIT,
-      // A photo fills the stage when its shape is close; otherwise it is shown whole
-      cover: !cutout && Math.abs(ratio(it) - 1.25) < 0.35,
-    };
+    return { cutout, dark: it.fit === DARK_FIT };
   };
-
-  const filters = p.show_filters !== false && labels.length > 1 && (
-    <div className="flex flex-wrap gap-2" role="group">
-      {[null, ...labels].map((l) => (
-        <button
-          key={l ?? "all"}
-          type="button"
-          aria-pressed={filter === l}
-          onClick={() => choose(l)}
-          className={clsx(
-            "rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 active:scale-[0.98]",
-            filter === l ? "bg-ink text-page" : "bg-ink/[0.06] text-ink-muted hover:text-ink",
-          )}
-        >
-          {l ?? t.galleryAll}
-          <span className={clsx("ml-1.5 tabular-nums", filter === l ? "opacity-60" : "opacity-50")}>
-            {l ? items.filter((i) => i.label === l).length : items.length}
-          </span>
-        </button>
-      ))}
-    </div>
-  );
 
   return (
     <Section tone={toneFromSelect(p.tone)}>
       <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
-      <FadeIn className={clsx("grid gap-x-12 gap-y-6 lg:grid-cols-12", hasHeader && "mt-12 lg:mt-16")}>
-        {filters && <div className="lg:hidden">{filters}</div>}
-
-        {/* Stage */}
-        <div className="lg:col-span-8">
-          <div className="relative aspect-square overflow-hidden rounded-3xl bg-surface sm:aspect-[4/3] lg:aspect-[5/4]">
-            {shown.map((it) => {
-              const index = items.indexOf(it);
-              const { cutout, dark, cover } = look(it);
-              const isActive = index === current;
-              return (
-                <div
-                  key={index}
-                  aria-hidden={!isActive}
-                  className={clsx(
-                    "absolute inset-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                    dark ? "bg-neutral-950" : "bg-surface",
-                    isActive ? "z-10 translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
-                  )}
-                >
-                  {cutout && (
-                    // The floor: a soft contact shadow the instrument stands on
-                    <span
-                      aria-hidden="true"
-                      className={clsx(
-                        "absolute bottom-[6%] left-1/2 h-[5%] w-[55%] -translate-x-1/2 rounded-[100%] blur-2xl",
-                        dark ? "bg-white/10" : "bg-ink/20",
-                      )}
-                    />
-                  )}
-                  <PrismicNextImage
-                    field={it.image}
-                    fill
-                    sizes="(min-width: 1024px) 60vw, 100vw"
-                    fallbackAlt=""
-                    className={clsx(
-                      cover ? "object-cover" : cutout ? "object-contain object-bottom px-[10%] pt-[7%] pb-[8%]" : "object-contain p-[6%]",
-                    )}
-                  />
-                </div>
-              );
-            })}
-
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label={t.galleryOpen(item.title || item.image.alt || item.label || "")}
-              className="group absolute inset-0 z-20 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
-            >
-              <span className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-page/80 text-ink opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:top-5 sm:right-5">
-                <ArrowsOut className="h-4 w-4" weight="bold" />
-              </span>
-            </button>
-          </div>
-
-          {/* Caption under the stage */}
-          <div className="mt-5 flex items-start justify-between gap-6">
-            <div className="min-w-0" aria-live="polite">
-              <p className="site-heading text-2xl leading-tight text-ink sm:text-3xl">{item.title || item.image.alt}</p>
-              <p className="mt-1.5 text-sm text-ink-muted">
-                {item.label}
-                {item.link_label && isFilled.link(item.link) && (
-                  <SiteLink field={item.link} className="ml-3 font-semibold text-ink underline-offset-4 hover:underline">
-                    {item.link_label}
-                  </SiteLink>
-                )}
-              </p>
-            </div>
-            {many && (
-              <div className="flex shrink-0 gap-2">
-                <button type="button" onClick={() => step(-1)} aria-label={t.previous} className={arrowClass}>
-                  <ArrowLeft className="h-4 w-4" weight="bold" />
-                </button>
-                <button type="button" onClick={() => step(1)} aria-label={t.next} className={arrowClass}>
-                  <ArrowRight className="h-4 w-4" weight="bold" />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Mobile: thumbnail strip */}
-        {many && (
-          <div
-            ref={strip}
-            className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 py-1 [scrollbar-width:none] lg:hidden"
-            role="list"
-          >
-            {shown.map((it) => {
-              const index = items.indexOf(it);
+      {/* The contact sheet's top line: filters left, the count right */}
+      <div
+        className={clsx(
+          "flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-b border-line pb-4",
+          hasHeader && "mt-12 lg:mt-16",
+        )}
+      >
+        {SHOW_LABELS && p.show_filters !== false && labels.length > 1 ? (
+          <div className="flex flex-wrap gap-x-6 gap-y-2" role="group">
+            {[null, ...labels].map((l) => {
+              const on = filter === l;
               return (
                 <button
-                  key={index}
+                  key={l ?? "all"}
                   type="button"
-                  role="listitem"
-                  data-index={index}
-                  onClick={() => select(index)}
-                  aria-label={it.title || it.label || undefined}
-                  aria-current={index === current}
+                  aria-pressed={on}
+                  onClick={() => setFilter(l)}
                   className={clsx(
-                    "relative aspect-square w-20 shrink-0 snap-start overflow-hidden rounded-2xl transition",
-                    it.fit === DARK_FIT ? "bg-neutral-950" : "bg-surface",
-                    index === current ? "ring-2 ring-ink ring-offset-2 ring-offset-page" : "opacity-70",
+                    "py-1 text-sm tracking-tight decoration-1 underline-offset-[6px] transition-colors duration-300",
+                    on ? "text-ink underline" : "text-ink-muted hover:text-ink",
                   )}
                 >
-                  <PrismicNextImage field={it.image} fill sizes="80px" fallbackAlt="" className="object-contain p-2" />
+                  {l ?? t.galleryAll}
+                  <sup className="ml-0.5 text-[0.65em] tabular-nums opacity-60">
+                    {l ? items.filter((i) => i.label === l).length : items.length}
+                  </sup>
                 </button>
               );
             })}
           </div>
+        ) : (
+          <span />
         )}
+        <p className="text-sm tabular-nums text-ink-muted">
+          {pad(shown.length)} / {pad(items.length)}
+        </p>
+      </div>
 
-        {/* Desktop: the index */}
-        <div className="relative hidden lg:col-span-4 lg:block">
-          <div className="flex h-full flex-col lg:absolute lg:inset-0">
-            {filters && <div className="mb-6">{filters}</div>}
-            <ol className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2">
-              {shown.map((it) => {
-                const index = items.indexOf(it);
-                const isActive = index === current;
-                return (
-                  <li key={index} className="border-t border-line first:border-t-0">
-                    <button
-                      type="button"
-                      onClick={() => select(index)}
-                      onMouseEnter={() => setActive(index)}
-                      onFocus={() => setActive(index)}
-                      aria-current={isActive}
-                      className="group flex w-full items-center gap-4 py-3 text-left"
-                    >
-                      <span
-                        className={clsx(
-                          "relative h-12 w-12 shrink-0 overflow-hidden rounded-xl transition-opacity duration-300",
-                          it.fit === DARK_FIT ? "bg-neutral-950" : "bg-surface",
-                          isActive ? "opacity-100" : "opacity-50 group-hover:opacity-100",
-                        )}
-                      >
-                        <PrismicNextImage field={it.image} fill sizes="48px" fallbackAlt="" className="object-contain p-1" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span
-                          className={clsx(
-                            "block truncate text-base font-semibold transition-colors duration-300",
-                            isActive ? "text-ink" : "text-ink-muted group-hover:text-ink",
-                          )}
-                        >
-                          {it.title || it.image.alt || it.label}
-                        </span>
-                        {it.label && <span className="block text-sm text-ink-muted">{it.label}</span>}
-                      </span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        weight="bold"
-                        className={clsx(
-                          "h-4 w-4 shrink-0 text-ink transition-[opacity,transform] duration-300",
-                          isActive ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0",
-                        )}
-                      />
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
-      </FadeIn>
+      {/* Justified rows: each frame grows in proportion to its shape; the spacer keeps the last row natural */}
+      <motion.ul
+        key={filter ?? "all"}
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="group/sheet mt-8 flex flex-wrap gap-x-3 gap-y-10 [--row:190px] sm:mt-10 sm:gap-x-4 sm:gap-y-14 sm:[--row:260px] lg:[--row:340px] xl:[--row:380px]"
+      >
+        {shown.map((it, n) => {
+          const r = ratio(it);
+          const filled = isFilled.image(it.image);
+          const { cutout, dark } = filled ? look(it) : { cutout: false, dark: false };
+          const at = viewable.indexOf(it);
+          return (
+            <motion.li
+              key={items.indexOf(it)}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -80px" }}
+              transition={{ duration: 0.7, delay: Math.min(n, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              style={{ flexGrow: r, flexBasis: `calc(var(--row) * ${r})` }}
+              className="min-w-0 transition-opacity duration-500 group-hover/sheet:opacity-45 hover:!opacity-100 has-[:focus-visible]:!opacity-100"
+            >
+              {filled ? (
+                <button
+                  type="button"
+                  onClick={() => setOpen(at)}
+                  aria-label={t.galleryOpen(nameOf(it))}
+                  className="group/photo block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                >
+                  <span
+                    className={clsx(
+                      "relative block w-full overflow-hidden",
+                      cutout && (dark ? "bg-neutral-950" : "bg-surface"),
+                    )}
+                    style={{ aspectRatio: r }}
+                  >
+                    <PrismicNextImage
+                      field={it.image}
+                      fill
+                      sizes="(min-width: 1280px) 40vw, (min-width: 640px) 50vw, 100vw"
+                      fallbackAlt=""
+                      className={clsx(
+                        "transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/photo:scale-[1.025]",
+                        cutout ? "object-contain p-[8%]" : "object-cover",
+                      )}
+                    />
+                  </span>
+                  <Caption number={n + 1} name={nameOf(it)} label={SHOW_LABELS ? it.label : undefined} />
+                </button>
+              ) : (
+                <div>
+                  <span
+                    className="flex w-full items-center justify-center border border-dashed border-line p-4 text-center text-xs text-ink-muted"
+                    style={{ aspectRatio: r }}
+                  >
+                    {it.image_brief}
+                  </span>
+                  <Caption number={n + 1} name={nameOf(it)} label={SHOW_LABELS ? it.label : undefined} />
+                </div>
+              )}
+            </motion.li>
+          );
+        })}
+        <li aria-hidden="true" className="h-0 grow-[10] basis-0" />
+      </motion.ul>
 
-      <Lightbox
-        items={shown}
-        index={open ? position : null}
-        onIndex={(i) => {
-          if (i === null) setOpen(false);
-          else select(items.indexOf(shown[i]));
-        }}
-      />
+      <Lightbox items={viewable} index={open} onIndex={setOpen} />
     </Section>
   );
 };
 
-const arrowClass =
-  "flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition hover:bg-ink hover:text-page active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+function Caption({ number, name, label }: { number: number; name: string; label?: string }) {
+  return (
+    <span className="mt-3 flex items-baseline gap-3 text-sm">
+      <span className="shrink-0 tabular-nums text-ink-muted">{pad(number)}</span>
+      <span className="min-w-0 flex-1 truncate font-medium tracking-tight text-ink">{name}</span>
+      {label && name !== label && <span className="hidden shrink-0 text-ink-muted sm:inline">{label}</span>}
+    </span>
+  );
+}
 
-/** Full-screen view: arrows, swipe and Escape; the page behind doesn't scroll. */
+/** Full screen: the photo alone, counter and name around it; arrows, swipe, click a half, Escape. */
 function Lightbox({ items, index, onIndex }: { items: any[]; index: number | null; onIndex: (i: number | null) => void }) {
   const t = useUiCopy();
   const close = useRef<HTMLButtonElement>(null);
@@ -365,7 +276,7 @@ function Lightbox({ items, index, onIndex }: { items: any[]; index: number | nul
 
   const item = index === null ? null : items[index];
   const many = items.length > 1;
-  const button = "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20";
+  const quiet = "text-sm text-white/55 transition-colors hover:text-white";
 
   return (
     <AnimatePresence>
@@ -373,29 +284,31 @@ function Lightbox({ items, index, onIndex }: { items: any[]; index: number | nul
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label={item.title || item.label || undefined}
+          aria-label={nameOf(item) || undefined}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[100] flex flex-col bg-neutral-950/95 text-white backdrop-blur-xl"
-          onClick={(e) => e.target === e.currentTarget && onIndex(null)}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-[100] flex flex-col bg-neutral-950 text-white"
         >
-          <div className="flex items-center justify-end px-4 py-4 sm:px-6">
-            <button ref={close} type="button" onClick={() => onIndex(null)} aria-label={t.galleryClose} className={button}>
-              <X className="h-5 w-5" weight="bold" />
+          <div className="flex items-center justify-between gap-6 px-5 py-5 sm:px-8">
+            <p className="text-sm tabular-nums text-white/55">
+              {pad(index! + 1)} / {pad(items.length)}
+            </p>
+            <button ref={close} type="button" onClick={() => onIndex(null)} className={clsx(quiet, "flex items-center gap-2")}>
+              {t.galleryClose}
+              <X className="h-4 w-4" weight="bold" />
             </button>
           </div>
 
-          <div className="relative min-h-0 flex-1" onClick={(e) => e.target === e.currentTarget && onIndex(null)}>
+          <div className="relative min-h-0 flex-1">
             <AnimatePresence initial={false} custom={dir} mode="popLayout">
               <motion.div
                 key={index}
-                custom={dir}
-                initial={{ opacity: 0, x: dir * 60 }}
+                initial={{ opacity: 0, x: dir * 40 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -60 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, x: dir * -40 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 drag={many ? "x" : false}
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.4}
@@ -403,33 +316,44 @@ function Lightbox({ items, index, onIndex }: { items: any[]; index: number | nul
                   if (info.offset.x < -60) go(1);
                   else if (info.offset.x > 60) go(-1);
                 }}
-                className="absolute inset-x-4 inset-y-0 sm:inset-x-20"
+                className="absolute inset-x-5 inset-y-2 sm:inset-x-24"
               >
                 <PrismicNextImage field={item.image} fill sizes="100vw" className="pointer-events-none object-contain" fallbackAlt="" />
               </motion.div>
             </AnimatePresence>
             {many && (
               <>
-                <button type="button" onClick={() => go(-1)} aria-label={t.previous} className={clsx(button, "absolute top-1/2 left-4 hidden -translate-y-1/2 sm:flex")}>
-                  <ArrowLeft className="h-5 w-5" weight="bold" />
+                {/* Click either half of the photo to step, like turning pages */}
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label={t.previous}
+                  className="group absolute inset-y-0 left-0 hidden w-1/2 cursor-w-resize items-center pl-6 sm:flex"
+                >
+                  <ArrowLeft className="h-5 w-5 opacity-0 transition-opacity group-hover:opacity-70" weight="bold" />
                 </button>
-                <button type="button" onClick={() => go(1)} aria-label={t.next} className={clsx(button, "absolute top-1/2 right-4 hidden -translate-y-1/2 sm:flex")}>
-                  <ArrowRight className="h-5 w-5" weight="bold" />
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label={t.next}
+                  className="group absolute inset-y-0 right-0 hidden w-1/2 cursor-e-resize items-center justify-end pr-6 sm:flex"
+                >
+                  <ArrowRight className="h-5 w-5 opacity-0 transition-opacity group-hover:opacity-70" weight="bold" />
                 </button>
               </>
             )}
           </div>
 
-          <div className="flex min-h-20 flex-col items-center justify-center gap-1 px-6 py-5 text-center">
-            {item.title && <p className="site-heading text-xl">{item.title}</p>}
-            <p className="text-sm text-white/60">
-              {item.label}
-              {item.link_label && isFilled.link(item.link) && (
-                <SiteLink field={item.link} className="ml-3 font-semibold text-white underline-offset-4 hover:underline">
-                  {item.link_label}
-                </SiteLink>
-              )}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 px-5 py-5 sm:px-8">
+            <p className="text-base font-medium tracking-tight">
+              {nameOf(item)}
+              {SHOW_LABELS && item.label && item.label !== nameOf(item) && <span className="ml-3 font-normal text-white/55">{item.label}</span>}
             </p>
+            {item.link_label && isFilled.link(item.link) && (
+              <SiteLink field={item.link} className={clsx(quiet, "underline underline-offset-4")}>
+                {item.link_label}
+              </SiteLink>
+            )}
           </div>
         </motion.div>
       )}
