@@ -7,7 +7,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteOrigin()),
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
+    // /favicon.ico (src/app/favicon.ico: 16, 32, 48 px) is added by Next.js itself
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    // iOS home screen: the mark on white (iOS shows a transparent icon on black)
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
 };
 
