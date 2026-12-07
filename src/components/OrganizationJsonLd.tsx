@@ -12,7 +12,7 @@ export function OrganizationJsonLd({ urlLang, description }: { urlLang: string; 
     name: "Decap Herentals",
     legalName: "DECAP TONY BV",
     url: absoluteUrl(`/${urlLang}`),
-    logo: absoluteUrl("/icon.png"),
+    logo: absoluteUrl("/decap-mark.png"),
     image: absoluteUrl("/og-default.jpg"),
     description: description || undefined,
     telephone: "+32 14 22 44 94",
