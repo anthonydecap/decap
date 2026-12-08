@@ -21,7 +21,7 @@ import { Offices } from './Offices'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { pathForHome } from '@/lib/locale-path'
 import type { UrlLocale } from '@/i18n'
-import { CONTACT_LABEL, defaultNavigation } from '@/lib/site-nav'
+import { CONTACT_LABEL, defaultNavigation, hiddenFromMenus } from '@/lib/site-nav'
 import { useUiCopy } from '@/lib/ui-copy'
 
 const HeaderContext = createContext<{
@@ -244,9 +244,9 @@ function HeaderInner({
   const shouldReduceMotion = useReducedMotion()
 
   const ui = useUiCopy().menu
-  const navigationItems = settings?.data?.navigation?.length
-    ? settings.data.navigation
-    : defaultNavigation(urlLang)
+  const navigationItems = (
+    settings?.data?.navigation?.length ? settings.data.navigation : defaultNavigation(urlLang)
+  ).filter((item) => !hiddenFromMenus(prismicLinkHref(item.link, '#', urlLang)))
 
   useEffect(() => {
     function onClick(event: MouseEvent) {

@@ -8,7 +8,7 @@ import { prismicLinkHref, toTranslatedPath, urlLangFromPathname, type LinkLike }
 import { Container } from "./Container";
 import { FadeIn } from "./FadeIn";
 import { Logo } from "./Logo";
-import { defaultFooterSections } from "@/lib/site-nav";
+import { defaultFooterSections, hiddenFromMenus } from "@/lib/site-nav";
 import { openCookieSettings } from "@/lib/consent";
 import { useUiCopy } from "@/lib/ui-copy";
 import { PrismicNextImage } from "@prismicio/next";
@@ -53,7 +53,9 @@ function Navigation({ sections, untranslated }: { sections: FooterSection[]; unt
               {section.section_title}
             </div>
             <ul role="list" className="mt-4 text-sm text-ink-muted">
-              {section.section_links.map((link, linkIndex) => (
+              {section.section_links
+                .filter((link) => !hiddenFromMenus(prismicLinkHref(link.link_url, "#", urlLang)))
+                .map((link, linkIndex) => (
                 <li key={linkIndex} className="mt-4">
                   <Link
                     href={toTranslatedPath(prismicLinkHref(link.link_url, "#", urlLang), untranslated)}

@@ -39,6 +39,19 @@ const FOOTER: Record<UrlLocale, [string, [string, string][]][]> = {
   ],
 };
 
+/**
+ * Pages that are temporarily left out of every menu and the footer (the page itself stays online). Checked on the
+ * resolved link, so it works for the Prismic menus and the fallback ones. Remove a path to show it again.
+ */
+const HIDDEN_FROM_MENUS = new Set(["/pipes"]);
+
+/** True for a link (e.g. "/en/pipes", "/pipes/", "https://decap.be/nl/pipes") to a page hidden from the menus. */
+export function hiddenFromMenus(href: string | null | undefined): boolean {
+  if (!href) return false;
+  const path = href.replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/^\/(en|fr|nl|de)(?=\/|$)/, "").replace(/\/+$/, "");
+  return HIDDEN_FROM_MENUS.has(path || "/");
+}
+
 export const CONTACT_LABEL: Record<UrlLocale, string> = { en: "Contact", fr: "Contact", nl: "Contact", de: "Kontakt" };
 
 export function defaultNavigation(lang: UrlLocale): Link[] {
