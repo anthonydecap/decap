@@ -15,8 +15,8 @@ import { SiteLink, toneFromSelect } from "@/lib/site-ui";
 
 /*
  * Apple-style product tiles: one product per tile, one headline, one line, a big image. The whole
- * tile is one link (the primary link; the button labels and the second link are kept in Prismic
- * but no longer shown). It feels clickable without a button: hand cursor, the photo zooms in and
+ * tile is one link (the primary link), unless "Show the two buttons" is on: then the tile shows its
+ * primary button and secondary link instead (a link inside a link is not allowed, so not both). It feels clickable without a button: hand cursor, the photo zooms in and
  * the tile lifts on hover, a small press on click or tap.
  * Full tiles stack; half tiles sit side by side. Each tile carries its own style, so a page can
  * move from the light Decap style to the SmartValve rainbow and the Orchestrionix brass.
@@ -194,7 +194,11 @@ function TileBackground({
 
 function Tile({ item, half }: { item: any; half: boolean }) {
   const s = STYLES[item.style] ?? STYLES.Light;
-  const linked = isFilled.link(item.primary_link);
+  const buttons =
+    !!item.show_buttons &&
+    ((item.primary_label && isFilled.link(item.primary_link)) ||
+      (item.secondary_label && isFilled.link(item.secondary_link)));
+  const linked = !buttons && isFilled.link(item.primary_link);
   const brief =
     item.image_brief ||
     `Image for “${item.title || item.eyebrow || "this tile"}”`;
@@ -249,6 +253,32 @@ function Tile({ item, half }: { item: any; half: boolean }) {
         )}
         {item.note && (
           <p className={clsx("mt-4 text-sm", s.muted)}>{item.note}</p>
+        )}
+        {buttons && (
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {item.primary_label && isFilled.link(item.primary_link) && (
+              <SiteLink
+                field={item.primary_link}
+                className={clsx(
+                  "rounded-full px-5 py-2 text-sm font-semibold transition active:scale-[0.97]",
+                  s.button,
+                )}
+              >
+                {item.primary_label}
+              </SiteLink>
+            )}
+            {item.secondary_label && isFilled.link(item.secondary_link) && (
+              <SiteLink
+                field={item.secondary_link}
+                className={clsx(
+                  "text-sm font-semibold underline-offset-4 hover:underline",
+                  s.link,
+                )}
+              >
+                {item.secondary_label} <span aria-hidden="true">›</span>
+              </SiteLink>
+            )}
+          </div>
         )}
       </div>
       {/* Spacer: keeps the tile's height when the image is a background. */}

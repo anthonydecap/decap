@@ -109,6 +109,13 @@
             "select": null
           }
         },
+        "show_buttons": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show the two buttons (off: the whole tile is the primary link)",
+            "default_value": false
+          }
+        },
         "image": {
           "type": "Image",
           "config": {

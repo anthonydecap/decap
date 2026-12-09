@@ -78,6 +78,7 @@ export default {
           "primary_link": "/smartvalve",
           "secondary_label": "Configurator",
           "secondary_link": "/configurator",
+          "show_buttons": true,
           "image_fit": "Cover",
           "image_position": "Center",
           "overlay": "Strong",
