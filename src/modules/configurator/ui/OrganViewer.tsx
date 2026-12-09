@@ -325,7 +325,7 @@ function PanLimit({ frame }: { frame: THREE.Box3 }) {
  *  behind; little diffuse light so those shadows read. A soft fill from the back-right (also camera-relative) and a floor
  *  that only shows shadows. (drei's ContactShadows is NOT used: it put its shadow mirrored front-to-back on the floor - not
  *  visible under the chest, but the person for scale got a dark blob on the wrong side; GTAO gives the contact darkness.) */
-function Lights({ info, frame, look }: { info: SceneInfo; frame: THREE.Box3; look: ViewerLook }) {
+function Lights({ info, frame, look, shadowSize = 4096 }: { info: SceneInfo; frame: THREE.Box3; look: ViewerLook; shadowSize?: number }) {
   const get = useThree((s) => s.get);
   const key = useRef<THREE.DirectionalLight>(null);
   const fill = useRef<THREE.DirectionalLight>(null);
@@ -365,7 +365,7 @@ function Lights({ info, frame, look }: { info: SceneInfo; frame: THREE.Box3; loo
         ref={key}
         intensity={look.key}
         castShadow
-        shadow-mapSize={[4096, 4096]}
+        shadow-mapSize={[shadowSize, shadowSize]}
         shadow-bias={-0.0004}
         shadow-normalBias={r * 0.0004}
         shadow-radius={2.5}
@@ -628,7 +628,17 @@ export default function OrganViewer({
   const lift = info ? info.box.getSize(new THREE.Vector3()).y * 0.02 : 10;
   return (
     <div ref={boxRef} className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl" style={{ background: look.bg }} onDoubleClick={() => setReset((n) => n + 1)}>
-      <Canvas frameloop={!onScreen ? "never" : embedded ? "demand" : "always"} resize={{ scroll: false }} shadows="soft" camera={{ position: [1600, 1100, 2400], fov: 32, near: 1, far: 100000 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
+      {/* [2026-12-06, website] embedded in a long page (pipe configurator): a lighter GPU budget, or the browser runs out of
+          GPU memory and leaves parts of the page unpainted: at most 1.5x the CSS pixels, no multisampling on the canvas
+          itself (the GTAO composer's render target has its own), a 2048 shadow map. About 60% less GPU memory. */}
+      <Canvas
+        frameloop={!onScreen ? "never" : embedded ? "demand" : "always"}
+        resize={{ scroll: false }}
+        shadows="soft"
+        camera={{ position: [1600, 1100, 2400], fov: 32, near: 1, far: 100000 }}
+        dpr={embedded ? [1, 1.5] : [1, 2]}
+        gl={{ alpha: true, antialias: !embedded }}
+      >
         <ToneMapping look={look} />
         <Effects look={look} />
         <Suspense fallback={null}>
@@ -638,7 +648,7 @@ export default function OrganViewer({
           ) : url ? (
             <Organ url={url} look={look} onInfo={setInfo} onlyNodes={onlyNodes} />
           ) : null}
-          {info && frame && <Lights info={info} frame={frame} look={look} />}
+          {info && frame && <Lights info={info} frame={frame} look={look} shadowSize={embedded ? 2048 : 4096} />}
           {info && frame && <CameraSetup info={info} frame={frame} reset={reset} />}
           {frame && <PanLimit frame={frame} />}
           {fig && figPlace && (

@@ -10,6 +10,7 @@ import { CHEST_BRAND, makeSheetPdf, printSheet, type SheetData } from "./exportS
 import { preloadPipes, preloadPipesIdle, preloadStatic } from "./preload";
 import { noteHz, noteLabel as noteLabelOf, noteName, rangeLabel } from "@/modules/configurator/notes";
 import { useNotes } from "./noteNames";
+import { formatMoney } from "./format";
 import { cfgCopy, useCfgCopy, type Cfg } from "./copy";
 
 /**
@@ -32,8 +33,9 @@ export const ABACHI = "#d9b98a";
  *  choice (noteNames.tsx), and on screen a name always comes with its MIDI number, "C4 (60)". */
 export { noteName };
 
+/** A whole amount in the visitor's language, the same on the server and in every browser (format.ts). */
 export function money(v: number, currency: string, locale = "en-BE") {
-  return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(v);
+  return formatMoney(v, currency, locale);
 }
 
 /** "DecapBourdon" -> "Bourdon": the catalog names carry the brand, the UI does not need it twice. */
