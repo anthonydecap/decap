@@ -16,6 +16,7 @@ import { Bars } from "./PlaceRankPanel";
 import { Swatch, focusRing } from "./panels";
 import { ABACHI, rankName } from "./useConfigurator";
 import { NoteNamesChoice, useNotes } from "./noteNames";
+import { formatMoney, formatNumber } from "./format";
 
 /**
  * The pipe configurator (organ pipes page): one rank of loose pipes at a time, no chest. Built like the chest
@@ -56,7 +57,8 @@ const PIPES_BAR = ["#7a4a22", "#c8a165", "#ead2a2"];
 const DEFAULT_FROM = 60; // C4
 const DEFAULT_TO = 96; // C7
 const DEBOUNCE_MS = 180; // a fast drag or quick clicks rebuild the 3D once, when they stop
-const island = "rounded-3xl border border-line bg-surface/85 shadow-[0_18px_50px_rgb(0_0_0/0.12)] backdrop-blur-xl";
+// solid, no backdrop blur: on a long page every blurred island is a layer the browser redraws with the 3D under it
+const island = "rounded-3xl border border-line bg-surface shadow-[0_18px_50px_rgb(0_0_0/0.12)]";
 
 type Shape = "bigLeft" | "bigRight" | "roof" | "v";
 /** The shapes of the row; their names are in ui-copy (pipes.shapes). */
@@ -135,10 +137,9 @@ function shortId(key: string) {
   return h.toString(36).toUpperCase().padStart(7, "0").slice(0, 7);
 }
 
-const metresIn = (locale: string) => (mm: number) =>
-  `${(mm / 1000).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`;
-const moneyIn = (locale: string) => (v: number, currency: string) =>
-  new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(v);
+// fixed separators per language (format.ts): rendered on the server too, so it must match the browser exactly
+const metresIn = (locale: string) => (mm: number) => `${formatNumber(mm / 1000, locale, 2)} m`;
+const moneyIn = (locale: string) => (v: number, currency: string) => formatMoney(v, currency, locale);
 
 function Island({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
   return (
@@ -323,7 +324,7 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
         </Island>
 
         {/* the 3D in the open: on a phone a box of its own, on a desktop the free middle of the stage */}
-        <div className="relative order-2 h-[320px] sm:h-[400px] lg:absolute lg:inset-auto lg:top-16 lg:right-[340px] lg:bottom-48 lg:left-28 lg:h-auto">
+        <div className="relative order-2 h-[320px] sm:h-[400px] lg:absolute lg:inset-auto lg:top-16 lg:right-[340px] lg:bottom-[15.5rem] lg:left-28 lg:h-auto">
           {near && build && (
             <StudioViewer build={build} labels={NO_LABELS} onlyNodes={null} onCapture={onCapture} showFigure={false} loadingText={t.loading} embedded />
           )}
@@ -336,7 +337,7 @@ export function PipeRankConfigurator({ ranks, pricing, stains }: { ranks: LooseR
               pending ? "opacity-100" : "opacity-0",
             )}
           >
-            <span className="flex items-center gap-2 rounded-full border border-line bg-surface/85 px-4 py-2 text-sm text-ink backdrop-blur-xl">
+            <span className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink shadow-sm">
               <CircleNotch size={14} className="animate-spin" aria-hidden />
               {pending ? t.updating : ""}
             </span>
