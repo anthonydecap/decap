@@ -58,7 +58,7 @@ export default {
           "size": "Half",
           "style": "Dark",
           "eyebrow": "Orgelpfeifen",
-          "title": "Jede Holzpfeife. Innerhalb einer Woche.",
+          "title": "Jede Holzpfeife. Nach Maß.",
           "tagline": "Gefräst auf unserer eigenen CNC, nach unseren Mensuren oder Ihren.",
           "primary_label": "Mehr erfahren",
           "primary_link": "/organ-pipes",

@@ -58,7 +58,7 @@ export default {
           "size": "Half",
           "style": "Dark",
           "eyebrow": "Orgelpijpen",
-          "title": "Elke houten pijp. Binnen een week.",
+          "title": "Elke houten pijp. Op maat gemaakt.",
           "tagline": "Gefreesd op onze eigen CNC, in onze mensuren of de uwe.",
           "primary_label": "Meer info",
           "primary_link": "/organ-pipes",

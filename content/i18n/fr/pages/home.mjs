@@ -58,7 +58,7 @@ export default {
           "size": "Half",
           "style": "Dark",
           "eyebrow": "Tuyaux d'orgue",
-          "title": "Tout tuyau en bois. En une semaine.",
+          "title": "Tout tuyau en bois. Sur mesure.",
           "tagline": "Fraisés sur notre propre CNC, selon nos diapasons ou les vôtres.",
           "primary_label": "En savoir plus",
           "primary_link": "/organ-pipes",
