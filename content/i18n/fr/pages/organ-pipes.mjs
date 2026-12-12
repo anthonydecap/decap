@@ -1,22 +1,22 @@
-/** Organ pipes page, French (Prismic page "organ-pipes"): wooden pipes from our own CNC, ready in days, not months. A headline product. */
+/** Organ pipes page, French (Prismic page "organ-pipes"): wooden pipes from our own CNC, made to order. A headline product. */
 export default {
   type: "page",
   uid: "organ-pipes",
   lang: "fr-fr",
   title: "Tuyaux d'orgue",
   theme: "decap",
-  meta_title: "Tuyaux d'orgue en bois, prêts en une semaine | Decap",
+  meta_title: "Tuyaux d'orgue en bois, fraisés sur notre CNC | Decap",
   meta_description:
-    "Presque tous les tuyaux d'orgue en bois, fraisés sur notre CNC et prêts à expédier en une semaine. Diapasons standard ou vos mesures, pour tous vos projets.",
+    "Presque tous les tuyaux d'orgue en bois, fraisés sur notre CNC. Diapasons standard ou vos mesures, pour tous vos projets.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         eyebrow: "Le seul atelier au monde à le faire",
-        title: "Tuyaux d'orgue en bois, prêts en quelques jours, pas en quelques mois",
+        title: "Tuyaux d'orgue en bois, sur mesure, fraisés sur notre CNC",
         intro:
-          "Nous sommes la seule entreprise au monde à avoir développé en interne la fabrication de tuyaux d'orgue sur CNC. Presque tous les tuyaux en bois, selon nos diapasons standard ou vos propres mesures, fraisés, assemblés et prêts à expédier en quelques jours.",
+          "Nous sommes la seule entreprise au monde à avoir développé en interne la fabrication de tuyaux d'orgue sur CNC. Presque tous les tuyaux en bois, selon nos diapasons standard ou vos propres mesures, fraisés et assemblés sur commande.",
         primary_cta_label: "Commander des tuyaux",
         primary_cta_link: "#contact-form",
         secondary_cta_label: "Des tuyaux dans un orgue neuf",
@@ -33,7 +33,6 @@ export default {
         tone: "Tinted",
       },
       items: [
-        { value: "1 semaine", label: "ou moins de la commande à l'expédition, selon les jeux" },
         { value: "Toutes tailles", label: "nos diapasons standard ou vos propres mesures" },
         { value: "6 octaves", label: "étendue du Bourdon, MIDI 24 à 96" },
         { value: "2016", label: "nos premiers tuyaux sortis de notre propre CNC" },
@@ -69,7 +68,7 @@ export default {
         },
         {
           title: "Facteurs d'orgues et restaurateurs",
-          body: "Des tuyaux selon vos diapasons et vos mesures, sans attendre des mois un fournisseur.",
+          body: "Des tuyaux selon vos diapasons et vos mesures, fabriqués dans notre propre atelier.",
         },
         {
           title: "Tuyaux et sommiers",
@@ -90,7 +89,6 @@ export default {
       },
       items: [
         { point: "CNC 5 axes, code G issu de notre propre logiciel PipeCreator" },
-        { point: "Prêts en quelques jours à une semaine, selon les jeux" },
         { point: "Harmonisés par nos harmonistes, ou livrés pour que vous les harmonisiez" },
       ],
     },
@@ -145,8 +143,8 @@ export default {
       },
       items: [
         {
-          question: "En combien de temps pouvez-vous livrer ?",
-          answer: "En quelques jours à une semaine, selon les jeux commandés. Nous confirmons la date avec le devis.",
+          question: "Quand mes tuyaux seront-ils prêts ?",
+          answer: "Chaque jeu est fabriqué sur commande : cela dépend des jeux et du planning de notre atelier. Nous confirmons la date d'expédition avec le devis.",
         },
         {
           question: "Vendez-vous des tuyaux à l'unité ?",
@@ -188,7 +186,7 @@ export default {
         success_body: "Nous vous répondrons avec un devis et une date d'expédition.",
         aside_title: "Bon à savoir",
         aside_body:
-          "- Vendus par jeux complets\n- Diapasons standard ou vos propres mesures\n- Prêts en quelques jours à une semaine, selon les jeux\n- Harmonisés ou prêts à harmoniser\n- Sommiers, conversion MIDI et smARTvalve sur demande\n- Expédiés dans le monde entier",
+          "- Vendus par jeux complets\n- Diapasons standard ou vos propres mesures\n- Harmonisés ou prêts à harmoniser\n- Sommiers, conversion MIDI et smARTvalve sur demande\n- Expédiés dans le monde entier",
       },
     },
   ],

@@ -57,7 +57,7 @@ export default {
           "size": "Half",
           "style": "Dark",
           "eyebrow": "Organ pipes",
-          "title": "Any wooden pipe. Within a week.",
+          "title": "Any wooden pipe. Made to measure.",
           "tagline": "Milled on our own CNC, in our scales or yours.",
           "primary_label": "Learn more",
           "primary_link": "/organ-pipes",

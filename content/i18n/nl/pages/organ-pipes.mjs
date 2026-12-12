@@ -5,18 +5,18 @@ export default {
   lang: "nl-be",
   title: "Orgelpijpen",
   theme: "decap",
-  meta_title: "Houten orgelpijpen, klaar binnen een week | Decap",
+  meta_title: "Houten orgelpijpen van onze eigen CNC | Decap",
   meta_description:
-    "Bijna elke houten orgelpijp, gefreesd op onze eigen CNC en verzendklaar binnen een week. Standaardmensuren of uw eigen maten, voor zelfbouw en orgels.",
+    "Bijna elke houten orgelpijp, gefreesd op onze eigen CNC. Standaardmensuren of uw eigen maten, voor zelfbouw en orgels.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         eyebrow: "De enige werkplaats ter wereld die dit doet",
-        title: "Houten orgelpijpen, klaar in dagen, niet in maanden",
+        title: "Houten orgelpijpen, op maat gemaakt op onze eigen CNC",
         intro:
-          "Wij zijn het enige bedrijf ter wereld dat de CNC-productie van orgelpijpen zelf heeft ontwikkeld. Bijna elke houten pijp, in onze standaardmensuren of naar uw eigen maten, gefreesd, gemonteerd en binnen enkele dagen verzendklaar.",
+          "Wij zijn het enige bedrijf ter wereld dat de CNC-productie van orgelpijpen zelf heeft ontwikkeld. Bijna elke houten pijp, in onze standaardmensuren of naar uw eigen maten, op bestelling gefreesd en gemonteerd.",
         primary_cta_label: "Pijpen bestellen",
         primary_cta_link: "#contact-form",
         secondary_cta_label: "Pijpen in een nieuw orgel",
@@ -33,7 +33,6 @@ export default {
         tone: "Tinted",
       },
       items: [
-        { value: "1 week", label: "of minder van bestelling tot verzending, afhankelijk van de registers" },
         { value: "Elke maat", label: "onze standaardmensuren of uw eigen maten" },
         { value: "6 octaven", label: "bereik van de Bourdon, MIDI 24 tot 96" },
         { value: "2016", label: "onze eerste pijpen van onze eigen CNC" },
@@ -69,7 +68,7 @@ export default {
         },
         {
           title: "Orgelbouwers en restaurateurs",
-          body: "Pijpen naar uw mensuren en uw maten, zonder maandenlang op een leverancier te wachten.",
+          body: "Pijpen naar uw mensuren en uw maten, gemaakt in onze eigen werkplaats.",
         },
         {
           title: "Pijpen en windladen",
@@ -90,7 +89,6 @@ export default {
       },
       items: [
         { point: "5-assige CNC, G-code uit onze eigen PipeCreator-software" },
-        { point: "Klaar in enkele dagen tot een week, afhankelijk van de registers" },
         { point: "Geïntoneerd door onze intoneurs, of geleverd om zelf te intoneren" },
       ],
     },
@@ -145,8 +143,8 @@ export default {
       },
       items: [
         {
-          question: "Hoe snel kunt u leveren?",
-          answer: "Binnen enkele dagen tot een week, afhankelijk van de registers die u bestelt. We bevestigen de datum samen met de offerte.",
+          question: "Wanneer zijn mijn pijpen klaar?",
+          answer: "Elk register wordt op bestelling gemaakt, dus dat hangt af van de registers en van de planning in onze werkplaats. We bevestigen de verzenddatum samen met de offerte.",
         },
         {
           question: "Verkoopt u losse pijpen?",
@@ -188,7 +186,7 @@ export default {
         success_body: "We antwoorden met een offerte en een verzenddatum.",
         aside_title: "Goed om te weten",
         aside_body:
-          "- Verkocht als volledige registers\n- Standaardmensuren of uw eigen maten\n- Klaar in enkele dagen tot een week, afhankelijk van de registers\n- Geïntoneerd of klaar om te intoneren\n- Windladen, MIDI-ombouw en smARTvalve op aanvraag\n- Wereldwijde verzending",
+          "- Verkocht als volledige registers\n- Standaardmensuren of uw eigen maten\n- Geïntoneerd of klaar om te intoneren\n- Windladen, MIDI-ombouw en smARTvalve op aanvraag\n- Wereldwijde verzending",
       },
     },
   ],

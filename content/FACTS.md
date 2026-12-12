@@ -216,8 +216,9 @@ Existing Prismic pages (keep): `accordion`, `pipes`, `percussion-unit`, `mallet-
 - **Workshop visits during a build**: yes, several status visits during the process.
 - **Worldwide**: Decap organs are all over the world: Japan, the US, Australia, Asia and more.
   Shipping and installation abroad are possible.
-- **Pipes are sold as complete ranks** (no single pipes). Ready in a few days to a week depending on
-  the ranks.
+- **Pipes are sold as complete ranks** (no single pipes), made to order. **No lead-time or speed promises
+  on the site** (2026-12-10): the workshop is fully booked, so lead times vary and can rise. Production itself
+  is fast, but say only that the shipping date is confirmed with the quote.
 - **MIDI conversion** is bespoke to each organ, so suitability depends on the organ.
 - **Visitors**: no show visits; Decap has held open days in the past. Do not invite drop-in visits;
   mention open days only as "from time to time".

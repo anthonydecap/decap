@@ -1,21 +1,21 @@
-/** Organ pipes page (Prismic page "organ-pipes"): wooden pipes from our own CNC, ready in days, not months. A headline product. */
+/** Organ pipes page (Prismic page "organ-pipes"): wooden pipes from our own CNC, made to order. A headline product. */
 export default {
   type: "page",
   uid: "organ-pipes",
   title: "Organ pipes",
   theme: "decap",
-  meta_title: "Wooden Organ Pipes, Ready Within a Week | Decap",
+  meta_title: "Wooden Organ Pipes from Our Own CNC | Decap",
   meta_description:
-    "Almost any wooden organ pipe, milled on our own CNC and ready to ship within a week. Standard scales or your own measurements, for DIY builds and organs.",
+    "Almost any wooden organ pipe, milled on our own CNC. Standard scales or your own measurements, for DIY builds and organs.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         eyebrow: "The only workshop in the world that does this",
-        title: "Wooden organ pipes, ready in days, not months",
+        title: "Wooden organ pipes, made to measure on our own CNC",
         intro:
-          "We are the only company in the world that developed CNC manufacturing of organ pipes in-house. Almost any wooden pipe, in our standard scales or to your own measurements, milled, assembled and ready to ship within days.",
+          "We are the only company in the world that developed CNC manufacturing of organ pipes in-house. Almost any wooden pipe, in our standard scales or to your own measurements, milled and assembled to order.",
         primary_cta_label: "Order pipes",
         primary_cta_link: "#contact-form",
         secondary_cta_label: "Pipes in a new organ",
@@ -32,7 +32,6 @@ export default {
         tone: "Tinted",
       },
       items: [
-        { value: "1 week", label: "or less from order to shipping, depending on the ranks" },
         { value: "Any size", label: "our standard scales or your own measurements" },
         { value: "6 octaves", label: "Bourdon range, MIDI 24 to 96" },
         { value: "2016", label: "our first pipes from our own CNC" },
@@ -68,7 +67,7 @@ export default {
         },
         {
           title: "Organ builders and restorers",
-          body: "Pipes to your scales and your measurements, without waiting months for a supplier.",
+          body: "Pipes to your scales and your measurements, made in our own workshop.",
         },
         {
           title: "Pipes and chests",
@@ -89,7 +88,6 @@ export default {
       },
       items: [
         { point: "5-axis CNC, G-code from our own PipeCreator software" },
-        { point: "Ready in a few days to a week, depending on the ranks" },
         { point: "Voiced by our voicers, or delivered for you to voice" },
       ],
     },
@@ -153,8 +151,8 @@ export default {
       },
       items: [
         {
-          question: "How fast can you deliver?",
-          answer: "Within a few days to a week, depending on the ranks you order. We confirm the date with the quote.",
+          question: "When will my pipes be ready?",
+          answer: "Every rank is made to order, so it depends on the ranks and on our workshop schedule. We confirm the shipping date with the quote.",
         },
         {
           question: "Do you sell single pipes?",
@@ -196,7 +194,7 @@ export default {
         success_body: "We will reply with a quote and a shipping date.",
         aside_title: "Good to know",
         aside_body:
-          "- Sold as complete ranks\n- Standard scales or your own measurements\n- Ready in a few days to a week, depending on the ranks\n- Voiced or ready to voice\n- Chests, MIDI conversion and smARTvalve on request\n- Shipped worldwide",
+          "- Sold as complete ranks\n- Standard scales or your own measurements\n- Voiced or ready to voice\n- Chests, MIDI conversion and smARTvalve on request\n- Shipped worldwide",
       },
     },
   ],

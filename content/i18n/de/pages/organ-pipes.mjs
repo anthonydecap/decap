@@ -1,22 +1,22 @@
-/** Organ pipes page (Prismic page "organ-pipes"): wooden pipes from our own CNC, ready in days, not months. A headline product. German. */
+/** Organ pipes page (Prismic page "organ-pipes"): wooden pipes from our own CNC, made to order. A headline product. German. */
 export default {
   type: "page",
   uid: "organ-pipes",
   lang: "de-de",
   title: "Orgelpfeifen",
   theme: "decap",
-  meta_title: "Orgelpfeifen aus Holz, fertig in einer Woche | Decap",
+  meta_title: "Orgelpfeifen aus Holz von unserer eigenen CNC | Decap",
   meta_description:
-    "Fast jede Orgelpfeife aus Holz, gefräst auf unserer eigenen CNC und in einer Woche versandbereit. Standardmensuren oder Ihre Maße, für Eigenbau und Orgeln.",
+    "Fast jede Orgelpfeife aus Holz, gefräst auf unserer eigenen CNC. Standardmensuren oder Ihre Maße, für Eigenbau und Orgeln.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         eyebrow: "Die einzige Werkstatt der Welt, die das kann",
-        title: "Orgelpfeifen aus Holz, fertig in Tagen statt Monaten",
+        title: "Orgelpfeifen aus Holz, nach Maß auf unserer eigenen CNC",
         intro:
-          "Wir sind das einzige Unternehmen der Welt, das die CNC-Fertigung von Orgelpfeifen selbst entwickelt hat. Fast jede Holzpfeife, in unseren Standardmensuren oder nach Ihren eigenen Maßen: gefräst, zusammengebaut und innerhalb weniger Tage versandbereit.",
+          "Wir sind das einzige Unternehmen der Welt, das die CNC-Fertigung von Orgelpfeifen selbst entwickelt hat. Fast jede Holzpfeife, in unseren Standardmensuren oder nach Ihren eigenen Maßen: auf Bestellung gefräst und zusammengebaut.",
         primary_cta_label: "Pfeifen bestellen",
         primary_cta_link: "#contact-form",
         secondary_cta_label: "Pfeifen in einer neuen Orgel",
@@ -33,7 +33,6 @@ export default {
         tone: "Tinted",
       },
       items: [
-        { value: "1 Woche", label: "oder weniger von der Bestellung bis zum Versand, je nach Registern" },
         { value: "Jede Größe", label: "unsere Standardmensuren oder Ihre eigenen Maße" },
         { value: "6 Oktaven", label: "Umfang des Bourdon, MIDI 24 bis 96" },
         { value: "2016", label: "unsere ersten Pfeifen von der eigenen CNC" },
@@ -69,7 +68,7 @@ export default {
         },
         {
           title: "Orgelbauer und Restauratoren",
-          body: "Pfeifen nach Ihren Mensuren und Maßen, ohne monatelang auf einen Zulieferer zu warten.",
+          body: "Pfeifen nach Ihren Mensuren und Maßen, gefertigt in unserer eigenen Werkstatt.",
         },
         {
           title: "Pfeifen und Windladen",
@@ -90,7 +89,6 @@ export default {
       },
       items: [
         { point: "5-Achs-CNC, G-Code aus unserer eigenen Software PipeCreator" },
-        { point: "Fertig in wenigen Tagen bis einer Woche, je nach Registern" },
         { point: "Intoniert von unseren Intonateuren oder bereit zum eigenen Intonieren" },
       ],
     },
@@ -145,8 +143,8 @@ export default {
       },
       items: [
         {
-          question: "Wie schnell können Sie liefern?",
-          answer: "Innerhalb weniger Tage bis einer Woche, je nach den bestellten Registern. Den Termin bestätigen wir mit dem Angebot.",
+          question: "Wann sind meine Pfeifen fertig?",
+          answer: "Jedes Register wird auf Bestellung gefertigt, daher hängt es von den Registern und von der Planung unserer Werkstatt ab. Den Versandtermin bestätigen wir mit dem Angebot.",
         },
         {
           question: "Verkaufen Sie einzelne Pfeifen?",
@@ -188,7 +186,7 @@ export default {
         success_body: "Sie erhalten von uns ein Angebot und einen Versandtermin.",
         aside_title: "Gut zu wissen",
         aside_body:
-          "- Verkauf als komplette Register\n- Standardmensuren oder Ihre eigenen Maße\n- Fertig in wenigen Tagen bis einer Woche, je nach Registern\n- Intoniert oder bereit zum Intonieren\n- Windladen, MIDI-Umbau und smARTvalve auf Anfrage\n- Versand weltweit",
+          "- Verkauf als komplette Register\n- Standardmensuren oder Ihre eigenen Maße\n- Intoniert oder bereit zum Intonieren\n- Windladen, MIDI-Umbau und smARTvalve auf Anfrage\n- Versand weltweit",
       },
     },
   ],
