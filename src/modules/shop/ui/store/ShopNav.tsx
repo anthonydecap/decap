@@ -7,6 +7,7 @@ import { Bag } from "@phosphor-icons/react";
 import { useCart } from "./CartProvider";
 import { shopCopy, shopPath, softwarePath } from "./copy";
 import { dmiCopy } from "./copy-dmi";
+import { freeDownloadPath, playerBuilderCopy, playerBuilderPath } from "./copy-player-builder";
 import { PlayerSwitcher } from "./ShoppingPlayer";
 
 /** Secondary navigation for the shop, sitting under the site header. */
@@ -21,6 +22,8 @@ export function ShopNav({ lang, signedIn }: { lang: string; signedIn: boolean })
     { href: shopPath(lang, "/browse"), label: t.browse },
     { href: shopPath(lang, "/collections"), label: t.collections },
     { href: softwarePath(lang), label: t.navSoftware },
+    { href: playerBuilderPath(lang), label: playerBuilderCopy(lang).navBuilder },
+    { href: freeDownloadPath(lang), label: playerBuilderCopy(lang).navFree },
   ];
   const inAccount = pathname.startsWith(shopPath(lang, "/account"));
 

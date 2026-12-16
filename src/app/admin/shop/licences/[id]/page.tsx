@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShopError } from "@/modules/shop/errors";
-import { decaplicCommand, getPlayerLicenseOrder, syncPlayerLicenseOrder } from "@/modules/shop/services/player-licenses";
+import { licenceFeatureList, PLAYER_BASE, sortedPlayerOptions } from "@/modules/shop/domain/player-options";
+import { playerFeaturePurchases } from "@/modules/shop/services/player-builder";
+import { decaplicCommand, getPlayerLicenseOrder, paidPlayerFeatures, syncPlayerLicenseOrder } from "@/modules/shop/services/player-licenses";
 import { displayCustomer } from "@/modules/shop/ui/admin/crm/labels";
 import { guardStaffPage } from "@/modules/shop/ui/admin/guard";
 import { LicenceOrderActions } from "@/modules/shop/ui/admin/licences/LicenceOrderActions";
 import { NoAccess } from "@/modules/shop/ui/admin/NoAccess";
 import { btn, Notice, PageHeader, Panel, StatusBadge, Table, td, th, tr } from "@/modules/shop/ui/admin/primitives";
-import { formatDateTime } from "@/modules/shop/ui/format";
+import { formatDateTime, formatMoney } from "@/modules/shop/ui/format";
+
+const OPTION_LABEL = new Map([[PLAYER_BASE.id, PLAYER_BASE.label], ...sortedPlayerOptions().map((o) => [o.id, o.label] as const)]);
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +43,8 @@ export default async function AdminLicenceOrderPage({ params }: { params: Promis
   }
   const waiting = order.status === "WAITING";
   const playerId = order.player.licensePlayerId ?? "";
+  const [purchases, paidFeatures] = await Promise.all([playerFeaturePurchases(order.playerId), paidPlayerFeatures(order.playerId)]);
+  const features = licenceFeatureList(order.features);
 
   return (
     <>
@@ -78,7 +84,8 @@ export default async function AdminLicenceOrderPage({ params }: { params: Promis
           <LicenceOrderActions
             orderId={order.id}
             waiting={waiting}
-            settings={{ edition: order.edition as "standard" | "pro", midiOut: order.midiOut, validUntil: order.validUntil, dmiUserId: order.dmiUserId }}
+            settings={{ edition: order.edition as "standard" | "pro", midiOut: order.midiOut, validUntil: order.validUntil, dmiUserId: order.dmiUserId, features }}
+            paidFeatures={licenceFeatureList(paidFeatures)}
           />
         </Panel>
       </div>
@@ -107,6 +114,55 @@ export default async function AdminLicenceOrderPage({ params }: { params: Promis
           </Panel>
         </div>
       )}
+
+      <div className="mt-6">
+        <Panel title={`Licence features (${features.length})`} padded={false}>
+          <div className="px-5 py-4 text-sm sm:px-6">
+            <p className="text-neutral-700">
+              Base (always): {PLAYER_BASE.label}.
+              {features.length === 0 ? " No extra features: the command gets no --features." : ""}
+            </p>
+            {features.length > 0 && (
+              <ul className="mt-2 list-disc pl-5 text-neutral-700">
+                {features.map((f) => (
+                  <li key={f}><span className="font-mono text-xs">{f}</span> {OPTION_LABEL.get(f) ?? "(no longer offered)"}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {purchases.length > 0 && (
+            <div className="px-5 pb-2 sm:px-6">
+              <p className="text-xs font-medium text-neutral-500">Bought with Build your DecapPlayer (price breakdown)</p>
+              <Table>
+                <thead>
+                  <tr>
+                    <th className={th}>Order</th>
+                    <th className={th}>Option</th>
+                    <th className={th}>Paid</th>
+                    <th className={th}>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {purchases.map((p) => (
+                    <tr key={p.id} className={tr}>
+                      <td className={td}>
+                        <Link href={`/admin/shop/orders/${p.order.id}`} className="font-mono text-xs hover:underline">{p.orderNumber}</Link>
+                        <span className="block text-xs text-neutral-500">{formatDateTime(p.order.paidAt ?? p.order.createdAt)}</span>
+                      </td>
+                      <td className={td}>{p.titleSnapshot} <span className="font-mono text-xs text-neutral-500">{p.playerFeatures.join(", ")}</span></td>
+                      <td className={`${td} tabular-nums`}>
+                        {formatMoney(p.chargedCents, p.order.currency, "en")}
+                        {p.refundedCents > 0 && <span className="block text-xs text-neutral-500">refunded {formatMoney(p.refundedCents, p.order.currency, "en")}</span>}
+                      </td>
+                      <td className={td}><StatusBadge status={p.order.status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </div>
+          )}
+        </Panel>
+      </div>
 
       {order.withoutSongId.length > 0 && (
         <div className="mt-6">

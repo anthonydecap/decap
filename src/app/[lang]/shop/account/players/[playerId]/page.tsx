@@ -26,6 +26,7 @@ import {
 import { shopPath } from "@/modules/shop/ui/store/copy";
 import { accountCopy } from "@/modules/shop/ui/store/copy-account";
 import { dmiCopy } from "@/modules/shop/ui/store/copy-dmi";
+import { playerBuilderCopy, playerBuilderPath } from "@/modules/shop/ui/store/copy-player-builder";
 import { PlayerNameEditor } from "@/modules/shop/ui/store/PlayerNameEditor";
 import { ActivationKey } from "@/modules/shop/ui/store/software/ActivationKey";
 import { licenseNumber } from "@/modules/shop/domain/software-status";
@@ -121,6 +122,9 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ l
                 {licence.ready && <p className="mt-2 text-neutral-950">{t.licenceReady(licence.ready.issued ?? "", licence.ready.songs)}</p>}
                 {licence.waitingSince && <p className="mt-2 text-neutral-600">{t.licenceWaiting}</p>}
                 {licence.ready && <p className="mt-2 text-sm text-neutral-600">{t.licenceInstallHint}</p>}
+                <Link href={playerBuilderPath(urlLang, `?player=${player.id}`)} className={`${textLink} mt-3`}>
+                  {playerBuilderCopy(urlLang).title}
+                </Link>
               </div>
               {licence.ready && (
                 <a href={`/api/shop/account/players/${player.id}/licence`} className={btnPrimary}>

@@ -7,6 +7,7 @@ import { resolveUrlLang } from "@/i18n";
 import { listPublicSoftware } from "@/modules/shop/services/software";
 import { formatMoney } from "@/modules/shop/ui/format";
 import { shopCopy, softwarePath } from "@/modules/shop/ui/store/copy";
+import { freeDownloadPath, playerBuilderCopy, playerBuilderPath } from "@/modules/shop/ui/store/copy-player-builder";
 import { SoftwareIcon } from "@/modules/shop/ui/store/software/SoftwareIcon";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ export default async function SoftwareCatalogPage({ params }: { params: Promise<
   const { lang } = await params;
   const urlLang = resolveUrlLang(lang);
   const t = shopCopy(urlLang).sw;
+  const tb = playerBuilderCopy(urlLang);
   const products = await listPublicSoftware();
 
   return (
@@ -24,6 +26,26 @@ export default async function SoftwareCatalogPage({ params }: { params: Promise<
         <FadeIn className="max-w-2xl">
           <h1 className="font-display text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl">{t.catalogTitle}</h1>
           <p className="mt-4 text-lg text-neutral-600">{t.catalogBody}</p>
+        </FadeIn>
+
+        {/* The DecapPlayer: free download (no account) and "Build your DecapPlayer". */}
+        <FadeIn className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Link href={playerBuilderPath(urlLang)} className="group flex flex-col rounded-2xl bg-neutral-950 p-6 text-white sm:p-8 lg:rounded-3xl">
+            <span className="font-display text-xl font-bold sm:text-2xl">{tb.title}</span>
+            <span className="mt-2 text-neutral-300">{tb.intro}</span>
+            <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold">
+              {tb.freeUpgradeLink}
+              <ArrowRight size={14} weight="bold" className="transition group-hover:translate-x-0.5" aria-hidden />
+            </span>
+          </Link>
+          <Link href={freeDownloadPath(urlLang)} className="group flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 lg:rounded-3xl">
+            <span className="font-display text-xl font-bold text-neutral-950 sm:text-2xl">{tb.freeTitle}</span>
+            <span className="mt-2 text-neutral-600">{tb.tryFreeBody}</span>
+            <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-neutral-950">
+              {tb.tryFreeLink}
+              <ArrowRight size={14} weight="bold" className="transition group-hover:translate-x-0.5" aria-hidden />
+            </span>
+          </Link>
         </FadeIn>
 
         {products.length === 0 ? (

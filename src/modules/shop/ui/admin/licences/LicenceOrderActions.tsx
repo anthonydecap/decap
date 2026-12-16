@@ -2,16 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
+import { sortedPlayerOptions } from "@/modules/shop/domain/player-options";
 import { apiFetch, errorMessage } from "../../api";
 import { btn, Field, inputClass, Notice } from "../primitives";
 
-type Settings = { edition: "standard" | "pro"; midiOut: boolean; validUntil: string | null; dmiUserId: number | null };
+type Settings = { edition: "standard" | "pro"; midiOut: boolean; validUntil: string | null; dmiUserId: number | null; features: string[] };
 
 /**
  * Staff actions on one licence order: the suggested settings (they end up in the decaplic
  * command), uploading the signed .decaplic, refusing. The server checks everything again.
  */
-export function LicenceOrderActions({ orderId, waiting, settings }: { orderId: string; waiting: boolean; settings: Settings }) {
+export function LicenceOrderActions({ orderId, waiting, settings, paidFeatures = [] }: { orderId: string; waiting: boolean; settings: Settings; paidFeatures?: string[] }) {
   const router = useRouter();
   const id = useId();
   const file = useRef<HTMLInputElement>(null);
@@ -42,6 +43,7 @@ export function LicenceOrderActions({ orderId, waiting, settings }: { orderId: s
         <div><dt className="text-xs text-neutral-500">MIDI out</dt><dd>{settings.midiOut ? "yes" : "no"}</dd></div>
         <div><dt className="text-xs text-neutral-500">Valid until</dt><dd>{settings.validUntil ?? "no end date"}</dd></div>
         <div><dt className="text-xs text-neutral-500">DMI user ID</dt><dd>{settings.dmiUserId ?? "none"}</dd></div>
+        <div><dt className="text-xs text-neutral-500">Features</dt><dd>{settings.features.length ? settings.features.join(", ") : "base only"}</dd></div>
       </dl>
     );
   }
@@ -70,6 +72,27 @@ export function LicenceOrderActions({ orderId, waiting, settings }: { orderId: s
           onChange={(e) => setS({ ...s, dmiUserId: e.target.value ? Number(e.target.value.replace(/\D/g, "")) || null : null })}
         />
       </Field>
+      <fieldset className="flex flex-col gap-1.5">
+        <legend className="mb-1 text-xs font-medium text-neutral-500">Features (base is always included)</legend>
+        {sortedPlayerOptions().map((o) => {
+          const paid = paidFeatures.includes(o.id);
+          return (
+            <label key={o.id} className="flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5"
+                checked={s.features.includes(o.id)}
+                disabled={paid}
+                onChange={(e) => setS({ ...s, features: e.target.checked ? [...s.features, o.id] : s.features.filter((f) => f !== o.id) })}
+              />
+              <span>
+                <span className="font-mono text-xs">{o.id}</span>
+                <span className="text-neutral-500"> {paid ? "(paid)" : ""}</span>
+              </span>
+            </label>
+          );
+        })}
+      </fieldset>
       <button
         type="button"
         className={btn.secondary}
