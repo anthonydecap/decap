@@ -150,6 +150,11 @@ export async function makeBundle(opts: { priceCents: number; arrangementIds: str
 export function fakeStripe() {
   const intents = new Map<string, { id: string; amount: number; currency: string; status: string; client_secret: string; metadata: Record<string, string> }>();
   const calls: { method: string; args: unknown[] }[] = [];
+  /** Hosted Checkout sessions; `pay(sessionId)` makes a succeeded intent like Stripe does. */
+  const sessions = new Map<string, {
+    id: string; url: string; status: string; payment_status: string; amount_total: number; currency: string;
+    metadata: Record<string, string>; payment_intent: string | null; payment_intent_data: { metadata: Record<string, string> };
+  }>();
   let seq = 0;
   const realWebhooks = new Stripe("sk_test_dummy_for_tests").webhooks;
   const s: StripeLike = {
@@ -186,10 +191,50 @@ export function fakeStripe() {
         return { id: `cus_test_${++seq}` };
       }) as never,
     },
+    checkout: {
+      sessions: {
+        create: (async (params: { line_items: { price_data: { unit_amount: number; currency: string } }[]; metadata: Record<string, string>; payment_intent_data: { metadata: Record<string, string> } }, opts?: { idempotencyKey?: string }) => {
+          calls.push({ method: "checkout.sessions.create", args: [params, opts] });
+          const id = `cs_test_${++seq}`;
+          const amount = params.line_items.reduce((sum, l) => sum + l.price_data.unit_amount, 0);
+          const cs = {
+            id, url: `https://checkout.stripe.test/${id}`, status: "open", payment_status: "unpaid", amount_total: amount,
+            currency: params.line_items[0]?.price_data.currency ?? "eur", metadata: params.metadata, payment_intent: null,
+            payment_intent_data: params.payment_intent_data,
+          };
+          sessions.set(id, cs);
+          return cs;
+        }) as never,
+        retrieve: (async (id: string) => {
+          calls.push({ method: "checkout.sessions.retrieve", args: [id] });
+          const cs = sessions.get(id);
+          if (!cs) throw new Error("No such checkout session");
+          return cs;
+        }) as never,
+        expire: (async (id: string) => {
+          calls.push({ method: "checkout.sessions.expire", args: [id] });
+          const cs = sessions.get(id);
+          if (cs) cs.status = "expired";
+          return cs;
+        }) as never,
+      },
+    },
     webhooks: realWebhooks,
   };
   setStripeForTests(s);
-  return { stripe: s, intents, calls };
+  /** The customer pays a Checkout session: Stripe creates a succeeded PaymentIntent with the session's intent metadata. */
+  const payCheckout = (sessionId: string) => {
+    const cs = sessions.get(sessionId);
+    if (!cs) throw new Error("No such checkout session");
+    const id = `pi_test_${++seq}`;
+    const pi = { id, amount: cs.amount_total, currency: cs.currency, status: "succeeded", client_secret: `${id}_secret_x`, metadata: cs.payment_intent_data.metadata };
+    intents.set(id, pi);
+    cs.status = "complete";
+    cs.payment_status = "paid";
+    cs.payment_intent = id;
+    return pi;
+  };
+  return { stripe: s, intents, calls, sessions, payCheckout };
 }
 
 /** A payment_intent.succeeded event body for the given intent. */
