@@ -186,7 +186,9 @@ export default async function AdminDashboardPage() {
                     {software.recentDownloads.map((d) => (
                       <li key={d.id} className="flex min-w-0 items-baseline justify-between gap-3 text-sm">
                         <span className="min-w-0 truncate">
-                          {canCustomers ? (
+                          {!d.customer ? (
+                            <span className="font-medium text-neutral-950">Anonymous (public download)</span>
+                          ) : canCustomers ? (
                             <Link href={`/admin/shop/customers/${d.customer.id}?tab=software`} className="font-medium text-neutral-950 hover:underline">
                               {displayCustomer(d.customer)}
                             </Link>

@@ -72,7 +72,7 @@ export async function listPublicSoftware() {
   return Promise.all(products.map(async (p) => ({
     id: p.id, slug: p.slug, name: p.name, shortDescription: p.shortDescription, status: p.status,
     currentVersion: p.currentVersion, trialAvailable: p.trialAvailable, systemRequirements: p.systemRequirements,
-    licensePriceCents: p.defaultLicensePriceCents, currency: p.currency,
+    licensePriceCents: p.defaultLicensePriceCents, currency: p.currency, publicDownload: p.publicDownload,
     ...(await productImages(p)),
   })));
 }
@@ -88,6 +88,7 @@ export async function getPublicSoftware(slug: string, opts: { includeHidden?: bo
     systemRequirements: p.systemRequirements, activationInstructions: p.activationInstructions, status: p.status,
     currentVersion: p.currentVersion, trialAvailable: p.trialAvailable, licenseRequiredForFullUse: p.licenseRequiredForFullUse,
     licensePriceCents: p.status === "ACTIVE" ? p.defaultLicensePriceCents : null, currency: p.currency,
+    publicDownload: p.publicDownload,
     releases, betaReleases,
     ...(await productImages(p)),
   };
@@ -132,6 +133,66 @@ export async function startDownload(customer: Customer, slug: string, opts: { re
     { expiresInSeconds: DOWNLOAD_URL_TTL_SECONDS, filename },
   );
   return { url, release, product };
+}
+
+// ─── Public downloads (no account) ───────────────────────────────────────────
+
+/**
+ * Deliberate, documented exception to C7 rule 4 (Tony, 2026-12-16): a product that staff
+ * flagged `publicDownload` (the free DecapPlayer: built-in demo songs only, nothing protected)
+ * may be downloaded without signing in. Everything else stays behind Auth0. Still through an
+ * API route: the visitor gets a short-lived signed URL, never a storage address, and the
+ * download is counted (no customer, no IP stored).
+ */
+export async function isPublicDownloadProduct(slug: string): Promise<boolean> {
+  const p = await shopDb().softwareProduct.findFirst({
+    where: { slug, publicDownload: true, status: { in: [...VISIBLE_STATUSES] } },
+    select: { id: true },
+  });
+  return Boolean(p);
+}
+
+/**
+ * Only a current published STABLE build of a publicDownload product (one per platform /
+ * architecture, chosen with `releaseId`); anything else is NOT_FOUND / UNAVAILABLE.
+ */
+export async function startPublicDownload(slug: string, opts: { releaseId?: string | null } = {}) {
+  const db = shopDb();
+  const product = await db.softwareProduct.findFirst({ where: { slug, publicDownload: true, status: { in: [...VISIBLE_STATUSES] } } });
+  if (!product) throw notFound("Software");
+  const release = await db.softwareRelease.findFirst({
+    where: {
+      softwareProductId: product.id, status: "PUBLISHED", isDownloadable: true, isCurrent: true, releaseChannel: "STABLE",
+      ...(opts.releaseId ? { id: opts.releaseId } : {}),
+    },
+    orderBy: [{ platform: "asc" }, { architecture: "asc" }],
+  });
+  if (!release) throw new ShopError("UNAVAILABLE", "No download is available for this software yet");
+  await db.softwareDownload.create({
+    data: { customerId: null, softwareProductId: product.id, softwareReleaseId: release.id, source: "PUBLIC_PAGE" },
+  });
+  // The free installer keeps the name staff uploaded it with (e.g. DecapPlayer-Free-Setup.exe).
+  const filename = release.originalFilename.replace(/[^A-Za-z0-9._+-]/g, "_").slice(0, 120) || `${product.slug}.exe`;
+  const { url } = await storage().createDownloadUrl(
+    { store: "SOFTWARE", key: release.storageKey },
+    { expiresInSeconds: DOWNLOAD_URL_TTL_SECONDS, filename },
+  );
+  return { url, release, product };
+}
+
+/** The free downloads page: every visible product flagged publicDownload with a current build. */
+export async function listPublicDownloads() {
+  const products = await shopDb().softwareProduct.findMany({
+    where: { publicDownload: true, status: { in: [...VISIBLE_STATUSES] } },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+  });
+  const rows = await Promise.all(products.map(async (p) => ({
+    id: p.id, slug: p.slug, name: p.name, shortDescription: p.shortDescription, description: p.description,
+    systemRequirements: p.systemRequirements, currentVersion: p.currentVersion,
+    releases: await currentReleases(p.id),
+    ...(await productImages(p)),
+  })));
+  return rows.filter((r) => r.releases.length > 0);
 }
 
 // ─── Customer software hub ───────────────────────────────────────────────────
@@ -268,7 +329,7 @@ export async function saveSoftwareProduct(s: Staff, id: string | null, input: z.
       ? await shopDb().softwareProduct.update({ where: { id }, data: input })
       : await shopDb().softwareProduct.create({ data: { ...input, status: "DRAFT" } });
     await audit(actor(s), id ? "software_product.update" : "software_product.create", { type: "SoftwareProduct", id: p.id }, {
-      slug: p.slug, priceCents: p.defaultLicensePriceCents,
+      slug: p.slug, priceCents: p.defaultLicensePriceCents, publicDownload: p.publicDownload,
     });
     return p;
   } catch (e) {

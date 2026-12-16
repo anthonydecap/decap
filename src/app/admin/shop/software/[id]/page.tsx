@@ -116,6 +116,7 @@ function ProductTab({ data, canWrite, canPublish }: { data: Loaded; canWrite: bo
             defaultLicensePriceCents: p.defaultLicensePriceCents,
             defaultMaxActivations: p.defaultMaxActivations,
             sortOrder: p.sortOrder,
+            publicDownload: p.publicDownload,
           }}
         />
       </div>

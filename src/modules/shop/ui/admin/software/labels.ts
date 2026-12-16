@@ -11,6 +11,7 @@ const ARCH_LABELS: Record<string, string> = { X64: "x64", X86: "x86", ARM64: "AR
 const CHANNEL_LABELS: Record<string, string> = { STABLE: "Stable", BETA: "Beta", LEGACY: "Legacy" };
 const DOWNLOAD_SOURCE_LABELS: Record<string, string> = {
   SOFTWARE_PAGE: "Software page",
+  PUBLIC_PAGE: "Public download (no account)",
   ACCOUNT: "Customer account",
   ADMIN: "Admin",
   OTHER: "Other",

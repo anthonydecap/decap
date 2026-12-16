@@ -20,6 +20,7 @@ export type SoftwareProductInitial = {
   defaultLicensePriceCents: number | null;
   defaultMaxActivations: number;
   sortOrder: number;
+  publicDownload: boolean;
 };
 
 const slugify = (s: string) =>
@@ -46,6 +47,7 @@ export function SoftwareProductForm({ initial, canWrite }: { initial: SoftwarePr
   const [price, setPrice] = useState(centsToEuros(initial?.defaultLicensePriceCents));
   const [maxActivations, setMaxActivations] = useState(String(initial?.defaultMaxActivations ?? 1));
   const [sortOrder, setSortOrder] = useState(String(initial?.sortOrder ?? 0));
+  const [publicDownload, setPublicDownload] = useState(initial?.publicDownload ?? false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: "error" | "success"; text: string } | null>(null);
 
@@ -76,6 +78,7 @@ export function SoftwareProductForm({ initial, canWrite }: { initial: SoftwarePr
       currency: "EUR",
       defaultMaxActivations: maxNum,
       sortOrder: sortNum,
+      publicDownload,
     };
     try {
       if (initial) {
@@ -179,6 +182,14 @@ export function SoftwareProductForm({ initial, canWrite }: { initial: SoftwarePr
             checked={licenseRequired}
             disabled={disabled}
             onChange={setLicenseRequired}
+          />
+          <Checkbox
+            id="sp-public"
+            label="Public download (no account needed)"
+            help="Anyone can download the current published Stable build without signing in (listed on /shop/free-download). Only for installers with NOTHING protected inside, such as the free DecapPlayer with its demo songs. This is a deliberate exception to security rule C7-4; leave it off for everything else."
+            checked={publicDownload}
+            disabled={disabled}
+            onChange={setPublicDownload}
           />
           <p className="text-xs text-neutral-500">License type: Perpetual. Currency: EUR.</p>
         </div>

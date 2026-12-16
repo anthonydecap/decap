@@ -65,10 +65,16 @@ export function DownloadsTable({
             <tr key={d.id} className={tr}>
               <td className={`${td} tabular-nums`}>{formatDateTime(d.downloadedAt)}</td>
               <td className={`${td} max-w-[16rem]`}>
-                <Link href={`/admin/shop/customers/${d.customer.id}`} className="block truncate font-medium text-neutral-950 hover:underline">
-                  {customerLabel(d.customer)}
-                </Link>
-                <p className="truncate text-xs text-neutral-500">{d.customer.email}</p>
+                {d.customer ? (
+                  <>
+                    <Link href={`/admin/shop/customers/${d.customer.id}`} className="block truncate font-medium text-neutral-950 hover:underline">
+                      {customerLabel(d.customer)}
+                    </Link>
+                    <p className="truncate text-xs text-neutral-500">{d.customer.email}</p>
+                  </>
+                ) : (
+                  <span className="font-medium text-neutral-950">Anonymous (public download)</span>
+                )}
               </td>
               {showProduct && (
                 <td className={td}>
