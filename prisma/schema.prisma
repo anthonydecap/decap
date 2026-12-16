@@ -1155,6 +1155,9 @@ enum CartItemType {
   ARRANGEMENT
   BUNDLE
   SOFTWARE_LICENSE
+  /// "Build your DecapPlayer": licence options for one registered player (never in a cart;
+  /// ordered from the configurator page, see domain/player-options.ts).
+  PLAYER_FEATURES
 }
 
 /// Server-authoritative cart. Anonymous carts are keyed by an opaque cookie token and
@@ -1224,6 +1227,9 @@ model Order {
   pricingSnapshot       Json
   customerEmailSnapshot String
   stripePaymentIntentId String?     @unique
+  /// Orders paid on a Stripe Checkout page ("Build your DecapPlayer"); the PaymentIntent id is
+  /// only known once the customer pays, the webhook fills stripePaymentIntentId then.
+  stripeCheckoutSessionId String?   @unique
   stripeChargeId        String?
   paidAt                DateTime?
   fulfilledAt           DateTime?
@@ -1264,6 +1270,9 @@ model OrderItem {
   bundleItemCount        Int?
   /// Arrangement ids in the bundle the customer already owned (excluded from charge).
   excludedArrangementIds String[]     @default([])
+  /// PLAYER_FEATURES lines: the licence features this line bought for targetPlayerId (may be
+  /// "base"). Paid lines are the record of what a player owns.
+  playerFeatures         String[]     @default([])
 
   order                            Order                 @relation(fields: [orderId], references: [id], onDelete: Restrict)
   allocations                      OrderItemAllocation[]
@@ -1619,6 +1628,8 @@ enum SoftwareReleaseStatus {
 
 enum SoftwareDownloadSource {
   SOFTWARE_PAGE
+  /// Anonymous download of a product flagged `publicDownload` (no account).
+  PUBLIC_PAGE
   ACCOUNT
   ADMIN
   OTHER
@@ -1676,6 +1687,10 @@ model SoftwareProduct {
   coverImageKey             String?
   iconKey                   String?
   sortOrder                 Int                   @default(0)
+  /// Deliberate exception to C7 rule 4 (Tony, 2026-12-16): the current published release may be
+  /// downloaded WITHOUT an account. Only for installers with no protected content inside (the
+  /// free DecapPlayer with its built-in demo songs). Set by staff; off by default.
+  publicDownload            Boolean               @default(false)
   createdAt                 DateTime              @default(now())
   updatedAt                 DateTime              @updatedAt
   publishedAt               DateTime?
@@ -1733,13 +1748,14 @@ model SoftwareRelease {
 /// An installer download event. Not proof of ownership.
 model SoftwareDownload {
   id                String                 @id @default(uuid()) @db.Uuid
-  customerId        String                 @db.Uuid
+  /// Null = anonymous download of a `publicDownload` product.
+  customerId        String?                @db.Uuid
   softwareProductId String                 @db.Uuid
   softwareReleaseId String                 @db.Uuid
   source            SoftwareDownloadSource @default(OTHER)
   downloadedAt      DateTime               @default(now())
 
-  customer Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customer Customer?       @relation(fields: [customerId], references: [id], onDelete: Cascade)
   product  SoftwareProduct @relation(fields: [softwareProductId], references: [id], onDelete: Restrict)
   release  SoftwareRelease @relation(fields: [softwareReleaseId], references: [id], onDelete: Restrict)
 
@@ -2092,6 +2108,10 @@ model PlayerLicenseOrder {
   fileSha256    String?  @db.Char(64)
   storageKey    String?
   issuedSongIds String[] @default([])
+  /// Licence features ("Build your DecapPlayer", domain/player-options.ts), base excluded: what
+  /// `decaplic issue --features` gets. Derived from the player's issued licences + paid
+  /// PLAYER_FEATURES order lines; staff may add more. Kept as issued once DONE.
+  features      String[] @default([])
 
   refusedReason      String?
   processedByStaffId String?   @db.Uuid
