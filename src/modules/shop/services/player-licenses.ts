@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import type { PlayerLicenseOrder } from "@/generated/shop-prisma/client";
+import { licenceFeatureList, PLAYER_BASE } from "../domain/player-options";
 import { shopDb } from "../db";
 import { ShopError, notFound } from "../errors";
 import { storage } from "../storage";
@@ -47,6 +48,46 @@ async function wantedSongs(playerId: string): Promise<{ songs: WantedSong[]; wit
 }
 
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+const subset = (a: string[], b: string[]) => a.every((x) => b.includes(x));
+
+/** Orders whose PLAYER_FEATURES lines count as bought (paid and fulfilled, not refunded away). */
+const PAID_ORDER_STATUSES = ["FULFILLED", "PARTIALLY_REFUNDED"] as const;
+
+/**
+ * "Build your DecapPlayer": the features paid for one player (may include "base"), from the
+ * fulfilled PLAYER_FEATURES order lines. A line that was refunded in full no longer counts.
+ */
+export async function paidPlayerFeatures(playerId: string): Promise<string[]> {
+  const lines = await shopDb().orderItem.findMany({
+    where: { itemType: "PLAYER_FEATURES", targetPlayerId: playerId, order: { status: { in: [...PAID_ORDER_STATUSES] } } },
+    select: { playerFeatures: true, chargedCents: true, refundedCents: true },
+  });
+  const out = new Set<string>();
+  for (const l of lines) {
+    if (l.chargedCents > 0 && l.refundedCents >= l.chargedCents) continue;
+    for (const f of l.playerFeatures) out.add(f);
+  }
+  return [...out];
+}
+
+/**
+ * Everything one player owns: features of its issued licences, of its waiting order (staff may
+ * add some), and paid PLAYER_FEATURES lines. "base" is owned once a licence was issued for the
+ * player (existing customers already have a player licence) or the base was paid.
+ */
+export async function playerOwnedFeatures(playerId: string): Promise<string[]> {
+  const [orders, paid] = await Promise.all([
+    shopDb().playerLicenseOrder.findMany({
+      where: { playerId, status: { in: ["DONE", "WAITING"] } },
+      select: { status: true, features: true },
+    }),
+    paidPlayerFeatures(playerId),
+  ]);
+  const owned = new Set<string>(paid);
+  for (const o of orders) for (const f of o.features) owned.add(f);
+  if (orders.some((o) => o.status === "DONE")) owned.add(PLAYER_BASE.id);
+  return [...owned];
+}
 
 /**
  * Opens or refreshes the WAITING order of one player. Returns the WAITING order, or null when
@@ -75,22 +116,35 @@ export async function syncPlayerLicenseOrder(playerId: string): Promise<PlayerLi
   });
   const waiting = orders.find((o) => o.status === "WAITING");
   const lastDone = orders.find((o) => o.status === "DONE");
+  // Licence features ("Build your DecapPlayer"): everything issued before plus everything paid.
+  const issuedFeatures = licenceFeatureList(orders.filter((o) => o.status === "DONE").flatMap((o) => o.features));
+  const wantedFeatures = licenceFeatureList([...issuedFeatures, ...(await paidPlayerFeatures(player.id))]);
 
   if (waiting) {
-    if (!sameSet(waiting.songs.map((s) => s.songId), wanted)) {
+    const songsChanged = !sameSet(waiting.songs.map((s) => s.songId), wanted);
+    // Features are only ever added to a waiting order (staff may have added some by hand).
+    const features = licenceFeatureList([...waiting.features, ...wantedFeatures]);
+    const featuresChanged = !sameSet(features, waiting.features);
+    if (songsChanged || featuresChanged) {
       await db.$transaction([
-        db.playerLicenseOrderSong.deleteMany({ where: { orderId: waiting.id } }),
-        db.playerLicenseOrderSong.createMany({ data: songs.map((s) => ({ orderId: waiting.id, ...s })) }),
-        db.playerLicenseOrder.update({ where: { id: waiting.id }, data: { updatedAt: new Date() } }),
+        ...(songsChanged
+          ? [
+              db.playerLicenseOrderSong.deleteMany({ where: { orderId: waiting.id } }),
+              db.playerLicenseOrderSong.createMany({ data: songs.map((s) => ({ orderId: waiting.id, ...s })) }),
+            ]
+          : []),
+        db.playerLicenseOrder.update({ where: { id: waiting.id }, data: { updatedAt: new Date(), ...(featuresChanged ? { features } : {}) } }),
       ]);
+      if (featuresChanged) return { ...waiting, features };
     }
     return waiting;
   }
 
-  const needs = !lastDone || wanted.some((id) => !lastDone.issuedSongIds.includes(id));
-  if (!needs) return null;
+  const newSongs = !lastDone || wanted.some((id) => !lastDone.issuedSongIds.includes(id));
+  const newFeatures = !subset(wantedFeatures, lastDone?.features ?? []);
+  if (!newSongs && !newFeatures) return null;
   const latest = orders[0];
-  if (latest?.status === "REFUSED" && sameSet(latest.songs.map((s) => s.songId), wanted)) return null;
+  if (latest?.status === "REFUSED" && sameSet(latest.songs.map((s) => s.songId), wanted) && subset(wantedFeatures, latest.features)) return null;
 
   const settings = lastDone
     ? { edition: lastDone.edition, midiOut: lastDone.midiOut, validUntil: lastDone.validUntil, dmiUserId: lastDone.dmiUserId }
@@ -100,8 +154,9 @@ export async function syncPlayerLicenseOrder(playerId: string): Promise<PlayerLi
       data: {
         playerId: player.id,
         customerId: player.customerId,
-        reason: lastDone ? "New music for the player" : "New player",
+        reason: !lastDone ? "New player" : newSongs ? "New music for the player" : "New options for the player",
         ...settings,
+        features: wantedFeatures,
         songs: { create: songs.map((s) => ({ arrangementId: s.arrangementId, songId: s.songId })) },
       },
     });
@@ -156,6 +211,8 @@ type OrderForFiles = {
   midiOut: boolean;
   validUntil: string | null;
   dmiUserId: number | null;
+  /** Licence features (base excluded); absent on old rows = none. */
+  features?: string[];
   player: { licensePlayerId: string | null; licensePublicKey: string | null };
   customer: { customerNumber: number };
   songs: { songId: string }[];
@@ -202,6 +259,8 @@ export function decaplicCommand(o: OrderForFiles): string {
     `--edition ${o.edition}`, `--midiout ${o.midiOut ? "ja" : "nee"}`,
     ...(o.validUntil ? [`--tot ${o.validUntil}`] : []),
     ...(o.dmiUserId ? [`--dmiuser ${o.dmiUserId}`] : []),
+    // "Build your DecapPlayer" options; base is implicit and never listed.
+    ...(licenceFeatureList(o.features ?? []).length ? [`--features ${licenceFeatureList(o.features ?? []).join(",")}`] : []),
   ].join(" ");
 }
 
@@ -214,11 +273,20 @@ export async function updateLicenseOrderSettings(input: {
   midiOut: boolean;
   validUntil: string | null;
   dmiUserId: number | null;
+  /** Licence features (known option IDs, base excluded). Paid features cannot be removed. */
+  features?: string[];
 }) {
-  const order = await shopDb().playerLicenseOrder.findUnique({ where: { id: input.orderId }, select: { id: true, status: true } });
+  const order = await shopDb().playerLicenseOrder.findUnique({ where: { id: input.orderId }, select: { id: true, status: true, playerId: true } });
   if (!order) throw notFound("Licence order");
   if (order.status !== "WAITING") throw new ShopError("INVALID_STATE", "Only a waiting order can be changed");
-  const { staffId, orderId, ...data } = input;
+  const { staffId, orderId, features, ...rest } = input;
+  const data: typeof rest & { features?: string[] } = { ...rest };
+  if (features) {
+    const paid = licenceFeatureList(await paidPlayerFeatures(order.playerId));
+    const dropped = paid.filter((f) => !features.includes(f));
+    if (dropped.length) throw new ShopError("VALIDATION_FAILED", `The customer paid for ${dropped.join(", ")}; these stay in the licence.`);
+    data.features = licenceFeatureList(features);
+  }
   await shopDb().playerLicenseOrder.update({ where: { id: orderId }, data });
   await audit({ type: "STAFF", staffId }, "player_license.settings", { type: "PlayerLicenseOrder", id: orderId }, data);
 }

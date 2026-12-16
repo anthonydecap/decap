@@ -63,7 +63,8 @@ export async function prepareCheckout(customer: Customer): Promise<PreparedCheck
   const order = await db.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`checkout:${customer.id}`}))`;
     const pending = await tx.order.findMany({
-      where: { customerId: customer.id, status: "PENDING_PAYMENT", id: { notIn: [...keep] } },
+      // "Build your DecapPlayer" orders are paid on their own Checkout page; the cart never touches them.
+      where: { customerId: customer.id, status: "PENDING_PAYMENT", id: { notIn: [...keep] }, items: { none: { itemType: "PLAYER_FEATURES" } } },
       orderBy: { createdAt: "desc" },
     });
     const reusable = pending.find((o) => o.pricingHash === hash && o.createdAt.getTime() > Date.now() - 23 * 3600 * 1000);
@@ -246,7 +247,7 @@ async function ensurePaymentIntent(orderId: string, customer: Customer): Promise
   return intent.client_secret;
 }
 
-async function ensureStripeCustomer(customer: Customer): Promise<string> {
+export async function ensureStripeCustomer(customer: Customer): Promise<string> {
   if (customer.stripeCustomerId) return customer.stripeCustomerId;
   const created = await stripe().customers.create(
     {

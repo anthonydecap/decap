@@ -10,6 +10,8 @@ export type StripeLike = {
   paymentIntents: Pick<Stripe["paymentIntents"], "create" | "retrieve" | "cancel">;
   refunds: Pick<Stripe["refunds"], "create">;
   customers: Pick<Stripe["customers"], "create">;
+  /** Hosted Checkout page ("Build your DecapPlayer"). */
+  checkout: { sessions: Pick<Stripe["checkout"]["sessions"], "create" | "retrieve" | "expire"> };
   webhooks: Pick<Stripe["webhooks"], "constructEvent">;
 };
 

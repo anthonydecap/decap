@@ -11,6 +11,7 @@ import { grantEntitlementSource } from "./entitlements";
 import { createLicenseForAllocation } from "./music-licenses";
 import { getMailer } from "./mailer";
 import { applyRefund, syncRefundFromStripe } from "./refunds";
+import { syncPlayerLicenseOrder } from "./player-licenses";
 
 /**
  * Stripe webhook processing. The webhook is the only authority for paid fulfillment;
@@ -214,21 +215,29 @@ async function fulfillLockedOrder(tx: ShopTx, order: LockedOrder, meta: { paymen
 
     const items = await tx.orderItem.findMany({
       where: { orderId: order.id },
-      select: { arrangementId: true, bundleId: true, softwareProductId: true, targetPlayerId: true },
+      select: { itemType: true, arrangementId: true, bundleId: true, softwareProductId: true, targetPlayerId: true },
     });
     return {
       fulfilled: true as const,
       customerId: order.customerId,
-      purchased: items,
+      // Player options are never in a cart (and would match unrelated cart lines of that player).
+      purchased: items
+        .filter((i) => i.itemType !== "PLAYER_FEATURES")
+        .map((i) => ({ arrangementId: i.arrangementId, bundleId: i.bundleId, softwareProductId: i.softwareProductId, targetPlayerId: i.targetPlayerId })),
+      // "Build your DecapPlayer": these players need a licence with the new options.
+      featurePlayerIds: [...new Set(items.filter((i) => i.itemType === "PLAYER_FEATURES" && i.targetPlayerId).map((i) => i.targetPlayerId!))],
       licenses,
     };
 }
 
 async function afterFulfillment(
   orderId: string,
-  result: { fulfilled: true; customerId: string; purchased: Parameters<typeof clearPurchasedFromCart>[1]; licenses: Awaited<ReturnType<typeof createLicensesForOrder>> } | { fulfilled: false; reason: string },
+  result: { fulfilled: true; customerId: string; purchased: Parameters<typeof clearPurchasedFromCart>[1]; featurePlayerIds: string[]; licenses: Awaited<ReturnType<typeof createLicensesForOrder>> } | { fulfilled: false; reason: string },
 ) {
   if (result.fulfilled) {
+    // Opens (or extends) the player's waiting licence order with the paid options. The queue
+    // also heals itself when staff open it, so a failure here is not fatal.
+    for (const playerId of result.featurePlayerIds) await syncPlayerLicenseOrder(playerId).catch(() => undefined);
     await clearPurchasedFromCart(result.customerId, result.purchased).catch(() => undefined);
     await notifyLicensesPurchased(result.customerId, result.licenses).catch(() => undefined);
     await sendReceipt(orderId).catch(() => undefined);

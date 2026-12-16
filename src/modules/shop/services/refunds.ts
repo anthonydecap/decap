@@ -34,7 +34,9 @@ export async function createRefund(input: {
   const db = shopDb();
   const order = await db.order.findUnique({
     where: { id: input.orderId },
-    include: { allocations: true, items: { where: { itemType: "SOFTWARE_LICENSE" } } },
+    // Non-music lines: software licences and "Build your DecapPlayer" options (an issued player
+    // licence cannot be taken back; a refunded option is left out of the next licence).
+    include: { allocations: true, items: { where: { itemType: { in: ["SOFTWARE_LICENSE", "PLAYER_FEATURES"] } } } },
   });
   if (!order) throw new ShopError("NOT_FOUND", "Order not found");
   if (!["FULFILLED", "PARTIALLY_REFUNDED", "PAID"].includes(order.status) || !order.stripePaymentIntentId) {

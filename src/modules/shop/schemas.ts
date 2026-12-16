@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isKnownFeature, PLAYER_BASE } from "./domain/player-options";
 
 /** Zod schemas for every shop mutation. Route handlers parse with these before any work. */
 
@@ -480,6 +481,8 @@ export const softwareProductSchema = z.object({
   currency,
   defaultMaxActivations: z.number().int().min(1).max(50),
   sortOrder: z.number().int().min(-1000).max(1000).default(0),
+  /** Download without an account (C7 rule 4 exception): only for installers with no protected content. */
+  publicDownload: z.boolean().optional(),
 });
 
 export const softwareProductStatusSchema = z.object({ status: z.enum(["DRAFT", "ACTIVE", "DISCONTINUED", "ARCHIVED"]) });
@@ -576,6 +579,15 @@ export const licenseOrderSettingsSchema = z.object({
   midiOut: z.boolean(),
   validUntil: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
   dmiUserId: z.number().int().min(1).max(16777215).nullable(),
+  /** "Build your DecapPlayer" licence features; base is implicit and not accepted here. */
+  features: z.array(z.string().refine((f) => f !== PLAYER_BASE.id && isKnownFeature(f), "Unknown licence feature")).max(50).optional(),
 });
 export const licenseUploadSchema = z.object({ licence: z.string().min(1).max(2 * 1024 * 1024) });
 export const licenseRefuseSchema = z.object({ reason: z.string().trim().min(3).max(500) });
+
+/** "Build your DecapPlayer": the buyer's choice. Prices are never sent; the server recomputes them. */
+export const playerBuilderOrderSchema = z.object({
+  playerId: uuid,
+  features: z.array(z.string().max(40)).max(50),
+  lang: z.string().regex(/^[a-z]{2}$/).optional(),
+});
