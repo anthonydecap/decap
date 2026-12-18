@@ -44,7 +44,7 @@ export const PLAYER_OPTIONS: readonly PlayerOption[] = [
   { id: "midiout", label: "MIDI out to your organ or instruments", priceCents: 20_000, requires: [], order: 10 },
   { id: "audioout", label: "Several audio outputs (a separate output per part)", priceCents: 10_000, requires: [], order: 20 },
   { id: "remote", label: "Phone and tablet remote", priceCents: 25_000, requires: [], order: 30 },
-  { id: "skin-antwerpen", label: "Virtual instrument: Decap Antwerpen 105-key Hammond", priceCents: 7_500, requires: [], order: 40 },
+  { id: "skin-model-1970", label: "SKIN: DECAP MODEL 1970 (105 keys, Hammond)", priceCents: 7_500, requires: [], order: 40 },
   { id: "screens", label: "Extra screens (book, instrument or video on another monitor)", priceCents: 7_500, requires: [], order: 50 },
   { id: "audioexport", label: "Export songs as audio (WAV/MP3)", priceCents: 5_000, requires: [], order: 60 },
   { id: "vst", label: "Use your own VST instruments", priceCents: 15_000, requires: [], order: 70 },

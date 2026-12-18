@@ -9,7 +9,7 @@ describe("Build your DecapPlayer: option data", () => {
   it("has exactly the agreed feature IDs, all valid licence IDs, and editions built from them", () => {
     expect(PLAYER_BASE.id).toBe("base");
     expect(sortedPlayerOptions().map((o) => o.id)).toEqual([
-      "midiout", "audioout", "remote", "skin-antwerpen", "screens", "audioexport", "vst", "expanders", "editor",
+      "midiout", "audioout", "remote", "skin-model-1970", "screens", "audioexport", "vst", "expanders", "editor",
     ]);
     for (const o of PLAYER_OPTIONS) {
       expect(o.id).toMatch(/^[a-z0-9][a-z0-9-]{0,39}$/);
@@ -39,7 +39,7 @@ describe("Build your DecapPlayer: price recomputation", () => {
   it("the Studio quick pick costs the base plus all options", () => {
     const studio = PLAYER_EDITIONS.find((e) => e.id === "studio")!;
     const q = quotePlayerOptions({ selected: [...studio.features], owned: [] });
-    expect(q.totalCents).toBe(PLAYER_BASE.priceCents + PLAYER_OPTIONS.filter((o) => o.id !== "skin-antwerpen").reduce((s, o) => s + o.priceCents, 0));
+    expect(q.totalCents).toBe(PLAYER_BASE.priceCents + PLAYER_OPTIONS.filter((o) => o.id !== "skin-model-1970").reduce((s, o) => s + o.priceCents, 0));
   });
 
   it("rejects unknown feature IDs instead of dropping them", () => {
