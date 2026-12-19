@@ -38,8 +38,8 @@ const MAP: Array<[string, string]> = [
   ["/decap/instruments/mallet-percussion", "/mallet-percussion"],
   ["/decap/instruments/percussion-unit", "/percussion-unit"],
   ["/decap/instruments/midi-conversion", "/midi-conversion"],
-  ["/decap/virtual-orchestrion", "/virtual-orchestrion"],
-  ["/decap/midimapper", "/midimapper"],
+  ["/decap/virtual-orchestrion", "/software"],
+  ["/decap/midimapper", "/software"],
   ["/decap/organ-pipes", "/organ-pipes"],
   ["/privacy-policy", "/privacy-policy"],
   ["/cookie-policy", "/privacy-policy"],
@@ -86,6 +86,10 @@ export function legacyRedirects(): Redirect[] {
 
   // The Organ Composer was taken off the site (2026-12): its old links go to the Organs page.
   rules.push({ source: "/:lang(en|fr|nl|de)/organ-composer", destination: "/:lang/organs", permanent: true });
+
+  // Virtual Orchestrion (full app) and MIDIMapper wait for the shop (2026-12): the software page is the
+  // Virtual Orchestrion demo download for now. Temporary, so the pages can come back.
+  rules.push({ source: "/:lang(en|fr|nl|de)/:page(virtual-orchestrion|midimapper)", destination: "/:lang/software", permanent: false });
 
   // Everything else on orchestrionix.com: the Orchestrionix page on decap.be.
   rules.push({ source: "/:path*", destination: `${CANONICAL}/en/orchestrionix`, permanent: true, has: [{ type: "host", value: ORCHESTRIONIX_HOST }] });

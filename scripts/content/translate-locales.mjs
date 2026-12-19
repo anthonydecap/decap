@@ -9,16 +9,20 @@
  *   node --env-file=.env.local scripts/content/translate-locales.mjs --dry      # show the plan
  *   node --env-file=.env.local scripts/content/translate-locales.mjs           # send drafts
  *   node --env-file=.env.local scripts/content/translate-locales.mjs home work # only these uids
+ *   … --changed   only documents that would differ from the published translation (with what changes)
  *
  * Existing translations are replaced (same uid as English); missing ones are created and linked
  * to their English document. Everything goes to the Migration release as drafts: review and
  * publish in Prismic. Pages that only exist in a translation (not in English) are left alone.
+ * English drafts saved by other content scripts (content/translations/drafts/, see english-drafts.mjs)
+ * are translated instead of the published English, so the translations match the Migration release.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as prismic from "@prismicio/client";
 import { sanitizeExisting } from "./build-document.mjs";
 import { loadModels, walkDocument } from "./translation-io.mjs";
+import { withEnglishDrafts } from "./english-drafts.mjs";
 
 const LANGS = ["fr-fr", "nl-be"];
 const TYPES = ["page", "project", "settings"];
@@ -28,13 +32,15 @@ const writeToken = process.env.PRISMIC_WRITE_TOKEN;
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
 const todoOnly = args.includes("--todo");
+/** --changed: leave translations that would come out exactly as they are now. */
+const changedOnly = args.includes("--changed");
 const only = args.filter((a) => !a.startsWith("--"));
 if (!writeToken && !dry && !todoOnly) throw new Error("PRISMIC_WRITE_TOKEN is missing (put it in .env.local)");
 
 const models = loadModels();
 const read = prismic.createClient(repo);
 const all = await read.dangerouslyGetAll({ lang: "*" });
-const english = all.filter((d) => d.lang === "en-us" && TYPES.includes(d.type) && (!only.length || only.includes(d.uid ?? d.type)));
+const english = withEnglishDrafts(all.filter((d) => d.lang === "en-us" && TYPES.includes(d.type) && (!only.length || only.includes(d.uid ?? d.type))));
 const maps = Object.fromEntries(LANGS.map((l) => [l, existsSync(join(DIR, `${l}.json`)) ? JSON.parse(readFileSync(join(DIR, `${l}.json`), "utf8")) : {}]));
 
 // Every English text, with where it appears.
@@ -96,6 +102,12 @@ const ID_FILE = join(DIR, "prismic-ids.json");
 const ids = existsSync(ID_FILE) ? JSON.parse(readFileSync(ID_FILE, "utf8")) : {};
 const saveIds = () => writeFileSync(ID_FILE, JSON.stringify(ids, null, 2) + "\n");
 
+function textsOf(doc) {
+  const out = new Set();
+  walkDocument(structuredClone(doc), models, (kind, value) => out.add(kind === "rich" ? value.tagged : value));
+  return out;
+}
+
 const jobs = [];
 const plan = [];
 for (const source of english) {
@@ -117,8 +129,28 @@ for (const source of english) {
     const key = `${source.type}/${source.uid ?? "settings"}/${lang}`;
     const current = all.find((d) => d.type === source.type && d.lang === lang && (source.type === "settings" || d.uid === source.uid));
     const id = current?.id ?? ids[key];
+    // What changes against the published translation: slices, and texts that would disappear
+    // (a hand edit in Prismic that the translation file does not have would show up here).
+    let diff = "";
+    if (current) {
+      const now = textsOf(current);
+      const next = textsOf(doc);
+      const lost = [...now].filter((t) => !next.has(t));
+      const added = [...next].filter((t) => !now.has(t));
+      const shape = (d) => (d.data.slices ?? []).map((sl) => sl.slice_type).join(",");
+      if (!lost.length && !added.length && shape(current) === shape(doc)) {
+        if (changedOnly) {
+          plan.push(`same   ${key}`);
+          continue;
+        }
+      } else {
+        diff = ` (${added.length} new, ${lost.length} replaced${shape(current) !== shape(doc) ? ", slices differ" : ""})`;
+        for (const t of lost.slice(0, 8)) diff += `\n         - ${JSON.stringify(t).slice(0, 140)}`;
+        if (lost.length > 8) diff += `\n         … ${lost.length - 8} more`;
+      }
+    }
     jobs.push({ key, id, source, lang, title, doc, count });
-    plan.push(`${current ? "update" : id ? "update (draft)" : "create"} ${key}: ${count} texts`);
+    plan.push(`${current ? "update" : id ? "update (draft)" : "create"} ${key}: ${count} texts${diff}`);
   }
 }
 

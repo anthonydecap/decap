@@ -327,6 +327,55 @@ export const SITE_SLICES = {
     },
   }),
 
+  siteLab: sliceModel({
+    id: "site_lab",
+    name: "SiteLab",
+    description: "Experiments on video (YouTube/Vimeo): one large player and a list of the other experiments. Shorts play upright.",
+    primary: {
+      ...header(),
+      tone: TONE(),
+    },
+    items: {
+      video: { type: "Embed", config: { label: "YouTube or Vimeo URL (Shorts work too)" } },
+      title: text("Experiment name", "Variable pressure"),
+      body: text("What you see (one or two sentences)"),
+      readout: text("Key figure (optional, short)", "0-400% of the voiced pressure"),
+      format: select("Format", ["Auto", "Landscape 16:9", "Portrait 9:16"]),
+      poster: image("Poster image (optional, otherwise the YouTube thumbnail)"),
+    },
+  }),
+
+  siteFilm: sliceModel({
+    id: "site_film",
+    name: "SiteFilm",
+    description: "One featured film (YouTube/Vimeo) in one of three styles: cinema, pinned reveal or editorial. Optional chapters.",
+    primary: {
+      style: select("Style", ["Cinema", "Pinned reveal", "Editorial"]),
+      ...header(),
+      video: { type: "Embed", config: { label: "YouTube or Vimeo URL (a start time like &t=150s is kept)" } },
+      button_label: text("Button label on the film", "Watch the film"),
+      poster: image("Poster image (optional, otherwise the YouTube thumbnail)"),
+      tone: TONE(),
+    },
+    items: {
+      time: text("Chapter: time", "2:30"),
+      label: text("Chapter: name", "The voice-coil motor"),
+    },
+  }),
+
+  siteTrial: sliceModel({
+    id: "site_trial",
+    name: "SiteTrial",
+    description: "Free trial download behind an email address: the visitor gets a mail with a download link (Virtual Orchestrion demo). The installer is set on the server, not here.",
+    primary: {
+      ...header(),
+      details: rich("Details (e.g. a short list: Windows, about 300 MB)", "paragraph,strong,em,hyperlink,list-item"),
+      image: image("Screenshot (optional)"),
+      button_label: text("Button label (optional)", "Email me the download"),
+      tone: TONE(),
+    },
+  }),
+
   siteCompare: sliceModel({
     id: "site_compare",
     name: "SiteCompare",

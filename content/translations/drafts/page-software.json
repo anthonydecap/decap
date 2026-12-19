@@ -1,0 +1,454 @@
+{
+ "basedOn": "2026-10-29T21:41:37+0000",
+ "doc": {
+  "id": "atc3gBEAACsAavPo",
+  "uid": "software",
+  "url": null,
+  "type": "page",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayEXmRIAAC4A9kOp&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3gBEAACsAavPo%22%29+%5D%5D",
+  "tags": [],
+  "first_publication_date": "2026-10-20T09:51:02+0000",
+  "last_publication_date": "2026-10-29T21:41:37+0000",
+  "slugs": [
+   "software"
+  ],
+  "linked_documents": [],
+  "lang": "en-us",
+  "alternate_languages": [
+   {
+    "id": "atdvxhEAACgAa15d",
+    "type": "page",
+    "lang": "fr-fr",
+    "uid": "software"
+   },
+   {
+    "id": "axNItBIAACkAa_g4",
+    "type": "page",
+    "lang": "nl-be",
+    "uid": "software"
+   }
+  ],
+  "data": {
+   "title": [
+    {
+     "type": "heading1",
+     "text": "Software",
+     "spans": []
+    }
+   ],
+   "theme": "decap",
+   "slices": [
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "layout": "Split",
+      "eyebrow": "Free demo",
+      "title": "Virtual Orchestrion: one player for your whole orchestrion",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "Virtual Orchestrion plays MIDI, audio and video and sends every instrument its part: Decap organs and self-playing instruments, and QRS pianos. On screen you follow the music as an animated orchestrion or as a scrolling book.",
+        "spans": []
+       }
+      ],
+      "primary_cta_label": "Download the free demo",
+      "primary_cta_link": {
+       "link_type": "Web",
+       "url": "/software#trial"
+      },
+      "secondary_cta_label": "Self-playing instruments",
+      "secondary_cta_link": {
+       "link_type": "Web",
+       "key": "aea1b23b-66d7-429e-b54e-d4a3387c1542",
+       "url": "/instruments"
+      },
+      "note": "Included with every new Decap organ.",
+      "image": {
+       "dimensions": {
+        "width": 542,
+        "height": 382
+       },
+       "alt": "Virtual Orchestrion: orchestrion view and book view",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/Dh8pCAZ8oF70qinr_decap-home-img3.png?auto=format,compress",
+       "id": "Dh8pCAZ8oF70qinr",
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      },
+      "mux_video": null,
+      "image_brief": "Laptop showing the animated orchestrion view, next to an Accordion Pedestal, plain backdrop, portrait 4:5",
+      "image_shape": null,
+      "image_fit": null,
+      "image_position": null,
+      "image_zoom": null,
+      "overlay": null,
+      "blur": null,
+      "dim": null,
+      "color_effect": null,
+      "vignette": null,
+      "slow_zoom": null,
+      "tone": "Default"
+     },
+     "slice_type": "site_hero",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "style": null,
+      "eyebrow": "One ensemble",
+      "title": "Every instrument plays its own part",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "Connect an Accordion Pedestal, a Percussion Unit, Pipes or a complete organ, and Virtual Orchestrion drives them together from one arrangement. It also drives QRS pianos, so a player piano can join the band.",
+        "spans": [
+         {
+          "start": 11,
+          "end": 29,
+          "type": "hyperlink",
+          "data": {
+           "link_type": "Web",
+           "url": "/accordion"
+          }
+         },
+         {
+          "start": 33,
+          "end": 48,
+          "type": "hyperlink",
+          "data": {
+           "link_type": "Web",
+           "url": "/percussion-unit"
+          }
+         },
+         {
+          "start": 50,
+          "end": 55,
+          "type": "hyperlink",
+          "data": {
+           "link_type": "Web",
+           "url": "/pipes"
+          }
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "Whatever you have not connected can still sound: the player hosts up to 8 VSTi and 8 DXi virtual instruments for the remaining parts.",
+        "spans": []
+       }
+      ],
+      "image": {
+       "dimensions": {
+        "width": 497,
+        "height": 312
+       },
+       "alt": "Virtual Orchestrion on a laptop",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/VGZHmKnvMUT6nZvo_VirtualPlayerLaptop1-1.png?auto=format,compress",
+       "id": "VGZHmKnvMUT6nZvo",
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      },
+      "mux_video": null,
+      "video": {
+       "link_type": "Media"
+      },
+      "image_brief": "Several Decap instruments in a row with a laptop running Virtual Orchestrion in front, workshop, 4:3",
+      "media_side": "Image right",
+      "aspect": "Landscape 4:3",
+      "media_background": null,
+      "cta_label": null,
+      "cta_link": {
+       "link_type": "Any"
+      },
+      "tone": "Default"
+     },
+     "slice_type": "site_text_media",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "style": null,
+      "eyebrow": "Keys are no limit",
+      "title": "A smaller organ that plays larger scales",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "When an arrangement calls for ranks your organ does not have, Virtual Orchestrion adds them virtually, with samples we recorded in our own workshop. A 105-key organ plays 121-key music.",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "So you choose the instrument that fits your room and budget, and still play the full repertoire.",
+        "spans": []
+       }
+      ],
+      "image": {
+       "dimensions": {
+        "width": 644,
+        "height": 322
+       },
+       "alt": "Virtual Orchestrion on two screens",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/5KDblOy3MRiPEXhf_Virtual-Organ-5-1.png?auto=format,compress",
+       "id": "5KDblOy3MRiPEXhf",
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      },
+      "mux_video": null,
+      "video": {
+       "link_type": "Media"
+      },
+      "image_brief": "Screenshot of the book view with real and virtual ranks shown in different colours, 4:3",
+      "media_side": "Image left",
+      "aspect": "Landscape 4:3",
+      "media_background": null,
+      "cta_label": "New organs",
+      "cta_link": {
+       "link_type": "Web",
+       "key": "f35e9bd7-6ad2-4250-8c8f-213a84bf1b39",
+       "url": "/organs"
+      },
+      "tone": "Tinted"
+     },
+     "slice_type": "site_text_media",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "title": "Install the demo",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Download the free demo below and install it on your Windows computer.",
+         "spans": []
+        }
+       ],
+       "image": {},
+       "image_brief": null
+      },
+      {
+       "title": "Connect your instruments",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Connect your Decap instruments or QRS piano over MIDI. Parts without an instrument go to the virtual instruments you load.",
+         "spans": []
+        }
+       ],
+       "image": {},
+       "image_brief": null
+      },
+      {
+       "title": "Choose your music",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Play your own MIDI, audio and video files.",
+         "spans": []
+        }
+       ],
+       "image": {},
+       "image_brief": null
+      },
+      {
+       "title": "Press play",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Every instrument plays its part. Follow along in the animated orchestrion view or the book view.",
+         "spans": []
+        }
+       ],
+       "image": {},
+       "image_brief": null
+      }
+     ],
+     "primary": {
+      "eyebrow": "How it works",
+      "title": "From arrangement to sound in four steps",
+      "intro": [],
+      "tone": "Default"
+     },
+     "slice_type": "site_steps",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "label": "Plays",
+       "value": "MIDI, audio and video",
+       "note": null
+      },
+      {
+       "label": "Drives",
+       "value": "Decap organs and self-playing instruments, QRS pianos",
+       "note": null
+      },
+      {
+       "label": "Views",
+       "value": "Animated orchestrion and book view",
+       "note": "The book view projects the music book fully digitally, also for organs converted to MIDI"
+      },
+      {
+       "label": "Virtual instruments",
+       "value": "Up to 8 VSTi and 8 DXi",
+       "note": null
+      },
+      {
+       "label": "Missing ranks",
+       "value": "Added virtually with samples recorded in our workshop",
+       "note": null
+      },
+      {
+       "label": "Music",
+       "value": "Your own MIDI, audio and video files",
+       "note": null
+      }
+     ],
+     "primary": {
+      "eyebrow": "At a glance",
+      "title": "What Virtual Orchestrion does",
+      "intro": [],
+      "layout": "Spec list",
+      "tone": "Default"
+     },
+     "slice_type": "site_facts",
+     "slice_label": null
+    },
+    {
+     "slice_type": "site_trial",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "Download the free demo",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "Leave your email address and we send you the download link, with the install steps.",
+        "spans": []
+       }
+      ],
+      "details": [
+       {
+        "type": "list-item",
+        "text": "For Windows computers",
+        "spans": []
+       },
+       {
+        "type": "list-item",
+        "text": "About 300 MB",
+        "spans": []
+       }
+      ],
+      "tone": "Tinted"
+     },
+     "items": []
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "question": "Do I need a Decap instrument to use it?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "No. With virtual instruments loaded, Virtual Orchestrion plays orchestrion music on your computer. Connect real instruments and they take over their parts.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Which instruments can it drive?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "All Decap organs and self-playing instruments, and QRS pianos. See the instruments.",
+         "spans": [
+          {
+           "start": 71,
+           "end": 82,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/instruments"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "question": "How does it add ranks my organ does not have?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "When an arrangement uses a rank that is not in your organ, the player plays it with samples we recorded in our workshop. Your organ plays its own pipes; the missing ranks sound through speakers.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Is it included with a new organ?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes. Every new Decap organ comes with the Virtual Orchestrion player, and the Bellow Organ has it built in.",
+         "spans": [
+          {
+           "start": 78,
+           "end": 90,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/bellow-organ"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "primary": {
+      "eyebrow": "Questions",
+      "title": "About Virtual Orchestrion",
+      "intro": [],
+      "tone": "Default"
+     },
+     "slice_type": "site_faq",
+     "slice_label": null
+    }
+   ],
+   "meta_title": "Virtual Orchestrion: free demo | Decap Herentals",
+   "meta_description": "One player for your whole Decap ensemble and QRS pianos, with animated orchestrion and book views. Download the free demo for Windows.",
+   "meta_image": {}
+  }
+ }
+}

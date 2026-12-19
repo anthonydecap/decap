@@ -11,5 +11,6 @@ export const HIDDEN_PAGE_UIDS = new Set(["frank-decap"]);
  * of the sitemap even while a document is left in Prismic.
  *
  * - organ-composer: the Organ Composer (2026-12).
+ * - virtual-orchestrion, midimapper: parked until the shop is live (2026-12); /software is the demo download.
  */
-export const REMOVED_PAGE_UIDS = new Set(["organ-composer"]);
+export const REMOVED_PAGE_UIDS = new Set(["organ-composer", "virtual-orchestrion", "midimapper"]);

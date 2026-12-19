@@ -295,6 +295,15 @@
             },
             "site_gallery": {
               "type": "SharedSlice"
+            },
+            "site_lab": {
+              "type": "SharedSlice"
+            },
+            "site_film": {
+              "type": "SharedSlice"
+            },
+            "site_trial": {
+              "type": "SharedSlice"
             }
           }
         }

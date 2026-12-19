@@ -12,15 +12,7 @@ import { useVideoConsent, videoProvider } from "@/components/VideoConsent";
 import { Section, SectionHeader, toneFromSelect } from "@/lib/site-ui";
 import { useUiCopy } from "@/lib/ui-copy";
 import { SHOW_MEDIA_PLACEHOLDERS } from "@/lib/media-placeholders";
-
-/** Privacy-friendly player URL for YouTube or Vimeo, or null for other providers. */
-function playerUrl(embedUrl: string): string | null {
-  const yt = embedUrl.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
-  if (yt && /youtu\.?be/.test(embedUrl)) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
-  const vimeo = embedUrl.match(/vimeo\.com\/(?:.*\/)?(\d+)/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1`;
-  return null;
-}
+import { playerUrl } from "@/lib/video-embed";
 
 /**
  * A 16:9 video. Mux videos play as a muted loop while on screen (pause and sound buttons);
