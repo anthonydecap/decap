@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-05T10:24:56+0000",
+ "basedOn": "2026-12-19T01:42:38+0000",
  "doc": {
   "id": "atc3nREAACwAavRC",
   "uid": "about",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayEXmRIAAC4A9kOp&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3nREAACwAavRC%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayXhEBEAACcAs5LP&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3nREAACwAavRC%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T09:50:59+0000",
-  "last_publication_date": "2026-12-05T10:24:56+0000",
+  "last_publication_date": "2026-12-19T01:42:38+0000",
   "slugs": [
    "about-decap-herentals"
   ],
@@ -56,13 +56,13 @@
       "primary_cta_label": "Our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "9f57a2aa-0918-43a8-942b-cdae095984c0",
+       "key": "794a82c9-5476-4150-8aa0-86a1cb7201b2",
        "url": "/organs"
       },
       "secondary_cta_label": "Contact the workshop",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "f47bbc98-dd54-4c2f-86cb-c88f1ce88839",
+       "key": "d3162fc8-4ac2-4267-9d7f-6a3cbaca3f75",
        "url": "/contact"
       },
       "note": null,
@@ -73,7 +73,7 @@
        },
        "alt": "Tony and François Decap with the Belcanto organ before its façade was fitted",
        "copyright": null,
-       "url": "https://images.prismic.io/decap/wkMl4cZde7v3bU3q_decap-tony-decap-and-francois-decap-belcanto-orgel-without-facade.jpg?auto=format%2Ccompress&rect=600%2C204%2C1071%2C603&w=1672&h=941",
+       "url": "https://images.prismic.io/decap/wkMl4cZde7v3bU3q_decap-tony-decap-and-francois-decap-belcanto-orgel-without-facade.jpg?auto=format%2Ccompress&rect=600%2C204%2C1072%2C603&w=1672&h=941",
        "id": "wkMl4cZde7v3bU3q",
        "edit": {
         "x": 600,
@@ -620,7 +620,7 @@
       "cta_label": "Send us a photo",
       "cta_link": {
        "link_type": "Web",
-       "key": "289046a8-5c67-4e57-8608-e3d42184c4e2",
+       "key": "5fb6e1bd-a5c2-4f32-b477-cc6e93572224",
        "url": "/contact"
       },
       "tone": "Default"
@@ -759,13 +759,13 @@
       "primary_cta_label": "See our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "eae24185-231d-4007-b34f-9ec7bda95dca",
+       "key": "4f7ad10c-12bc-4e7a-8d6d-bbd0eeeab7bc",
        "url": "/organs"
       },
       "secondary_cta_label": "Request a consultation",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "b4ffafdd-3e08-4b02-bcee-d18464d8c3e1",
+       "key": "1b945098-563e-429a-a80d-5029e58b4e3f",
        "url": "/contact"
       },
       "image": {},
