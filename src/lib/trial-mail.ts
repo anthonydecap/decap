@@ -26,7 +26,6 @@ const COPY: Record<Lang, {
   stepsTitle: string;
   steps: string[];
   smartscreen: string;
-  questions: string;
   why: string;
 }> = {
   en: {
@@ -44,7 +43,6 @@ const COPY: Record<Lang, {
     ],
     smartscreen:
       "Does Windows show “Windows protected your PC”? Click “More info” and then “Run anyway”. Windows shows this for new software it does not know yet.",
-    questions: "Questions? Simply reply to this email.",
     why: "You receive this email because this address was used to request the demo on decap.be.",
   },
   fr: {
@@ -62,7 +60,6 @@ const COPY: Record<Lang, {
     ],
     smartscreen:
       "Windows affiche « Windows a protégé votre ordinateur » ? Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». Windows affiche ce message pour un nouveau logiciel qu’il ne connaît pas encore.",
-    questions: "Des questions ? Répondez simplement à cet e-mail.",
     why: "Vous recevez cet e-mail parce que cette adresse a été utilisée pour demander la démo sur decap.be.",
   },
   nl: {
@@ -80,7 +77,6 @@ const COPY: Record<Lang, {
     ],
     smartscreen:
       "Toont Windows „Uw pc is beveiligd door Windows”? Klik op „Meer informatie” en daarna op „Toch uitvoeren”. Windows toont dit bij nieuwe software die het nog niet kent.",
-    questions: "Vragen? Antwoord gewoon op deze e-mail.",
     why: "U krijgt deze e-mail omdat dit adres gebruikt werd om de demo aan te vragen op decap.be.",
   },
   de: {
@@ -98,7 +94,6 @@ const COPY: Record<Lang, {
     ],
     smartscreen:
       "Zeigt Windows „Der Computer wurde durch Windows geschützt“? Klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Windows zeigt dies bei neuer Software, die es noch nicht kennt.",
-    questions: "Fragen? Antworten Sie einfach auf diese E-Mail.",
     why: "Sie erhalten diese E-Mail, weil diese Adresse auf decap.be für die Demo verwendet wurde.",
   },
 };
@@ -115,7 +110,7 @@ function esc(s: string): string {
 export function trialMail(l: string, firstName: string, downloadUrl: string) {
   const c = COPY[lang(l)];
   const name = firstName.trim().slice(0, 60);
-  const logo = absoluteUrl("/decap-mark.png");
+  const logo = absoluteUrl("/decap-logo.png");
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
   const steps = c.steps
@@ -141,7 +136,7 @@ export function trialMail(l: string, firstName: string, downloadUrl: string) {
 <tr><td align="center" style="padding:40px 16px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
     <tr><td style="padding:0 0 24px 4px;">
-      <img src="${logo}" width="36" height="36" alt="Decap" style="display:block;border:0;">
+      <img src="${logo}" width="110" height="19" alt="DECAP" style="display:block;border:0;">
     </td></tr>
     <tr><td style="background:#ffffff;border-radius:16px;padding:40px 36px;">
       <p style="margin:0 0 8px 0;font:600 13px/20px ${font};letter-spacing:.08em;text-transform:uppercase;color:#71717a;">${PRODUCT}</p>
@@ -160,7 +155,6 @@ export function trialMail(l: string, firstName: string, downloadUrl: string) {
         <td style="background:#f4f4f5;border-radius:12px;padding:16px 18px;font:400 14px/22px ${font};color:#3f3f46;">${esc(c.smartscreen)}</td>
       </tr></table>
 
-      <p style="margin:32px 0 0 0;font:400 15px/24px ${font};color:#27272a;">${esc(c.questions)}</p>
     </td></tr>
     <tr><td style="padding:24px 4px 0 4px;font:400 12px/18px ${font};color:#71717a;">
       ${esc(c.why)}<br>Decap, Herentals, Belgium
@@ -183,8 +177,6 @@ export function trialMail(l: string, firstName: string, downloadUrl: string) {
     ...c.steps.map((s, i) => `${i + 1}. ${s}`),
     "",
     c.smartscreen,
-    "",
-    c.questions,
     "",
     "--",
     c.why,
