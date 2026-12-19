@@ -11,7 +11,7 @@ import { issueSignedToken, presignUrl } from "@vercel/blob";
  * Env:
  *  - TRIAL_BLOB_STORE_ID (or TRIAL_BLOB_READ_WRITE_TOKEN_STORE_ID)  the website's private Blob store (Vercel, via OIDC)
  *  - TRIAL_BLOB_READ_WRITE_TOKEN  alternatively a read-write token for that store (local development)
- *  - TRIAL_BLOB_PATHNAME          path in that store (default trial/DecapPlayer-Free-Setup.exe)
+ *  - TRIAL_BLOB_PATHNAME          path in that store (default DecapPlayer-Free-Setup.exe, in the root)
  *  - TRIAL_TOKEN_SECRET           random secret that signs the download links (32+ characters)
  */
 
@@ -74,7 +74,7 @@ function trialBlobCredentials(): { token: string } | { storeId: string } {
 
 /** A URL of the installer in the private Blob store, valid for 15 minutes. */
 export async function trialBlobUrl(): Promise<string> {
-  const pathname = process.env.TRIAL_BLOB_PATHNAME || `trial/${TRIAL_FILE_NAME}`;
+  const pathname = process.env.TRIAL_BLOB_PATHNAME || TRIAL_FILE_NAME;
   const validUntil = Date.now() + BLOB_URL_SECONDS * 1000;
   const signed = await issueSignedToken({ ...trialBlobCredentials(), pathname, operations: ["get"], validUntil });
   const { presignedUrl } = await presignUrl(signed, { operation: "get", pathname, validUntil, access: "private" });
