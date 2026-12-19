@@ -5,7 +5,7 @@
  *
  *   node --env-file=.env.local scripts/trial-upload.mjs ~/Desktop/DecapPlayer-Free-Setup.exe
  *
- * Needs TRIAL_BLOB_READ_WRITE_TOKEN; optional TRIAL_BLOB_PATHNAME (default trial/DecapPlayer-Free-Setup.exe).
+ * Needs TRIAL_BLOB_READ_WRITE_TOKEN; optional TRIAL_BLOB_PATHNAME (default DecapPlayer-Free-Setup.exe, in the root).
  * A new version overwrites the old one at the same path, so the links already mailed keep working.
  */
 import { createReadStream, statSync } from "node:fs";
@@ -14,7 +14,7 @@ import { put } from "@vercel/blob";
 
 const file = process.argv[2];
 const token = process.env.TRIAL_BLOB_READ_WRITE_TOKEN;
-const pathname = process.env.TRIAL_BLOB_PATHNAME || "trial/DecapPlayer-Free-Setup.exe";
+const pathname = process.env.TRIAL_BLOB_PATHNAME || "DecapPlayer-Free-Setup.exe";
 
 if (!file) {
   console.error("Usage: node --env-file=.env.local scripts/trial-upload.mjs <path-to-installer.exe>");
