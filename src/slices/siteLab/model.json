@@ -1,0 +1,102 @@
+{
+  "id": "site_lab",
+  "type": "SharedSlice",
+  "name": "SiteLab",
+  "description": "Experiments on video (YouTube/Vimeo): one large player and a list of the other experiments. Shorts play upright.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": "Small label above the title"
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "tone": {
+          "type": "Select",
+          "config": {
+            "label": "Section tone",
+            "options": [
+              "Default",
+              "Tinted",
+              "Dark band"
+            ],
+            "default_value": "Default"
+          }
+        }
+      },
+      "items": {
+        "video": {
+          "type": "Embed",
+          "config": {
+            "label": "YouTube or Vimeo URL (Shorts work too)"
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Experiment name",
+            "placeholder": "Variable pressure"
+          }
+        },
+        "body": {
+          "type": "Text",
+          "config": {
+            "label": "What you see (one or two sentences)",
+            "placeholder": ""
+          }
+        },
+        "readout": {
+          "type": "Text",
+          "config": {
+            "label": "Key figure (optional, short)",
+            "placeholder": "0-400% of the voiced pressure"
+          }
+        },
+        "format": {
+          "type": "Select",
+          "config": {
+            "label": "Format",
+            "options": [
+              "Auto",
+              "Landscape 16:9",
+              "Portrait 9:16"
+            ],
+            "default_value": "Auto"
+          }
+        },
+        "poster": {
+          "type": "Image",
+          "config": {
+            "label": "Poster image (optional, otherwise the YouTube thumbnail)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "site_film",
+  "type": "SharedSlice",
+  "name": "SiteFilm",
+  "description": "One featured film (YouTube/Vimeo) in one of three styles: cinema, pinned reveal or editorial. Optional chapters.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "style": {
+          "type": "Select",
+          "config": {
+            "label": "Style",
+            "options": [
+              "Cinema",
+              "Pinned reveal",
+              "Editorial"
+            ],
+            "default_value": "Cinema"
+          }
+        },
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": "Small label above the title"
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "video": {
+          "type": "Embed",
+          "config": {
+            "label": "YouTube or Vimeo URL (a start time like &t=150s is kept)"
+          }
+        },
+        "button_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button label on the film",
+            "placeholder": "Watch the film"
+          }
+        },
+        "poster": {
+          "type": "Image",
+          "config": {
+            "label": "Poster image (optional, otherwise the YouTube thumbnail)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "tone": {
+          "type": "Select",
+          "config": {
+            "label": "Section tone",
+            "options": [
+              "Default",
+              "Tinted",
+              "Dark band"
+            ],
+            "default_value": "Default"
+          }
+        }
+      },
+      "items": {
+        "time": {
+          "type": "Text",
+          "config": {
+            "label": "Chapter: time",
+            "placeholder": "2:30"
+          }
+        },
+        "label": {
+          "type": "Text",
+          "config": {
+            "label": "Chapter: name",
+            "placeholder": "The voice-coil motor"
+          }
+        }
+      }
+    }
+  ]
+}
