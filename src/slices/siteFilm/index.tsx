@@ -280,14 +280,16 @@ function Editorial({ film }: { film: Film }) {
               </>
             )}
           </div>
-          <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-start sm:gap-10">
-            {film.p.button_label && !film.chapters.length && (
-              <button type="button" onClick={() => film.playFrom(undefined)} className="py-3 text-left text-base font-medium text-ink-muted transition hover:text-ink">
-                {film.p.button_label}
-              </button>
-            )}
-            <Chapters film={film} className="flex-1" />
-          </div>
+          {(film.p.button_label || film.chapters.length > 0) && (
+            <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-start sm:gap-10">
+              {film.p.button_label && !film.chapters.length && (
+                <button type="button" onClick={() => film.playFrom(undefined)} className="py-3 text-left text-base font-medium text-ink-muted transition hover:text-ink">
+                  {film.p.button_label}
+                </button>
+              )}
+              <Chapters film={film} className="flex-1" />
+            </div>
+          )}
         </FadeIn>
       </Container>
     </Shell>

@@ -56,6 +56,17 @@ export default {
       "alt": "The orchestrion room at the House of Music Hungary, Budapest"
     }
   },
+  "accordion": {
+    "0": { "prismic": "https://images.prismic.io/decap/oVekfw-sWZn0lJkC_Untitleddesign-14-.png", "alt": "Accordion Pedestal in high-gloss white with a red accordion" },
+    "4.0": { "prismic": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png", "alt": "Accordion Pedestal in gloss black" },
+    "4.1": { "prismic": "https://images.prismic.io/decap/JWOBwPS2558u5G6r_f8a9024a-c7eb-4378-877b-a5f34217640b.png", "alt": "Accordion Cube with a black Marzioli accordion" },
+    "5.0": { "prismic": "https://images.prismic.io/decap/oVekfw-sWZn0lJkC_Untitleddesign-14-.png", "alt": "Accordion Pedestal in high-gloss white with a red accordion" },
+    "5.1": { "prismic": "https://images.prismic.io/decap/IAeMe4E93rADMSjq_Untitleddesign-11-.png", "alt": "Accordion Pedestal in pearl white with gold trim and a red button accordion" },
+    "5.2": { "prismic": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png", "alt": "Accordion Pedestal in gloss black" },
+    "5.3": { "prismic": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png", "alt": "Accordion Pedestal in walnut" },
+    "5.4": { "prismic": "https://images.prismic.io/decap/JWOBwPS2558u5G6r_f8a9024a-c7eb-4378-877b-a5f34217640b.png", "alt": "Accordion Cube with a black Marzioli accordion" },
+    "6": { "prismic": "https://images.prismic.io/decap/hHExiFsZ45EZ_u8s_decap-concert-pianist-and-red-accordion.jpg", "alt": "A pianist on stage with the self-playing red accordion" }
+  },
   "instruments": {
     "0": {
       "prismic": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png",
