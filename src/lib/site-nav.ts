@@ -14,7 +14,7 @@ const NAV: Record<UrlLocale, [string, string][]> = {
   de: [["Orgeln", "/organs"], ["Orgelpfeifen", "/organ-pipes"], ["Instrumente", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"]],
 };
 
-const INSTRUMENTS: [string, string][] = [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"], ["Bellow Organ", "/bellow-organ"]];
+const INSTRUMENTS: [string, string][] = [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]];
 
 const FOOTER: Record<UrlLocale, [string, [string, string][]][]> = {
   en: [
