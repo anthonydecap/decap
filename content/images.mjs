@@ -65,7 +65,6 @@ export default {
     "5.2": { "prismic": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png", "alt": "Accordion Pedestal in gloss black" },
     "5.3": { "prismic": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png", "alt": "Accordion Pedestal in walnut" },
     "5.4": { "prismic": "https://images.prismic.io/decap/JWOBwPS2558u5G6r_f8a9024a-c7eb-4378-877b-a5f34217640b.png", "alt": "Accordion Cube with a black Marzioli accordion" },
-    "5.5": { "prismic": "https://images.prismic.io/decap/A8Bsxxw_60EbWrje_WhatsAppImage2026-05-05at21.25.46.jpeg", "alt": "Walnut Accordion Pedestal in a living room" },
     "6": { "prismic": "https://images.prismic.io/decap/hHExiFsZ45EZ_u8s_decap-concert-pianist-and-red-accordion.jpg", "alt": "A pianist on stage with the self-playing red accordion" }
   },
   "instruments": {

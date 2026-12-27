@@ -65,10 +65,9 @@ export default {
     {
       type: "site_film",
       primary: {
-        style: "Cinema",
+        style: "Editorial",
         title: "Hear the accordion play",
         video: "https://www.youtube.com/watch?v=H6u7nLRPBR4",
-        button_label: "Watch the film",
       },
     },
     {
@@ -116,7 +115,6 @@ export default {
         { label: "Pedestal", title: "Gloss black", fit: "Whole, light backdrop", image_brief: "Black Accordion Pedestal, cut-out" },
         { label: "Pedestal", title: "Walnut", fit: "Whole, light backdrop", image_brief: "Walnut Accordion Pedestal, cut-out" },
         { label: "Cube", title: "Accordion Cube", fit: "Whole, light backdrop", image_brief: "Accordion Cube, cut-out" },
-        { label: "Pedestal", title: "Walnut, at home", image_brief: "Walnut Accordion Pedestal in a living room, 3:2" },
       ],
     },
     {
