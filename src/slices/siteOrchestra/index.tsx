@@ -1,12 +1,13 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useState } from "react";
+import { type FC, useEffect, useRef, useState } from "react";
 import { type SliceComponentProps } from "@prismicio/react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
 import { FadeIn } from "@/components/FadeIn";
 import { Section, SectionHeader, toneFromSelect } from "@/lib/site-ui";
+import { useUiCopy } from "@/lib/ui-copy";
 
 /*
  * Orchestra view: one lane per instrument, drawn as a small piano roll. In "book" mode every lane
@@ -33,7 +34,26 @@ const BOOK: Note[] = MELODY.map(([s, l, , p]) => [s, l, 1, p]);
 const STEPS = 16;
 const LOOP = 6; // seconds for one pass of the playhead
 
-function Lane({ notes, playing }: { notes: Note[]; playing: boolean }) {
+/** The playhead: one pass per LOOP, moved with a transform; it can be paused where it is. */
+function Playhead({ paused }: { paused: boolean }) {
+  const [scope, animate] = useAnimate<HTMLDivElement>();
+  const run = useRef<ReturnType<typeof animate> | null>(null);
+  useEffect(() => {
+    run.current = animate(scope.current, { x: ["0%", "100%"] }, { duration: LOOP, ease: "linear", repeat: Infinity });
+    return () => run.current?.stop();
+  }, [animate, scope]);
+  useEffect(() => {
+    if (paused) run.current?.pause();
+    else run.current?.play();
+  }, [paused]);
+  return (
+    <div ref={scope} className="pointer-events-none absolute inset-0">
+      <div className="absolute inset-y-0 left-0 w-0.5 bg-ink/40" />
+    </div>
+  );
+}
+
+function Lane({ notes, playing, paused, reduce }: { notes: Note[]; playing: boolean; paused: boolean; reduce: boolean }) {
   return (
     <div className="relative h-12 overflow-hidden rounded-xl bg-ink/[0.06] sm:h-14">
       {/* beat lines */}
@@ -42,30 +62,27 @@ function Lane({ notes, playing }: { notes: Note[]; playing: boolean }) {
       ))}
       {notes.map(([start, len, vel, pitch], i) => {
         const h = 5 + vel * 11;
+        // Placed with CSS; a mode switch glides through a layout animation (transforms, with the
+        // rounded ends kept round), not by animating left/width/top/height.
         return (
           <motion.div
             key={i}
-            className="absolute rounded-full bg-accent"
-            initial={false}
-            animate={{
+            layout
+            className="absolute bg-accent"
+            style={{
               left: `calc(${(start / STEPS) * 100}% + 2px)`,
               width: `calc(${(len / STEPS) * 100}% - 4px)`,
               top: `calc(${(1 - pitch) * 70 + 15}% - ${h / 2}px)`,
               height: h,
-              opacity: 0.3 + vel * 0.7,
+              borderRadius: h / 2,
             }}
-            transition={{ type: "spring", stiffness: 160, damping: 22, delay: i * 0.02 }}
+            initial={false}
+            animate={{ opacity: 0.3 + vel * 0.7 }}
+            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 160, damping: 22, delay: i * 0.02 }}
           />
         );
       })}
-      {playing && (
-        <motion.div
-          className="absolute inset-y-0 w-0.5 bg-ink/40"
-          initial={{ left: "0%" }}
-          animate={{ left: "100%" }}
-          transition={{ duration: LOOP, ease: "linear", repeat: Infinity }}
-        />
-      )}
+      {playing && <Playhead paused={paused} />}
     </div>
   );
 }
@@ -73,7 +90,9 @@ function Lane({ notes, playing }: { notes: Note[]; playing: boolean }) {
 const SiteOrchestra: FC<SliceComponentProps<any>> = ({ slice }) => {
   const p = slice.primary;
   const reduce = useReducedMotion();
+  const t = useUiCopy();
   const [decap, setDecap] = useState(true);
+  const [paused, setPaused] = useState(false);
   const lanes: any[] = (slice.items || []).filter((i: any) => i?.instrument);
   if (!lanes.length) return null;
 
@@ -88,9 +107,9 @@ const SiteOrchestra: FC<SliceComponentProps<any>> = ({ slice }) => {
       <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
       <FadeIn className="mt-12 lg:mt-16">
-        {/* Segmented switch */}
-        <div className="flex justify-center">
-          <div className="inline-flex rounded-full bg-ink/[0.08] p-1" role="group">
+        {/* Segmented switch, and a pause button for the moving playheads */}
+        <div className="flex items-center justify-center gap-3">
+          <div className="inline-flex rounded-full bg-ink/[0.08] p-1" role="group" aria-label={t.orchestraMode}>
             {options.map((o) => (
               <button
                 key={String(o.on)}
@@ -109,6 +128,16 @@ const SiteOrchestra: FC<SliceComponentProps<any>> = ({ slice }) => {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setPaused(!paused)}
+            aria-label={paused ? t.motionPlay : t.motionPause}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-ink/[0.08] text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:hidden"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 fill-current">
+              {paused ? <path d="M8 5.5v13l11-6.5z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
+            </svg>
+          </button>
         </div>
 
         {/* The orchestra */}
@@ -138,7 +167,7 @@ const SiteOrchestra: FC<SliceComponentProps<any>> = ({ slice }) => {
                     </motion.p>
                   </AnimatePresence>
                 </div>
-                <Lane notes={decap ? PARTS[i % PARTS.length] : BOOK} playing={!reduce} />
+                <Lane notes={decap ? PARTS[i % PARTS.length] : BOOK} playing={!reduce} paused={paused} reduce={!!reduce} />
               </div>
             ))}
           </div>

@@ -14,7 +14,8 @@ import { SiteLink } from "@/lib/site-ui";
  * "Where they play", in the home page's Showcase style: a dark rounded block with a centered
  * header and the places as tall photo panels side by side. Desktop: the panel under the mouse
  * (or keyboard focus) widens and shows its line; the others narrow to a strip with their label.
- * Phones and tablets: the places one under the other. A place with a link opens it as a whole.
+ * Phones and tablets: the places one under the other. A place with a link opens it as a whole;
+ * on desktop a place without a link can still be focused, so keyboard users can open it too.
  */
 
 const POSITION: Record<string, string> = {
@@ -45,30 +46,35 @@ function Photo({ item, sizes }: { item: any; sizes: string }) {
   );
 }
 
-/** A place as a link when it has one, else a plain box; same look either way. */
+const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+
+/** A place as a link when it has one, else a plain box (focusable when asked); same look either way. */
 function Shell({
   item,
   className,
   children,
+  focusable,
   ...rest
 }: {
   item: any;
   className: string;
   children: React.ReactNode;
+  focusable?: boolean;
 } & React.HTMLAttributes<HTMLElement>) {
   return isFilled.link(item.link) ? (
     <SiteLink
       field={item.link}
-      className={clsx(
-        className,
-        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
-      )}
+      className={clsx(className, FOCUS_RING)}
       {...(rest as any)}
     >
       {children}
     </SiteLink>
   ) : (
-    <div className={className} {...rest}>
+    <div
+      className={clsx(className, focusable && FOCUS_RING)}
+      tabIndex={focusable ? 0 : undefined}
+      {...rest}
+    >
       {children}
     </div>
   );
@@ -94,6 +100,7 @@ const SiteCarousel: FC<SliceComponentProps<any>> = ({ slice }) => {
             <Shell
               key={i}
               item={item}
+              focusable
               onMouseEnter={() => setOpen(i)}
               onFocus={() => setOpen(i)}
               className={clsx(
@@ -103,9 +110,10 @@ const SiteCarousel: FC<SliceComponentProps<any>> = ({ slice }) => {
             >
               <Photo item={item} sizes="(min-width: 1280px) 700px, 60vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              {/* Closed: the label, upright along the strip. */}
+              {/* Closed: the label, upright along the strip. Hidden from screen readers: the
+                  open text below is always read, so the place isn't announced twice. */}
               <p
-                aria-hidden={isOpen || undefined}
+                aria-hidden="true"
                 className={clsx(
                   "absolute bottom-6 left-5 rotate-180 whitespace-nowrap text-lg font-semibold text-white transition-opacity duration-300 [writing-mode:vertical-rl]",
                   isOpen ? "opacity-0" : "opacity-100 delay-200",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import clsx from "clsx";
 import { useUiCopy } from "@/lib/ui-copy";
 
@@ -23,7 +23,7 @@ export type EnquiryFormProps = {
 };
 
 export const fieldClass =
-  "block w-full rounded-xl border border-line bg-page px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+  "block w-full rounded-xl border border-line bg-page px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40";
 
 export function EnquiryForm({
   to,
@@ -40,6 +40,12 @@ export function EnquiryForm({
   const t = useUiCopy().form;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // After sending, the form is gone: move focus to the thank-you message so it is read out.
+  useEffect(() => {
+    if (state === "sent") successRef.current?.focus();
+  }, [state]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -72,7 +78,12 @@ export function EnquiryForm({
     }
   }
 
-  if (state === "sent") return <div role="status">{success}</div>;
+  if (state === "sent")
+    return (
+      <div ref={successRef} role="status" tabIndex={-1} className="outline-none">
+        {success}
+      </div>
+    );
 
   const label = "block text-sm font-semibold text-ink";
 
@@ -107,7 +118,7 @@ export function EnquiryForm({
         </div>
         <div>
           <label htmlFor={`${id}-email`} className={label}>{t.email}</label>
-          <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className={clsx(fieldClass, "mt-2")} />
+          <input id={`${id}-email`} name="email" type="email" required autoComplete="email" spellCheck={false} className={clsx(fieldClass, "mt-2")} />
         </div>
         {showPhone && (
           <div>

@@ -64,7 +64,8 @@ const SiteCompare: FC<SliceComponentProps<any>> = ({ slice }) => {
         <div role="table" className={clsx("grid gap-x-2 sm:gap-x-4", COLS[count])}>
           {/* Header */}
           <div role="row" className="contents">
-            <div role="columnheader" className="hidden md:block" />
+            {/* The corner above the feature names: an empty cell, not an (unnamed) column header. */}
+            <div role="cell" className="hidden md:block" />
             {columns.map((c) => (
               <div
                 key={c.n}

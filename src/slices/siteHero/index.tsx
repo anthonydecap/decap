@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC } from "react";
+import { type FC, useRef } from "react";
 import { type SliceComponentProps } from "@prismicio/react";
 import clsx from "clsx";
 import { Container } from "@/components/Container";
@@ -10,6 +10,7 @@ import { resolveMuxHlsUrl } from "@/lib/mux-video";
 import { HeroMedia } from "./HeroMedia";
 import { VideoShowcase } from "./VideoShowcase";
 import { PhotoCollage } from "./PhotoCollage";
+import { VideoPauseButton } from "./PauseButton";
 import { Eyebrow, SiteButton, SiteRichText, toneFromSelect } from "@/lib/site-ui";
 import { showsMedia } from "@/lib/media-placeholders";
 
@@ -32,6 +33,7 @@ const SiteHero: FC<SliceComponentProps<any>> = ({ slice }) => {
   const layout = p.layout || "Split";
   const brief = p.image_brief || `Hero image for “${p.title || "this page"}”`;
   const video = resolveMuxHlsUrl(p.mux_video);
+  const bleed = useRef<HTMLElement>(null);
 
   if (layout === "Video showcase") return <VideoShowcase p={p} video={video} brief={brief} />;
   if (layout === "Photo collage") return <PhotoCollage p={p} items={slice.items ?? []} />;
@@ -59,9 +61,9 @@ const SiteHero: FC<SliceComponentProps<any>> = ({ slice }) => {
 
   if (layout === "Full-bleed image") {
     return (
-      <section data-tone="inverse" className="relative isolate overflow-hidden bg-page text-ink">
+      <section ref={bleed} data-tone="inverse" className="relative isolate overflow-hidden bg-page text-ink">
         <div className="absolute inset-0 -z-10">
-          <HeroMedia p={p} video={video} brief={brief} rounded="" className="h-full w-full" sizes="100vw" priority tone="dark" />
+          <HeroMedia p={p} video={video} brief={brief} rounded="" className="h-full w-full" sizes="100vw" priority tone="dark" pausable={false} />
           {(p.image?.url || video) && p.overlay !== "None" && (
             <div className={clsx("absolute inset-0 bg-gradient-to-t", OVERLAY[p.overlay] ?? OVERLAY.Medium)} />
           )}
@@ -69,6 +71,8 @@ const SiteHero: FC<SliceComponentProps<any>> = ({ slice }) => {
         <Container className="flex min-h-[80vh] items-end py-24 sm:py-32">
           <FadeIn className="mx-auto max-w-3xl text-center">{copy}</FadeIn>
         </Container>
+        {/* Above the copy layer (the media sits behind it), so it can be reached and clicked. */}
+        {video && <VideoPauseButton scope={bleed} className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 motion-reduce:hidden" />}
       </section>
     );
   }

@@ -2,6 +2,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { type FC } from "react";
+import { isFilled } from "@prismicio/client";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { Container } from "@/components/Container";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
@@ -10,7 +11,8 @@ import { INSTRUMENT_SECTION_PY_LG, instrumentRichText } from "@/lib/instrument-u
 const InstrumentSpecs: FC<SliceComponentProps<any>> = ({ slice }) => {
   const { section_title, background_color } = slice.primary;
   const bg = background_color || "#ffffff";
-  const items = slice.items || [];
+  // A <dt> without its <dd> (or the reverse) is invalid in a <dl>: only render complete rows.
+  const items = (slice.items || []).filter((row: any) => row.label && isFilled.richText(row.value));
 
   return (
     <section className={INSTRUMENT_SECTION_PY_LG} style={{ backgroundColor: bg }}>
@@ -36,16 +38,12 @@ const InstrumentSpecs: FC<SliceComponentProps<any>> = ({ slice }) => {
                       key={index}
                       className="flex items-start justify-between gap-4 rounded-xl border border-neutral-100 bg-neutral-50 p-4"
                     >
-                      {row.label && (
-                        <dt className="flex-shrink-0 font-display text-sm font-semibold text-neutral-900">
-                          {row.label}
-                        </dt>
-                      )}
-                      {row.value && (
-                        <dd className="min-w-0 text-right text-sm leading-relaxed text-neutral-700">
-                          <PrismicRichText field={row.value} components={instrumentRichText} />
-                        </dd>
-                      )}
+                      <dt className="min-w-0 max-w-[50%] break-words font-display text-sm font-semibold text-neutral-900">
+                        {row.label}
+                      </dt>
+                      <dd className="min-w-0 break-words text-right text-sm leading-relaxed text-neutral-700">
+                        <PrismicRichText field={row.value} components={instrumentRichText} />
+                      </dd>
                     </div>
                   ))}
                 </dl>

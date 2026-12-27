@@ -13,6 +13,7 @@ import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 
 import clsx from "clsx";
 import { SMARTVALVE_GRADIENT } from "@/lib/brand";
+import { useUiCopy } from "@/lib/ui-copy";
 
 /** SmartValve gradient — distributed across cards so together they form the complete gradient */
 
@@ -48,6 +49,7 @@ type PossibilitiesProps = SliceComponentProps<any>;
  * Component for "Possibilities" Slices.
  */
 const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
+  const t = useUiCopy();
   const { 
     section_title, 
     section_subtitle, 
@@ -78,8 +80,7 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
     setCurrentIndex((prev) => Math.max(prev - 1, 0));
   }, []);
 
-  // Handle touch gestures
-  const handleTouchStart = useRef({ x: 0, y: 0 });
+  const touchStart = useRef({ x: 0, y: 0 });
 
   // Update itemsPerView on resize
   useEffect(() => {
@@ -93,31 +94,38 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
     return () => window.removeEventListener('resize', updateItemsPerView);
   }, []);
 
-  // Add scroll event listeners
+  // Horizontal trackpad gestures and swipes. Vertical scrolling is never blocked: the wheel is only
+  // taken over for clearly horizontal gestures, and touch scrolling stays native (touch-action: pan-y).
   useEffect(() => {
     const carousel = carouselRef.current;
     if (!carousel) return;
 
-    // Handle scroll/trackpad gestures
+    // One flick = one slide: after a move, ignore the rest of the gesture (including its momentum)
+    // until the wheel has been quiet for a moment.
+    let gestureActive = false;
+    let quietTimer: ReturnType<typeof setTimeout> | undefined;
+
     const handleWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      if (e.deltaX !== 0) {
-        if (e.deltaX > 0) {
-          nextSlide();
-        } else {
-          prevSlide();
-        }
-      }
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(() => {
+        gestureActive = false;
+      }, 200);
+      if (gestureActive || Math.abs(e.deltaX) < 10) return;
+      gestureActive = true;
+      if (e.deltaX > 0) nextSlide();
+      else prevSlide();
     };
 
-    const handleTouchMove = (e: TouchEvent) => {
-      e.preventDefault();
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
       const touch = e.changedTouches[0];
-      const deltaX = touch.clientX - handleTouchStart.current.x;
-      const deltaY = touch.clientY - handleTouchStart.current.y;
+      const deltaX = touch.clientX - touchStart.current.x;
+      const deltaY = touch.clientY - touchStart.current.y;
       
       // Only handle horizontal swipes (ignore vertical scrolling)
       if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
@@ -130,27 +138,16 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
     };
 
     carousel.addEventListener('wheel', handleWheel, { passive: false });
-    carousel.addEventListener('touchstart', (e) => {
-      handleTouchStart.current = {
-        x: e.touches[0].clientX,
-        y: e.touches[0].clientY
-      };
-    });
-    carousel.addEventListener('touchmove', handleTouchMove, { passive: false });
+    carousel.addEventListener('touchstart', handleTouchStart, { passive: true });
     carousel.addEventListener('touchend', handleTouchEnd);
 
     return () => {
+      clearTimeout(quietTimer);
       carousel.removeEventListener('wheel', handleWheel);
-      carousel.removeEventListener('touchstart', (e) => {
-        handleTouchStart.current = {
-          x: e.touches[0].clientX,
-          y: e.touches[0].clientY
-        };
-      });
-      carousel.removeEventListener('touchmove', handleTouchMove);
+      carousel.removeEventListener('touchstart', handleTouchStart);
       carousel.removeEventListener('touchend', handleTouchEnd);
     };
-  }, [maxIndex, nextSlide, prevSlide]);
+  }, [nextSlide, prevSlide]);
 
   const renderPossibilityBlock = (item: any, index: number) => {
     const total = slice.items.length;
@@ -160,7 +157,7 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
     return (
       <FadeIn key={index}>
         <div className={clsx(
-          "group relative overflow-hidden rounded-3xl p-8 transition-all duration-500 hover:scale-105 h-full flex flex-col",
+          "group relative overflow-hidden rounded-3xl p-8 transition-[transform,border-color,box-shadow] duration-500 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 h-full flex flex-col",
           isDark 
             ? "bg-neutral-900 border border-neutral-800 hover:border-neutral-700 shadow-2xl hover:shadow-3xl" 
             : "bg-neutral-900 border border-neutral-700 hover:border-neutral-600 shadow-2xl hover:shadow-3xl"
@@ -220,18 +217,22 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
     return (
       <div className="relative overflow-visible">
         {/* Carousel Container */}
-        <div ref={carouselRef} className="overflow-visible px-8 -mx-8">
+        <div ref={carouselRef} className="overflow-visible px-8 -mx-8 touch-pan-y">
           <div 
-            className="flex gap-8 transition-transform duration-500 ease-in-out"
+            className="flex gap-8 transition-transform duration-500 ease-in-out motion-reduce:transition-none"
             style={{
               transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
               width: `${(slice.items.length * 100) / itemsPerView}%`
             }}
           >
-            {slice.items.map((item: any, index: number) => (
+            {slice.items.map((item: any, index: number) => {
+              const offScreen = index < currentIndex || index >= currentIndex + itemsPerView;
+              return (
               <div 
                 key={index} 
                 className="flex-shrink-0"
+                inert={offScreen}
+                aria-hidden={offScreen || undefined}
                 style={{ 
                   width: `${100 / slice.items.length}%`,
                   padding: '0 0.5rem' // Add small padding to prevent hover clipping
@@ -239,7 +240,8 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
               >
                 {renderPossibilityBlock(item, index)}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -247,19 +249,26 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
         {showNavigation && (
           <div className="flex items-center justify-between mt-8">
             {/* Dots Indicator */}
-            <div className="flex space-x-2">
+            <div className="-mx-1.5 flex">
               {Array.from({ length: maxIndex + 1 }).map((_, index) => (
                 <button
                   key={index}
+                  type="button"
                   onClick={() => setCurrentIndex(index)}
-                  className={clsx(
-                    "w-3 h-3 rounded-full transition-all duration-200",
-                    index === currentIndex 
-                      ? "bg-white scale-125" 
-                      : "bg-neutral-600 hover:bg-neutral-500"
-                  )}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
+                  className="group/dot flex h-6 w-5 items-center justify-center"
+                  aria-label={t.smartValve.goToSlide(index + 1)}
+                  aria-current={index === currentIndex ? "true" : undefined}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={clsx(
+                      "block w-3 h-3 rounded-full transition-[transform,background-color] duration-200 motion-reduce:transition-none",
+                      index === currentIndex 
+                        ? "bg-white scale-125" 
+                        : "bg-neutral-600 group-hover/dot:bg-neutral-500"
+                    )}
+                  />
+                </button>
               ))}
             </div>
 
@@ -267,36 +276,38 @@ const Possibilities: FC<PossibilitiesProps> = ({ slice }) => {
             <div className="flex items-center space-x-2">
               {/* Previous Button */}
               <button
+                type="button"
                 onClick={prevSlide}
                 disabled={currentIndex === 0}
                 className={clsx(
                   "w-10 h-10 rounded-full bg-neutral-800 border border-neutral-700",
                   "flex items-center justify-center text-white",
-                  "hover:bg-neutral-700 hover:border-neutral-600 transition-all duration-200",
+                  "hover:bg-neutral-700 hover:border-neutral-600 transition-[background-color,border-color,box-shadow] duration-200",
                   "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-800",
                   "shadow-lg hover:shadow-xl"
                 )}
-                aria-label="Previous items"
+                aria-label={t.previous}
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
 
               {/* Next Button */}
               <button
+                type="button"
                 onClick={nextSlide}
                 disabled={currentIndex >= maxIndex}
                 className={clsx(
                   "w-10 h-10 rounded-full bg-neutral-800 border border-neutral-700",
                   "flex items-center justify-center text-white",
-                  "hover:bg-neutral-700 hover:border-neutral-600 transition-all duration-200",
+                  "hover:bg-neutral-700 hover:border-neutral-600 transition-[background-color,border-color,box-shadow] duration-200",
                   "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-800",
                   "shadow-lg hover:shadow-xl"
                 )}
-                aria-label="Next items"
+                aria-label={t.next}
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>

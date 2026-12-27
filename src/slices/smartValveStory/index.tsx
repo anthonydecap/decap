@@ -22,6 +22,7 @@ import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import clsx from "clsx";
 import { SMARTVALVE_GRADIENT } from "@/lib/brand";
+import { useUiCopy } from "@/lib/ui-copy";
 
 /** SmartValve gradient — stretched across all step rules so together they read as one line */
 const FULL_GRADIENT = `linear-gradient(to right, ${SMARTVALVE_GRADIENT.join(", ")})`;
@@ -93,7 +94,7 @@ const FALLBACK_STEPS = [
       "Wind is measured 9,000×/s and corrected 2,000×/s, so actual pressure follows the curve exactly.",
   },
   {
-    step_headline: "Real wind control → living sound",
+    step_headline: "Wind control per pipe → living sound",
     step_subline:
       "Because SmartValve regulates pressure, pipes breathe, swell and speak with natural expression.",
   },
@@ -212,6 +213,7 @@ const SmartValveStory: FC<SmartValveStoryProps> = ({ slice }) => {
   const steps: any[] = slice.items.length > 0 ? slice.items : FALLBACK_STEPS;
 
   const shouldReduceMotion = useReducedMotion();
+  const t = useUiCopy();
   const [activeStep, setActiveStep] = useState(0);
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const progress = useMotionValue(0);
@@ -245,8 +247,13 @@ const SmartValveStory: FC<SmartValveStoryProps> = ({ slice }) => {
     const row = stepsRowRef.current;
     if (!row || row.scrollWidth <= row.clientWidth) return;
     const item = row.children[activeStep] as HTMLElement | undefined;
-    if (item) row.scrollTo({ left: item.offsetLeft - row.offsetLeft, behavior: "smooth" });
-  }, [activeStep]);
+    if (item) {
+      row.scrollTo({
+        left: item.offsetLeft - row.offsetLeft,
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      });
+    }
+  }, [activeStep, shouldReduceMotion]);
 
   return (
     <section
@@ -304,7 +311,7 @@ const SmartValveStory: FC<SmartValveStoryProps> = ({ slice }) => {
           <button
             type="button"
             onClick={() => setUserPaused(!paused)}
-            aria-label={paused ? "Play" : "Pause"}
+            aria-label={paused ? t.filmPlay : t.filmPause}
             className={clsx(
               "absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
               isDark
@@ -312,7 +319,7 @@ const SmartValveStory: FC<SmartValveStoryProps> = ({ slice }) => {
                 : "bg-white/80 text-neutral-900 hover:bg-white focus-visible:outline-neutral-900"
             )}
           >
-            {paused ? <Play size={16} weight="fill" /> : <Pause size={16} weight="fill" />}
+            {paused ? <Play size={16} weight="fill" aria-hidden /> : <Pause size={16} weight="fill" aria-hidden />}
           </button>
         </FadeIn>
 

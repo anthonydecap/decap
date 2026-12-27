@@ -29,8 +29,8 @@
 
   --radius-4xl: 2.5rem;
 
-  --font-sans: 'Mona Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-display: 'Mona Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: var(--font-mona-sans), 'Mona Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-display: var(--font-mona-sans), 'Mona Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-display--font-variation-settings: 'wdth' 125;
   --font-display-length: 2;
 
@@ -91,6 +91,7 @@
   --page-accent: #ffffff;
   --page-accent-contrast: #0a0a0a;
   --page-accent-soft: #404040;
+  color-scheme: dark;
 }
 
 /* Orchestrionix (Brass Core): Decap's other high-tech line. Dark, with the heritage Orchestrionix
@@ -110,6 +111,7 @@
   --menu-bg: #0c0a09;
   --menu-hover: #1a1613;
   --menu-line: #2e2722;
+  color-scheme: dark;
 }
 
 /* Atelier Frank Decap: the site's typography in warm workshop colours: off-white, dark wood, brass. */
@@ -160,6 +162,7 @@
   --page-accent: #ffffff;
   --page-accent-contrast: #0a0a0a;
   --page-accent-soft: #525252;
+  color-scheme: dark;
 }
 [data-theme="orchestrionix"] [data-tone="inverse"] {
   --page-bg: #000000;
@@ -181,6 +184,23 @@
   --page-accent: #f7f3ec;
   --page-accent-contrast: #241d16;
   --page-accent-soft: #b8975f;
+}
+/* A light block on a dark page or band (ShowcaseBlock tone="light"): its own dark ink, so the text
+   stays readable on its light background. Light page styles keep their own ink. */
+[data-theme="smartvalve"] [data-tone="light"],
+[data-theme="orchestrionix"] [data-tone="light"],
+[data-tone="inverse"] [data-tone="light"] {
+  --page-bg: #f5f5f7;
+  --page-ink: #0a0a0a;
+  --page-ink-muted: #525252;
+  --page-surface: #ffffff;
+  --page-base: #f5f5f7;
+  --page-tint: #ffffff;
+  --page-line: #e5e5e5;
+  --page-accent: #0a0a0a;
+  --page-accent-contrast: #ffffff;
+  --page-accent-soft: #d4d4d4;
+  color-scheme: light;
 }
 /* Tinted band: page and card colors swap, so cards stay distinct from the band. */
 [data-tone="surface"] {
@@ -222,27 +242,27 @@
 }
 
 /* Global styles */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* No double-tap zoom delay on controls; a soft tap flash instead of the default blue box. */
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(0 0 0 / 0.08);
 }
 
 body {
   font-family: var(--font-sans);
   color: var(--color-neutral-950);
-}
-
-/* Geist CSS variables for SVG components */
-:root {
-  --geist-foreground: #171717;
-  --geist-background: #ffffff;
-}
-
-/* Dark mode support for geist variables */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --geist-foreground: #ffffff;
-    --geist-background: #171717;
-  }
 }
 
 .text-balance {
@@ -281,7 +301,8 @@ body {
   will-change: transform;
 }
 
-.home-artists-reel:hover {
+.home-artists-reel:hover,
+.home-artists-reel:focus-within {
   animation-play-state: paused;
 }
 

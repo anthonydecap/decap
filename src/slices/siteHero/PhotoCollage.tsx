@@ -16,13 +16,15 @@ import { MuxVideoLayer, resolveMuxHlsUrl } from "@/lib/mux-video";
 import { Eyebrow, SiteButton, SiteRichText } from "@/lib/site-ui";
 import { LogoDock } from "./LogoDock";
 import { useUiCopy } from "@/lib/ui-copy";
+import { PauseToggle, useVideoPause } from "./PauseButton";
 import { showsMedia } from "@/lib/media-placeholders";
 
 /*
  * "Photo collage" hero: a moving wall of photos. The whole window is filled with columns of
  * photos that drift endlessly, up and down at different speeds, tilted a little in perspective.
  * The heading and buttons sit large in the middle, over a dark veil. It moves from the first
- * moment, without scrolling. Reduced motion: the same wall, standing still.
+ * moment, without scrolling; a button pauses it (photos and videos). Reduced motion: the same
+ * wall, standing still.
  *
  * A photo can carry a Mux video: on desktop (and without reduced motion) that tile plays a short
  * silent loop, the photo staying as poster. Phones and reduced motion only get the photo.
@@ -57,9 +59,14 @@ function useWallVideos() {
  * A video tile: loads the stream the first time it comes near the window, then plays only while
  * it is on screen (the wall keeps every tile twice, and most of them are off screen at any time).
  */
-function WallVideo({ src }: { src: string }) {
+function WallVideo({ src, paused }: { src: string; paused: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
+  // Read inside the observer: the wall's pause button and reduced motion both keep it still.
+  const hold = useRef(paused);
+  useEffect(() => {
+    hold.current = paused;
+  }, [paused]);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -68,7 +75,8 @@ function WallVideo({ src }: { src: string }) {
         if (entry.isIntersecting) setNear(true);
         const v = el.querySelector("video");
         if (!v) return;
-        if (entry.isIntersecting) v.play().catch(() => {});
+        const still = hold.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (entry.isIntersecting && !still) v.play().catch(() => {});
         else v.pause();
       },
       { rootMargin: "25% 0px" },
@@ -79,7 +87,8 @@ function WallVideo({ src }: { src: string }) {
   return (
     <div ref={box} className="absolute inset-0">
       {near && (
-        <MuxVideoLayer src={src} className="absolute inset-0 h-full w-full" />
+        // No button per tile: the wall has one pause button for everything.
+        <MuxVideoLayer src={src} controls={false} className="absolute inset-0 h-full w-full" />
       )}
     </div>
   );
@@ -112,10 +121,12 @@ function Column({
   photos,
   c,
   videos,
+  paused,
 }: {
   photos: any[];
   c: number;
   videos: boolean;
+  paused: boolean;
 }) {
   const run = column(photos, c);
   const up = c % 2 === 0;
@@ -131,6 +142,7 @@ function Column({
         className="flex flex-col motion-reduce:[animation:none!important]"
         style={{
           animation: `${up ? "wall-up" : "wall-down"} ${SPEED[c % SPEED.length]}s linear infinite`,
+          animationPlayState: paused ? "paused" : "running",
         }}
       >
         {/* Twice the same run: when the first has scrolled out, the second is exactly in its place. */}
@@ -168,7 +180,7 @@ function Column({
                   />
                 )}
                 {videos && resolveMuxHlsUrl(item.mux_video) && (
-                  <WallVideo src={resolveMuxHlsUrl(item.mux_video)!} />
+                  <WallVideo src={resolveMuxHlsUrl(item.mux_video)!} paused={paused} />
                 )}
               </div>
             </div>
@@ -182,6 +194,8 @@ function Column({
 export function PhotoCollage({ p, items }: { p: any; items: any[] }) {
   const reduce = !!useReducedMotion();
   const section = useRef<HTMLElement>(null);
+  const wall = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useVideoPause(wall);
   // Over the pin: the big logo docks into the header (LogoDock), the copy comes in after it.
   const { scrollYProgress } = useScroll({
     target: section,
@@ -204,14 +218,23 @@ export function PhotoCollage({ p, items }: { p: any; items: any[] }) {
   );
   const t = useUiCopy();
   /** The scroll hint's click: glide to the point where the logo sits in the header. */
-  const scrollToDocked = () => {
+  const scrollToDocked = (behavior: ScrollBehavior = "smooth") => {
     const sec = section.current;
     if (!sec) return;
     const top = sec.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({
       top: top + (sec.offsetHeight - window.innerHeight) * 0.8,
-      behavior: "smooth",
+      behavior,
     });
+  };
+  /**
+   * Keyboard focus on a button that is still faded out (before scrolling): jump to the point
+   * where the copy is fully shown, so what has focus can be seen.
+   */
+  const revealCopy = () => {
+    if (reduce || copyOpacity.get() >= 1) return;
+    scrollToDocked("instant");
+    requestAnimationFrame(() => smooth.jump(scrollYProgress.get()));
   };
   const videos = useWallVideos();
   const photos = items
@@ -231,6 +254,7 @@ export function PhotoCollage({ p, items }: { p: any; items: any[] }) {
       <div className="sticky top-0 isolate flex h-svh min-h-[680px] items-center overflow-hidden pt-24">
         {/* The wall: tilted and enlarged so its edges never show. */}
         <motion.div
+          ref={wall}
           aria-hidden="true"
           // Dimmed as a whole, so the photos read as a backdrop and the text stays in front.
           className="absolute inset-0 -z-20 [filter:brightness(0.62)_saturate(0.9)] [perspective:1600px]"
@@ -245,7 +269,7 @@ export function PhotoCollage({ p, items }: { p: any; items: any[] }) {
         >
           <div className="absolute left-1/2 top-1/2 grid w-[150%] grid-cols-2 gap-3 [transform:translate(-50%,-50%)_rotateX(18deg)_rotateZ(-8deg)] sm:w-[130%] sm:grid-cols-3 sm:gap-4 lg:w-[118%] lg:grid-cols-5 lg:gap-5">
             {[0, 1, 2, 3, 4].map((c) => (
-              <Column key={c} photos={photos} c={c} videos={videos} />
+              <Column key={c} photos={photos} c={c} videos={videos} paused={paused} />
             ))}
           </div>
         </motion.div>
@@ -267,11 +291,20 @@ export function PhotoCollage({ p, items }: { p: any; items: any[] }) {
 
         <LogoDock section={section} />
 
+        {/* Pause for the moving wall (and its videos). */}
+        <PauseToggle
+          paused={paused}
+          onToggle={() => setPaused(!paused)}
+          playLabel={t.motionPlay}
+          pauseLabel={t.motionPause}
+          className="absolute bottom-6 right-5 z-20 sm:bottom-8 sm:right-8 motion-reduce:hidden"
+        />
+
         {/* Scroll hint on arrival, gone as soon as the logo starts to move. A button: clicking
             scrolls to where the logo has landed. Mouse on desktop, a bouncing arrow on touch. */}
         <motion.button
           type="button"
-          onClick={scrollToDocked}
+          onClick={() => scrollToDocked()}
           style={{ opacity: cueOpacity, pointerEvents: cueEvents }}
           className="group absolute inset-x-0 bottom-6 mx-auto flex w-max flex-col items-center gap-3 rounded-2xl px-4 py-2 text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white sm:bottom-8 motion-reduce:hidden"
         >
@@ -315,6 +348,7 @@ export function PhotoCollage({ p, items }: { p: any; items: any[] }) {
             )}
             <motion.div
               className="motion-reduce:!transform-none motion-reduce:!opacity-100"
+              onFocus={revealCopy}
               style={{
                 opacity: copyOpacity,
                 y: copyY,

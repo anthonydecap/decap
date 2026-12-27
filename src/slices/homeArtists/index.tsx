@@ -7,6 +7,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { MediaPlaceholder } from "@/components/MediaSlot";
 import { isFilled } from "@prismicio/client";
 import { ShowcaseBlock, ShowcaseHeader } from "@/components/Showcase";
+import { ArtistsReel } from "./ArtistsReel";
 
 const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => (
@@ -47,13 +48,16 @@ const HomeArtists: FC<HomeArtistsProps> = ({ slice }) => {
           intro={description}
           className="px-6 sm:px-12"
         />
-        <div className="mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-          <div className="home-artists-reel flex w-max gap-6 pr-6 hover:[animation-play-state:paused]">
+        <ArtistsReel
+          label={title}
+          className="mt-14 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:px-6 sm:motion-reduce:px-12"
+          buttonRowClassName="px-6 sm:px-12"
+        >
             {reelItems.map((artist: any, index: number) => (
               <article
                 key={`${artist.artist_name || "artist"}-${index}`}
                 aria-hidden={index >= artists.length || undefined}
-                className="w-[240px] shrink-0 lg:w-[280px]"
+                className={`w-[240px] shrink-0 motion-reduce:snap-start lg:w-[280px] ${index >= artists.length ? "motion-reduce:hidden" : ""}`}
               >
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-900">
                   {isFilled.image(artist.artist_portrait) ? (
@@ -84,8 +88,7 @@ const HomeArtists: FC<HomeArtistsProps> = ({ slice }) => {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
+        </ArtistsReel>
       </ShowcaseBlock>
     );
   }
@@ -107,12 +110,15 @@ const HomeArtists: FC<HomeArtistsProps> = ({ slice }) => {
             ) : null}
           </div>
 
-          <div className="mt-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="home-artists-reel flex w-max gap-6 pr-6">
+          <ArtistsReel
+            label={title}
+            className="mt-16 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          >
               {reelItems.map((artist: any, index: number) => (
                 <article
                   key={`${artist.artist_name || "artist"}-${index}`}
-                  className="w-[220px] shrink-0 lg:w-[240px]"
+                  aria-hidden={index >= artists.length || undefined}
+                  className={`w-[220px] shrink-0 motion-reduce:snap-start lg:w-[240px] ${index >= artists.length ? "motion-reduce:hidden" : ""}`}
                 >
                   <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-800">
                     {isFilled.image(artist.artist_portrait) ? (
@@ -146,8 +152,7 @@ const HomeArtists: FC<HomeArtistsProps> = ({ slice }) => {
                   </div>
                 </article>
               ))}
-            </div>
-          </div>
+          </ArtistsReel>
         </div>
       </FadeIn>
     </Container>

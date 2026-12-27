@@ -1,18 +1,21 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useRef } from "react";
 import clsx from "clsx";
 import { isFilled } from "@prismicio/client";
 import { MediaSlot } from "@/components/MediaSlot";
 import { MuxVideoLayer } from "@/lib/mux-video";
 import { BLUR, COLOR, DIM, ORIGIN, POSITION, ZOOM } from "@/lib/image-look";
+import { VideoPauseButton } from "./PauseButton";
 
 const FIT: Record<string, "cover" | "contain"> = { Cover: "cover", Contain: "contain" };
 
 /**
  * The hero image, with an optional Mux video playing over it (the image stays as poster and
  * fallback). Fit, position, zoom and effects are chosen in Prismic; position, zoom and the
- * colour and blur effects apply to the video as well.
+ * colour and blur effects apply to the video as well. A looping video gets a pause button
+ * (`pausable={false}` when the parent places its own, e.g. under a layer of copy).
  */
 export function HeroMedia({
   p,
@@ -24,6 +27,7 @@ export function HeroMedia({
   sizes,
   priority,
   tone,
+  pausable = true,
 }: {
   p: any;
   video: string | null;
@@ -34,7 +38,9 @@ export function HeroMedia({
   sizes?: string;
   priority?: boolean;
   tone?: "light" | "dark";
+  pausable?: boolean;
 }) {
+  const box = useRef<HTMLDivElement>(null);
   const filled = isFilled.image(p.image) || !!video;
   const blur = BLUR[p.blur];
   // A blurred image shows soft edges: without a zoom, enlarge it slightly so the blur stays inside.
@@ -43,7 +49,7 @@ export function HeroMedia({
   const dim = DIM[p.dim] ?? 0;
 
   return (
-    <div className={clsx("relative overflow-hidden", aspect, rounded, className)}>
+    <div ref={box} className={clsx("relative overflow-hidden", aspect, rounded, className)}>
       <div className={clsx("absolute inset-0", p.slow_zoom && "tile-slow-zoom", ORIGIN[p.image_position])}>
         <MediaSlot
           field={p.image}
@@ -57,11 +63,15 @@ export function HeroMedia({
           priority={priority}
           tone={tone}
         />
-        {video && <MuxVideoLayer src={video} className={clsx("absolute inset-0 h-full w-full motion-reduce:hidden", look)} />}
+        {/* Own pause button below (the layer's built-in one would zoom along and sit under the overlays). */}
+        {video && <MuxVideoLayer src={video} controls={false} className={clsx("absolute inset-0 h-full w-full motion-reduce:hidden", look)} />}
       </div>
       {filled && dim > 0 && <div className="absolute inset-0 bg-black" style={{ opacity: dim }} />}
       {filled && p.vignette && (
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.55)_100%)]" />
+      )}
+      {video && pausable && (
+        <VideoPauseButton scope={box} className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 motion-reduce:hidden" />
       )}
     </div>
   );

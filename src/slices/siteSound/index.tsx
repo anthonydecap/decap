@@ -60,7 +60,6 @@ function Player({ src, title, description }: { src: string; title: string; descr
         type="button"
         onClick={toggle}
         aria-label={isPlaying ? t.pause(title) : t.play(title)}
-        aria-pressed={isPlaying}
         className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-accent text-accent-contrast transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-14 sm:w-14"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
@@ -84,7 +83,7 @@ function Player({ src, title, description }: { src: string; title: string; descr
             }}
             disabled={!duration}
             aria-label={t.seek(title)}
-            aria-valuetext={`${formatTime(time)} of ${formatTime(duration)}`}
+            aria-valuetext={t.timeOf(formatTime(time), formatTime(duration))}
             className="h-1 flex-1 cursor-pointer accent-[var(--page-accent)] disabled:cursor-default"
           />
           <span className="flex-none text-xs tabular-nums text-ink-muted">

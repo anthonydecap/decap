@@ -218,7 +218,7 @@ const CoreHero: FC<CoreHeroProps> = ({ slice }) => {
                       {primary_button_link && primary_button_text ? (
                         <PrismicNextLink
                           field={primary_button_link}
-                          className="inline-flex items-center justify-center rounded-full bg-neutral-950 px-8 py-3 text-base font-semibold text-white transition-all duration-300 hover:bg-neutral-800 hover:scale-105"
+                          className="inline-flex items-center justify-center rounded-full bg-neutral-950 px-8 py-3 text-base font-semibold text-white transition-[background-color,transform] duration-300 hover:bg-neutral-800 motion-safe:hover:scale-105"
                         >
                           {primary_button_text}
                         </PrismicNextLink>
@@ -226,7 +226,7 @@ const CoreHero: FC<CoreHeroProps> = ({ slice }) => {
                       {secondary_button_link && secondary_button_text ? (
                         <PrismicNextLink
                           field={secondary_button_link}
-                          className="inline-flex items-center justify-center rounded-full border-2 border-neutral-950 px-8 py-3 text-base font-semibold text-neutral-950 transition-all duration-300 hover:bg-neutral-950 hover:text-white hover:scale-105"
+                          className="inline-flex items-center justify-center rounded-full border-2 border-neutral-950 px-8 py-3 text-base font-semibold text-neutral-950 transition-[background-color,color,transform] duration-300 hover:bg-neutral-950 hover:text-white motion-safe:hover:scale-105"
                         >
                           {secondary_button_text}
                         </PrismicNextLink>

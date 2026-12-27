@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useState } from "react";
+import { type FC, useId, useState } from "react";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import clsx from "clsx";
 import { Container } from "@/components/Container";
@@ -21,62 +21,81 @@ function FaqItem({
   onToggle: () => void;
   index: number;
 }) {
+  const id = useId();
+  const buttonId = `${id}-question`;
+  const panelId = `${id}-answer`;
+
   return (
     <div className="group">
       <div
         className={clsx(
-          "relative overflow-hidden rounded-2xl transition-all duration-300",
+          "relative overflow-hidden rounded-2xl transition-[background-color,border-color,box-shadow] duration-300",
           isOpen
             ? "border border-neutral-200 bg-white shadow-lg"
             : "bg-neutral-50/50 hover:bg-white hover:shadow-md",
         )}
       >
-        <button
-          type="button"
-          onClick={onToggle}
-          className={clsx(
-            "flex w-full items-center justify-between text-left transition-all duration-300",
-            isOpen ? "p-6 pb-4" : "p-6 hover:bg-neutral-50/50",
-          )}
-        >
-          <div className="flex items-start gap-4">
-            <div
+        <h3>
+          <button
+            type="button"
+            id={buttonId}
+            onClick={onToggle}
+            aria-expanded={isOpen}
+            aria-controls={panelId}
+            className={clsx(
+              "flex w-full items-center justify-between text-left transition-colors duration-300",
+              isOpen ? "p-6 pb-4" : "p-6 hover:bg-neutral-50/50",
+            )}
+          >
+            <span className="flex items-start gap-4">
+              <span
+                aria-hidden="true"
+                className={clsx(
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors",
+                  isOpen
+                    ? "bg-neutral-900 text-white"
+                    : "bg-neutral-200 text-neutral-600 group-hover:bg-neutral-300",
+                )}
+              >
+                {index + 1}
+              </span>
+              <span className="font-display text-lg font-bold leading-relaxed text-neutral-950">
+                {question}
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
               className={clsx(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-all",
+                "ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-300",
                 isOpen
-                  ? "bg-neutral-900 text-white"
+                  ? "rotate-180 bg-neutral-900 text-white"
                   : "bg-neutral-200 text-neutral-600 group-hover:bg-neutral-300",
               )}
             >
-              {index + 1}
-            </div>
-            <span className="font-display text-lg font-bold leading-relaxed text-neutral-950">
-              {question}
+              <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
             </span>
-          </div>
-          <div
-            className={clsx(
-              "ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300",
-              isOpen
-                ? "rotate-180 bg-neutral-900 text-white"
-                : "bg-neutral-200 text-neutral-600 group-hover:bg-neutral-300",
-            )}
-          >
-            <svg className="h-4 w-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </div>
-        </button>
+          </button>
+        </h3>
+        {/* grid-rows 0fr -> 1fr animates to the real content height, so long answers are never cut off.
+            inert removes a closed answer from the tab order and the accessibility tree. */}
         <div
+          id={panelId}
+          role="region"
+          aria-labelledby={buttonId}
+          inert={isOpen ? undefined : true}
           className={clsx(
-            "overflow-hidden transition-all duration-500 ease-in-out",
-            isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0",
+            "grid transition-[grid-template-rows,opacity] duration-500 ease-in-out motion-reduce:transition-none",
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
           )}
         >
-          <div className="px-6 pb-6">
-            <div className="ml-12 rounded-lg bg-neutral-50/50 p-4">
-              <div className="prose prose-neutral max-w-none text-neutral-600 leading-relaxed">
-                <PrismicRichText field={answer} components={instrumentRichText} />
+          <div className="min-h-0 overflow-hidden">
+            <div className="px-6 pb-6">
+              <div className="ml-12 rounded-lg bg-neutral-50/50 p-4">
+                <div className="prose prose-neutral max-w-none text-neutral-600 leading-relaxed">
+                  <PrismicRichText field={answer} components={instrumentRichText} />
+                </div>
               </div>
             </div>
           </div>

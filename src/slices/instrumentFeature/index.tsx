@@ -35,13 +35,13 @@ const InstrumentFeature: FC<SliceComponentProps<any>> = ({ slice }) => {
             )}
           </FadeIn>
           <FadeIn>
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition-all duration-300 hover:border-neutral-700 lg:rounded-3xl">
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition-colors duration-300 hover:border-neutral-700 lg:rounded-3xl">
               {useMux && muxUrl ? (
                 <MuxVideoLayer src={muxUrl} className="absolute inset-0 h-full w-full" />
               ) : p.image?.url ? (
                 <PrismicNextImage
                   field={p.image}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
                   fallbackAlt=""
                 />
               ) : (

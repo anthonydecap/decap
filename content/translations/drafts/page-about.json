@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-19T01:42:38+0000",
+ "basedOn": "2026-12-19T02:06:27+0000",
  "doc": {
   "id": "atc3nREAACwAavRC",
   "uid": "about",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayXhEBEAACcAs5LP&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3nREAACwAavRC%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3nREAACwAavRC%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T09:50:59+0000",
-  "last_publication_date": "2026-12-19T01:42:38+0000",
+  "last_publication_date": "2026-12-19T02:06:27+0000",
   "slugs": [
    "about-decap-herentals"
   ],
@@ -56,13 +56,13 @@
       "primary_cta_label": "Our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "794a82c9-5476-4150-8aa0-86a1cb7201b2",
+       "key": "457a683c-ac89-44cc-b3eb-5c499d3a0538",
        "url": "/organs"
       },
       "secondary_cta_label": "Contact the workshop",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "d3162fc8-4ac2-4267-9d7f-6a3cbaca3f75",
+       "key": "0c1b8caf-276b-4344-ba68-e48d0e69f5c6",
        "url": "/contact"
       },
       "note": null,
@@ -111,7 +111,7 @@
       "body": [
        {
         "type": "paragraph",
-        "text": "Decap Herentals is known for real dance organs: organs built for people to dance to. We have built street organs and barrel organs too, but dance organs are what we normally make. The workshop is on the Langepad in Herentals, Belgium.",
+        "text": "Decap Herentals is known for dance organs: organs built for people to dance to. We have built street organs and barrel organs too, but dance organs are what we normally make. The workshop is on the Langepad in Herentals, Belgium.",
         "spans": []
        },
        {
@@ -372,11 +372,11 @@
        "body": [
         {
          "type": "paragraph",
-         "text": "A real accordion, played by MIDI on its own stand. See the self-playing accordion.",
+         "text": "An accordion, played by MIDI on its own stand. See the self-playing accordion.",
          "spans": [
           {
-           "start": 51,
-           "end": 81,
+           "start": 47,
+           "end": 77,
            "type": "hyperlink",
            "data": {
             "link_type": "Web",
@@ -620,7 +620,7 @@
       "cta_label": "Send us a photo",
       "cta_link": {
        "link_type": "Web",
-       "key": "5fb6e1bd-a5c2-4f32-b477-cc6e93572224",
+       "key": "ed0543c3-bc87-4d53-b801-49776f2c78e6",
        "url": "/contact"
       },
       "tone": "Default"
@@ -759,13 +759,13 @@
       "primary_cta_label": "See our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "4f7ad10c-12bc-4e7a-8d6d-bbd0eeeab7bc",
+       "key": "64e0a8ee-d592-4f93-8ef4-e94c5150390c",
        "url": "/organs"
       },
       "secondary_cta_label": "Request a consultation",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "1b945098-563e-429a-a80d-5029e58b4e3f",
+       "key": "8a7da2a7-c5d1-4ee4-ab39-a63ead8e79e5",
        "url": "/contact"
       },
       "image": {},

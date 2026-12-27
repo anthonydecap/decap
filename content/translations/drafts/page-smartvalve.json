@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-15T10:34:00+0000",
+ "basedOn": "2026-12-19T01:42:39+0000",
  "doc": {
   "id": "ZBHc0BAAACoAz4-X",
   "uid": "smartvalve",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayEXmRIAAC4A9kOp&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22ZBHc0BAAACoAz4-X%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22ZBHc0BAAACoAz4-X%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2025-07-15T19:12:04+0000",
-  "last_publication_date": "2026-12-15T10:34:00+0000",
+  "last_publication_date": "2026-12-19T01:42:39+0000",
   "slugs": [
    "smartvalve"
   ],
@@ -16,15 +16,15 @@
   "lang": "en-us",
   "alternate_languages": [
    {
-    "id": "axNH8RIAAC0Aa_cI",
-    "type": "page",
-    "lang": "fr-fr",
-    "uid": "smartvalve"
-   },
-   {
     "id": "axNH8xIAACgAa_cN",
     "type": "page",
     "lang": "nl-be",
+    "uid": "smartvalve"
+   },
+   {
+    "id": "axNH8RIAAC0Aa_cI",
+    "type": "page",
+    "lang": "fr-fr",
     "uid": "smartvalve"
    }
   ],
@@ -76,7 +76,7 @@
       },
       "background_video": {
        "link_type": "Web",
-       "key": "3a484c0d-a4bc-441c-b9d8-abc66041f7a5",
+       "key": "0a8ff61d-8b7a-4780-9bc1-79dca7c1658f",
        "url": "https://stream.mux.com/jICEIVGWf78011cV6iYuEoJddL6D01nduJkTmi8nFtfl4.m3u8"
       },
       "overlay_opacity": null,
@@ -238,11 +238,12 @@
      "slice_label": null
     },
     {
-     "slice_type": "site_film",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [],
      "primary": {
+      "style": null,
+      "eyebrow": null,
       "title": "Inside the smARTvalve",
       "intro": [
        {
@@ -252,12 +253,28 @@
        }
       ],
       "video": {
-       "embed_url": "https://www.youtube.com/watch?v=JmggWKuP3Gw&t=150s"
+       "embed_url": "https://www.youtube.com/watch?v=JmggWKuP3Gw&t=150s",
+       "provider_name": "YouTube",
+       "provider_url": "https://www.youtube.com/",
+       "title": "Inside The smARTvalve: A Revolution in Organ Building",
+       "author_name": "Decap Organs",
+       "author_url": "https://www.youtube.com/@DecapOrgansHerentals",
+       "type": "video",
+       "height": 113,
+       "width": 200,
+       "version": "1.0",
+       "thumbnail_height": 360,
+       "thumbnail_width": 480,
+       "thumbnail_url": "https://i.ytimg.com/vi/JmggWKuP3Gw/hqdefault.jpg",
+       "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/JmggWKuP3Gw?start=150&feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Inside The smARTvalve: A Revolution in Organ Building\"></iframe>"
       },
       "button_label": "Watch the film",
+      "poster": {},
       "tone": "Default"
      },
-     "items": []
+     "id": "site_film$3693396b-22f9-4627-af16-ac722e356107",
+     "slice_type": "site_film",
+     "slice_label": null
     },
     {
      "variation": "default",
@@ -269,7 +286,7 @@
        "step_number": 1,
        "step_video": {
         "link_type": "Web",
-        "key": "21e999be-ff5d-4e53-939f-dcc70717bf06",
+        "key": "8f530dc5-5730-403c-a74b-357da96e8279",
         "url": "https://stream.mux.com/R8PE5F2GU7pDiYz1wR7iqHhpDH0200pN2zsjKVLNRK4bw.m3u8"
        },
        "step_image": {}
@@ -280,7 +297,7 @@
        "step_number": 2,
        "step_video": {
         "link_type": "Web",
-        "key": "93882734-1c58-4c8b-979c-06c18daa06e0",
+        "key": "f6984f0c-ad3b-46a1-9555-a31a0754dab1",
         "url": "https://stream.mux.com/jTd6xhs5Kbx02cmTs887mUyHaFPVcSFBDEVrPFD0201iP4.m3u8"
        },
        "step_image": {}
@@ -291,18 +308,18 @@
        "step_number": 3,
        "step_video": {
         "link_type": "Web",
-        "key": "ceeade75-1dfd-4865-83b7-62a02204ceda",
+        "key": "8dd8ded6-bc5b-4a9a-a0e8-215725670b14",
         "url": "https://stream.mux.com/iujtj6Hv520202AUEKFEHoZ9SKIRNJMXYyKDnOLO01MjtY.m3u8"
        },
        "step_image": {}
       },
       {
-       "step_headline": "Real wind control → living sound",
+       "step_headline": "Wind control per pipe → living sound",
        "step_subline": "Because smARTvalve regulates pressure, pipes breathe, swell and speak with natural expression.",
        "step_number": 4,
        "step_video": {
         "link_type": "Web",
-        "key": "daac19d6-6921-4c92-bc71-6e95b13bd875",
+        "key": "57fbfba1-7a14-4635-a43d-ceab758ecaf0",
         "url": "https://stream.mux.com/SymnsrJ9qdDBss91ZFIV7JSXDvofQIvdobnBjrAmLlw.m3u8"
        },
        "step_image": {}
@@ -570,11 +587,127 @@
      "slice_label": null
     },
     {
-     "slice_type": "site_lab",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [
+      {
+       "video": {
+        "embed_url": "https://www.youtube.com/watch?v=lnOpxMV6VDA",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "title": "Decap SmARTvalve possibilities",
+        "author_name": "Yves Rechsteiner",
+        "author_url": "https://www.youtube.com/@yvesrechsteiner3139",
+        "type": "video",
+        "height": 113,
+        "width": 200,
+        "version": "1.0",
+        "thumbnail_height": 360,
+        "thumbnail_width": 480,
+        "thumbnail_url": "https://i.ytimg.com/vi/lnOpxMV6VDA/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/lnOpxMV6VDA?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Decap SmARTvalve possibilities\"></iframe>"
+       },
+       "title": "Possibilities",
+       "body": "A tour of what one valve per pipe makes possible.",
+       "readout": null,
+       "format": "Auto",
+       "poster": {}
+      },
+      {
+       "video": {
+        "embed_url": "https://www.youtube.com/watch?v=7fx5e3oVJpk",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "title": "Essais variation pression",
+        "author_name": "Orgue l'Explorateur",
+        "author_url": "https://www.youtube.com/@orguelexplorateur4270",
+        "type": "video",
+        "height": 113,
+        "width": 200,
+        "version": "1.0",
+        "thumbnail_height": 360,
+        "thumbnail_width": 480,
+        "thumbnail_url": "https://i.ytimg.com/vi/7fx5e3oVJpk/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/7fx5e3oVJpk?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Essais variation pression\"></iframe>"
+       },
+       "title": "Variable pressure",
+       "body": "The pressure of a pipe changes while it plays, from silence to four times its voiced pressure.",
+       "readout": "0 to 400% of the voiced pressure",
+       "format": "Auto",
+       "poster": {}
+      },
+      {
+       "video": {
+        "embed_url": "https://www.youtube.com/watch?v=88HfDt95xNg",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "title": "Making a Mini smARTvalve Organ Speak Words (First Test)",
+        "author_name": "Decap Organs",
+        "author_url": "https://www.youtube.com/@DecapOrgansHerentals",
+        "type": "video",
+        "height": 113,
+        "width": 200,
+        "version": "1.0",
+        "thumbnail_height": 360,
+        "thumbnail_width": 480,
+        "thumbnail_url": "https://i.ytimg.com/vi/88HfDt95xNg/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/88HfDt95xNg?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Making a Mini smARTvalve Organ Speak Words (First Test)\"></iframe>"
+       },
+       "title": "Speaking pipes",
+       "body": null,
+       "readout": null,
+       "format": "Auto",
+       "poster": {}
+      },
+      {
+       "video": {
+        "embed_url": "https://www.youtube.com/watch?v=rjbqofqqy9s&t=40s",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "title": "Spacey Reverb Test on a smARTvalve Organ",
+        "author_name": "Decap Organs",
+        "author_url": "https://www.youtube.com/@DecapOrgansHerentals",
+        "type": "video",
+        "height": 113,
+        "width": 200,
+        "version": "1.0",
+        "thumbnail_height": 360,
+        "thumbnail_width": 480,
+        "thumbnail_url": "https://i.ytimg.com/vi/rjbqofqqy9s/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/rjbqofqqy9s?start=40&feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Spacey Reverb Test on a smARTvalve Organ\"></iframe>"
+       },
+       "title": "Spacey sound scape",
+       "body": null,
+       "readout": null,
+       "format": "Auto",
+       "poster": {}
+      },
+      {
+       "video": {
+        "embed_url": "https://www.youtube.com/shorts/M4y9bnKHQeQ",
+        "title": "Gestural Organ (L'Explorateur)",
+        "author_name": "Mauricio Silva Orendain",
+        "author_url": "https://www.youtube.com/@mauriciosilvaorendain",
+        "type": "video",
+        "height": 200,
+        "width": 113,
+        "version": "1.0",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_height": 360,
+        "thumbnail_width": 480,
+        "thumbnail_url": "https://i.ytimg.com/vi/M4y9bnKHQeQ/hq2.jpg",
+        "html": "<iframe width=\"113\" height=\"200\" src=\"https://www.youtube.com/embed/M4y9bnKHQeQ?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Gestural Organ (L&#39;Explorateur)\"></iframe>"
+       },
+       "title": "Gesture as MIDI controller",
+       "body": "Mauricio Silva Orendain, a researcher in microtonality, plays the pipes with a MIDI gesture ring. One pipe, many sounds.",
+       "readout": null,
+       "format": "Auto",
+       "poster": {}
+      }
+     ],
      "primary": {
+      "eyebrow": null,
       "title": "From the smARTvalve lab",
       "intro": [
        {
@@ -585,47 +718,9 @@
       ],
       "tone": "Default"
      },
-     "items": [
-      {
-       "video": {
-        "embed_url": "https://www.youtube.com/watch?v=lnOpxMV6VDA"
-       },
-       "title": "Possibilities",
-       "body": "A tour of what one valve per pipe makes possible.",
-       "format": "Auto"
-      },
-      {
-       "video": {
-        "embed_url": "https://www.youtube.com/watch?v=7fx5e3oVJpk"
-       },
-       "title": "Variable pressure",
-       "body": "The pressure of a pipe changes while it plays, from silence to four times its voiced pressure.",
-       "readout": "0 to 400% of the voiced pressure",
-       "format": "Auto"
-      },
-      {
-       "video": {
-        "embed_url": "https://www.youtube.com/watch?v=88HfDt95xNg"
-       },
-       "title": "Speaking pipes",
-       "format": "Auto"
-      },
-      {
-       "video": {
-        "embed_url": "https://www.youtube.com/watch?v=rjbqofqqy9s&t=40s"
-       },
-       "title": "Spacey sound scape",
-       "format": "Auto"
-      },
-      {
-       "video": {
-        "embed_url": "https://www.youtube.com/shorts/M4y9bnKHQeQ"
-       },
-       "title": "Gesture as MIDI controller",
-       "body": "Mauricio Silva Orendain, a researcher in microtonality, plays the pipes with a MIDI gesture ring. One pipe, many sounds.",
-       "format": "Auto"
-      }
-     ]
+     "id": "site_lab$25241de9-5418-477b-bf8b-27eafcba52aa",
+     "slice_type": "site_lab",
+     "slice_label": null
     },
     {
      "variation": "default",
@@ -1216,7 +1311,7 @@
       "cta_label": "Open the configurator",
       "cta_link": {
        "link_type": "Web",
-       "key": "e6a1cac4-17f7-442f-af98-e2f4f417bf08",
+       "key": "298f30af-4886-4fea-b18b-50ef036f01c3",
        "url": "/configurator"
       },
       "tone": "Default"
@@ -1245,13 +1340,13 @@
       "primary_cta_label": "smARTvalve for organ builders",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "91a353fd-9ee8-4918-8a2b-5e18c14ee331",
+       "key": "099deb4f-cbf2-4868-b228-1101b15b0a66",
        "url": "/smartvalve-for-organ-builders"
       },
       "secondary_cta_label": "Request documentation",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "84be78d0-0d33-49a7-858f-2234ddf66dc2",
+       "key": "beb40a21-87d2-4f6a-9a02-89811491a177",
        "url": "/smartvalve-for-organ-builders#contact-form"
       },
       "image": {},

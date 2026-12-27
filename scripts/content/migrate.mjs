@@ -96,7 +96,8 @@ function resolveCopiedItems(doc) {
 
 /**
  * Fills image slots from content/images.mjs: `{ url, alt }` uploads the file to Prismic (each URL
- * once), `{ artist, alt }` reuses that artist's portrait from the home page's artist slider.
+ * once), `{ prismic, alt }` reuses an asset already in the media library (by its images.prismic.io
+ * URL), `{ artist, alt }` reuses that artist's portrait from the home page's artist slider.
  */
 /** Existing media library assets by filename, so an image is uploaded only once across runs. */
 async function loadExistingAssets() {
@@ -119,6 +120,7 @@ async function loadExistingAssets() {
   return byName;
 }
 const existingAssets = await loadExistingAssets();
+const existingAssetsByUrl = new Map([...existingAssets.values()].map((a) => [a.url.split("?")[0], a]));
 const assetField = (a, alt) => ({
   id: a.id,
   url: a.url,
@@ -132,7 +134,9 @@ const localUploads = new Map();
 
 const homeArtists = find("page", "home", "en-us")?.data.slices?.find((s) => s.slice_type === "home_artists")?.items ?? [];
 function applyImages(doc) {
-  for (const [slot, img] of Object.entries(imageMap[doc.uid] ?? {})) {
+  for (const [key, img] of Object.entries(imageMap[doc.uid] ?? {})) {
+    // "1.2" fills slices[1].items[2].image; "1.2:image_2" fills another image field of that item.
+    const [slot, field = "image"] = key.split(":");
     const [si, ii] = slot.split(".").map(Number);
     const alt = altFor(img.alt, doc.lang);
     const slice = doc.data.slices[si];
@@ -142,28 +146,33 @@ function applyImages(doc) {
       if (doc.lang !== "en-us") continue;
       throw new Error(`content/images.mjs: ${doc.uid} slot ${slot} does not exist`);
     }
-    if (img.artist) {
+    if (img.prismic) {
+      // An image already in this repository's media library (e.g. placed by hand in Prismic): reuse it.
+      const asset = existingAssetsByUrl.get(img.prismic.split("?")[0]);
+      if (asset) target[field] = assetField(asset, alt);
+      else if (writeToken) throw new Error(`content/images.mjs: ${doc.uid} ${key}: ${img.prismic} is not in the media library`);
+    } else if (img.artist) {
       const portrait = homeArtists.find((a) => a.artist_name === img.artist)?.artist_portrait;
-      if (portrait?.url) target.image = { ...portrait, alt };
+      if (portrait?.url) target[field] = { ...portrait, alt };
       else console.log(`  ⚠ ${doc.uid} ${slot}: no portrait for ${img.artist}`);
     } else if (img.file) {
       // A local photo (content/media, not committed): uploaded once, then reused by filename.
       const filename = img.file.split("/").pop();
       const existing = existingAssets.get(filename);
-      if (existing) target.image = assetField(existing, alt);
+      if (existing) target[field] = assetField(existing, alt);
       else if (existsSync(join(import.meta.dirname, "..", "..", img.file))) {
         // One upload per file per run, however often the photo is used.
         if (!localUploads.has(filename)) {
           const blob = new Blob([readFileSync(join(import.meta.dirname, "..", "..", img.file))], { type: "image/jpeg" });
           localUploads.set(filename, migration.createAsset(blob, filename, { alt }));
         }
-        target.image = localUploads.get(filename);
+        target[field] = localUploads.get(filename);
       }
       else console.log(`  ⚠ ${doc.uid} ${slot}: ${img.file} not found and not in Prismic yet`);
     } else {
       const filename = decodeURIComponent(img.url.split("/").pop());
       const existing = existingAssets.get(filename);
-      target.image = existing ? assetField(existing, alt) : migration.createAsset(img.url, filename, { alt });
+      target[field] = existing ? assetField(existing, alt) : migration.createAsset(img.url, filename, { alt });
     }
   }
 }

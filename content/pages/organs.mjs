@@ -6,14 +6,14 @@ export default {
   theme: "decap",
   meta_title: "Dance Organs Built to Order | Decap Herentals",
   meta_description:
-    "Real dance organs from Decap Herentals, with dynamic percussion, wind pressure per chest and volume control. Modular or bespoke, pipes, digital or both.",
+    "Dance organs from Decap Herentals, with dynamic percussion, wind pressure per chest and volume control. Modular or bespoke, pipes, digital or both.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         eyebrow: "Organ builders since 1895",
-        title: "Real dance organs, built in Herentals",
+        title: "Dance organs, built in Herentals",
         intro:
           "Decap Herentals builds dance organs: organs made for people to dance to, with dynamics and volume control no mechanical organ has. Start from our proven modules or have every detail made for you. Pipes, digital sound or both, with the front instruments Decap organs have carried since 1933. Decap organs play all over the world, from Japan to the US and Australia.",
         primary_cta_label: "Request a consultation",
@@ -79,9 +79,9 @@ export default {
       type: "site_statement",
       primary: {
         eyebrow: "Why a Decap plays differently",
-        statement: "The first orchestrions were built to sound like a real orchestra. In the golden age of the dance organ, everyone stopped trying. *We never did.*",
+        statement: "The first orchestrions were built to sound like an orchestra. In the golden age of the dance organ, everyone stopped trying. *We never did.*",
         caption:
-          "In the 19th century makers such as Limonaire and Wurlitzer worked to bring their mechanical orchestras closer to real musicians, who play with feeling and nuance. When people came to love the mechanical sound itself, that work stopped. We are musicians first, so for the last 50 years we kept going: organs that play with feeling and nuance, from the living room to the stage.",
+          "In the 19th century makers such as Limonaire and Wurlitzer worked to bring their mechanical orchestras closer to live musicians, who play with feeling and nuance. When people came to love the mechanical sound itself, that work stopped. We are musicians first, so for the last 50 years we kept going: organs that play with feeling and nuance, from the living room to the stage.",
       },
     },
     {
@@ -124,7 +124,7 @@ export default {
           value: "16",
           value_label: "MIDI ports as standard",
           title: "256 separate addresses",
-          body: "16 ports of 16 channels each. Every instrument group gets its own address, so an arranger can write a real part for each one.",
+          body: "16 ports of 16 channels each. Every instrument group gets its own address, so an arranger can write a separate part for each one.",
         },
         {
           size: "Small",
@@ -220,7 +220,7 @@ export default {
         },
         {
           title: "Pipes and digital combined",
-          body: "Real pipes and digital sound in one organ. We advise which voices are worth building in wood for your room and budget.",
+          body: "Pipes and digital sound in one organ. We advise which voices are worth building in wood for your room and budget.",
         },
       ],
     },
@@ -230,7 +230,7 @@ export default {
         eyebrow: "Front instruments",
         title: "Accordions on Decap organs since 1933",
         body:
-          "The year Frans Decap founded Decap Herentals, the first self-playing accordions appeared on Decap organs. They still do. A Decap organ front can carry:\n\n- a real accordion, played by the organ\n- a drum kit\n- percussion such as woodblock, tambourine and cowbell\n- animated figures\n\nWe make these instruments as stand-alone self-playing instruments too, so every one is proven on its own before it goes into an organ. [See our instruments](/instruments).",
+          "The year Frans Decap founded Decap Herentals, the first self-playing accordions appeared on Decap organs. They still do. A Decap organ front can carry:\n\n- an accordion, played by the organ\n- a drum kit\n- percussion such as woodblock, tambourine and cowbell\n- animated figures\n\nWe make these instruments as stand-alone self-playing instruments too, so every one is proven on its own before it goes into an organ. [See our instruments](/instruments).",
         media_side: "Image left",
         aspect: "Landscape 4:3",
         cta_label: "Self-playing accordion",
@@ -320,7 +320,7 @@ export default {
         {
           question: "Do you also build street organs and fair organs?",
           answer:
-            "Yes, we have built them and can build one for you. But what we normally build are real dance organs, with the dynamic percussion, wind control and volume control that make them play in living rooms and on stage as well as in dance halls.",
+            "Yes, we have built them and can build one for you. But what we normally build are dance organs, with the dynamic percussion, wind control and volume control that make them play in living rooms and on stage as well as in dance halls.",
         },
         {
           question: "What is the difference between 105 and 121 keys?",
@@ -330,7 +330,7 @@ export default {
         {
           question: "Should I choose pipes or digital sound?",
           answer:
-            "Pipes give the real sound of wind in wood. Digital sound needs less space and a smaller budget. Pipes and digital combined sit in between. Tell us about the room and the music, and we advise.",
+            "Pipes give the sound of wind in wood. Digital sound needs less space and a smaller budget. Pipes and digital combined sit in between. Tell us about the room and the music, and we advise.",
         },
         {
           question: "Where does the music come from?",

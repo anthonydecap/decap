@@ -1,9 +1,11 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useRef, useEffect } from "react";
+import { type FC, useRef, useEffect, useState } from "react";
 import Hls from "hls.js";
 import { PrismicNextLink } from "@prismicio/next";
+import { isFilled } from "@prismicio/client";
+import { Pause, Play } from "@phosphor-icons/react";
 import {
   PrismicRichText,
   type SliceComponentProps,
@@ -12,6 +14,7 @@ import {
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import clsx from "clsx";
+import { useUiCopy } from "@/lib/ui-copy";
 
 const isHlsUrl = (url: string) =>
   typeof url === "string" && url.includes(".m3u8");
@@ -35,7 +38,9 @@ type SmartValveVideoHeroProps = SliceComponentProps<any>;
 /**
  * Component for "SmartValveVideoHero" Slices.
  */
-const SmartValveVideoHero: FC<SmartValveVideoHeroProps> = ({ slice }) => {
+const SmartValveVideoHero: FC<SmartValveVideoHeroProps> = ({ slice, index }) => {
+  const t = useUiCopy();
+  const Heading = index === 0 ? "h1" : "h2";
   const {
     title,
     subtitle,
@@ -68,13 +73,23 @@ const SmartValveVideoHero: FC<SmartValveVideoHeroProps> = ({ slice }) => {
     };
   }, [useHls, videoUrl]);
 
+  // Autoplay, except under prefers-reduced-motion: then the video waits for the play button.
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch((error) => {
-        console.log("Video autoplay failed:", error);
-      });
-    }
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.play().catch((error) => {
+      console.log("Video autoplay failed:", error);
+    });
   }, []);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
 
   const overlayClasses = {
     light: "bg-black/40",
@@ -92,7 +107,10 @@ const SmartValveVideoHero: FC<SmartValveVideoHeroProps> = ({ slice }) => {
         <video
           ref={videoRef}
           className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
           loop
           muted
           playsInline
@@ -103,7 +121,6 @@ const SmartValveVideoHero: FC<SmartValveVideoHeroProps> = ({ slice }) => {
           ) : (
             <source src={videoUrl} type="video/mp4" />
           )}
-          Your browser does not support the video tag.
         </video>
       )}
 
@@ -112,9 +129,9 @@ const SmartValveVideoHero: FC<SmartValveVideoHeroProps> = ({ slice }) => {
       <Container className="relative z-10 text-center text-white">
         <div className="max-w-6xl mx-auto space-y-8">
           {title && (
-            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
+            <Heading className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-balance">
               {title}
-            </h2>
+            </Heading>
           )}
 
           {subtitle && (
@@ -123,17 +140,29 @@ const SmartValveVideoHero: FC<SmartValveVideoHeroProps> = ({ slice }) => {
             </div>
           )}
 
-          {button_text && button_link && (
+          {button_text && isFilled.link(button_link) && (
             <div className="pt-8">
-              <PrismicNextLink field={button_link}>
-                <Button className="text-lg px-8 py-4 bg-white text-neutral-900 hover:bg-white/90 transition-colors">
-                  {button_text}
-                </Button>
-              </PrismicNextLink>
+              <Button
+                href={button_link}
+                className="text-lg px-8 py-4 bg-white text-neutral-900 hover:bg-white/90 transition-colors"
+              >
+                {button_text}
+              </Button>
             </div>
           )}
         </div>
       </Container>
+
+      {videoUrl && (
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={playing ? t.filmPause : t.filmPlay}
+          className="absolute bottom-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 text-white/70 backdrop-blur transition-colors hover:bg-black/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {playing ? <Pause size={16} weight="fill" aria-hidden /> : <Play size={16} weight="fill" aria-hidden />}
+        </button>
+      )}
     </div>
   );
 };

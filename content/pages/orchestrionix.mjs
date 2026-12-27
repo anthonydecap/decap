@@ -15,7 +15,7 @@ export default {
         eyebrow: "Orchestrionix by Decap",
         title: "Orchestrionix: robotic instruments for musicians",
         intro:
-          "Orchestrionix is Decap's line of robotic instruments for musicians, made in our workshop in Herentals. It used to have its own website; decap.be is now the home of both. Today the line is **Brass Core**: real trumpet or trombone sound, driven by your own audio.",
+          "Orchestrionix is Decap's line of robotic instruments for musicians, made in our workshop in Herentals. It used to have its own website; decap.be is now the home of both. Today the line is **Brass Core**: trumpet or trombone sound, driven by your own audio.",
         primary_cta_label: "Discover Brass Core",
         primary_cta_link: "/brass-core",
         secondary_cta_label: "Self-playing instruments",
@@ -30,7 +30,7 @@ export default {
         eyebrow: "What makes it different",
         title: "No music library. You supply the performance.",
         body:
-          "Our self-playing instruments come with a player and music. Orchestrionix instruments do not. They are tools for musicians, sound designers and venues who want to drive a real acoustic instrument with their own material.\n\nBrass Core takes a line-level audio signal, from a recording or from MIDI through the sampler or synth of your choice. A voice-coil motor turns that signal into air vibrations at the mouthpiece, and the brass instrument itself shapes the tone. No drilling, no changes to the instrument.",
+          "Our self-playing instruments come with a player and music. Orchestrionix instruments do not. They are tools for musicians, sound designers and venues who want to drive an acoustic instrument with their own material.\n\nBrass Core takes a line-level audio signal, from a recording or from MIDI through the sampler or synth of your choice. A voice-coil motor turns that signal into air vibrations at the mouthpiece, and the brass instrument itself shapes the tone. No drilling, no changes to the instrument.",
         media_side: "Image right",
         aspect: "Landscape 4:3",
         cta_label: "Brass Core specifications",
@@ -56,7 +56,7 @@ export default {
         },
         {
           title: "Self-playing instruments",
-          body: "The Accordion Pedestal and Cube, Pipes, Percussion Unit, Mallet Percussion and Bellow Organ.",
+          body: "The Accordion Pedestal and Cube, Pipes, Percussion Unit and Mallet Percussion.",
           link_label: "Instruments",
           link: "/instruments",
         },
@@ -66,7 +66,7 @@ export default {
       type: "site_cta",
       primary: {
         eyebrow: "Orchestrionix Brass Core",
-        title: "Hear a real trumpet play from your audio",
+        title: "Hear a trumpet play from your audio",
         body: "See how Brass Core works, what it connects to and what theatres, studios and museums use it for.",
         price: "€ 2,599",
         price_note: "Ships straight away when in stock",

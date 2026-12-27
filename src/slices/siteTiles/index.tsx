@@ -228,8 +228,10 @@ function Tile({ item, half }: { item: any; half: boolean }) {
             <BrandText>{item.eyebrow}</BrandText>
           </p>
         )}
+        {/* h2: the slice has no section heading of its own, so a tile title follows the page's
+            h1 (or the previous section's h2) directly. */}
         {item.title && (
-          <h3
+          <h2
             className={clsx(
               "site-heading mx-auto mt-2 max-w-3xl leading-tight",
               half
@@ -239,7 +241,7 @@ function Tile({ item, half }: { item: any; half: boolean }) {
             )}
           >
             {item.title}
-          </h3>
+          </h2>
         )}
         {item.tagline && (
           <p

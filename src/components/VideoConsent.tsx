@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { grantConsent, openCookieSettings, useConsent } from "@/lib/consent";
 import { useUiCopy } from "@/lib/ui-copy";
 
-/** "YouTube", "Vimeo" or the provider name from Prismic's oEmbed data. */
+/**
+ * "YouTube", "Vimeo" or the provider name from Prismic's oEmbed data; "" when unknown (the notice
+ * then names "an external service" in the page language).
+ */
 export function videoProvider(url?: string | null, providerName?: string | null): string {
   if (/youtu\.?be/.test(url ?? "")) return "YouTube";
   if (/vimeo\.com/.test(url ?? "")) return "Vimeo";
-  return providerName || "an external service";
+  return providerName || "";
 }
 
 /**
@@ -21,15 +24,32 @@ export function videoProvider(url?: string | null, providerName?: string | null)
 export function useVideoConsent(provider: string, play: () => void): { requestPlay: () => void; notice: ReactNode } {
   const consent = useConsent();
   const [asking, setAsking] = useState(false);
-  const t = useUiCopy().cookie;
+  const copy = useUiCopy();
+  const t = copy.cookie;
+  const textId = useId();
+  const playRef = useRef<HTMLButtonElement>(null);
+
+  // The notice replaces the play button the visitor just pressed: move focus to its own play button.
+  useEffect(() => {
+    if (asking) playRef.current?.focus();
+  }, [asking]);
 
   const requestPlay = () => (consent?.videos ? play() : setAsking(true));
   const notice = asking ? (
-    <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/75 p-6 text-center text-white backdrop-blur-sm">
+    <div
+      role="dialog"
+      aria-modal="false"
+      aria-label={copy.a11y.videoNotice}
+      aria-describedby={textId}
+      className="absolute inset-0 z-10 flex items-center justify-center bg-black/75 p-6 text-center text-white backdrop-blur-sm"
+    >
       <div className="max-w-sm">
-        <p className="text-sm leading-relaxed sm:text-base">{t.videoNotice(provider)}</p>
+        <p id={textId} className="text-sm leading-relaxed sm:text-base">
+          {t.videoNotice(provider || copy.a11y.externalService)}
+        </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <button
+            ref={playRef}
             type="button"
             onClick={() => {
               grantConsent({ videos: true });

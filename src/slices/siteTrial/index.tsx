@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useId, useState, useSyncExternalStore } from "react";
+import { type FC, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { isFilled } from "@prismicio/client";
 import { PrismicNextImage } from "@prismicio/next";
@@ -38,6 +38,11 @@ const SiteTrial: FC<SliceComponentProps<any>> = ({ slice }) => {
   const notice = useTrialNotice();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [sentTo, setSentTo] = useState("");
+  const thanks = useRef<HTMLHeadingElement>(null);
+  // The form is replaced by the thank-you: move focus there, so it isn't lost and is read out.
+  useEffect(() => {
+    if (state === "sent") thanks.current?.focus();
+  }, [state]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -88,7 +93,7 @@ const SiteTrial: FC<SliceComponentProps<any>> = ({ slice }) => {
           {state === "sent" ? (
             <div role="status" className="py-4">
               <EnvelopeSimple size={36} weight="light" className="text-accent" aria-hidden="true" />
-              <h3 className="mt-5 text-2xl font-semibold text-ink">{t.thanksTitle}</h3>
+              <h3 ref={thanks} tabIndex={-1} className="mt-5 text-2xl font-semibold text-ink focus:outline-none">{t.thanksTitle}</h3>
               <p className="mt-3 leading-relaxed text-ink-muted">{t.thanksBody(sentTo)}</p>
             </div>
           ) : (
@@ -101,7 +106,7 @@ const SiteTrial: FC<SliceComponentProps<any>> = ({ slice }) => {
               )}
               <div>
                 <label htmlFor={`${id}-email`} className={label}>{t.email}</label>
-                <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className={clsx(fieldClass, "mt-2")} />
+                <input id={`${id}-email`} name="email" type="email" required autoComplete="email" spellCheck={false} className={clsx(fieldClass, "mt-2")} />
               </div>
               <div>
                 <label htmlFor={`${id}-name`} className={label}>

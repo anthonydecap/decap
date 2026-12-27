@@ -41,7 +41,7 @@ export default {
     },
     "2.0": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Products-AccordionPedestal-05.jpg",
-      "alt": "Accordion Pedestal with a real accordion"
+      "alt": "Accordion Pedestal with its accordion"
     },
     "2.1": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/11/Products-Orchestrion-Complete-Notenkraker-01-1.jpg",
@@ -58,40 +58,32 @@ export default {
   },
   "instruments": {
     "0": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/11/Products-Orchestrion-Complete-Two-Acc-01.jpg",
-      "alt": "Decap orchestrion with two accordions, drums and pipes"
+      "prismic": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png",
+      "alt": "Render of the Accordion Pedestal"
+    },
+    "1.0": {
+      "prismic": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png",
+      "alt": "Render of the Accordion Pedestal"
+    },
+    "1.1": {
+      "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png",
+      "alt": "Render of the Pipe Cube"
+    },
+    "1.2": {
+      "prismic": "https://images.prismic.io/decap/wSCDRnbn_qmsBpDt_Products-AccordionPedestal-03-1-3.png",
+      "alt": "Render of the Percussion Unit"
+    },
+    "1.3": {
+      "prismic": "https://images.prismic.io/decap/aIu906Tt2nPbZn2l_TROMBONE-Samenstelling_01_2023-Oct-16_10-42-03PM-000_CustomizedView21586800008.png",
+      "alt": "Brass Core on a trombone"
     },
     "2": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Products-AccordionPedestal-01a-1-1.png",
+      "prismic": "https://images.prismic.io/decap/PGjm3X3CYZb_H8_3_Products-AccordionPedestal-01a-1-1.png",
       "alt": "Render of the Accordion Cube"
     },
     "3": {
       "file": "content/media/decap-concert-pianist-and-red-accordion.jpg",
       "alt": "A pianist and a self-playing accordion performing together"
-    },
-    "4": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/VirtualPlayerLaptop1-1.png",
-      "alt": "Virtual Orchestrion on a laptop"
-    },
-    "1.0": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Products-AccordionPedestal-01a-2.png",
-      "alt": "Render of the Accordion Pedestal"
-    },
-    "1.1": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Products-AccordionPedestal-01a-2-1.png",
-      "alt": "Render of the Pipe Cube"
-    },
-    "1.2": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Products-AccordionPedestal-03-1-3.png",
-      "alt": "Render of the Percussion Unit"
-    },
-    "1.3": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Products-AccordionPedestal-02-1-3.png",
-      "alt": "Render of the automated xylophone"
-    },
-    "1.4": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/09/52-Key_Chromatic_V01_2023-Sep-02_09-57-35PM-000_Customiz23edView816123377037.png",
-      "alt": "Render of the hand-turned Bellow Organ"
     }
   },
   "bellow-organ": {

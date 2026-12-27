@@ -127,7 +127,7 @@ export function MuxPlayer({ playbackId, title, poster, sound = true, className =
       >
         {poster ?? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={muxThumbnail(playbackId)} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img src={muxThumbnail(playbackId)} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
         )}
       </div>
 

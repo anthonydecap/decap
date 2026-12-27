@@ -73,10 +73,16 @@ function useLabOpening() {
   const seam = useTransform(scrollYProgress, [0, 0.15, 0.75, 1], [0.35, 1, 0.6, 0]);
   // Once on, the light stays on. With reduced motion it is on from the start.
   const [opened, setOpened] = useState(false);
+  // Keyboard focus inside the stage opens the doors at once, so a focused item is never covered.
+  const [forced, setForced] = useState(false);
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     if (v > 0.7) setOpened(true);
   });
-  return { stageRef, doorLeft, doorRight, seam, lit: opened || reduce, reduce };
+  const openNow = () => {
+    setForced(true);
+    setOpened(true);
+  };
+  return { stageRef, doorLeft, doorRight, seam, lit: opened || reduce, reduce, doors: !reduce && !forced, openNow };
 }
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -93,7 +99,7 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
-  const { stageRef, doorLeft, doorRight, seam, lit, reduce } = useLabOpening();
+  const { stageRef, doorLeft, doorRight, seam, lit, reduce, doors, openNow } = useLabOpening();
   const exp = experiments[Math.min(selected, experiments.length - 1)];
   const { requestPlay, notice } = useVideoConsent(videoProvider(exp?.url), () => setPlaying(true));
   if (!exp) return null;
@@ -108,6 +114,12 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
   };
 
   const label = exp.title || t.video;
+  // Until the light is on, only the pictures are dimmed: the text keeps its full contrast.
+  const dim = {
+    initial: false,
+    animate: lit ? { opacity: reduce ? 1 : [0.25, 0.9, 0.4, 1, 0.75, 1] } : { opacity: 0.25 },
+    transition: { duration: 0.9, times: [0, 0.12, 0.24, 0.4, 0.55, 1], ease: "linear" },
+  } as const;
   let screen: React.ReactNode;
   if (playing && exp.src) {
     screen = (
@@ -148,7 +160,7 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
       <FadeInStagger faster>
         <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} align="left" />
 
-        <div ref={stageRef} className="relative mt-12 sm:mt-16">
+        <div ref={stageRef} onFocus={openNow} className="relative mt-12 sm:mt-16">
           {/* The light over the bench: switches on (with a short fluorescent flicker) once the doors are open */}
           <motion.div
             aria-hidden="true"
@@ -162,14 +174,9 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
             animate={lit ? { opacity: reduce ? 1 : [0, 0.8, 0.2, 1, 0.5, 1] } : { opacity: 0 }}
             transition={{ duration: 0.9, times: [0, 0.12, 0.24, 0.4, 0.55, 1], ease: "linear" }}
           />
-          <motion.div
-            className="relative grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12"
-            initial={false}
-            animate={lit ? { opacity: reduce ? 1 : [0.25, 0.9, 0.4, 1, 0.75, 1] } : { opacity: 0.25 }}
-            transition={{ duration: 0.9, times: [0, 0.12, 0.24, 0.4, 0.55, 1], ease: "linear" }}
-          >
+          <div className="relative grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12">
           <div ref={playerRef} className="scroll-mt-24">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-surface lg:rounded-3xl">
+            <motion.div {...dim} className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-surface lg:rounded-3xl">
               {exp.portrait ? (
                 <div className="absolute inset-0 bg-black">
                   <div className="absolute inset-y-0 left-1/2 aspect-[9/16] -translate-x-1/2 overflow-hidden">{screen}</div>
@@ -177,7 +184,7 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
               ) : (
                 screen
               )}
-            </div>
+            </motion.div>
             <div className="mt-6 max-w-[65ch]">
               <h3 className="site-heading text-2xl text-ink sm:text-3xl">{exp.title}</h3>
               {exp.body && <p className="mt-3 text-base leading-relaxed text-ink-muted sm:text-lg">{exp.body}</p>}
@@ -199,9 +206,10 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
                         aria-label={t.labShow(e.title || t.video)}
                         className="group grid w-full gap-3 text-left focus-visible:outline-none lg:grid-cols-[8.5rem_minmax(0,1fr)] lg:items-center lg:gap-4"
                       >
-                        <span
+                        <motion.span
+                          {...dim}
                           className={clsx(
-                            "relative block aspect-video overflow-hidden rounded-xl bg-surface ring-offset-2 ring-offset-page transition group-focus-visible:ring-2 group-focus-visible:ring-accent",
+                            "relative block aspect-video overflow-hidden rounded-xl bg-surface ring-offset-2 ring-offset-page transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-accent",
                             active && "ring-2 ring-accent",
                           )}
                         >
@@ -214,7 +222,7 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
                             sizes="224px"
                             small
                           />
-                        </span>
+                        </motion.span>
                         <span className={clsx("block text-sm font-semibold leading-snug transition sm:text-base", active ? "text-ink" : "text-ink-muted group-hover:text-ink")}>
                           {e.title}
                         </span>
@@ -225,11 +233,11 @@ const SiteLab: FC<SliceComponentProps<any>> = ({ slice }) => {
               </ol>
             </nav>
           )}
-          </motion.div>
+          </div>
 
           {/* The lab doors: closed when the section comes into view, sliding apart as you scroll to it,
               with light from inside along the seam. Left out when the visitor prefers less motion. */}
-          {!reduce && (
+          {doors && (
             <div aria-hidden="true" className="pointer-events-none absolute -inset-x-6 -inset-y-6 flex lg:-inset-x-8">
               <motion.div style={{ x: doorLeft }} className="relative h-full w-1/2 bg-page">
                 <motion.span style={{ opacity: seam }} className="absolute inset-y-0 right-0 w-px bg-white/80 shadow-[0_0_48px_10px_rgb(255_255_255/0.14)]" />

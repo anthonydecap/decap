@@ -25,7 +25,7 @@ const InstrumentCta: FC<SliceComponentProps<any>> = ({ slice }) => {
           <MuxVideoLayer src={muxUrl} className="absolute inset-0 h-full w-full" />
         </div>
       )}
-      <div className={clsx("absolute inset-0", overlayClass(p.overlay_opacity))} />
+      <div aria-hidden="true" className={clsx("absolute inset-0", overlayClass(p.overlay_opacity))} />
 
       <Container className="relative z-10 py-24 text-center sm:py-32">
         <FadeInStagger>
@@ -49,7 +49,7 @@ const InstrumentCta: FC<SliceComponentProps<any>> = ({ slice }) => {
                 <Button
                   invert
                   href={p.button_link}
-                  className="px-8 py-3.5 text-base shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
+                  className="px-8 py-3.5 text-base shadow-lg transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 hover:shadow-xl"
                 >
                   {p.button_text}
                 </Button>

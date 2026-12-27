@@ -33,7 +33,7 @@ const MAP: Array<[string, string]> = [
   ["/decap/portfolio", "/work"],
   ["/decap/instruments", "/instruments"],
   ["/decap/instruments/automatic-accordion-pedestal-cube", "/accordion"],
-  ["/decap/instruments/bellow-organ", "/bellow-organ"],
+  ["/decap/instruments/bellow-organ", "/instruments"],
   ["/decap/instruments/pipe-cube", "/pipes"],
   ["/decap/instruments/mallet-percussion", "/mallet-percussion"],
   ["/decap/instruments/percussion-unit", "/percussion-unit"],
@@ -86,6 +86,9 @@ export function legacyRedirects(): Redirect[] {
 
   // The Organ Composer was taken off the site (2026-12): its old links go to the Organs page.
   rules.push({ source: "/:lang(en|fr|nl|de)/organ-composer", destination: "/:lang/organs", permanent: true });
+
+  // The Bellow Organ was taken off the site (2026-12-20): its links go to the Instruments page.
+  rules.push({ source: "/:lang(en|fr|nl|de)/bellow-organ", destination: "/:lang/instruments", permanent: false });
 
   // Virtual Orchestrion (full app) and MIDIMapper wait for the shop (2026-12): the software page is the
   // Virtual Orchestrion demo download for now. Temporary, so the pages can come back.

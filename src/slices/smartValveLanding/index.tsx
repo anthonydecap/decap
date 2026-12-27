@@ -33,7 +33,7 @@ const SmartValveLanding: FC<SmartValveLandingProps> = ({ slice }) => {
       {/* Background Image with Apple-style animation */}
       <div className="absolute inset-0 mx-auto">
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat max-w-6xl mx-auto animate-apple-hero "
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat max-w-6xl mx-auto animate-apple-hero motion-reduce:animate-none"
           style={{
             backgroundImage: 'url(/images/cantedvalve.png)',
             backgroundPosition: 'center 150px', // X first, then Y
@@ -60,7 +60,7 @@ const SmartValveLanding: FC<SmartValveLandingProps> = ({ slice }) => {
               {/* Main Title */}
               {title && (
                 <FadeIn>
-                  <h1 className="text-5xl font-bold sm:text-6xl lg:text-7xl xl:text-8xl font-display leading-tight text-black mb-8">
+                  <h1 className="text-5xl font-bold sm:text-6xl lg:text-7xl xl:text-8xl font-display leading-tight text-balance text-black mb-8">
                     {title}
                   </h1>
                 </FadeIn>
@@ -71,7 +71,7 @@ const SmartValveLanding: FC<SmartValveLandingProps> = ({ slice }) => {
                 <FadeIn>
                   <PrismicNextLink
                     field={button_link}
-                    className="inline-flex items-center justify-center rounded-full bg-neutral-900 px-10 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-neutral-800 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
+                    className="inline-flex items-center justify-center rounded-full bg-neutral-900 px-10 py-4 text-lg font-semibold text-white transition-[background-color,transform,box-shadow] duration-300 hover:bg-neutral-800 hover:scale-105 active:scale-95 motion-reduce:transition-none shadow-lg hover:shadow-xl"
                   >
                     {button_text}
                   </PrismicNextLink>

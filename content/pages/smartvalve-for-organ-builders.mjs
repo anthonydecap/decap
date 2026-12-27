@@ -287,7 +287,7 @@ export default {
       items: [
         { title: "Tell us about the project", body: "A new organ or an existing one, the wind chests, the number of pipes and what you want the instrument to do." },
         { title: "Technical documentation", body: "Specifications, dimensions and wiring for your project, so your team can judge the integration." },
-        { title: "Demonstration", body: "Hear smARTvalve on real pipes, in our Herentals workshop or by video call." },
+        { title: "Demonstration", body: "Hear smARTvalve on organ pipes, in our Herentals workshop or by video call." },
         { title: "Integration support", body: "We support your team with the installation, the configuration of the valves and the digital stops." },
       ],
     },

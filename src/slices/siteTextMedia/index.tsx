@@ -2,7 +2,7 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { showsMedia } from "@/lib/media-placeholders";
-import { type FC } from "react";
+import { type FC, useEffect, useRef, useState } from "react";
 import { isFilled } from "@prismicio/client";
 import { type SliceComponentProps } from "@prismicio/react";
 import clsx from "clsx";
@@ -21,6 +21,8 @@ import {
   ShowcaseHeader,
   isShowcase,
 } from "@/components/Showcase";
+import { useUiCopy } from "@/lib/ui-copy";
+import { PauseToggle } from "../siteHero/PauseButton";
 
 const ASPECTS: Record<string, string> = {
   "Landscape 4:3": "aspect-[4/3]",
@@ -28,6 +30,46 @@ const ASPECTS: Record<string, string> = {
   "Portrait 4:5": "aspect-[4/5]",
   "Wide 16:9": "aspect-[16/9]",
 };
+
+const PAUSE_SPOT = "absolute bottom-3 right-3 sm:bottom-4 sm:right-4";
+
+/**
+ * An uploaded mp4 as a silent loop with a pause button. It starts from script, not the autoplay
+ * attribute, so visitors who prefer less motion get the still (poster) and can press play.
+ */
+function LoopVideo({ src, poster, label }: { src: string; poster?: string; label?: string }) {
+  const t = useUiCopy();
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (v && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+  }, []);
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
+  return (
+    <>
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        className="absolute inset-0 h-full w-full object-cover"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={label}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <PauseToggle paused={!playing} onToggle={toggle} playLabel={t.filmPlay} pauseLabel={t.filmPause} className={PAUSE_SPOT} />
+    </>
+  );
+}
 
 /**
  * Text next to an image or a short muted looping clip (the easiest DIY footage to shoot).
@@ -72,19 +114,15 @@ const SiteTextMedia: FC<SliceComponentProps<any>> = ({ slice }) => {
           <MuxVideoLayer
             src={muxUrl}
             className="absolute inset-0 h-full w-full motion-reduce:hidden"
+            // its built-in pause button sits in the frame's corner
           />
         </div>
       ) : videoUrl ? (
         <div className={frame}>
-          <video
+          <LoopVideo
             src={videoUrl}
-            className="absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={p.image?.alt || p.title || undefined}
+            poster={isFilled.image(p.image) ? p.image.url : undefined}
+            label={p.image?.alt || p.title || undefined}
           />
         </div>
       ) : (

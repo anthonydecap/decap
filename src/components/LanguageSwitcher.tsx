@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
-import { LOCALE_HTML_LANG, LOCALE_NAMES, SWITCHER_LOCALES, resolveUrlLang, type UrlLocale } from "@/i18n";
+import { LOCALE_HTML_LANG, LOCALE_NAMES, SWITCHER_LOCALES, resolveUrlLang } from "@/i18n";
 import type { LocaleAlternatePaths } from "@/lib/locale-alternates";
 import { defaultPathsForPathname, parseLocalizedPath } from "@/lib/locale-path";
+import { useUiCopy } from "@/lib/ui-copy";
 
 type LanguageSwitcherProps = {
   /** Light text for dark headers. */
@@ -30,8 +31,8 @@ function GlobeIcon(props: React.ComponentPropsWithoutRef<"svg">) {
 }
 
 /**
- * Language picker: a compact button with the current language code that opens a menu with every
- * language in its own name. Links point to the translated page when it exists (Prismic alternate
+ * Language picker: a compact button with the current language code that opens a list of links
+ * (a disclosure, not an ARIA menu) with every language in its own name. Links point to the translated page when it exists (Prismic alternate
  * languages), otherwise to the same path in that language (the server falls back to English).
  */
 export function LanguageSwitcher({ invert = false, className }: LanguageSwitcherProps) {
@@ -42,6 +43,8 @@ export function LanguageSwitcher({ invert = false, className }: LanguageSwitcher
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const a11y = useUiCopy().a11y;
 
   useEffect(() => {
     // Reset to prefix-swap paths for the new page, then refine with Prismic alternates.
@@ -64,7 +67,11 @@ export function LanguageSwitcher({ invert = false, className }: LanguageSwitcher
     const onPointer = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -74,13 +81,21 @@ export function LanguageSwitcher({ invert = false, className }: LanguageSwitcher
   }, [open]);
 
   return (
-    <div ref={rootRef} className={clsx("relative", className)}>
+    <div
+      ref={rootRef}
+      className={clsx("relative", className)}
+      // Close when focus moves to an element outside the switcher (clicks outside: pointerdown above).
+      onBlur={(e) => {
+        const next = e.relatedTarget as Node | null;
+        if (open && next && !rootRef.current?.contains(next)) setOpen(false);
+      }}
+    >
       <button
+        ref={buttonRef}
         type="button"
-        aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={`Language: ${LOCALE_NAMES[currentLang]}`}
+        aria-label={a11y.language(currentLang, LOCALE_NAMES[currentLang])}
         onClick={() => setOpen((o) => !o)}
         className={clsx(
           "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold uppercase tracking-wide transition",
@@ -97,15 +112,14 @@ export function LanguageSwitcher({ invert = false, className }: LanguageSwitcher
       {open && (
         <ul
           id={menuId}
-          role="menu"
+          aria-label={a11y.languages}
           className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-neutral-200 bg-white p-1.5 shadow-xl"
         >
           {SWITCHER_LOCALES.map((lang) => {
             const active = lang === currentLang;
             return (
-              <li key={lang} role="none">
+              <li key={lang}>
                 <Link
-                  role="menuitem"
                   href={alternates[lang] ?? `/${lang}`}
                   hrefLang={LOCALE_HTML_LANG[lang]}
                   lang={LOCALE_HTML_LANG[lang]}
