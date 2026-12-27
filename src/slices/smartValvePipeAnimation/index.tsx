@@ -23,6 +23,8 @@ import {
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import { BrandText } from "@/components/BrandText";
+import { useUiCopy } from "@/lib/ui-copy";
+import { Pause, Play } from "@phosphor-icons/react";
 import { PipeSmoke } from "./PipeSmoke";
 
 /*
@@ -323,7 +325,10 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const containerRef = useRef<HTMLDivElement>(null);
   const mouthRef = useRef<HTMLSpanElement>(null);
+  const t = useUiCopy();
   const [isInView, setIsInView] = useState(true);
+  // The visitor can stop the animation (the clock and the smoke) with the pause button.
+  const [paused, setPaused] = useState(false);
   const [valve, setValve] = useState<Valve>("smartvalve");
   const [shape, setShape] = useState<string>(FIRST_SHAPE);
   const shapeHeights = useMemo(() => heightsOf(shape), [shape]);
@@ -375,7 +380,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
       opening.current = 1;
       return;
     }
-    if (!isInView) return;
+    if (!isInView || paused) return;
 
     let frame = 0;
     let last = performance.now();
@@ -395,7 +400,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [isInView, valve, shapeHeights]);
+  }, [isInView, paused, valve, shapeHeights]);
 
   /** Tick a valve: its curve starts from the beginning, with the valve closed. */
   const choose = (next: Valve) => {
@@ -472,7 +477,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                 <PipeSmoke
                   mouth={mouthRef}
                   power={power}
-                  active={isInView}
+                  active={isInView && !paused}
                   className="pointer-events-none absolute -left-[32%] -top-[10%] h-[62%] w-[164%] lg:-top-[22%] lg:h-[74%]"
                 />
                 <Image
@@ -481,6 +486,17 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                   fill
                   sizes="(min-width: 1024px) 450px, 300px"
                 />
+                {/* Pause/play: stops the clock and the smoke. Under reduced motion the stage is
+                    already a still image, so the button is not needed there. */}
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? t.smartValve.animationPlay : t.smartValve.animationPause}
+                  aria-pressed={paused}
+                  className="absolute bottom-2 right-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 text-white/70 backdrop-blur transition-colors hover:bg-black/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:hidden"
+                >
+                  {paused ? <Play size={16} weight="fill" aria-hidden /> : <Pause size={16} weight="fill" aria-hidden />}
+                </button>
               </div>
             </FadeIn>
           </div>
@@ -502,7 +518,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
 
             <FadeIn>
               <fieldset className="min-w-0">
-                <legend className="sr-only">Valve</legend>
+                <legend className="sr-only">{t.smartValve.valve}</legend>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <ValveOption
                     name={`valve-${uid}`}
@@ -510,10 +526,10 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                     onChoose={() => choose("traditional")}
                     label={
                       <span className="block text-[0.7rem] font-semibold uppercase leading-snug tracking-[0.15em]">
-                        Traditional valve
+                        {t.smartValve.traditionalValve}
                       </span>
                     }
-                    note="Binary — open or closed"
+                    note={t.smartValve.traditionalNote}
                     curve={TRADITIONAL_CURVE}
                     stroke="#f5f5f5"
                     clipId={`played-traditional-${uid}`}
@@ -529,7 +545,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                         <BrandText>smARTvalve</BrandText>
                       </span>
                     }
-                    note="Curve — shape the response"
+                    note={t.smartValve.smartvalveNote}
                     curve={shape}
                     stroke={`url(#rainbow-${uid})`}
                     clipId={`played-smartvalve-${uid}`}
@@ -556,7 +572,7 @@ const SmartValvePipeAnimation: FC<SliceComponentProps<any>> = ({ slice }) => {
                 </div>
               </fieldset>
               <p className="mt-4 text-sm text-neutral-500">
-                Choose a valve. The air from the pipe follows its curve.
+                {t.smartValve.chooseValve}
               </p>
             </FadeIn>
           </div>

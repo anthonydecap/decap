@@ -34,7 +34,7 @@ const InstrumentShowcase: FC<SliceComponentProps<any>> = ({ slice }) => {
             <div className="group relative overflow-hidden rounded-2xl bg-neutral-100 lg:rounded-3xl">
               <PrismicNextImage
                 field={image}
-                className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="h-auto w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
                 fallbackAlt=""
               />
             </div>

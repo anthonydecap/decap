@@ -11,12 +11,14 @@ import {
 import { Container } from "@/components/Container";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import clsx from "clsx";
+import { useReducedMotion } from "framer-motion";
 import { SMARTVALVE_GRADIENT, smartValveGradient } from "@/lib/brand";
 
 // Icons for SmartProcessor cards: organ stops, update, id
 const IconMap = {
   organ_stops: (
     <svg
+      aria-hidden="true"
       className="h-6 w-6"
       fill="none"
       viewBox="0 0 24 24"
@@ -31,6 +33,7 @@ const IconMap = {
   ),
   update: (
     <svg
+      aria-hidden="true"
       className="h-6 w-6"
       fill="none"
       viewBox="0 0 24 24"
@@ -47,6 +50,7 @@ const IconMap = {
   ),
   id: (
     <svg
+      aria-hidden="true"
       className="h-6 w-6"
       fill="none"
       viewBox="0 0 24 24"
@@ -93,6 +97,8 @@ function getGradientForCard(index: number, total: number): string {
 const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
   const { title, subtitle, background_color } = slice.primary;
   const bgColor = background_color || "#0a0a0a";
+  // Reduced motion: the traces and the chip stay still (no SMIL <animate>, no shine).
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="py-12 sm:py-16 lg:py-24" style={{ backgroundColor: bgColor }}>
@@ -139,7 +145,7 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
             >
               <svg
                 fill="none"
-                role="img"
+                aria-hidden="true"
                 viewBox="0 0 891 264"
                 width="100%"
                 height="100%"
@@ -150,7 +156,6 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
                   minWidth: "100%",
                   minHeight: "100%",
                 }}
-                aria-label="Connecting lines forming CPU with smART label"
               >
                 <defs>
                   <linearGradient
@@ -311,12 +316,14 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
                   strokeDashoffset="0"
                   filter="url(#glow-orange)"
                 >
-                  <animate
-                    attributeName="stroke-dashoffset"
-                    values="0;-1060"
-                    dur="1.8s"
-                    repeatCount="indefinite"
-                  />
+                  {!reduceMotion && (
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      values="0;-1060"
+                      dur="1.8s"
+                      repeatCount="indefinite"
+                    />
+                  )}
                 </path>
                 <path
                   d="M349 130L5.00002 130C2.79088 130 1.00001 131.791 1.00001 134L1.00001 264"
@@ -328,13 +335,15 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
                   strokeDashoffset="0"
                   filter="url(#glow-blue)"
                 >
-                  <animate
-                    attributeName="stroke-dashoffset"
-                    values="0;-1080"
-                    dur="2.2s"
-                    repeatCount="indefinite"
-                    begin="0.5s"
-                  />
+                  {!reduceMotion && (
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      values="0;-1080"
+                      dur="2.2s"
+                      repeatCount="indefinite"
+                      begin="0.5s"
+                    />
+                  )}
                 </path>
                 <path
                   d="M547 150L633 150C635.209 150 637 151.791 637 154L637 236C637 238.209 635.209 240 633 240L488 240C485.791 240 484 241.791 484 244L484 264"
@@ -346,13 +355,15 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
                   strokeDashoffset="0"
                   filter="url(#glow-pink)"
                 >
-                  <animate
-                    attributeName="stroke-dashoffset"
-                    values="0;-1060"
-                    dur="1.8s"
-                    repeatCount="indefinite"
-                    begin="1.1s"
-                  />
+                  {!reduceMotion && (
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      values="0;-1060"
+                      dur="1.8s"
+                      repeatCount="indefinite"
+                      begin="1.1s"
+                    />
+                  )}
                 </path>
               </svg>
               <div className="relative z-10 flex justify-center">
@@ -392,14 +403,14 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
                       style={{
                         background:
                           "linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%)",
-                        backgroundSize: "150% 100%",
-                        animation: "shine 4s ease-in-out infinite",
+                        animation: reduceMotion ? undefined : "shine 4s ease-in-out infinite",
                         mixBlendMode: "soft-light",
                         opacity: 0.4,
                         zIndex: 2,
                       }}
                     />
                     <div
+                      translate="no"
                       className="relative z-10 px-7 py-1 text-transparent bg-clip-text"
                       style={{
                         backgroundImage: smartValveGradient(),
@@ -426,7 +437,7 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
                       <FadeIn key={index}>
                         <div
                           className={clsx(
-                            "group relative overflow-hidden rounded-3xl p-8 transition-all duration-500 hover:scale-[1.02] h-full flex flex-col",
+                            "group relative overflow-hidden rounded-3xl p-8 transition-[transform,border-color,box-shadow] duration-500 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100 h-full flex flex-col",
                             "bg-neutral-900 border border-neutral-800 hover:border-neutral-700 shadow-2xl hover:shadow-3xl"
                           )}
                         >
@@ -451,12 +462,14 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
                             </div>
                           </div>
                           {/* Title */}
-                          <h3
-                            className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight mb-4 text-transparent bg-clip-text"
-                            style={{ backgroundImage: accentGradient }}
-                          >
-                            {item.card_title || ""}
-                          </h3>
+                          {item.card_title && (
+                            <h3
+                              className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight mb-4 text-transparent bg-clip-text"
+                              style={{ backgroundImage: accentGradient }}
+                            >
+                              {item.card_title}
+                            </h3>
+                          )}
                           {/* Description */}
                           {item.card_description && (
                             <div className="text-lg leading-relaxed text-neutral-300 flex-grow">
@@ -485,10 +498,10 @@ const SmartProcessor: FC<SmartProcessorProps> = ({ slice }) => {
       <style jsx>{`
         @keyframes shine {
           0% {
-            background-position: -200% 0;
+            transform: translateX(-100%);
           }
           100% {
-            background-position: 200% 0;
+            transform: translateX(100%);
           }
         }
         .connector-pin {

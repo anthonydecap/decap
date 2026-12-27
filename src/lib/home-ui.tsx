@@ -32,7 +32,8 @@ export function homeTheme(background: string | null | undefined, fallback = "#0a
     bg,
     dark,
     heading: dark ? "text-white" : "text-neutral-950",
-    accent: dark ? "text-neutral-500" : "text-neutral-400",
+    // neutral-500 on white is 4.7:1 (neutral-400 was 2.5:1)
+    accent: "text-neutral-500",
     body: dark ? "text-neutral-300" : "text-neutral-600",
     muted: dark ? "text-neutral-400" : "text-neutral-500",
     card: dark ? "bg-neutral-900 border-neutral-800" : "bg-white border-neutral-200 shadow-sm",
@@ -115,15 +116,15 @@ export function HomeButton({
   const cls =
     variant === "primary"
       ? theme.dark
-        ? "rounded-full bg-white px-8 py-3 text-base font-semibold text-neutral-950 hover:bg-neutral-200 hover:scale-105"
-        : "rounded-full bg-neutral-950 px-8 py-3 text-base font-semibold text-white hover:bg-neutral-800 hover:scale-105"
+        ? "rounded-full bg-white px-8 py-3 text-base font-semibold text-neutral-950 hover:bg-neutral-200 motion-safe:hover:scale-105"
+        : "rounded-full bg-neutral-950 px-8 py-3 text-base font-semibold text-white hover:bg-neutral-800 motion-safe:hover:scale-105"
       : variant === "secondary"
         ? theme.dark
           ? "rounded-full border-2 border-white/80 px-8 py-3 font-semibold text-white hover:bg-white hover:text-neutral-950"
           : "rounded-full border-2 border-neutral-950 px-8 py-3 font-semibold text-neutral-950 hover:bg-neutral-950 hover:text-white"
         : clsx("group inline-flex items-center gap-2 font-semibold", theme.heading);
   return (
-    <PrismicNextLink field={field} className={clsx("inline-flex items-center justify-center whitespace-nowrap transition-all duration-300", cls, className)}>
+    <PrismicNextLink field={field} className={clsx("inline-flex items-center justify-center whitespace-nowrap transition duration-300", cls, className)}>
       {label}
       {variant === "text" && <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>}
     </PrismicNextLink>

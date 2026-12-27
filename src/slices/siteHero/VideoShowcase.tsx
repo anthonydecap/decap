@@ -2,11 +2,12 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/Container";
 import { HeroMedia } from "./HeroMedia";
 import { Eyebrow, SiteButton, SiteRichText } from "@/lib/site-ui";
 import { useUiCopy } from "@/lib/ui-copy";
+import { PauseToggle, useVideoPause } from "./PauseButton";
 
 /*
  * "Video showcase" hero: the copy on the left, the film on the right in a curved cinema screen.
@@ -26,13 +27,15 @@ function screenPath(x0: number, y0: number, x1: number, y1: number, sag: number,
 
 /**
  * Cinema glow: the film's own colours spill onto the page around the screen. A tiny canvas copies
- * the playing video (or the image) a few times a second; CSS blurs and enlarges it.
+ * the playing video (or the image) a few times a second, only while it is on screen; CSS blurs
+ * and enlarges it.
  */
 function ScreenGlow({ scope, style }: { scope: React.RefObject<HTMLElement | null>; style?: any }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const inView = useInView(canvas);
   useEffect(() => {
     const ctx = canvas.current?.getContext("2d");
-    if (!ctx) return;
+    if (!ctx || !inView) return;
     let raf = 0;
     let last = 0;
     const tick = (t: number) => {
@@ -54,7 +57,7 @@ function ScreenGlow({ scope, style }: { scope: React.RefObject<HTMLElement | nul
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [scope]);
+  }, [scope, inView]);
   return (
     <motion.canvas
       ref={canvas}
@@ -64,31 +67,6 @@ function ScreenGlow({ scope, style }: { scope: React.RefObject<HTMLElement | nul
       style={style}
       className="pointer-events-none absolute -inset-x-[8%] -inset-y-[8%] h-[116%] w-[116%] blur-[56px] brightness-125 saturate-[1.8]"
     />
-  );
-}
-
-/** Pause / play for the film (autoplaying video needs a way to stop it). */
-function PauseButton({ scope }: { scope: React.RefObject<HTMLElement | null> }) {
-  const t = useUiCopy();
-  const [paused, setPaused] = useState(false);
-  const toggle = () => {
-    const v = scope.current?.querySelector("video");
-    if (!v) return;
-    if (v.paused) v.play().catch(() => {});
-    else v.pause();
-    setPaused(!v.paused);
-  };
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={paused ? t.filmPlay : t.filmPause}
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition hover:bg-white/25"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
-        {paused ? <path d="M8 5.5v13l11-6.5z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
-      </svg>
-    </button>
   );
 }
 
@@ -114,6 +92,8 @@ export function VideoShowcase({ p, video, brief }: { p: any; video: string | nul
   const slot = useRef<HTMLDivElement>(null);
   const filmRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<Box | null>(null);
+  const t = useUiCopy();
+  const [paused, setPaused] = useVideoPause(stage);
 
   // Where the screen rests: an empty box in the layout, measured relative to the pinned stage.
   useLayoutEffect(() => {
@@ -141,6 +121,18 @@ export function VideoShowcase({ p, video, brief }: { p: any; video: string | nul
   const pauseOpacity = useTransform(open, [0.8, 1], [0, 1]);
   const pauseEvents = useTransform(pauseOpacity, (o) => (o > 0.5 ? "auto" : "none"));
   const glowOpacity = useTransform(open, [0, 0.4], [0.65, 0]);
+  // The pause button on the small screen, until the screen starts to open.
+  const smallPauseOpacity = useTransform(open, [0, 0.2], [1, 0]);
+  // What can't be seen can't be reached either: hidden copy and buttons are inert.
+  const [copyHidden, setCopyHidden] = useState(false);
+  const [bigPause, setBigPause] = useState(false);
+  const [smallPause, setSmallPause] = useState(true);
+  useMotionValueEvent(copyOpacity, "change", (o) => setCopyHidden(o < 0.5));
+  useMotionValueEvent(open, "change", (k) => {
+    setBigPause(k > 0.9);
+    setSmallPause(k < 0.1);
+  });
+  const pauseProps = { paused, onToggle: () => setPaused(!paused), playLabel: t.filmPlay, pauseLabel: t.filmPause };
 
   const clip = useTransform(open, (k) => {
     if (!box) return "none";
@@ -157,7 +149,7 @@ export function VideoShowcase({ p, video, brief }: { p: any; video: string | nul
   const filmX = useTransform(open, (k) => (box ? ((box.x0 + box.x1) / 2 - box.W / 2) * (1 - k) : 0));
   const filmY = useTransform(open, (k) => (box ? ((box.y0 + box.y1) / 2 - box.H / 2) * (1 - k) : 0));
 
-  const film = <HeroMedia p={p} video={video} brief={brief} rounded="" className="absolute inset-0 h-full w-full" sizes="100vw" priority tone="dark" />;
+  const film = <HeroMedia p={p} video={video} brief={brief} rounded="" className="absolute inset-0 h-full w-full" sizes="100vw" priority tone="dark" pausable={false} />;
 
   if (reduce) {
     return (
@@ -182,7 +174,7 @@ export function VideoShowcase({ p, video, brief }: { p: any; video: string | nul
         <div className="absolute inset-x-0 top-0 flex h-full items-start pt-8 lg:h-[84%] lg:items-center lg:pt-0">
           <Container className="w-full">
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <motion.div style={{ opacity: copyOpacity, x: copyX, pointerEvents: copyEvents }} className="relative z-10">
+              <motion.div style={{ opacity: copyOpacity, x: copyX, pointerEvents: copyEvents }} inert={copyHidden || undefined} className="relative z-10">
                 <Copy p={p} />
               </motion.div>
               <div className="relative">
@@ -200,11 +192,23 @@ export function VideoShowcase({ p, video, brief }: { p: any; video: string | nul
           </motion.div>
         </motion.div>
 
+        {video && box && (
+          // In the corner of the small screen (above the film layer, so it stays clickable).
+          <div className="absolute -translate-x-full -translate-y-full p-3" style={{ left: box.x1, top: box.y1 }}>
+            <motion.div style={{ opacity: smallPauseOpacity }} inert={!smallPause || undefined}>
+              <PauseToggle {...pauseProps} />
+            </motion.div>
+          </div>
+        )}
         {video && (
-          <motion.div style={{ opacity: pauseOpacity, pointerEvents: pauseEvents }} className="absolute inset-x-0 bottom-0 pb-8 sm:pb-12">
+          <motion.div
+            style={{ opacity: pauseOpacity, pointerEvents: pauseEvents }}
+            inert={!bigPause || undefined}
+            className="absolute inset-x-0 bottom-0 pb-8 sm:pb-12"
+          >
             <Container>
               <div className="flex justify-end">
-                <PauseButton scope={stage} />
+                <PauseToggle {...pauseProps} />
               </div>
             </Container>
           </motion.div>

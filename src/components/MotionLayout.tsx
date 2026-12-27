@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { Footer } from "./Footer";
 
@@ -19,17 +19,23 @@ export function MotionLayout({ children, settings }: MotionLayoutProps) {
   const pathname = usePathname();
 
   return (
-    <motion.div
-      layout
-      key={pathname}
-      style={{ borderTopLeftRadius: 40, borderTopRightRadius: 40 }}
-      // overflow-clip, not -hidden: clips the rounded corners without breaking position: sticky.
-      className="relative flex flex-auto overflow-clip bg-chrome pt-14"
-    >
-      <motion.div layout className="relative isolate flex w-full flex-col pt-9">
-        <main className="w-full flex-auto">{children}</main>
-        <Footer settings={settings} />
+    // reducedMotion="user": layout animations are skipped when the visitor asks for less motion.
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        layout
+        key={pathname}
+        style={{ borderTopLeftRadius: 40, borderTopRightRadius: 40 }}
+        // overflow-clip, not -hidden: clips the rounded corners without breaking position: sticky.
+        className="relative flex flex-auto overflow-clip bg-chrome pt-14"
+      >
+        <motion.div layout className="relative isolate flex w-full flex-col pt-9">
+          {/* Target of the header's skip link: focusable from script only, so no focus ring. */}
+          <main id="main" tabIndex={-1} className="w-full flex-auto outline-none">
+            {children}
+          </main>
+          <Footer settings={settings} />
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </MotionConfig>
   );
 }

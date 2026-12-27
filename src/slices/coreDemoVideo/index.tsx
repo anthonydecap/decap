@@ -11,6 +11,7 @@ import {
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import clsx from "clsx";
+import { useUiCopy } from "@/lib/ui-copy";
 
 const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => (
@@ -27,10 +28,14 @@ const components: JSXMapSerializer = {
   },
 };
 
+const iconButtonClass =
+  "w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-colors duration-200 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
 /**
  * Component for "CoreDemoVideo" Slices.
  */
 const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
+  const copy = useUiCopy();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
@@ -38,10 +43,8 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
   const [showControls, setShowControls] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const { 
@@ -60,6 +63,16 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
   const backgroundStyle = background_type === 'image' && background_image?.url
     ? { backgroundImage: `url(${background_image.url})` }
     : { backgroundColor: background_color || '#000000' };
+
+  // Autoplay only when the visitor has not asked for reduced motion.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!autoplay || !video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.play().catch(() => {
+      /* autoplay policy */
+    });
+  }, [autoplay]);
 
   // Video event handlers
   const handlePlayPause = () => {
@@ -81,7 +94,7 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
   };
 
   const handleTimeUpdate = () => {
-    if (videoRef.current && !isDragging) {
+    if (videoRef.current) {
       setCurrentTime(videoRef.current.currentTime);
     }
   };
@@ -92,73 +105,28 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
     }
   };
 
-  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (progressRef.current && videoRef.current) {
-      const rect = progressRef.current.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const percentage = Math.max(0, Math.min(1, clickX / rect.width));
-      const newTime = percentage * duration;
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newTime = Number(e.target.value);
+    if (videoRef.current) {
       videoRef.current.currentTime = newTime;
-      setCurrentTime(newTime);
     }
+    setCurrentTime(newTime);
   };
-
-  const handleProgressMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    setIsDragging(true);
-    handleProgressClick(e);
-  };
-
-  const handleProgressMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isDragging && progressRef.current && videoRef.current) {
-      const rect = progressRef.current.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const percentage = Math.max(0, Math.min(1, clickX / rect.width));
-      const newTime = percentage * duration;
-      videoRef.current.currentTime = newTime;
-      setCurrentTime(newTime);
-    }
-  };
-
-  const handleProgressMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  // Add global mouse event listeners for dragging
-  useEffect(() => {
-    const handleGlobalMouseMove = (e: MouseEvent) => {
-      if (isDragging && progressRef.current && videoRef.current) {
-        const rect = progressRef.current.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const percentage = Math.max(0, Math.min(1, clickX / rect.width));
-        const newTime = percentage * duration;
-        videoRef.current.currentTime = newTime;
-        setCurrentTime(newTime);
-      }
-    };
-
-    const handleGlobalMouseUp = () => {
-      setIsDragging(false);
-    };
-
-    if (isDragging) {
-      document.addEventListener('mousemove', handleGlobalMouseMove);
-      document.addEventListener('mouseup', handleGlobalMouseUp);
-    }
-
-    return () => {
-      document.removeEventListener('mousemove', handleGlobalMouseMove);
-      document.removeEventListener('mouseup', handleGlobalMouseUp);
-    };
-  }, [isDragging, duration]);
 
   const handleFullscreen = () => {
     if (containerRef.current) {
       if (!isFullscreen) {
-        containerRef.current.requestFullscreen();
+        containerRef.current.requestFullscreen?.();
       } else {
-        document.exitFullscreen();
+        document.exitFullscreen?.();
       }
     }
+  };
+
+  // A tap on touch screens shows the controls (there is no hover); the hide timer below
+  // fades them out again while the video plays.
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") setShowControls(true);
   };
 
   const formatTime = (time: number) => {
@@ -196,6 +164,8 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
     };
   }, []);
 
+  const progress = Math.max(0, Math.min(100, (currentTime / (duration || 1)) * 100));
+
   return (
     <Container className="py-24 sm:py-32">
       <FadeIn
@@ -221,7 +191,8 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
           <div className="relative">
             <div
               ref={containerRef}
-              className="relative overflow-hidden rounded-2xl lg:rounded-3xl bg-neutral-900 border border-neutral-800"
+              className="group/player relative overflow-hidden rounded-2xl lg:rounded-3xl bg-neutral-900 border border-neutral-800"
+              onPointerDown={handlePointerDown}
               onMouseEnter={() => {
                 setIsHovered(true);
                 setShowControls(true);
@@ -242,7 +213,6 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onEnded={() => setIsPlaying(false)}
-                autoPlay={autoplay}
                 loop={loop}
                 muted={isMuted}
                 playsInline
@@ -251,62 +221,80 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
                 Your browser does not support the video tag.
               </video>
 
-              {/* Overlay */}
+              {/* Overlay: controls also show while a keyboard user is inside the player */}
               <div
                 className={clsx(
-                  "absolute inset-0 transition-all duration-500 ease-out",
-                  showControls ? "bg-black/30" : "bg-transparent"
+                  "absolute inset-0 transition-colors duration-500 ease-out",
+                  showControls
+                    ? "bg-black/30"
+                    : "bg-transparent group-has-[:focus-visible]/player:bg-black/30"
                 )}
               >
                 {/* Center Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <button
+                    type="button"
                     onClick={handlePlayPause}
+                    aria-label={copy.filmPlay}
+                    aria-hidden={isPlaying ? true : undefined}
+                    tabIndex={isPlaying ? -1 : undefined}
                     className={clsx(
-                      "group transition-all duration-500 ease-out",
-                      isPlaying ? "opacity-0 scale-90" : "opacity-100 scale-100"
+                      "group rounded-full transition-[opacity,transform] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
+                      isPlaying ? "opacity-0 scale-90 pointer-events-none" : "opacity-100 scale-100"
                     )}
                   >
-                    <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center group-hover:bg-white/30 group-hover:scale-110 transition-all duration-300">
+                    <span className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center group-hover:bg-white/30 motion-safe:group-hover:scale-110 transition-[background-color,transform] duration-300">
                       <svg
-                        className="w-8 h-8 text-white ml-1 group-hover:scale-110 transition-transform duration-300"
+                        aria-hidden="true"
+                        className="w-8 h-8 text-white ml-1 motion-safe:group-hover:scale-110 transition-transform duration-300"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                       >
                         <path d="M8 5v14l11-7z" />
                       </svg>
-                    </div>
+                    </span>
                   </button>
                 </div>
 
                 {/* Bottom Controls */}
                 <div
                   className={clsx(
-                    "absolute bottom-0 left-0 right-0 transition-all duration-500 ease-out",
-                    showControls ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+                    "absolute bottom-0 left-0 right-0 transition-[opacity,transform] duration-500 ease-out",
+                    showControls
+                      ? "translate-y-0 opacity-100"
+                      : "pointer-events-none translate-y-4 opacity-0 group-has-[:focus-visible]/player:pointer-events-auto group-has-[:focus-visible]/player:translate-y-0 group-has-[:focus-visible]/player:opacity-100"
                   )}
                 >
-                  {/* Progress Bar */}
+                  {/* Progress Bar: a native range input (keyboard and screen reader friendly) over the styled track */}
                   <div className="px-6 pb-4">
-                    <div 
-                      ref={progressRef}
-                      className="relative h-2 bg-white/20 rounded-full cursor-pointer overflow-hidden select-none"
-                      onClick={handleProgressClick}
-                      onMouseDown={handleProgressMouseDown}
-                      onMouseMove={handleProgressMouseMove}
-                      onMouseUp={handleProgressMouseUp}
-                    >
-                      <div 
-                        className="absolute inset-0 bg-white/60 rounded-full transition-all duration-100 ease-out"
-                        style={{ width: `${(currentTime / (duration || 1)) * 100}%` }}
+                    <div className="relative h-2">
+                      <input
+                        type="range"
+                        min={0}
+                        max={duration || 0}
+                        step={0.1}
+                        value={Math.min(currentTime, duration || 0)}
+                        onChange={handleSeek}
+                        aria-label={copy.player.position}
+                        aria-valuetext={copy.player.timeOf(formatTime(currentTime), formatTime(duration))}
+                        className="peer absolute inset-x-0 top-1/2 z-10 h-6 w-full -translate-y-1/2 cursor-pointer appearance-none opacity-0"
                       />
-                      <div 
-                        className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-lg transition-all duration-100 ease-out cursor-pointer hover:scale-110"
-                        style={{ 
-                          left: `${Math.max(0, Math.min(100, (currentTime / (duration || 1)) * 100))}%`, 
-                          transform: 'translate(-50%, -50%)' 
-                        }}
-                      />
+                      <div
+                        aria-hidden="true"
+                        className="relative h-2 bg-white/20 rounded-full overflow-hidden select-none peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white"
+                      >
+                        <div
+                          className="absolute inset-0 bg-white/60 rounded-full"
+                          style={{ width: `${progress}%` }}
+                        />
+                        <div
+                          className="absolute top-1/2 w-4 h-4 bg-white rounded-full shadow-lg"
+                          style={{
+                            left: `${progress}%`,
+                            transform: 'translate(-50%, -50%)'
+                          }}
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -315,12 +303,15 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-4">
                         <button
+                          type="button"
                           onClick={handlePlayPause}
-                          className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-200 group"
+                          aria-label={isPlaying ? copy.filmPause : copy.filmPlay}
+                          className={iconButtonClass}
                         >
                           {isPlaying ? (
                             <svg
-                              className="w-4 h-4 text-white group-hover:scale-110 transition-transform duration-200"
+                              aria-hidden="true"
+                              className="w-4 h-4 text-white motion-safe:group-hover:scale-110 transition-transform duration-200"
                               fill="currentColor"
                               viewBox="0 0 24 24"
                             >
@@ -328,7 +319,8 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
                             </svg>
                           ) : (
                             <svg
-                              className="w-4 h-4 text-white ml-0.5 group-hover:scale-110 transition-transform duration-200"
+                              aria-hidden="true"
+                              className="w-4 h-4 text-white ml-0.5 motion-safe:group-hover:scale-110 transition-transform duration-200"
                               fill="currentColor"
                               viewBox="0 0 24 24"
                             >
@@ -338,12 +330,15 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
                         </button>
 
                         <button
+                          type="button"
                           onClick={handleMuteToggle}
-                          className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-200 group"
+                          aria-label={isMuted ? copy.videoUnmute : copy.videoMute}
+                          className={iconButtonClass}
                         >
                           {isMuted ? (
                             <svg
-                              className="w-4 h-4 text-white group-hover:scale-110 transition-transform duration-200"
+                              aria-hidden="true"
+                              className="w-4 h-4 text-white motion-safe:group-hover:scale-110 transition-transform duration-200"
                               fill="currentColor"
                               viewBox="0 0 24 24"
                             >
@@ -351,7 +346,8 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
                             </svg>
                           ) : (
                             <svg
-                              className="w-4 h-4 text-white group-hover:scale-110 transition-transform duration-200"
+                              aria-hidden="true"
+                              className="w-4 h-4 text-white motion-safe:group-hover:scale-110 transition-transform duration-200"
                               fill="currentColor"
                               viewBox="0 0 24 24"
                             >
@@ -360,17 +356,20 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
                           )}
                         </button>
 
-                        <span className="text-white/80 text-sm font-medium">
+                        <span className="text-white/80 text-sm font-medium tabular-nums">
                           {formatTime(currentTime)} / {formatTime(duration)}
                         </span>
                       </div>
 
                       <button
+                        type="button"
                         onClick={handleFullscreen}
-                        className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-200 group"
+                        aria-label={isFullscreen ? copy.player.exitFullscreen : copy.player.fullscreen}
+                        className={iconButtonClass}
                       >
                         <svg
-                          className="w-4 h-4 text-white group-hover:scale-110 transition-transform duration-200"
+                          aria-hidden="true"
+                          className="w-4 h-4 text-white motion-safe:group-hover:scale-110 transition-transform duration-200"
                           fill="currentColor"
                           viewBox="0 0 24 24"
                         >
@@ -389,4 +388,4 @@ const CoreDemoVideo: FC<SliceComponentProps<any>> = ({ slice }) => {
   );
 };
 
-export default CoreDemoVideo; 
+export default CoreDemoVideo;

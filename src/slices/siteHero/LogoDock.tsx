@@ -62,17 +62,20 @@ export function LogoDock({
       const move = mover.current;
       if (!sec || !box || !move) return;
 
+      // All layout reads first, then all writes: one layout per frame instead of one per write.
       // How far into the pin we are (0 = arrival, 1 = the stage starts to scroll away).
       const r = sec.getBoundingClientRect();
       const range = Math.max(1, sec.offsetHeight - window.innerHeight);
       const progress = clamp01(-r.top / range);
+      const pin = Math.max(0, window.scrollY + Math.min(0, r.top + range));
+      // Both rects are read now: during the pin both stand still in the window.
+      const target = headerLogo();
+      const s = box.getBoundingClientRect();
+      const tr = target?.getBoundingClientRect();
 
       // Hold the header while the stage is pinned, then let it scroll away with the hero.
       // Follows the real scroll exactly (a lagging header would wobble against the page).
-      root.style.setProperty(
-        "--header-pin",
-        `${Math.max(0, window.scrollY + Math.min(0, r.top + range))}px`,
-      );
+      root.style.setProperty("--header-pin", `${pin}px`);
 
       // The logo glides after the scroll instead of jumping with each wheel step: it closes
       // the gap with a ~110 ms time constant, independent of the frame rate.
@@ -89,16 +92,13 @@ export function LogoDock({
       const t = easeInOut(
         clamp01((shown - DOCK_START) / (DOCK_END - DOCK_START)),
       );
-      const target = headerLogo();
       const docked = t >= 1 || !target;
       root.toggleAttribute("data-logo-docked", docked);
       move.style.visibility = docked ? "hidden" : "visible";
-      if (!target) return;
+      if (!target || !tr) return;
 
       // Map the big logo's viewBox onto the header logo's (same letter paths, so the letters land
-      // exactly). Both rects are read now: during the pin both stand still in the window.
-      const s = box.getBoundingClientRect();
-      const tr = target.getBoundingClientRect();
+      // exactly).
       const bigUnit = s.height / 22; // big logo: viewBox 0 0 129 22
       let unit = tr.height / 22;
       let ox = tr.left;

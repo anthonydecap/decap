@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { prismicLinkHref, toTranslatedPath, urlLangFromPathname, type LinkLike } from "@/lib/prismic-link";
 import { Container } from "./Container";
-import { FadeIn } from "./FadeIn";
 import { Logo } from "./Logo";
 import { defaultFooterSections, hiddenFromMenus } from "@/lib/site-nav";
 import { openCookieSettings } from "@/lib/consent";
@@ -49,9 +48,9 @@ function Navigation({ sections, untranslated }: { sections: FooterSection[]; unt
       <ul role="list" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
         {sections.map((section, sectionIndex) => (
           <li key={sectionIndex}>
-            <div className="font-display text-sm font-semibold tracking-wider text-ink">
+            <h2 className="font-display text-sm font-semibold tracking-wider text-ink">
               {section.section_title}
-            </div>
+            </h2>
             <ul role="list" className="mt-4 text-sm text-ink-muted">
               {section.section_links
                 .filter((link) => !hiddenFromMenus(prismicLinkHref(link.link_url, "#", urlLang)))
@@ -82,7 +81,8 @@ export function Footer({
   className?: string;
 }) {
   const pathname = usePathname();
-  const ui = useUiCopy().cookie;
+  const copy = useUiCopy();
+  const ui = copy.cookie;
   const footerSections = settings?.data?.footer_sections?.length
     ? settings.data.footer_sections
     : defaultFooterSections(urlLangFromPathname(pathname ?? "/"));
@@ -100,7 +100,6 @@ export function Footer({
       className={clsx("w-full bg-page pt-24 text-ink sm:pt-32 lg:pt-40", className)}
     >
       <Container>
-        <FadeIn>
         <div className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-2">
           <Navigation sections={footerSections} untranslated={settings?.untranslated} />
           <div className="flex lg:justify-end">
@@ -133,7 +132,7 @@ export function Footer({
           </div>
         </div>
         <div className="mt-24 mb-20 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t border-line pt-12">
-          <Link href={`/${urlLangFromPathname(pathname ?? "/")}`} aria-label="Home">
+          <Link href={`/${urlLangFromPathname(pathname ?? "/")}`} aria-label={copy.a11y.home}>
             {logo && isFilled.image(logo) ? (
               <PrismicNextImage field={logo} className="h-8 w-auto" fallbackAlt="" />
             ) : (
@@ -147,12 +146,12 @@ export function Footer({
             <button type="button" onClick={openCookieSettings} className="transition hover:text-ink">
               {ui.settings}
             </button>
-            <p>
+            {/* The year comes from the cached (ISR) render; the browser may already be in the next year. */}
+            <p suppressHydrationWarning>
               {copyrightText} {new Date().getFullYear()}
             </p>
           </div>
         </div>
-        </FadeIn>
       </Container>
     </footer>
   );

@@ -220,7 +220,7 @@ const SiteGallery: FC<SliceComponentProps<any>> = ({ slice }) => {
         <li aria-hidden="true" className="h-0 grow-[10] basis-0" />
       </motion.ul>
 
-      <Lightbox items={viewable} index={open} onIndex={setOpen} />
+      <Lightbox items={viewable} index={open} onIndex={setOpen} reduce={!!reduce} />
     </Section>
   );
 };
@@ -235,10 +235,24 @@ function Caption({ number, name, label }: { number: number; name: string; label?
   );
 }
 
-/** Full screen: the photo alone, counter and name around it; arrows, swipe, click a half, Escape. */
-function Lightbox({ items, index, onIndex }: { items: any[]; index: number | null; onIndex: (i: number | null) => void }) {
+/**
+ * Full screen: the photo alone, counter and name around it; arrows, swipe, click a half, Escape.
+ * Focus stays inside while it is open (Tab cycles) and returns to the photo that opened it.
+ */
+function Lightbox({
+  items,
+  index,
+  onIndex,
+  reduce,
+}: {
+  items: any[];
+  index: number | null;
+  onIndex: (i: number | null) => void;
+  reduce: boolean;
+}) {
   const t = useUiCopy();
   const close = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const [dir, setDir] = useState(0);
   const go = useCallback(
     (step: number) => {
@@ -269,6 +283,23 @@ function Lightbox({ items, index, onIndex }: { items: any[]; index: number | nul
       if (e.key === "Escape") onIndex(null);
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "Tab") {
+        // Focus trap: cycle through the dialog's own controls.
+        const els = [...(dialog.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? [])].filter(
+          (el) => el.getClientRects().length > 0,
+        );
+        if (!els.length) return;
+        const first = els[0];
+        const last = els[els.length - 1];
+        const inside = dialog.current?.contains(document.activeElement);
+        if (e.shiftKey && (document.activeElement === first || !inside)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -277,27 +308,53 @@ function Lightbox({ items, index, onIndex }: { items: any[]; index: number | nul
   const item = index === null ? null : items[index];
   const many = items.length > 1;
   const quiet = "text-sm text-white/55 transition-colors hover:text-white";
+  const step = "flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white";
+  // The arrow of a half-screen button: shown on hover, and with a ring on keyboard focus.
+  const halfArrow =
+    "flex h-10 w-10 items-center justify-center rounded-full opacity-0 transition-opacity group-hover:opacity-70 group-focus-visible:opacity-100 group-focus-visible:ring-2 group-focus-visible:ring-white";
 
   return (
     <AnimatePresence>
       {item && (
         <motion.div
+          ref={dialog}
           role="dialog"
           aria-modal="true"
-          aria-label={nameOf(item) || undefined}
+          aria-label={nameOf(item) || t.galleryViewer}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[100] flex flex-col bg-neutral-950 text-white"
+          className="fixed inset-0 z-[100] flex flex-col overscroll-contain bg-neutral-950 text-white"
         >
+          <p className="sr-only" aria-live="polite" aria-atomic="true">
+            {`${index! + 1} / ${items.length}${nameOf(item) ? `, ${nameOf(item)}` : ""}`}
+          </p>
           <div className="flex items-center justify-between gap-6 px-5 py-5 sm:px-8">
-            <p className="text-sm tabular-nums text-white/55">
-              {pad(index! + 1)} / {pad(items.length)}
-            </p>
-            <button ref={close} type="button" onClick={() => onIndex(null)} className={clsx(quiet, "flex items-center gap-2")}>
+            <div className="flex items-center gap-1">
+              {/* Phones: small buttons next to the counter (larger screens click a half of the photo). */}
+              {many && (
+                <button type="button" onClick={() => go(-1)} aria-label={t.previous} className={clsx(step, "-ml-2 sm:hidden")}>
+                  <ArrowLeft className="h-4 w-4" weight="bold" aria-hidden="true" />
+                </button>
+              )}
+              <p className="text-sm tabular-nums text-white/55">
+                {pad(index! + 1)} / {pad(items.length)}
+              </p>
+              {many && (
+                <button type="button" onClick={() => go(1)} aria-label={t.next} className={clsx(step, "sm:hidden")}>
+                  <ArrowRight className="h-4 w-4" weight="bold" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <button
+              ref={close}
+              type="button"
+              onClick={() => onIndex(null)}
+              className={clsx(quiet, "flex items-center gap-2 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white")}
+            >
               {t.galleryClose}
-              <X className="h-4 w-4" weight="bold" />
+              <X className="h-4 w-4" weight="bold" aria-hidden="true" />
             </button>
           </div>
 
@@ -305,9 +362,9 @@ function Lightbox({ items, index, onIndex }: { items: any[]; index: number | nul
             <AnimatePresence initial={false} custom={dir} mode="popLayout">
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: dir * 40 }}
+                initial={{ opacity: 0, x: reduce ? 0 : dir * 40 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: dir * -40 }}
+                exit={{ opacity: 0, x: reduce ? 0 : dir * -40 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 drag={many ? "x" : false}
                 dragConstraints={{ left: 0, right: 0 }}
@@ -328,17 +385,21 @@ function Lightbox({ items, index, onIndex }: { items: any[]; index: number | nul
                   type="button"
                   onClick={() => go(-1)}
                   aria-label={t.previous}
-                  className="group absolute inset-y-0 left-0 hidden w-1/2 cursor-w-resize items-center pl-6 sm:flex"
+                  className="group absolute inset-y-0 left-0 hidden w-1/2 cursor-w-resize items-center pl-4 focus-visible:outline-none sm:flex"
                 >
-                  <ArrowLeft className="h-5 w-5 opacity-0 transition-opacity group-hover:opacity-70" weight="bold" />
+                  <span className={halfArrow}>
+                    <ArrowLeft className="h-5 w-5" weight="bold" aria-hidden="true" />
+                  </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => go(1)}
                   aria-label={t.next}
-                  className="group absolute inset-y-0 right-0 hidden w-1/2 cursor-e-resize items-center justify-end pr-6 sm:flex"
+                  className="group absolute inset-y-0 right-0 hidden w-1/2 cursor-e-resize items-center justify-end pr-4 focus-visible:outline-none sm:flex"
                 >
-                  <ArrowRight className="h-5 w-5 opacity-0 transition-opacity group-hover:opacity-70" weight="bold" />
+                  <span className={halfArrow}>
+                    <ArrowRight className="h-5 w-5" weight="bold" aria-hidden="true" />
+                  </span>
                 </button>
               </>
             )}

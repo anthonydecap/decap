@@ -66,6 +66,7 @@ function HeaderContent({
   urlLang: UrlLocale
 }) {
   const { logoHovered, setLogoHovered } = useContext(HeaderContext)!
+  const a11y = useUiCopy().a11y
 
   const contactButtonText = settings?.data?.contact_button_text || CONTACT_LABEL[urlLang]
   const contactButtonUrl = prismicLinkHref(
@@ -80,7 +81,7 @@ function HeaderContent({
       <div className={clsx('flex items-center justify-between', !invert && 'text-chrome-ink')}>
         <Link
           href={pathForHome(urlLang)}
-          aria-label="Home"
+          aria-label={a11y.home}
           // Landing spot for the home hero logo (src/slices/siteHero/LogoDock.tsx).
           data-site-logo=""
           onMouseEnter={() => setLogoHovered(true)}
@@ -130,7 +131,7 @@ function HeaderContent({
               'group -m-2.5 rounded-full p-2.5 transition',
               invert ? 'hover:bg-white/10' : 'hover:bg-chrome-ink/10',
             )}
-            aria-label="Toggle navigation"
+            aria-label={a11y.toggleNav}
           >
             <Icon
               className={clsx(
@@ -192,6 +193,7 @@ function Navigation({
   urlLang: UrlLocale
   untranslated?: string[]
 }) {
+  const a11y = useUiCopy().a11y
   // Organize items into rows of 2
   const rows = []
   for (let i = 0; i < items.length; i += 2) {
@@ -199,7 +201,7 @@ function Navigation({
   }
 
   return (
-    <nav className="mt-px font-display text-5xl font-medium tracking-tight text-white">
+    <nav aria-label={a11y.mainNav} className="mt-px font-display text-5xl font-medium tracking-tight text-white">
       {rows.map((row, rowIndex) => (
         <NavigationRow key={rowIndex}>
           {row.map((item, itemIndex) => (
@@ -243,7 +245,8 @@ function HeaderInner({
   const navRef = useRef<React.ElementRef<'div'>>(null)
   const shouldReduceMotion = useReducedMotion()
 
-  const ui = useUiCopy().menu
+  const copy = useUiCopy()
+  const ui = copy.menu
   const navigationItems = (
     settings?.data?.navigation?.length ? settings.data.navigation : defaultNavigation(urlLang)
   ).filter((item) => !hiddenFromMenus(prismicLinkHref(item.link, '#', urlLang)))
@@ -266,12 +269,32 @@ function HeaderInner({
     }
   }, [])
 
+  // Escape closes the open menu and returns focus to the menu button.
+  useEffect(() => {
+    if (!expanded) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      setIsTransitioning(true)
+      setExpanded(false)
+      window.setTimeout(() => openRef.current?.focus({ preventScroll: true }))
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [expanded])
+
   return (
     <MotionConfig
       transition={
         shouldReduceMotion || !isTransitioning ? { duration: 0 } : undefined
       }
     >
+      <a
+        href="#main"
+        onClick={() => document.getElementById('main')?.focus({ preventScroll: true })}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-neutral-950 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-white"
+      >
+        {copy.a11y.skipToContent}
+      </a>
       <header>
         <div
           className="absolute top-2 right-0 left-0 z-40 pt-14"
@@ -350,7 +373,7 @@ function HeaderInner({
                     </h2>
                     <p className="mt-6 text-sm text-neutral-300">
                       <a href="tel:+3214224494" className="transition hover:text-white">
-                        +32 14 22 44 94
+                        +32{'\u00A0'}14{'\u00A0'}22{'\u00A0'}44{'\u00A0'}94
                       </a>
                       <br />
                       <a href="mailto:info@decap.be" className="transition hover:text-white">

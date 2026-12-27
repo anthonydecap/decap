@@ -1,10 +1,11 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useRef } from "react";
+import { type FC, useEffect, useRef, useState } from "react";
 import { isFilled } from "@prismicio/client";
 import { type SliceComponentProps } from "@prismicio/react";
 import clsx from "clsx";
+import { useReducedMotion } from "framer-motion";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import { MediaSlot } from "@/components/MediaSlot";
 import {
@@ -23,27 +24,49 @@ import { showsMedia } from "@/lib/media-placeholders";
 
 /**
  * Showcase (home page): a light rounded block with the milestones as a row of cards you scroll
- * sideways (arrows on wider screens): a big year, the photo, the title and the text.
+ * sideways (arrows on wider screens; the row itself takes keyboard focus for the arrow keys):
+ * a big year, the photo, the title and the text.
  * Highlighted milestones are dark cards.
  */
 function ShowcaseTimeline({ p, entries }: { p: any; entries: any[] }) {
   const row = useRef<HTMLOListElement>(null);
   const t = useUiCopy();
+  const reduce = useReducedMotion();
+  // Which ends are reached, so the arrows can say there is nothing more that way.
+  const [ends, setEnds] = useState({ start: true, end: false });
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const update = () => {
+      const start = el.scrollLeft <= 1;
+      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+      setEnds((e) => (e.start === start && e.end === end ? e : { start, end }));
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, []);
   const step = (dir: 1 | -1) => {
     const el = row.current;
     const card = el?.querySelector("li");
     if (!el || !card) return;
     el.scrollBy({
       left: dir * (card.getBoundingClientRect().width + 16),
-      behavior: "smooth",
+      behavior: reduce ? "auto" : "smooth",
     });
   };
   const arrow = (dir: 1 | -1) => (
     <button
       type="button"
       onClick={() => step(dir)}
+      disabled={dir < 0 ? ends.start : ends.end}
       aria-label={dir < 0 ? t.previous : t.next}
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-neutral-950 shadow-sm transition hover:bg-neutral-200"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-neutral-950 shadow-sm transition-[background-color,opacity] hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white"
     >
       <svg
         viewBox="0 0 24 24"
@@ -69,7 +92,9 @@ function ShowcaseTimeline({ p, entries }: { p: any; entries: any[] }) {
       <ol
         ref={row}
         role="list"
-        className="-mx-6 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] sm:-mx-12 sm:scroll-px-12 sm:px-12 [&::-webkit-scrollbar]:hidden"
+        tabIndex={0}
+        aria-label={typeof p.title === "string" && p.title ? p.title : t.timelineLabel}
+        className="-mx-6 mt-14 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-950 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] sm:-mx-12 sm:scroll-px-12 sm:px-12 [&::-webkit-scrollbar]:hidden"
       >
         {entries.map((entry, i) => {
           const dark = !!entry.highlight;

@@ -14,6 +14,9 @@ import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import * as THREE from "three";
+import { useUiCopy } from "@/lib/ui-copy";
+
+type OrbitControlsImpl = React.ComponentRef<typeof OrbitControls>;
 
 const components: JSXMapSerializer = {
   hyperlink: ({ node, children }) => (
@@ -36,12 +39,12 @@ const AppleInteractionElegance = ({
   if (!isVisible) return null;
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-10">
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-10">
       {/* Apple-style precision ring - barely visible but perfect */}
       <div className="absolute inset-4">
         <div className="w-full h-full rounded-full border border-white/8 relative">
           <div
-            className="absolute inset-0 rounded-full border border-white/4 animate-pulse"
+            className="absolute inset-0 rounded-full border border-white/4 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "8s" }}
           ></div>
         </div>
@@ -52,7 +55,7 @@ const AppleInteractionElegance = ({
         {/* Top arrow */}
         <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
           <svg
-            className="w-6 h-6 text-white/30 animate-pulse"
+            className="w-6 h-6 text-white/30 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "0s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -70,7 +73,7 @@ const AppleInteractionElegance = ({
         {/* Left arrow */}
         <div className="absolute left-8 top-1/2 transform -translate-y-1/2">
           <svg
-            className="w-6 h-6 text-white/30 transform rotate-90 animate-pulse"
+            className="w-6 h-6 text-white/30 transform rotate-90 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "1s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -88,7 +91,7 @@ const AppleInteractionElegance = ({
         {/* Right arrow */}
         <div className="absolute right-8 top-1/2 transform -translate-y-1/2">
           <svg
-            className="w-6 h-6 text-white/30 transform -rotate-90 animate-pulse"
+            className="w-6 h-6 text-white/30 transform -rotate-90 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "2s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -106,7 +109,7 @@ const AppleInteractionElegance = ({
         {/* Bottom arrow */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
           <svg
-            className="w-6 h-6 text-white/30 transform rotate-180 animate-pulse"
+            className="w-6 h-6 text-white/30 transform rotate-180 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "3s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -230,26 +233,6 @@ const Model = ({
   );
 };
 
-// Error Boundary for 3D Model
-const ModelErrorBoundary = ({ children }: { children: React.ReactNode }) => {
-  const [hasError, setHasError] = useState(false);
-
-  if (hasError) {
-    return (
-      <div className="flex h-full w-full items-center justify-center text-white">
-        <div className="text-center">
-          <div className="mb-2 text-lg">⚠️</div>
-          <div className="text-sm">Failed to load 3D model</div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <ErrorBoundary onError={() => setHasError(true)}>{children}</ErrorBoundary>
-  );
-};
-
 // Simple Error Boundary Component
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode; onError: () => void },
@@ -289,7 +272,9 @@ const Scene = ({
   metallicMeshes,
   onCameraChange,
   onModelRotationChange,
+  controlsRef,
 }: {
+  controlsRef?: React.Ref<OrbitControlsImpl>;
   cameraPosition: [number, number, number];
   cameraZoom: number;
   modelRotation: [number, number, number];
@@ -317,6 +302,7 @@ const Scene = ({
       />
 
       <OrbitControls
+        ref={controlsRef}
         enablePan={enableDragging}
         enableZoom={false}
         enableRotate={enableRotation}
@@ -336,6 +322,9 @@ const Scene = ({
   );
 };
 
+const viewerButtonClass =
+  "flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
 /**
  * Component for "Core3D" Slices.
  */
@@ -348,6 +337,22 @@ const Core3D: FC<SliceComponentProps<any>> = ({ slice }) => {
   const [cameraPos, setCameraPos] = useState({ x: 0, y: 0, z: 5 });
   const [modelRot, setModelRot] = useState({ x: 0, y: 0, z: 0 });
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const controlsRef = useRef<OrbitControlsImpl>(null);
+  const copy = useUiCopy();
+  const t = copy.viewer3d;
+
+  // Keyboard and screen reader alternative for dragging: rotate in steps of 30 degrees.
+  const rotateBy = (radians: number) => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+    controls.setAzimuthalAngle(controls.getAzimuthalAngle() + radians);
+    controls.update();
+    setHasInteracted(true);
+  };
+  const resetView = () => {
+    controlsRef.current?.reset();
+  };
 
   const {
     title,
@@ -395,7 +400,16 @@ const Core3D: FC<SliceComponentProps<any>> = ({ slice }) => {
           </div>
 
           {/* 3D Model Viewer */}
-          <div className="relative h-96 w-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 sm:h-[500px] lg:h-[600px] lg:rounded-3xl">
+          <div
+            role="group"
+            aria-label={t.group}
+            className="relative h-96 w-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 sm:h-[500px] lg:h-[600px] lg:rounded-3xl"
+          >
+            <div
+              role="img"
+              aria-label={title ? `${t.model}: ${title}` : t.model}
+              className="absolute inset-0"
+            >
             <Canvas
               camera={{
                 position: [
@@ -412,8 +426,14 @@ const Core3D: FC<SliceComponentProps<any>> = ({ slice }) => {
               onWheel={() => setHasInteracted(true)}
             >
               <Suspense fallback={null}>
-                <ModelErrorBoundary>
+                <ErrorBoundary
+                  onError={() => {
+                    setHasError(true);
+                    setIsLoading(false);
+                  }}
+                >
                   <Scene
+                    controlsRef={controlsRef}
                     cameraPosition={[cameraPos.x, cameraPos.y, cameraPos.z]}
                     cameraZoom={camera_zoom}
                     modelRotation={[modelRot.x, modelRot.y, modelRot.z]}
@@ -432,44 +452,108 @@ const Core3D: FC<SliceComponentProps<any>> = ({ slice }) => {
                       setHasInteracted(true);
                     }}
                   />
-                </ModelErrorBoundary>
+                </ErrorBoundary>
               </Suspense>
             </Canvas>
+            </div>
 
             {/* Apple-Level Interaction Elegance */}
             <AppleInteractionElegance
-              isVisible={!isLoading}
+              isVisible={!isLoading && !hasError}
               hasInteracted={hasInteracted}
             />
 
             {/* Loading overlay */}
             {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center  text-white pointer-events-none">
+              <div
+                role="status"
+                className="absolute inset-0 flex items-center justify-center  text-white pointer-events-none"
+              >
                 <div className="text-center">
-                  <div className="mb-2 text-sm">Loading 3D Model...</div>
-                  <div className="h-1 w-32 rounded-full ">
-                    <div className="h-full w-1/3 rounded-full bg-white animate-pulse"></div>
+                  <div className="mb-2 text-sm">{t.loading}</div>
+                  <div aria-hidden="true" className="h-1 w-32 rounded-full ">
+                    <div className="h-full w-1/3 rounded-full bg-white animate-pulse motion-reduce:animate-none"></div>
                   </div>
                 </div>
               </div>
             )}
+
+            {/* Error message (rendered outside the canvas: HTML cannot live inside it) */}
+            {hasError && (
+              <div role="alert" className="absolute inset-0 flex items-center justify-center p-6 text-white">
+                <div className="max-w-sm text-center">
+                  <div aria-hidden="true" className="mb-2 text-lg">⚠️</div>
+                  <p className="text-sm">{t.error}</p>
+                </div>
+              </div>
+            )}
+
+            {/* Rotate and reset buttons: the same view without dragging */}
+            {!isLoading && !hasError && (
+              <div className="absolute bottom-3 right-3 z-20 flex gap-2">
+                {enable_rotation && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => rotateBy(-Math.PI / 6)}
+                      aria-label={t.rotateLeft}
+                      className={viewerButtonClass}
+                    >
+                      <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => rotateBy(Math.PI / 6)}
+                      aria-label={t.rotateRight}
+                      className={viewerButtonClass}
+                    >
+                      <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                        <path d="M21 3v5h-5" />
+                      </svg>
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={resetView}
+                  aria-label={t.reset}
+                  className={viewerButtonClass}
+                >
+                  <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                  </svg>
+                </button>
+              </div>
+            )}
           </div>
 
-                     {/* Apple-Style Controls Info */}
-           <div className="mt-12 text-center">
-             <div className="inline-flex items-center space-x-8">
-               <div className="flex items-center space-x-3">
-                 <div className="w-1.5 h-1.5 bg-white/40 rounded-full"></div>
-                 <span className="text-white/50 text-xs font-light tracking-[0.1em] uppercase">Drag to move</span>
-               </div>
-               <div className="w-px h-3 bg-white/20"></div>
-               <div className="flex items-center space-x-3">
-                 <div className="w-1.5 h-1.5 bg-white/40 rounded-full"></div>
-                 <span className="text-white/50 text-xs font-light tracking-[0.1em] uppercase">Drag to rotate</span>
-               </div>
-              
-             </div>
-           </div>
+          {/* Apple-Style Controls Info: left drag rotates, right drag pans (zoom is off) */}
+          {(enable_rotation || enable_dragging) && (
+            <div className="mt-12 text-center">
+              <div className="inline-flex items-center space-x-8">
+                {enable_rotation && (
+                  <div className="flex items-center space-x-3">
+                    <div aria-hidden="true" className="w-1.5 h-1.5 bg-white/40 rounded-full"></div>
+                    <span className="text-white/50 text-xs font-light tracking-[0.1em] uppercase">{t.hintRotate}</span>
+                  </div>
+                )}
+                {enable_rotation && enable_dragging && (
+                  <div aria-hidden="true" className="w-px h-3 bg-white/20"></div>
+                )}
+                {enable_dragging && (
+                  <div className="flex items-center space-x-3">
+                    <div aria-hidden="true" className="w-1.5 h-1.5 bg-white/40 rounded-full"></div>
+                    <span className="text-white/50 text-xs font-light tracking-[0.1em] uppercase">{t.hintPan}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </FadeIn>
     </Container>

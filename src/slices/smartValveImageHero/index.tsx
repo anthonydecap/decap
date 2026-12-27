@@ -3,6 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { type FC } from "react";
 import { PrismicNextLink } from "@prismicio/next";
+import { isFilled } from "@prismicio/client";
 import {
   PrismicRichText,
   PrismicImage,
@@ -33,7 +34,8 @@ type SmartValveImageHeroProps = SliceComponentProps<any>;
  * Component for "SmartValveImageHero" Slices.
  * Hero with image background (same layout as SmartValveVideoHero).
  */
-const SmartValveImageHero: FC<SmartValveImageHeroProps> = ({ slice }) => {
+const SmartValveImageHero: FC<SmartValveImageHeroProps> = ({ slice, index }) => {
+  const Heading = index === 0 ? "h1" : "h2";
   const {
     title,
     subtitle,
@@ -74,6 +76,9 @@ const SmartValveImageHero: FC<SmartValveImageHeroProps> = ({ slice }) => {
           className={clsx("absolute inset-0 w-full h-full", objectFit)}
           style={filterStyle}
           alt=""
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchPriority={index === 0 ? "high" : undefined}
+          decoding="async"
         />
       )}
 
@@ -82,9 +87,9 @@ const SmartValveImageHero: FC<SmartValveImageHeroProps> = ({ slice }) => {
       <Container className="relative z-10 text-center text-white">
         <div className="max-w-6xl mx-auto space-y-8">
           {title && (
-            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
+            <Heading className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-balance">
               {title}
-            </h2>
+            </Heading>
           )}
 
           {subtitle && (
@@ -93,13 +98,14 @@ const SmartValveImageHero: FC<SmartValveImageHeroProps> = ({ slice }) => {
             </div>
           )}
 
-          {button_text && button_link && (
+          {button_text && isFilled.link(button_link) && (
             <div className="pt-8">
-              <PrismicNextLink field={button_link}>
-                <Button className="text-lg px-8 py-4 bg-white text-neutral-900 hover:bg-white/90 transition-colors">
-                  {button_text}
-                </Button>
-              </PrismicNextLink>
+              <Button
+                href={button_link}
+                className="text-lg px-8 py-4 bg-white text-neutral-900 hover:bg-white/90 transition-colors"
+              >
+                {button_text}
+              </Button>
             </div>
           )}
         </div>

@@ -14,12 +14,12 @@ function BentoCell({ item }: { item: any }) {
   const hasImage = item.image?.url;
 
   return (
-    <div className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition-all duration-300 hover:border-neutral-700 lg:rounded-3xl">
+    <div className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition-colors duration-300 hover:border-neutral-700 lg:rounded-3xl">
       {hasImage && (
         <div className="absolute inset-0">
           <PrismicNextImage
             field={item.image}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
             fallbackAlt=""
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />

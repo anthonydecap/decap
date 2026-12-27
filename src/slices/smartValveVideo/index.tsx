@@ -1,7 +1,8 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC, useState, useEffect } from "react";
+import { type FC, type RefObject, useState, useEffect, useRef, useCallback } from "react";
+import { asText } from "@prismicio/client";
 import { PrismicNextLink } from "@prismicio/next";
 import {
   PrismicRichText,
@@ -12,6 +13,7 @@ import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import { useVideoConsent } from "@/components/VideoConsent";
 import clsx from "clsx";
+import { useUiCopy } from "@/lib/ui-copy";
 
 const components: JSXMapSerializer = {
   // The page has one h1 (its hero): a "Heading 1" in this section renders as h2.
@@ -42,32 +44,42 @@ function getYouTubeThumbnail(videoId: string): string {
   return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
 }
 
-// Fullscreen Video Modal Component
+// Fullscreen Video Modal Component: an accessible dialog (Escape closes, focus moves in, stays
+// in and returns to the play button on close).
 const VideoModal: FC<{
   isOpen: boolean;
   onClose: () => void;
   videoId: string;
-}> = ({ isOpen, onClose, videoId }) => {
+  title: string;
+  closeLabel: string;
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
+}> = ({ isOpen, onClose, videoId, title, closeLabel, returnFocusRef }) => {
   const [isClosing, setIsClosing] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) {
-      document.body.style.overflow = "";
-      return;
-    }
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setIsClosing(true);
     setTimeout(() => {
       onClose();
       setIsClosing(false);
+      returnFocusRef.current?.focus();
     }, 300);
-  };
+  }, [onClose, returnFocusRef]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, handleClose]);
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -87,17 +99,24 @@ const VideoModal: FC<{
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
       className={clsx(
-        "fixed inset-0 z-50 flex items-center justify-center",
+        "fixed inset-0 z-50 flex items-center justify-center overscroll-contain",
         "transition-opacity duration-300 ease-out",
         isClosing ? "opacity-0" : "opacity-100"
       )}
       onClick={handleBackdropClick}
     >
+      {/* Focus guard: Shift+Tab from the close button wraps to the video */}
+      <span tabIndex={0} className="sr-only" onFocus={() => iframeRef.current?.focus()} />
+
       {/* Lighter backdrop - shows page content underneath */}
       <div
+        aria-hidden="true"
         className={clsx(
-          "absolute inset-0 bg-black/50 backdrop-blur-[2px]",
+          "absolute inset-0 bg-black/50 backdrop-blur-[2px] pointer-events-none",
           "transition-opacity duration-300 ease-out",
           isClosing ? "opacity-0" : "opacity-100"
         )}
@@ -107,7 +126,7 @@ const VideoModal: FC<{
       <div
         className={clsx(
           "relative w-full h-full max-w-7xl max-h-[90vh] mx-4",
-          "transition-all duration-300 ease-out",
+          "transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
           isClosing 
             ? "opacity-0 scale-95 translate-y-4" 
             : "opacity-100 scale-100 translate-y-0"
@@ -115,11 +134,13 @@ const VideoModal: FC<{
       >
         {/* Close Button */}
         <button
+          ref={closeRef}
+          type="button"
           onClick={handleClose}
-          className="absolute -top-12 right-0 z-10 rounded-full bg-white/10 p-3 text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:scale-110"
-          aria-label="Close video"
+          className="absolute -top-12 right-0 z-10 rounded-full bg-white/10 p-3 text-white backdrop-blur-sm transition-[background-color,transform] hover:bg-white/20 hover:scale-110 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          aria-label={closeLabel}
         >
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg aria-hidden="true" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -128,8 +149,9 @@ const VideoModal: FC<{
         <div className="relative w-full h-full rounded-2xl overflow-hidden bg-black shadow-2xl">
           <div className="absolute inset-0">
             <iframe
+              ref={iframeRef}
               src={`https://www.youtube-nocookie.com/embed/${videoId}?${embedParams}`}
-              title="YouTube video"
+              title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="w-full h-full"
@@ -137,6 +159,9 @@ const VideoModal: FC<{
           </div>
         </div>
       </div>
+
+      {/* Focus guard: Tab out of the video wraps to the close button */}
+      <span tabIndex={0} className="sr-only" onFocus={() => closeRef.current?.focus()} />
     </div>
   );
 };
@@ -148,6 +173,10 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
   const videoId = getYouTubeVideoId(youtube_url);
   const bgColor = background_color || "#0a0a0a";
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const t = useUiCopy();
+  const playRef = useRef<HTMLButtonElement>(null);
+  const closeModal = useCallback(() => setIsModalOpen(false), []);
+  const titleText = (title ? (asText(title) ?? "") : "").trim() || t.video;
   const { requestPlay, notice } = useVideoConsent("YouTube", () => setIsModalOpen(true));
 
   const customThumbnail = thumbnail_image?.url;
@@ -177,14 +206,18 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
             <div className="relative overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900 group cursor-pointer transition-[border-color,box-shadow] duration-200 hover:border-neutral-700 hover:shadow-xl hover:shadow-blue-500/5 h-full flex flex-col">
               {videoId && thumbnailUrl ? (
                 <button
+                  ref={playRef}
+                  type="button"
                   onClick={requestPlay}
                   className="relative w-full h-full flex-1 overflow-hidden bg-neutral-950 min-h-[400px]"
-                  aria-label="Play video"
+                  aria-label={t.playVideo(titleText)}
                 >
                   {/* Thumbnail Image - GPU accelerated */}
                   <img
                     src={thumbnailUrl}
                     alt={thumbnail_image?.alt ?? ""}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover will-change-transform"
                     style={{
                       transform: 'scale(1)',
@@ -212,6 +245,7 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
                     <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
                       {/* Play triangle icon with animated gradient stroke */}
                       <svg
+                        aria-hidden="true"
                         className="w-8 h-8 sm:w-10 sm:h-10 ml-1 play-triangle-stroke"
                         viewBox="0 0 24 24"
                         fill="none"
@@ -249,6 +283,12 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
                     }
                     .play-triangle-outline {
                       animation: play-triangle-draw 2.5s linear infinite;
+                    }
+                    @media (prefers-reduced-motion: reduce) {
+                      .play-triangle-outline {
+                        animation: none;
+                        stroke-dashoffset: 0;
+                      }
                     }
                   `}</style>
 
@@ -307,8 +347,11 @@ const SmartValveVideo: FC<SmartValveVideoProps> = ({ slice }) => {
       {videoId && (
         <VideoModal
           isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
+          onClose={closeModal}
           videoId={videoId}
+          title={titleText}
+          closeLabel={t.smartValve.closeVideo}
+          returnFocusRef={playRef}
         />
       )}
     </div>

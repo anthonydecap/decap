@@ -1,11 +1,4 @@
-@font-face {
-  font-family: 'Mona Sans';
-  font-weight: 200 900;
-  font-display: block;
-  font-style: normal;
-  font-stretch: 75% 125%;
-  src: url('../fonts/Mona-Sans.var.woff2') format('woff2');
-}
+/* Mona Sans is loaded with next/font/local in src/app/layout.tsx (--font-mona-sans, display swap). */
 
 /* Apple-style hero animation for valve hero background */
 @keyframes apple-hero {
@@ -26,6 +19,11 @@
   animation: apple-hero 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   animation-delay: 0.2s;
   animation-fill-mode: both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-apple-hero {
+    animation: none;
+  }
 }
 
 /* Moving photo wall (site hero "Photo collage"): each column holds its photos twice, so moving

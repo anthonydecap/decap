@@ -29,7 +29,7 @@ const InstrumentSplit: FC<SliceComponentProps<any>> = ({ slice }) => {
                       "group relative flex flex-col overflow-hidden rounded-2xl lg:rounded-3xl",
                       hasImage
                         ? "aspect-[4/5] bg-neutral-900"
-                        : "border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:border-neutral-300 hover:shadow-md",
+                        : "border border-neutral-200 bg-white shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-neutral-300 hover:shadow-md",
                     )}
                   >
                     {hasImage ? (
@@ -37,7 +37,7 @@ const InstrumentSplit: FC<SliceComponentProps<any>> = ({ slice }) => {
                         {/* Full-bleed portrait image */}
                         <PrismicNextImage
                           field={col.image}
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
                           fallbackAlt=""
                         />
                         {/* Scrim for legibility */}

@@ -48,10 +48,11 @@ const ContactForm: FC<SliceComponentProps<any>> = ({ slice }) => {
         </FadeIn>
         {hasAside && (
           <FadeIn>
-            <aside className={`${cardClass} p-6 sm:p-8`}>
+            {/* A plain div: an <aside> inside the page's main landmark is flagged by axe. */}
+            <div className={`${cardClass} p-6 sm:p-8`}>
               {p.aside_title && <h3 className="site-heading text-xl text-ink">{p.aside_title}</h3>}
               <SiteRichText field={p.aside_body} className="mt-4 text-base leading-relaxed text-ink-muted" />
-            </aside>
+            </div>
           </FadeIn>
         )}
       </FadeInStagger>

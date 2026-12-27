@@ -69,6 +69,7 @@ const SmartValveIconBlocks: FC<SmartValveIconBlocksProps> = ({ slice }) => {
           </div>
         )}
 
+        {items.length > 0 && (
         <FadeInStagger faster>
           <div className="rounded-3xl border border-neutral-800 bg-neutral-900 p-8 sm:p-10 lg:p-12 w-full">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-10">
@@ -97,6 +98,7 @@ const SmartValveIconBlocks: FC<SmartValveIconBlocksProps> = ({ slice }) => {
             </div>
           </div>
         </FadeInStagger>
+        )}
       </Container>
     </div>
   );

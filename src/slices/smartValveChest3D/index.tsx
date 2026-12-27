@@ -14,6 +14,7 @@ import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import * as THREE from "three";
+import { useUiCopy } from "@/lib/ui-copy";
 
 const components: JSXMapSerializer = {
   hyperlink: ({ children }) => (
@@ -31,7 +32,7 @@ const AppleInteractionElegance = ({ isVisible }: { isVisible: boolean }) => {
       <div className="absolute inset-0">
         <div className="w-full h-full rounded-full border border-neutral-400 relative">
           <div
-            className="absolute inset-0 rounded-full border border-black/30 animate-pulse"
+            className="absolute inset-0 rounded-full border border-black/30 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "8s" }}
           ></div>
         </div>
@@ -42,7 +43,7 @@ const AppleInteractionElegance = ({ isVisible }: { isVisible: boolean }) => {
         {/* Top arrow */}
         <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
           <svg
-            className="w-6 h-6 text-neutral-400 animate-pulse"
+            className="w-6 h-6 text-neutral-400 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "0s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -60,7 +61,7 @@ const AppleInteractionElegance = ({ isVisible }: { isVisible: boolean }) => {
         {/* Left arrow */}
         <div className="absolute left-8 top-1/2 transform -translate-y-1/2">
           <svg
-            className="w-6 h-6 text-neutral-400 transform rotate-90 animate-pulse"
+            className="w-6 h-6 text-neutral-400 transform rotate-90 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "1s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -78,7 +79,7 @@ const AppleInteractionElegance = ({ isVisible }: { isVisible: boolean }) => {
         {/* Right arrow */}
         <div className="absolute right-8 top-1/2 transform -translate-y-1/2">
           <svg
-            className="w-6 h-6 text-neutral-400 transform -rotate-90 animate-pulse"
+            className="w-6 h-6 text-neutral-400 transform -rotate-90 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "2s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -96,7 +97,7 @@ const AppleInteractionElegance = ({ isVisible }: { isVisible: boolean }) => {
         {/* Bottom arrow */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
           <svg
-            className="w-6 h-6 text-neutral-400 transform rotate-180 animate-pulse"
+            className="w-6 h-6 text-neutral-400 transform rotate-180 animate-pulse motion-reduce:animate-none"
             style={{ animationDuration: "2s", animationDelay: "3s" }}
             viewBox="0 0 24 24"
             fill="none"
@@ -407,6 +408,7 @@ const WebGLContextReleaser = () => {
 };
 
 const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
+  const t = useUiCopy();
   const primary = slice.primary as any;
   const [isLoading, setIsLoading] = useState(true);
   const [webglError, setWebglError] = useState(false);
@@ -580,7 +582,7 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                         className="w-full h-full object-contain"
                       />
                       <p className="absolute bottom-4 left-4 right-4 text-center text-xs text-neutral-500">
-                        3D viewer unavailable — showing image
+                        {t.smartValve.viewerUnavailable}
                       </p>
                     </>
                   ) : background_image?.url ? (
@@ -590,17 +592,17 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                         className="w-full h-full object-cover"
                       />
                       <p className="absolute bottom-4 left-4 right-4 text-center text-xs text-neutral-500">
-                        3D viewer unavailable — showing image
+                        {t.smartValve.viewerUnavailable}
                       </p>
                     </>
                   ) : (
                     <div className="text-center px-6">
-                      <div className="mb-3 text-4xl opacity-60">◇</div>
+                      <div className="mb-3 text-4xl opacity-60" aria-hidden="true">◇</div>
                       <div className="text-sm font-medium text-neutral-300">
-                        3D viewer unavailable
+                        {t.smartValve.viewerUnavailable}
                       </div>
                       <div className="mt-2 text-xs text-neutral-500 max-w-xs">
-                        WebGL is disabled or not supported. The rest of this page works normally — try enabling WebGL or use another browser for the 3D model.
+                        {t.smartValve.webglHint}
                       </div>
                     </div>
                   )}
@@ -614,11 +616,11 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
 
               {/* Loading overlay */}
               {webglAvailable === true && !webglError && isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center  text-white pointer-events-none">
+                <div role="status" className="absolute inset-0 flex items-center justify-center  text-white pointer-events-none">
                   <div className="text-center">
-                    <div className="mb-2 text-sm">Loading 3D Model...</div>
+                    <div className="mb-2 text-sm">{t.smartValve.loading3d}</div>
                     <div className="h-1 w-32 rounded-full ">
-                      <div className="h-full w-1/3 rounded-full bg-white animate-pulse"></div>
+                      <div className="h-full w-1/3 rounded-full bg-white animate-pulse motion-reduce:animate-none" aria-hidden="true"></div>
                     </div>
                   </div>
                 </div>
@@ -648,7 +650,7 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                             };
                             applyCameraFromControlsRef.current = true;
                           }}
-                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none"
+                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         />
                       </label>
                       <label className="flex flex-col gap-0.5">
@@ -666,7 +668,7 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                             };
                             applyCameraFromControlsRef.current = true;
                           }}
-                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none"
+                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         />
                       </label>
                       <label className="flex flex-col gap-0.5">
@@ -684,7 +686,7 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                             };
                             applyCameraFromControlsRef.current = true;
                           }}
-                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none"
+                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         />
                       </label>
                     </div>
@@ -707,7 +709,7 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                               x: Number(e.target.value) || 0,
                             }))
                           }
-                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none"
+                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         />
                       </label>
                       <label className="flex flex-col gap-0.5">
@@ -722,7 +724,7 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                               y: Number(e.target.value) || 0,
                             }))
                           }
-                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none"
+                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         />
                       </label>
                       <label className="flex flex-col gap-0.5">
@@ -737,7 +739,7 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
                               z: Number(e.target.value) || 0,
                             }))
                           }
-                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none"
+                          className="w-full rounded border border-white/20 bg-black/50 px-2 py-1 text-white focus:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         />
                       </label>
                     </div>
@@ -750,11 +752,11 @@ const SmartValveChest3D: FC<SmartValveChest3DProps> = ({ slice }) => {
             <div className="mt-10 text-center">
               <div className="inline-flex items-center gap-6 text-neutral-400">
                 <span className="text-xs font-light tracking-[0.1em] uppercase">
-                  Drag to move
+                  {t.smartValve.dragMove}
                 </span>
                 <span className="w-px h-3 bg-neutral-600" aria-hidden />
                 <span className="text-xs font-light tracking-[0.1em] uppercase">
-                  Drag to rotate
+                  {t.smartValve.dragRotate}
                 </span>
               </div>
             </div>

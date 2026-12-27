@@ -206,7 +206,7 @@ export function SiteButton({
     <SiteLink
       field={field}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-full text-base font-semibold transition-all duration-300",
+        "inline-flex items-center justify-center gap-2 rounded-full text-base font-semibold transition duration-300",
         variant === "primary" && "bg-accent px-7 py-3 text-accent-contrast hover:opacity-90",
         variant === "secondary" && "border-2 border-ink px-7 py-2.5 text-ink hover:bg-ink hover:text-page",
         variant === "text" && "text-ink underline decoration-accent-soft underline-offset-4 hover:decoration-accent",
@@ -222,4 +222,4 @@ export function SiteButton({
 }
 
 /** Card surface shared by grids (a tinted band swaps page and surface, so cards stay distinct). */
-export const cardClass = "rounded-2xl border border-line bg-surface transition-all duration-300 lg:rounded-3xl";
+export const cardClass = "rounded-2xl border border-line bg-surface transition duration-300 lg:rounded-3xl";

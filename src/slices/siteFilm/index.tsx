@@ -6,7 +6,7 @@ import { isFilled } from "@prismicio/client";
 import clsx from "clsx";
 import { type SliceComponentProps } from "@prismicio/react";
 import { Play } from "@phosphor-icons/react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import { MediaSlot } from "@/components/MediaSlot";
@@ -157,17 +157,24 @@ function Cinema({ film }: { film: Film }) {
           {film.player}
           {!film.player && (
             <>
-              <button
-                type="button"
-                onClick={() => film.playFrom(undefined)}
-                aria-label={film.t.playVideo(film.title)}
-                className="group absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white focus-visible:outline-none"
-              >
-                {film.p.eyebrow && <Eyebrow className="text-white/80">{film.p.eyebrow}</Eyebrow>}
-                <h2 className={clsx("site-heading max-w-4xl text-4xl leading-[1.05] sm:text-6xl lg:text-7xl", film.p.eyebrow && "mt-4")}>{film.p.title}</h2>
-                <PlayCircle className="mt-8 h-16 w-16 sm:mt-10 sm:h-20 sm:w-20" />
-                {film.p.button_label && <span className="mt-4 text-sm font-semibold text-white/80">{film.p.button_label}</span>}
-              </button>
+              {/* The whole frame is the play button; the title sits over it (not inside it, so it
+                  stays in the page's heading outline) and lets clicks through. */}
+              <div className="group absolute inset-0">
+                <button
+                  type="button"
+                  onClick={() => film.playFrom(undefined)}
+                  aria-label={film.t.playVideo(film.title)}
+                  className="absolute inset-0 focus-visible:outline-none"
+                />
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+                  {film.p.eyebrow && <Eyebrow className="text-white/80">{film.p.eyebrow}</Eyebrow>}
+                  <h2 className={clsx("site-heading max-w-4xl text-4xl leading-[1.05] sm:text-6xl lg:text-7xl", film.p.eyebrow && "mt-4")}>{film.p.title}</h2>
+                  <span aria-hidden="true" className="contents">
+                    <PlayCircle className="mt-8 h-16 w-16 group-has-[:active]:scale-[0.98] group-has-[:focus-visible]:ring-4 group-has-[:focus-visible]:ring-white/40 sm:mt-10 sm:h-20 sm:w-20" />
+                    {film.p.button_label && <span className="mt-4 text-sm font-semibold text-white/80">{film.p.button_label}</span>}
+                  </span>
+                </div>
+              </div>
               {film.notice}
             </>
           )}
@@ -197,6 +204,9 @@ function Pinned({ film }: { film: Film }) {
   const filmRadius = useTransform(scrollYProgress, [0.55, 0.7], [24, 0]);
   const controls = useTransform(scrollYProgress, [0.62, 0.72], [0, 1]);
   const controlsEvents = useTransform(scrollYProgress, (v) => (v > 0.62 ? "auto" : "none"));
+  // Not reachable by keyboard until it can be seen.
+  const [controlsShown, setControlsShown] = useState(false);
+  useMotionValueEvent(scrollYProgress, "change", (v) => setControlsShown(v > 0.66));
 
   return (
     <Shell film={film}>
@@ -219,6 +229,7 @@ function Pinned({ film }: { film: Film }) {
                 <motion.button
                   type="button"
                   style={{ opacity: controls, pointerEvents: controlsEvents }}
+                  inert={!controlsShown || undefined}
                   onClick={() => film.playFrom(undefined)}
                   aria-label={film.t.playVideo(film.title)}
                   className="group absolute inset-0 flex flex-col items-center justify-center bg-black/30 text-white focus-visible:outline-none"

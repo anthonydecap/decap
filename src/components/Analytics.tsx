@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
@@ -45,7 +45,7 @@ function Toggle({ label, description, checked, disabled, onChange }: { label: st
           disabled && "opacity-50",
         )}
       >
-        <span className={clsx("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition", checked ? "left-5.5" : "left-0.5")} />
+        <span className={clsx("absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform", checked && "translate-x-5")} />
       </span>
     </label>
   );
@@ -58,22 +58,33 @@ export function Analytics() {
   const [draft, setDraft] = useState<Consent>({ statistics: false, videos: false });
   const pathname = usePathname() ?? "/";
   const t = useUiCopy().cookie;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  /** Set when the visitor reopens the banner (footer "Cookie settings"): focus goes back there on close. */
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     // First visit: ask. localStorage only exists in the browser, so this waits until mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (readConsent() === null) setOpen(true);
     return onOpenCookieSettings(() => {
+      returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setDraft(readConsent() ?? { statistics: false, videos: false });
       setDetails(true);
       setOpen(true);
     });
   }, []);
 
+  // Reopened on request: move focus into the banner so keyboard and screen reader users land on it.
+  useEffect(() => {
+    if (open && returnFocusRef.current) dialogRef.current?.focus();
+  }, [open]);
+
   const choose = (v: Consent) => {
     saveConsent(v);
     setOpen(false);
     setDetails(false);
+    returnFocusRef.current?.focus();
+    returnFocusRef.current = null;
     // Withdrawing consent after GA loaded: stop collection now; the script is gone on next load.
     if (!v.statistics && typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: "denied" });
   };
@@ -91,10 +102,12 @@ export function Analytics() {
 
       {open && (
         <div
+          ref={dialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="false"
           aria-labelledby="cookie-title"
-          className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-h-[85vh] max-w-lg overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 text-neutral-950 shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6"
+          className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-h-[85vh] max-w-lg overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 text-neutral-950 shadow-2xl outline-none sm:inset-x-auto sm:right-6 sm:bottom-6"
         >
           <h2 id="cookie-title" className="font-display text-base font-semibold">
             {t.title}

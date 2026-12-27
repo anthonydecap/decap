@@ -30,8 +30,9 @@ export function ShowcaseBlock({
     <section className="bg-page py-1.5 sm:py-2">
       <Container>
         <FadeIn
-          // The colour tokens (ink, muted, buttons) follow the block, not the page.
-          data-tone={tone === "dark" ? "inverse" : undefined}
+          // The colour tokens (ink, muted, buttons) follow the block, not the page: "light" brings
+          // dark ink on dark page styles (globals.css), light page styles keep their own ink.
+          data-tone={tone === "dark" ? "inverse" : "light"}
           className={clsx(
             "overflow-hidden rounded-3xl px-6 py-20 text-ink sm:px-12 sm:py-24 lg:py-28",
             tone === "dark" ? "bg-black" : "bg-[#f5f5f7]",

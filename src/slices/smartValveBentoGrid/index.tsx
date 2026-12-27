@@ -11,6 +11,7 @@ import {
 import { Container } from "@/components/Container";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import { SMARTVALVE_GRADIENT } from "@/lib/brand";
+import clsx from "clsx";
 
 
 function getGradient(index: number): string {
@@ -30,11 +31,9 @@ const components: JSXMapSerializer = {
 /** Image layer + gradient bar; shared by all styles that use an image. */
 function BentoImageLayer({
   item,
-  index,
   gradient,
 }: {
   item: any;
-  index: number;
   gradient: string;
 }) {
   const hasImage = item.background_image?.url;
@@ -62,7 +61,6 @@ function BentoImageLayer({
               field={item.background_image}
               className="h-full w-full object-cover"
               style={filterStyle}
-              priority={index < 2}
               fallbackAlt=""
             />
           )}
@@ -77,18 +75,16 @@ function BentoImageLayer({
 /** Single cell: layout varies by cell_style. */
 function BentoCell({
   item,
-  index,
   gradient,
 }: {
   item: any;
-  index: number;
   gradient: string;
 }) {
   const style = (item.cell_style as string) || "default";
   const hasImage = item.background_image?.url;
 
   const baseClasses =
-    "group relative overflow-hidden rounded-2xl lg:rounded-3xl flex flex-col min-h-0 h-full bg-neutral-900 transition-all duration-300";
+    "group relative overflow-hidden rounded-2xl lg:rounded-3xl flex flex-col min-h-0 h-full bg-neutral-900";
 
   // text_only: no image, gradient tint + large text
   if (style === "text_only") {
@@ -99,7 +95,7 @@ function BentoCell({
           style={{ background: gradient }}
         />
         <div className="absolute top-0 left-0 right-0 h-0.5 z-10" style={{ background: gradient }} />
-        <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 flex-1 transition-opacity duration-300 group-hover:opacity-0">
+        <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 flex-1 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           {item.item_title && (
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight mb-3">
               {item.item_title}
@@ -119,8 +115,8 @@ function BentoCell({
   if (style === "stat") {
     return (
       <div className={baseClasses}>
-        {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-        <div className="relative z-10 flex flex-col justify-center items-center p-6 sm:p-8 flex-1 text-center transition-opacity duration-300 group-hover:opacity-0">
+        {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+        <div className="relative z-10 flex flex-col justify-center items-center p-6 sm:p-8 flex-1 text-center transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           {item.item_title && (
             <span
               className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tabular-nums block mb-2"
@@ -143,8 +139,8 @@ function BentoCell({
   if (style === "stat_compact") {
     return (
       <div className={baseClasses}>
-        {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-        <div className="relative z-10 flex flex-col justify-center items-center p-5 sm:p-6 flex-1 text-center transition-opacity duration-300 group-hover:opacity-0">
+        {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+        <div className="relative z-10 flex flex-col justify-center items-center p-5 sm:p-6 flex-1 text-center transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           {item.item_title && (
             <span className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums block mb-1.5 drop-shadow-md">
               {item.item_title}
@@ -164,8 +160,8 @@ function BentoCell({
   if (style === "stat_minimal") {
     return (
       <div className={baseClasses}>
-        {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-        <div className="relative z-10 mt-auto p-5 sm:p-6 transition-opacity duration-300 group-hover:opacity-0">
+        {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+        <div className="relative z-10 mt-auto p-5 sm:p-6 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           <div className="flex items-baseline gap-2 flex-wrap">
             {item.item_title && (
               <span className="font-display text-2xl sm:text-3xl font-semibold text-white tabular-nums drop-shadow-md">
@@ -187,8 +183,8 @@ function BentoCell({
   if (style === "stat_soft") {
     return (
       <div className={baseClasses}>
-        {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-        <div className="relative z-10 flex flex-col justify-center items-center p-6 sm:p-7 flex-1 text-center transition-opacity duration-300 group-hover:opacity-0">
+        {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+        <div className="relative z-10 flex flex-col justify-center items-center p-6 sm:p-7 flex-1 text-center transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           {item.item_description && (
             <div className="text-xs uppercase tracking-wider text-white/70 mb-2">
               <PrismicRichText field={item.item_description} components={components} />
@@ -208,8 +204,8 @@ function BentoCell({
   if (style === "quote") {
     return (
       <div className={baseClasses}>
-        {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-        <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 flex-1 transition-opacity duration-300 group-hover:opacity-0">
+        {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+        <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 flex-1 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           {item.item_description && (
             <blockquote className="text-lg sm:text-xl lg:text-2xl text-white/95 leading-snug italic font-serif mb-4 drop-shadow-md">
               <PrismicRichText field={item.item_description} components={components} />
@@ -217,7 +213,7 @@ function BentoCell({
           )}
           {item.item_title && (
             <cite className="text-sm text-white/70 not-italic">
-              — {item.item_title}
+              {item.item_title}
             </cite>
           )}
         </div>
@@ -229,8 +225,8 @@ function BentoCell({
   if (style === "large_headline") {
     return (
       <div className={baseClasses}>
-        {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-        <div className="relative z-10 mt-auto p-5 sm:p-6 lg:p-8 transition-opacity duration-300 group-hover:opacity-0">
+        {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+        <div className="relative z-10 mt-auto p-5 sm:p-6 lg:p-8 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           {item.item_title && (
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight mb-3 drop-shadow-sm">
               {item.item_title}
@@ -250,8 +246,8 @@ function BentoCell({
   if (style === "minimal") {
     return (
       <div className={baseClasses}>
-        {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-        <div className="relative z-10 flex flex-col justify-end flex-1 p-5 sm:p-6 transition-opacity duration-300 group-hover:opacity-0">
+        {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+        <div className="relative z-10 flex flex-col justify-end flex-1 p-5 sm:p-6 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
           {item.item_title && (
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white leading-tight drop-shadow-lg">
               {item.item_title}
@@ -265,8 +261,8 @@ function BentoCell({
   // default: classic image + title + description at bottom
   return (
     <div className={baseClasses}>
-      {hasImage && <BentoImageLayer item={item} index={index} gradient={gradient} />}
-      <div className="relative z-10 mt-auto p-5 sm:p-6 transition-opacity duration-300 group-hover:opacity-0">
+      {hasImage && <BentoImageLayer item={item} gradient={gradient} />}
+      <div className="relative z-10 mt-auto p-5 sm:p-6 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-0">
         {item.item_title && (
           <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-2 drop-shadow-sm">
             {item.item_title}
@@ -282,7 +278,11 @@ function BentoCell({
   );
 }
 
-/** Exactly 4 items. Layout like reference: left col = tall top + short bottom; right col = two equal cells. */
+/** Wrapper of one cell in the 4-item bento: auto height (with a minimum) on phones, a share of the
+ *  column from sm up. On phones it is a grid, so the cell stretches to the wrapper's height. */
+const cellWrap = "grid min-h-[18rem] sm:block sm:min-h-0 sm:h-full";
+
+/** 4 items. Layout like reference: left col = tall top + short bottom; right col = two equal cells. */
 const SmartValveBentoGrid: FC<SliceComponentProps<any>> = ({ slice }) => {
   const { section_title, section_subtitle, background_color } = slice.primary;
   const bgColor = background_color || "#0a0a0a";
@@ -309,38 +309,47 @@ const SmartValveBentoGrid: FC<SliceComponentProps<any>> = ({ slice }) => {
         )}
 
         <FadeInStagger faster>
-          {/* Picture-style bento. Aspect 3/2 for a shorter section. */}
-          <div
-            className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5 w-full"
-            style={{ aspectRatio: "3/2" }}
-          >
-            {/* Left column: item 0 (tall), item 2 (short) */}
-            <div className="flex flex-col gap-3 sm:gap-4 lg:gap-5 min-h-0">
-              <div className="flex-[1.5] min-h-0 h-full">
-                <FadeIn className="h-full">
-                  <BentoCell item={items[0]} index={0} gradient={getGradient(0)} />
-                </FadeIn>
+          {items.length === 4 ? (
+            /* Picture-style bento. Aspect 3/2 for a shorter section from sm up; one column with
+               auto-height cells on phones, so the text is never clipped. */
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 sm:aspect-[3/2] lg:gap-5 w-full">
+              {/* Left column: item 0 (tall), item 2 (short) */}
+              <div className="flex flex-col gap-3 sm:gap-4 lg:gap-5 sm:min-h-0">
+                <div className={clsx(cellWrap, "sm:flex-[1.5]")}>
+                  <FadeIn className="h-full">
+                    <BentoCell item={items[0]} gradient={getGradient(0)} />
+                  </FadeIn>
+                </div>
+                <div className={clsx(cellWrap, "sm:flex-1")}>
+                  <FadeIn className="h-full">
+                    <BentoCell item={items[2]} gradient={getGradient(2)} />
+                  </FadeIn>
+                </div>
               </div>
-              <div className="flex-1 min-h-0 h-full">
-                <FadeIn className="h-full">
-                  <BentoCell item={items[2]} index={2} gradient={getGradient(2)} />
-                </FadeIn>
+              {/* Right column: same as left but reversed: short top, tall (square) bottom */}
+              <div className="flex flex-col gap-3 sm:gap-4 lg:gap-5 sm:min-h-0">
+                <div className={clsx(cellWrap, "sm:flex-1")}>
+                  <FadeIn className="h-full">
+                    <BentoCell item={items[1]} gradient={getGradient(1)} />
+                  </FadeIn>
+                </div>
+                <div className={clsx(cellWrap, "sm:flex-[1.5]")}>
+                  <FadeIn className="h-full">
+                    <BentoCell item={items[3]} gradient={getGradient(3)} />
+                  </FadeIn>
+                </div>
               </div>
             </div>
-            {/* Right column: same as left but reversed — short top, tall (square) bottom */}
-            <div className="flex flex-col gap-3 sm:gap-4 lg:gap-5 min-h-0">
-              <div className="flex-1 min-h-0 h-full">
-                <FadeIn className="h-full">
-                  <BentoCell item={items[1]} index={1} gradient={getGradient(1)} />
+          ) : items.length > 0 ? (
+            /* Fewer than 4 items: a plain grid of the cells there are. */
+            <div className={clsx("grid grid-cols-1 gap-3 sm:gap-4 lg:gap-5 w-full", items.length > 1 && "sm:grid-cols-2")}>
+              {items.map((item: any, index: number) => (
+                <FadeIn key={index} className="grid min-h-[18rem] sm:min-h-[22rem]">
+                  <BentoCell item={item} gradient={getGradient(index)} />
                 </FadeIn>
-              </div>
-              <div className="flex-[1.5] min-h-0 h-full">
-                <FadeIn className="h-full">
-                  <BentoCell item={items[3]} index={3} gradient={getGradient(3)} />
-                </FadeIn>
-              </div>
+              ))}
             </div>
-          </div>
+          ) : null}
         </FadeInStagger>
       </Container>
     </div>

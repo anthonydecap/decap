@@ -27,7 +27,7 @@ const InstrumentHeader: FC<SliceComponentProps<any>> = ({ slice }) => {
           <MuxVideoLayer src={muxUrl} className="absolute inset-0 h-full w-full" />
         </div>
       )}
-      <div className={clsx("absolute inset-0", overlayClass(p.overlay_opacity))} />
+      <div aria-hidden="true" className={clsx("absolute inset-0", overlayClass(p.overlay_opacity))} />
 
       <Container className="relative z-10 py-24 text-center sm:py-32 lg:py-40">
         <FadeInStagger>
@@ -47,7 +47,7 @@ const InstrumentHeader: FC<SliceComponentProps<any>> = ({ slice }) => {
           )}
           {p.body && (
             <FadeIn>
-              <div className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-300">
+              <div className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-100">
                 <PrismicRichText field={p.body} components={instrumentRichText} />
               </div>
             </FadeIn>
@@ -58,7 +58,7 @@ const InstrumentHeader: FC<SliceComponentProps<any>> = ({ slice }) => {
                 <Button
                   invert
                   href={p.primary_button_link}
-                  className="px-8 py-3.5 text-base shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
+                  className="px-8 py-3.5 text-base shadow-lg transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 hover:shadow-xl"
                 >
                   {p.primary_button_text}
                 </Button>
@@ -66,7 +66,7 @@ const InstrumentHeader: FC<SliceComponentProps<any>> = ({ slice }) => {
               {p.secondary_button_text && (
                 <PrismicNextLink
                   field={p.secondary_button_link}
-                  className="inline-flex rounded-full border border-white/30 px-8 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:border-white/60 hover:bg-white/10"
+                  className="inline-flex rounded-full border border-white/30 px-8 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:border-white/60 hover:bg-white/10"
                 >
                   <span className="relative top-px">{p.secondary_button_text}</span>
                 </PrismicNextLink>
@@ -75,7 +75,7 @@ const InstrumentHeader: FC<SliceComponentProps<any>> = ({ slice }) => {
           </FadeIn>
           {p.footnote && (
             <FadeIn>
-              <p className="mt-8 text-sm text-neutral-400">{p.footnote}</p>
+              <p className="mt-8 text-sm text-neutral-200">{p.footnote}</p>
             </FadeIn>
           )}
         </FadeInStagger>
