@@ -63,14 +63,6 @@ export default {
       ],
     },
     {
-      type: "site_film",
-      primary: {
-        style: "Editorial",
-        title: "Hear the accordion play",
-        video: "https://www.youtube.com/watch?v=H6u7nLRPBR4",
-      },
-    },
-    {
       type: "site_tiles",
       items: [
         {
