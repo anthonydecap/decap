@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-19T01:42:38+0000",
+ "basedOn": "2026-12-19T02:06:27+0000",
  "doc": {
   "id": "aHUKPBEAACcAdSwD",
   "uid": "home",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayXhEBEAACcAs5LP&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aHUKPBEAACcAdSwD%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aHUKPBEAACcAdSwD%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2025-07-14T13:46:50+0000",
-  "last_publication_date": "2026-12-19T01:42:38+0000",
+  "last_publication_date": "2026-12-19T02:06:27+0000",
   "slugs": [
    "decap-herentals"
   ],
@@ -171,7 +171,7 @@
      "primary": {
       "layout": "Photo collage",
       "eyebrow": "Organ builders since 1895",
-      "title": "Real dance organs, built by musicians in Herentals",
+      "title": "Dance organs, built by musicians in Herentals",
       "intro": [
        {
         "type": "paragraph",
@@ -182,13 +182,13 @@
       "primary_cta_label": "Discover our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "b6e65198-b3a7-4d95-a477-43383d050b8e",
+       "key": "c5ba2605-6510-405d-937b-3f44278c871a",
        "url": "/organs"
       },
       "secondary_cta_label": "Self-playing instruments",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "a966b485-351b-4b27-8a21-a1d1a3af766b",
+       "key": "5e74bdc8-f46b-4919-93a2-c9f07c57b7ed",
        "url": "/instruments"
       },
       "note": null,
@@ -219,13 +219,13 @@
        "size": "Full",
        "style": "Dark",
        "eyebrow": "Organs",
-       "title": "Real dance organs, built to order.",
+       "title": "Dance organs, built to order.",
        "tagline": "Organs made to dance to, from our Herentals workshop. Modular or fully bespoke.",
        "note": null,
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "461ee53e-4563-41f7-b8ff-8a464fa5b1f0",
+        "key": "2414ffd6-831a-4c14-8022-762b5974bdc5",
         "url": "/organs"
        },
        "secondary_label": null,
@@ -265,19 +265,19 @@
        "size": "Half",
        "style": "Light",
        "eyebrow": "Self-playing instruments",
-       "title": "A real accordion. Playing itself.",
+       "title": "An accordion that plays itself.",
        "tagline": "Accordion, pipes, drums and xylophones, played by MIDI.",
        "note": null,
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "3a2826c8-9e65-4ed6-8e2e-30fae689082f",
+        "key": "92f05fe3-7e42-4e29-8347-9c1c73c14e7d",
         "url": "/instruments"
        },
        "secondary_label": "Accordion Pedestal",
        "secondary_link": {
         "link_type": "Web",
-        "key": "86484189-b041-4f8c-b2b2-31de022cb833",
+        "key": "98623192-8200-4b39-876a-88aab3d361b2",
         "url": "/accordion"
        },
        "show_buttons": false,
@@ -286,7 +286,7 @@
          "width": 940,
          "height": 1672
         },
-        "alt": "Black Accordion Pedestal with a real accordion",
+        "alt": "Black Accordion Pedestal with its accordion",
         "copyright": null,
         "url": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png?auto=format,compress",
         "id": "rvQzG9KCX_IzN60v",
@@ -319,13 +319,13 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "c73c24f3-e749-4639-854e-a4bc49ee87f4",
+        "key": "d0b4913a-ed04-4e79-bc31-ff8d7d674f9d",
         "url": "/organ-pipes"
        },
        "secondary_label": "Order pipes",
        "secondary_link": {
         "link_type": "Web",
-        "key": "6b533300-2299-406c-aa3d-d134dec603bb",
+        "key": "37c9cdb5-aca1-4b73-b3d6-780c30a2456d",
         "url": "/organ-pipes#contact-form"
        },
        "show_buttons": false,
@@ -367,13 +367,13 @@
        "primary_label": "Discover",
        "primary_link": {
         "link_type": "Web",
-        "key": "25e984d3-0ecd-4bcb-bf7e-7ada331d3653",
+        "key": "67b914ee-0405-4095-8a11-e7cf6f9bb5c6",
         "url": "/smartvalve"
        },
        "secondary_label": "Configurator",
        "secondary_link": {
         "link_type": "Web",
-        "key": "2c0ff3de-2e63-48f8-adf9-35ef670373c3",
+        "key": "6a393d7b-e7ec-46f3-bd24-93faff0f86a8",
         "url": "/configurator"
        },
        "show_buttons": true,
@@ -409,19 +409,19 @@
        "size": "Full",
        "style": "Light",
        "eyebrow": "Brass Core",
-       "title": "A real trumpet. Played by sound.",
+       "title": "A trumpet, played by sound.",
        "tagline": "A voice-coil embouchure for trumpet and trombone. No changes to the instrument.",
        "note": null,
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "0b575340-41ce-49d6-a07e-ef6fa4380918",
+        "key": "8227705f-e94a-48bf-9a36-6ca7e51d259d",
         "url": "/brass-core"
        },
        "secondary_label": "Order",
        "secondary_link": {
         "link_type": "Web",
-        "key": "9ef4a318-7d3d-4290-911b-8ca517ab9442",
+        "key": "a3a17688-8dfa-4347-9032-96385a6f159f",
         "url": "/brass-core#contact-form"
        },
        "show_buttons": false,
@@ -507,7 +507,7 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "dcacfd52-894b-42eb-8ffd-1a13aec5af0a",
+        "key": "c9ebc1c1-f4b0-4214-a0e8-eec4e9074acf",
         "url": "/software"
        },
        "secondary_label": null,
@@ -561,7 +561,7 @@
          "width": 1536,
          "height": 1024
         },
-        "alt": "Accordion Pedestal with a real accordion in a living room",
+        "alt": "Accordion Pedestal in a living room",
         "copyright": null,
         "url": "https://images.prismic.io/decap/A8Bsxxw_60EbWrje_WhatsAppImage2026-05-05at21.25.46.jpeg?auto=format,compress",
         "id": "A8Bsxxw_60EbWrje",
@@ -575,10 +575,10 @@
        "image_brief": "Accordion Pedestal in a living room at a customer's home, warm evening light, 4:3",
        "image_position": "Center",
        "eyebrow": "At home",
-       "title": "A real accordion in the living room.",
+       "title": "A self-playing accordion in the living room.",
        "link": {
         "link_type": "Web",
-        "key": "3f4babee-a1c7-42bc-8c28-9c8860511c45",
+        "key": "25228cac-b27f-4691-9113-8160efbfe224",
         "url": "/accordion"
        }
       },
@@ -605,7 +605,7 @@
        "title": "Plays all evening, on its own.",
        "link": {
         "link_type": "Web",
-        "key": "d0d272ed-e456-4e35-83d3-5d3576790b05",
+        "key": "fe297a8a-9bda-46a6-bcdc-ae2d19052930",
         "url": "/organs"
        }
       },
@@ -632,7 +632,7 @@
        "title": "Sized for the room, from café to festival.",
        "link": {
         "link_type": "Web",
-        "key": "1ef8ee43-0029-4a6c-9e77-59086946fb7b",
+        "key": "615d4246-7a30-4291-8c5a-3651acd25dff",
         "url": "/organs"
        }
       },
@@ -659,7 +659,7 @@
        "title": "On tour and on display.",
        "link": {
         "link_type": "Web",
-        "key": "06416089-d1d6-4a16-a151-d6ce9957254e",
+        "key": "0bf031be-d2d7-4513-acd4-9062aecb2285",
         "url": "/work"
        }
       }
@@ -727,7 +727,7 @@
       "cta_label": "Why a Decap plays differently",
       "cta_link": {
        "link_type": "Web",
-       "key": "52656d09-eb07-4947-b739-3fb3b4be3542",
+       "key": "6f247689-4f1b-46ba-bfb1-9f5fa28ff18f",
        "url": "/organs"
       },
       "tone": "Tinted"
@@ -1068,7 +1068,7 @@
       "primary_cta_label": "Contact the workshop",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "17cc96ff-5738-456d-91d4-ec4839f92ce2",
+       "key": "785ce2eb-32a9-4899-b295-ec284fe0358f",
        "url": "/contact"
       },
       "secondary_cta_label": null,
@@ -1085,7 +1085,7 @@
     }
    ],
    "meta_title": "Dance Organs Built by Musicians | Decap Herentals",
-   "meta_description": "Real dance organs from Herentals, built by musicians since 1933: dynamics and volume control, orchestrions, self-playing instruments and smARTvalve.",
+   "meta_description": "Dance organs from Herentals, built by musicians since 1933: dynamics and volume control, orchestrions, self-playing instruments and smARTvalve.",
    "meta_image": {}
   }
  }

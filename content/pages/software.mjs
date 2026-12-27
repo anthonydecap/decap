@@ -6,7 +6,7 @@ export default {
   theme: "decap",
   meta_title: "Organ & Orchestrion Software | Decap Herentals",
   meta_description:
-    "Virtual Orchestrion plays your Decap instruments and QRS pianos. MIDIMapper lets arrangers hear organ arrangements with real organ samples. Free trial.",
+    "Virtual Orchestrion plays your Decap instruments and QRS pianos. MIDIMapper lets arrangers hear organ arrangements with organ samples. Free trial.",
   slices: [
     {
       type: "site_hero",
@@ -43,7 +43,7 @@ export default {
         {
           tag: "For arrangers",
           title: "MIDIMapper",
-          body: "Routes MIDI from your DAW to real organ samples, so you hear an arrangement as registrations, not General MIDI sounds. Up to 12 layers per map, 64 channels and WAV export.",
+          body: "Routes MIDI from your DAW to organ samples, so you hear an arrangement as registrations, not General MIDI sounds. Up to 12 layers per map, 64 channels and WAV export.",
           price: "€ 150 excl. VAT",
           link_label: "MIDIMapper and free trial",
           link: "/midimapper",
@@ -90,7 +90,7 @@ export default {
       primary: {
         eyebrow: "Arranging for organ?",
         title: "Try MIDIMapper for free",
-        body: "Download the trial, connect it to your DAW and hear your arrangement with real organ samples.",
+        body: "Download the trial, connect it to your DAW and hear your arrangement with organ samples.",
         price: "€ 150",
         price_note: "excl. VAT, full licence",
         primary_cta_label: "Get the free trial",

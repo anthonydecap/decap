@@ -1,4 +1,4 @@
-/** MIDIMapper product page (Prismic page "midimapper"): MIDI router and player with real organ samples, for arrangers. */
+/** MIDIMapper product page (Prismic page "midimapper"): MIDI router and player with organ samples, for arrangers. */
 export default {
   type: "page",
   uid: "midimapper",
@@ -6,16 +6,16 @@ export default {
   theme: "decap",
   meta_title: "MIDIMapper: Organ Arranging Software | Decap Herentals",
   meta_description:
-    "MIDIMapper routes MIDI from your DAW to real organ samples, so you hear an organ arrangement as it will sound. € 150 excl. VAT. Download the free trial.",
+    "MIDIMapper routes MIDI from your DAW to organ samples, so you hear an organ arrangement as it will sound. € 150 excl. VAT. Download the free trial.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         eyebrow: "MIDIMapper, for arrangers",
-        title: "Hear your organ arrangement with real organ samples",
+        title: "Hear your organ arrangement with organ samples",
         intro:
-          "Arranging for a street organ or pipe organ usually means writing blind until the music reaches the instrument. MIDIMapper takes the MIDI from your arranging software, routes it through your own maps and plays it with real organ samples. What you hear while arranging is much closer to what the organ will play.",
+          "Arranging for a street organ or pipe organ usually means writing blind until the music reaches the instrument. MIDIMapper takes the MIDI from your arranging software, routes it through your own maps and plays it with organ samples. What you hear while arranging is much closer to what the organ will play.",
         primary_cta_label: "Get the free trial in the shop",
         primary_cta_link: "/software/midi-mapper",
         secondary_cta_label: "All Decap software",
@@ -30,7 +30,7 @@ export default {
         eyebrow: "What it does",
         title: "MIDI routing and organ playback in one program",
         body:
-          "MIDIMapper reads a MIDI input and sends each note to one or more outputs, following maps you define. A map can stack up to 12 layers, so you hear registrations in context: a Jazz Flute with and without tremolo, or a woodblock added on a note.\n\nBecause the sound comes from real organ samples instead of General MIDI sounds, you judge balance and registration while you arrange, not after the book is cut.",
+          "MIDIMapper reads a MIDI input and sends each note to one or more outputs, following maps you define. A map can stack up to 12 layers, so you hear registrations in context: a Jazz Flute with and without tremolo, or a woodblock added on a note.\n\nBecause the sound comes from organ samples instead of General MIDI sounds, you judge balance and registration while you arrange, not after the book is cut.",
         media_side: "Image right",
         aspect: "Landscape 4:3",
         image_brief: "Screenshot of a MIDIMapper map with several layers visible, 4:3",
@@ -70,7 +70,7 @@ export default {
         layout: "Spec list",
       },
       items: [
-        { label: "Sound", value: "Real pipe organ samples; custom samples supported" },
+        { label: "Sound", value: "Pipe organ samples; custom samples supported" },
         { label: "MapCreator", value: "Built-in editor for your own MIDI routing" },
         { label: "Layers", value: "Up to 12 per map, to stack registrations" },
         { label: "Switches", value: "Registration patch switches and note switches" },
@@ -108,7 +108,7 @@ export default {
         {
           question: "Why adjust note lengths?",
           answer:
-            "Mapper timing, book note lengths and the real organ's response differ. A global note length in milliseconds lets you compensate, and the drum delay switch matches book or arrangement timing.",
+            "Mapper timing, book note lengths and the organ's own response differ. A global note length in milliseconds lets you compensate, and the drum delay switch matches book or arrangement timing.",
         },
         {
           question: "How do I buy the full licence?",

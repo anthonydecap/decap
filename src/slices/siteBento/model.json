@@ -2,7 +2,7 @@
   "id": "site_bento",
   "type": "SharedSlice",
   "name": "SiteBento",
-  "description": "Apple-style bento grid of key facts: big numbers, short texts and small built-in visuals.",
+  "description": "Apple-style bento grid: key facts (big numbers, short texts, small built-in visuals) or product tiles with whole, uncropped photos.",
   "variations": [
     {
       "id": "default",
@@ -57,7 +57,8 @@
               "Small",
               "Wide",
               "Tall",
-              "Large"
+              "Large",
+              "Full"
             ],
             "default_value": "Small"
           }
@@ -130,6 +131,21 @@
             "label": "Link",
             "allowTargetBlank": true,
             "select": null
+          }
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Photo (shown whole: renders and cut-outs work best)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image_brief": {
+          "type": "Text",
+          "config": {
+            "label": "Photo brief (shown while the image is empty)",
+            "placeholder": "e.g. Accordion Pedestal, front view, black backdrop, 4:3"
           }
         }
       }

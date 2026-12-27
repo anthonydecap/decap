@@ -43,7 +43,7 @@ export default {
         eyebrow: "Brass Core",
         title: "Live brass, played from an audio signal",
         body:
-          "Brass Core puts a real trumpet or trombone on stage and plays it from your own audio or MIDI. A voice-coil motor in a pressure chamber replaces the player's lips, and the instrument's own resonance shapes the tone. No drilling, no changes to the instrument.\n\nCircus Ronaldo uses it for its automated brass section.",
+          "Brass Core puts a trumpet or trombone on stage and plays it from your own audio or MIDI. A voice-coil motor in a pressure chamber replaces the player's lips, and the instrument's own resonance shapes the tone. No drilling, no changes to the instrument.\n\nCircus Ronaldo uses it for its automated brass section.",
         media_side: "Image right",
         aspect: "Landscape 4:3",
         cta_label: "Brass Core — Orchestrionix",

@@ -5,14 +5,14 @@ export default {
   "title": "Decap Herentals",
   "theme": "decap",
   "meta_title": "Dance Organs Built by Musicians | Decap Herentals",
-  "meta_description": "Real dance organs from Herentals, built by musicians since 1933: dynamics and volume control, orchestrions, self-playing instruments and smARTvalve.",
+  "meta_description": "Dance organs from Herentals, built by musicians since 1933: dynamics and volume control, orchestrions, self-playing instruments and smARTvalve.",
   "slices": [
     {
       "type": "site_hero",
       "primary": {
         "layout": "Split",
         "eyebrow": "Organ builders since 1895",
-        "title": "Real dance organs, built by musicians in Herentals",
+        "title": "Dance organs, built by musicians in Herentals",
         "intro": "We are musicians first. We learned to work wood so we could build organs, and for 90 years we have made the dance organ play with more feeling: dynamics, volume control, expression. Today our organs and self-playing instruments play in living rooms, cafés, dance halls and on stage.",
         "primary_cta_label": "Discover our organs",
         "primary_cta_link": "/organs",
@@ -29,7 +29,7 @@ export default {
           "size": "Full",
           "style": "Light",
           "eyebrow": "Organs",
-          "title": "Real dance organs, built to order.",
+          "title": "Dance organs, built to order.",
           "tagline": "Organs made to dance to, from our Herentals workshop. Modular or fully bespoke.",
           "primary_label": "Learn more",
           "primary_link": "/organs",
@@ -42,7 +42,7 @@ export default {
           "size": "Half",
           "style": "Light",
           "eyebrow": "Self-playing instruments",
-          "title": "A real accordion. Playing itself.",
+          "title": "An accordion that plays itself.",
           "tagline": "Accordion, pipes, drums and xylophones, played by MIDI.",
           "primary_label": "Learn more",
           "primary_link": "/instruments",
@@ -88,7 +88,7 @@ export default {
           "size": "Full",
           "style": "Orchestrionix",
           "eyebrow": "Brass Core",
-          "title": "A real trumpet. Played by sound.",
+          "title": "A trumpet, played by sound.",
           "tagline": "A voice-coil embouchure for trumpet and trombone. No changes to the instrument.",
           "note": "€ 2,599 · ships from stock",
           "primary_label": "Learn more",
@@ -140,7 +140,7 @@ export default {
       "items": [
         {
           "eyebrow": "At home",
-          "title": "A real accordion in the living room.",
+          "title": "A self-playing accordion in the living room.",
           "image_position": "Center",
           "link": "/accordion",
           "image_brief": "Accordion Pedestal in a living room at a customer's home, warm evening light, 4:3"

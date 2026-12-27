@@ -296,10 +296,11 @@ export const SITE_SLICES = {
   siteBento: sliceModel({
     id: "site_bento",
     name: "SiteBento",
-    description: "Apple-style bento grid of key facts: big numbers, short texts and small built-in visuals.",
+    description:
+      "Apple-style bento grid: key facts (big numbers, short texts, small built-in visuals) or product tiles with whole, uncropped photos.",
     primary: { ...header(), tone: TONE() },
     items: {
-      size: select("Size", ["Small", "Wide", "Tall", "Large"]),
+      size: select("Size", ["Small", "Wide", "Tall", "Large", "Full"]),
       style: select("Style", ["Light", "Dark", "Accent"]),
       visual: select("Visual", ["None", "Ports", "Velocity", "Wind", "Chip", "Pipe"]),
       value: text("Big number or word", "16"),
@@ -308,6 +309,8 @@ export const SITE_SLICES = {
       body: text("Text"),
       link_label: text("Link label"),
       link: link("Link"),
+      image: image("Photo (shown whole: renders and cut-outs work best)"),
+      image_brief: BRIEF(),
     },
   }),
 

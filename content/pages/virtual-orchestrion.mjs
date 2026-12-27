@@ -131,7 +131,7 @@ export default {
         },
         {
           question: "Is it included with a new organ?",
-          answer: "Yes. Every new Decap organ comes with the Virtual Orchestrion player, and the [Bellow Organ](/bellow-organ) has it built in.",
+          answer: "Yes. Every new Decap organ comes with the Virtual Orchestrion player.",
         },
         {
           question: "Where do I buy it?",

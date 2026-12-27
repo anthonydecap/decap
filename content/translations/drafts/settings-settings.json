@@ -1,0 +1,247 @@
+{
+ "basedOn": "2026-12-04T22:22:55+0000",
+ "doc": {
+  "id": "ab6c7xEAACAAm_Z4",
+  "uid": null,
+  "url": null,
+  "type": "settings",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayXmpBEAACcAs5pC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22ab6c7xEAACAAm_Z4%22%29+%5D%5D",
+  "tags": [],
+  "first_publication_date": "2026-03-21T13:36:16+0000",
+  "last_publication_date": "2026-12-04T22:22:55+0000",
+  "slugs": [
+   "settings"
+  ],
+  "linked_documents": [],
+  "lang": "en-us",
+  "alternate_languages": [
+   {
+    "id": "axNVFBIAACwAbAlg",
+    "type": "settings",
+    "lang": "fr-fr"
+   },
+   {
+    "id": "axNImBIAACkAa_gC",
+    "type": "settings",
+    "lang": "nl-be"
+   }
+  ],
+  "data": {
+   "site_name": "Decap",
+   "logo": {},
+   "contact_button_text": "Contact",
+   "contact_button_link": {
+    "link_type": "Web",
+    "key": "0e133396-fba2-44db-b1da-25d3f13096f0",
+    "url": "/contact"
+   },
+   "navigation": [
+    {
+     "label": "Organs",
+     "link": {
+      "link_type": "Web",
+      "key": "efa3df4a-2a8c-46e1-b7ef-90811ebbda60",
+      "url": "/organs"
+     }
+    },
+    {
+     "label": "Organ pipes",
+     "link": {
+      "link_type": "Web",
+      "key": "09a04cc0-f740-4c54-bc6b-b48e1cd1d35e",
+      "url": "/organ-pipes"
+     }
+    },
+    {
+     "label": "Instruments",
+     "link": {
+      "link_type": "Web",
+      "key": "9a324b81-70aa-4b6c-a008-a109a5c0c0ed",
+      "url": "/instruments"
+     }
+    },
+    {
+     "label": "smARTvalve",
+     "link": {
+      "link_type": "Web",
+      "key": "6897148d-b6f5-4faa-b5eb-1c338f5b5060",
+      "url": "/smartvalve"
+     }
+    },
+    {
+     "label": "Brass Core",
+     "link": {
+      "link_type": "Web",
+      "key": "a2cf1305-3514-43c5-8dee-5c9f6c22e7bb",
+      "url": "/brass-core"
+     }
+    },
+    {
+     "label": "Software",
+     "link": {
+      "link_type": "Web",
+      "key": "c0dd7d8a-1a64-4a70-8bcb-ef11fa999348",
+      "url": "/software"
+     }
+    },
+    {
+     "label": "Work",
+     "link": {
+      "link_type": "Web",
+      "key": "ddf1e546-3b24-4343-b627-fa06601b307c",
+      "url": "/work"
+     }
+    },
+    {
+     "label": "About",
+     "link": {
+      "link_type": "Web",
+      "key": "811a27ea-c4ef-46ca-ab43-898689e58f0b",
+      "url": "/about"
+     }
+    }
+   ],
+   "footer_sections": [
+    {
+     "section_title": "Organs",
+     "section_links": [
+      {
+       "link_text": "New organs",
+       "link_url": {
+        "link_type": "Web",
+        "key": "04fff1cc-e4bd-4a5c-9afc-2ddf6b0a5a05",
+        "url": "/organs"
+       }
+      },
+      {
+       "link_text": "MIDI conversion",
+       "link_url": {
+        "link_type": "Web",
+        "key": "ba3ca53a-8b27-4df1-b261-291680fe2d86",
+        "url": "/midi-conversion"
+       }
+      },
+      {
+       "link_text": "Organ pipes",
+       "link_url": {
+        "link_type": "Web",
+        "key": "32af2458-cfff-4c65-91be-8baf9bf4703b",
+        "url": "/organ-pipes"
+       }
+      }
+     ]
+    },
+    {
+     "section_title": "Instruments",
+     "section_links": [
+      {
+       "link_text": "Accordion Pedestal & Cube",
+       "link_url": {
+        "link_type": "Web",
+        "key": "9c409efe-230d-47e8-ba9a-8eaf78149fe5",
+        "url": "/accordion"
+       }
+      },
+      {
+       "link_text": "Pipes",
+       "link_url": {
+        "link_type": "Web",
+        "key": "2528f816-e8e2-4f92-a685-7612dfb10f7b",
+        "url": "/pipes"
+       }
+      },
+      {
+       "link_text": "Percussion Unit",
+       "link_url": {
+        "link_type": "Web",
+        "key": "ecdaf161-010a-4a94-aee3-46caf2e57969",
+        "url": "/percussion-unit"
+       }
+      },
+      {
+       "link_text": "Mallet Percussion",
+       "link_url": {
+        "link_type": "Web",
+        "key": "88e84147-9e6d-4c4f-ac9f-849443ca898a",
+        "url": "/mallet-percussion"
+       }
+      }
+     ]
+    },
+    {
+     "section_title": "Decap",
+     "section_links": [
+      {
+       "link_text": "smARTvalve",
+       "link_url": {
+        "link_type": "Web",
+        "key": "249fcc7c-d61d-4c3b-aefb-cf28bf2c090c",
+        "url": "/smartvalve"
+       }
+      },
+      {
+       "link_text": "For organ builders",
+       "link_url": {
+        "link_type": "Web",
+        "key": "78c2005f-acc9-4465-9e44-cb9047afdac6",
+        "url": "/smartvalve-for-organ-builders"
+       }
+      },
+      {
+       "link_text": "Brass Core",
+       "link_url": {
+        "link_type": "Web",
+        "key": "793fcc3f-58fa-45da-bfe2-35a0da8a8ea8",
+        "url": "/brass-core"
+       }
+      },
+      {
+       "link_text": "Software",
+       "link_url": {
+        "link_type": "Web",
+        "key": "b5d1df98-f104-4062-8333-6afa721f7a22",
+        "url": "/software"
+       }
+      },
+      {
+       "link_text": "Work",
+       "link_url": {
+        "link_type": "Web",
+        "key": "77ca2047-ebf5-402e-a90e-809fdb0de237",
+        "url": "/work"
+       }
+      },
+      {
+       "link_text": "About",
+       "link_url": {
+        "link_type": "Web",
+        "key": "df6c4c8d-cb85-4399-a39e-44501fec2ea0",
+        "url": "/about"
+       }
+      },
+      {
+       "link_text": "Contact",
+       "link_url": {
+        "link_type": "Web",
+        "key": "aade3da3-958e-4458-a51e-78c594c35ead",
+        "url": "/contact"
+       }
+      }
+     ]
+    }
+   ],
+   "company_name": "Decap Herentals",
+   "company_address": [
+    {
+     "type": "paragraph",
+     "text": "Langepad 51C 2200 Herentals, Belgium",
+     "spans": []
+    }
+   ],
+   "company_phone": "+32 14 22 44 94",
+   "company_email": "info@decap.be",
+   "company_vat": "DECAP TONY BV · BE 0450.352.984",
+   "copyright_text": "© Decap Herentals"
+  }
+ }
+}

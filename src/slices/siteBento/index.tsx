@@ -1,17 +1,21 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { type FC } from "react";
+import { type FC, useRef } from "react";
 import { isFilled } from "@prismicio/client";
 import { type SliceComponentProps } from "@prismicio/react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
+import { MediaSlot } from "@/components/MediaSlot";
+import { showsMedia } from "@/lib/media-placeholders";
 import { Section, SectionHeader, SiteLink, toneFromSelect } from "@/lib/site-ui";
 
 /*
- * Apple-style bento grid of key facts. Each card has a size, a style, an optional big number and a
- * small built-in visual (drawn in code, so no images are needed).
+ * Apple-style bento grid. Two kinds of tile, freely mixed:
+ * - fact tiles: an optional big number and a small built-in visual (drawn in code, no images needed);
+ * - photo tiles: one photo shown whole (never cropped), so product renders and cut-outs keep their
+ *   shape in any tile size. The whole tile is one link.
  */
 
 const SIZE: Record<string, string> = {
@@ -19,6 +23,16 @@ const SIZE: Record<string, string> = {
   Wide: "sm:col-span-2",
   Tall: "lg:row-span-2",
   Large: "sm:col-span-2 lg:row-span-2",
+  Full: "sm:col-span-2 lg:col-span-4",
+};
+
+/** Responsive image widths per tile size (4-column grid from lg, 2 from sm). */
+const IMAGE_SIZES: Record<string, string> = {
+  Small: "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  Tall: "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  Wide: "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  Large: "(min-width: 1024px) 50vw, 100vw",
+  Full: "(min-width: 640px) 50vw, 100vw",
 };
 
 const STYLE: Record<string, { card: string; muted: string }> = {
@@ -44,7 +58,7 @@ function Ports({ animate, large }: { animate: boolean; large: boolean }) {
   );
 }
 
-/** Note strengths: bars of different heights, softly moving. */
+/** Note strengths: bars of different heights, softly moving (scaled from the bottom, not resized). */
 function Velocity({ animate }: { animate: boolean }) {
   const bars = [0.35, 0.8, 0.5, 1, 0.25, 0.65, 0.9, 0.4, 0.7, 0.3, 0.95, 0.55];
   return (
@@ -52,10 +66,10 @@ function Velocity({ animate }: { animate: boolean }) {
       {bars.map((h, i) => (
         <motion.span
           key={i}
-          className="w-2 rounded-full bg-current"
+          className="h-full w-2 origin-bottom rounded-full bg-current"
           style={{ opacity: 0.35 + h * 0.65 }}
-          initial={{ height: `${h * 100}%` }}
-          animate={animate ? { height: [`${h * 100}%`, `${(1.15 - h) * 100}%`, `${h * 100}%`] } : undefined}
+          initial={{ scaleY: h }}
+          animate={animate ? { scaleY: [h, 1.15 - h, h] } : { scaleY: h }}
           transition={animate ? { duration: 3, repeat: Infinity, delay: i * 0.15, ease: "easeInOut" } : undefined}
         />
       ))}
@@ -118,12 +132,94 @@ function Pipe({ animate }: { animate: boolean }) {
 }
 
 function Visual({ kind, animate, large }: { kind: string; animate: boolean; large: boolean }) {
+  // Loops run only while the tile is on screen.
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "100px 0px" });
+  return (
+    <div ref={ref} className="w-full">
+      <VisualKind kind={kind} animate={animate && inView} large={large} />
+    </div>
+  );
+}
+
+function VisualKind({ kind, animate, large }: { kind: string; animate: boolean; large: boolean }) {
   if (kind === "Ports") return <Ports animate={animate} large={large} />;
   if (kind === "Velocity") return <Velocity animate={animate} />;
   if (kind === "Wind") return <Wind />;
   if (kind === "Chip") return <Chip />;
   if (kind === "Pipe") return <Pipe animate={animate} />;
   return null;
+}
+
+const hasPhoto = (c: any) => isFilled.image(c.image) || showsMedia(false, c.image_brief);
+
+/**
+ * A tile led by one photo, shown whole (contained on the tile color), so nothing is cut off.
+ * Small, Tall and Large tiles put the photo above the text; Wide and Full tiles put it beside the
+ * text from sm. The whole tile is one link.
+ */
+function PhotoTile({ card: c, style: s }: { card: any; style: { card: string; muted: string } }) {
+  const size: string = SIZE[c.size] !== undefined ? c.size : "Small";
+  const full = size === "Full";
+  const beside = size === "Wide" || full;
+  const large = size === "Large" || full;
+  const linked = isFilled.link(c.link);
+
+  return (
+    <FadeIn
+      className={clsx(
+        "group relative flex flex-col overflow-hidden rounded-3xl",
+        beside && "sm:grid sm:grid-cols-2 sm:items-center",
+        s.card,
+        SIZE[size],
+      )}
+    >
+      <div
+        className={clsx(
+          "relative grid p-5 sm:p-6",
+          beside ? "h-64 sm:order-2 sm:h-full sm:min-h-72" : "min-h-80 flex-1 sm:min-h-96",
+          full && "lg:min-h-[19rem]",
+        )}
+      >
+        <MediaSlot
+          field={c.image}
+          brief={c.image_brief || `Photo for “${c.title || "this tile"}”`}
+          aspect=""
+          rounded=""
+          fit="contain"
+          backdrop={false}
+          tone={c.style === "Dark" ? "dark" : undefined}
+          sizes={IMAGE_SIZES[size]}
+          className="min-h-0"
+          imgClassName="transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
+        />
+      </div>
+
+      <div
+        className={clsx(
+          "px-7 pb-8 sm:px-9",
+          beside ? "sm:order-1 sm:py-9 sm:pr-0" : "sm:pb-9",
+          full && "lg:px-14 lg:py-12",
+        )}
+      >
+        {c.title && (
+          <h3 className={clsx("site-heading leading-tight", large ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl")}>{c.title}</h3>
+        )}
+        {c.body && <p className={clsx("mt-3 max-w-md text-base leading-relaxed sm:text-lg", s.muted)}>{c.body}</p>}
+        {c.link_label && linked && (
+          <SiteLink
+            field={c.link}
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
+          >
+            {c.link_label}
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </SiteLink>
+        )}
+      </div>
+    </FadeIn>
+  );
 }
 
 const SiteBento: FC<SliceComponentProps<any>> = ({ slice }) => {
@@ -139,12 +235,14 @@ const SiteBento: FC<SliceComponentProps<any>> = ({ slice }) => {
       <FadeInStagger
         faster
         className={clsx(
-          "grid grid-flow-dense auto-rows-[minmax(15rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4",
+          "grid grid-flow-dense grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4",
+          cards.some(hasPhoto) ? "auto-rows-[minmax(17rem,auto)]" : "auto-rows-[minmax(15rem,auto)]",
           hasHeader && "mt-12 lg:mt-16",
         )}
       >
         {cards.map((c, i) => {
           const s = STYLE[c.style] ?? STYLE.Light;
+          if (hasPhoto(c)) return <PhotoTile key={i} card={c} style={s} />;
           const large = c.size === "Large";
           const visual = c.visual && c.visual !== "None";
           return (

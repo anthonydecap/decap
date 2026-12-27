@@ -30,7 +30,7 @@ export default {
         eyebrow: "Decap Herentals",
         title: "One family, one trade, since 1895",
         body:
-          "Decap Herentals is known for real dance organs: organs built for people to dance to. We have built street organs and barrel organs too, but dance organs are what we normally make. The workshop is on the Langepad in Herentals, Belgium.\n\nThe trade has passed from father to son four times. Each generation kept what worked and changed what no longer did: Frans gave the business its own workshop, François took the dance organ digital, and Tony brought MIDI and then smARTvalve.",
+          "Decap Herentals is known for dance organs: organs built for people to dance to. We have built street organs and barrel organs too, but dance organs are what we normally make. The workshop is on the Langepad in Herentals, Belgium.\n\nThe trade has passed from father to son four times. Each generation kept what worked and changed what no longer did: Frans gave the business its own workshop, François took the dance organ digital, and Tony brought MIDI and then smARTvalve.",
         media_side: "Image right",
         aspect: "Landscape 4:3",
         image_brief: "Scan of archive photo of the Decap workshop in Herentals, early years, landscape 4:3",
@@ -124,7 +124,7 @@ export default {
         {
           year: "2004",
           title: "The Accordion Pedestal",
-          body: "A real accordion, played by MIDI on its own stand. [See the self-playing accordion](/accordion).",
+          body: "An accordion, played by MIDI on its own stand. [See the self-playing accordion](/accordion).",
           image_brief: "Early Accordion Pedestal photographed against a plain wall, 4:3",
         },
         {

@@ -6,81 +6,71 @@ export default {
   theme: "decap",
   meta_title: "Self-Playing Instruments | Decap Herentals",
   meta_description:
-    "Self-playing accordion, pipes, drums, xylophone and a hand-turned organ, all driven by MIDI and built in Herentals. Use one alone or play them together.",
+    "Self-playing accordion, pipes and percussion, played over MIDI and built in Herentals. Use one alone or combine them. Plus Brass Core robotic brass.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         eyebrow: "Instruments",
-        title: "Self-playing instruments, built around real acoustic sound",
-        intro:
-          "A real accordion, real pipes, real drums and real wooden bars, played by MIDI. We have put self-playing accordions on our organs since 1933. Today we build these automatic instruments as stand-alone pieces you can use on their own or combine into one ensemble.",
-        primary_cta_label: "Ask which instrument fits",
+        title: "Self-playing acoustic instruments, built in Herentals",
+        intro: "An accordion, pipes and drums, played over MIDI. Use one on its own or combine them.",
+        primary_cta_label: "Request a quote",
         primary_cta_link: "/contact",
-        secondary_cta_label: "Virtual Orchestrion player",
+        secondary_cta_label: "Virtual Orchestrion",
         secondary_cta_link: "/virtual-orchestrion",
         image_brief:
           "Accordion Pedestal, Pipe Cube and Percussion Unit lined up in the workshop, plain dark wall behind, camera at chest height, portrait 4:5",
       },
     },
     {
-      type: "site_card_grid",
+      type: "site_bento",
       primary: {
-        eyebrow: "The instruments",
-        title: "Music included, ready to play",
-        intro:
-          "Every instrument here comes with a player and music: switch it on and it plays. Looking for robotic brass without a music library? That is [Brass Core](/brass-core), our Orchestrionix instrument for musicians.",
-        columns: "3",
-        card_style: "Image cards",
+        title: "Choose your instrument",
+        intro: "Each instrument plays on its own. Connect them over MIDI and they play together as one ensemble.",
       },
       items: [
         {
-          tag: "Music included",
+          size: "Large",
+          style: "Light",
           title: "Accordion Pedestal & Cube",
-          body: "A real Italian accordion with electronic key action and regulated airflow. Touchscreen player, accompaniment speakers and MIDI in, out and thru. Freestanding Pedestal or compact Cube.",
-          link_label: "Self-playing accordion",
+          body: "An accordion with electronic key action and regulated airflow. Freestanding Pedestal or compact Cube, with MIDI in, out and thru.",
+          link_label: "Accordion",
           link: "/accordion",
-          image_brief: "Accordion Pedestal, three-quarter front view, plain light backdrop, 4:3",
+          image_brief: "Accordion Pedestal as a cut-out or on a plain backdrop, whole instrument in view",
         },
         {
-          tag: "Music included",
+          size: "Wide",
+          style: "Light",
           title: "Pipes",
-          body: "Up to seven ranks of wooden or metal pipes with a built-in silent blower. Pressure effects over MIDI, with an upgrade to smARTvalve control per pipe.",
-          link_label: "Pipe Cube and Pedestal",
+          body: "Up to seven ranks of wooden or metal pipes with a built-in silent blower.",
+          link_label: "Pipes",
           link: "/pipes",
-          image_brief: "Pipe Cube with front panel off so the pipes show, plain backdrop, 4:3",
+          image_brief: "Pipe Cube as a cut-out or on a plain backdrop, pipes in view",
         },
         {
-          tag: "Music included",
-          title: "Percussion Unit",
-          body: "Drum kit plus tambourine, claves, woodblock, cowbell and shaker egg. Full velocity range and up to 14 hits per second. Plays standard General MIDI drum tracks.",
-          link_label: "Percussion Unit",
+          size: "Wide",
+          style: "Light",
+          title: "Percussion",
+          body: "Drums plus tambourine, claves, woodblock, cowbell and shaker egg. Xylophone and metallophone too.",
+          link_label: "Percussion",
           link: "/percussion-unit",
-          image_brief: "Percussion Unit front view with stick-tip LEDs lit, dark backdrop, 4:3",
+          image_brief: "Percussion Unit as a cut-out or on a plain backdrop, landscape",
         },
         {
-          tag: "Music included",
-          title: "Mallet Percussion",
-          body: "Xylophone or metallophone with one spring-loaded hammer per bar. MIDI velocity sets the force of each strike, with a latency of a few milliseconds.",
-          link_label: "Mallet Percussion",
-          link: "/mallet-percussion",
-          image_brief: "Xylophone with its row of hammers, shot from above at an angle, plain backdrop, 4:3",
-        },
-        {
-          tag: "Music included",
-          title: "Bellow Organ",
-          body: "A hand-turned organ that keeps every note of the scale. Aluminium frame, swappable panels, built-in Virtual Orchestrion player. As a kit or ready to play.",
-          link_label: "Hand-turned organ",
-          link: "/bellow-organ",
-          image_brief: "Bellow Organ with veneer panels, three-quarter view showing the crank, plain backdrop, 4:3",
+          size: "Full",
+          style: "Dark",
+          title: "Brass Core",
+          body: "Robotic brass from our Orchestrionix line. Brass Core plays a trumpet or trombone from your own audio.",
+          link_label: "Brass Core",
+          link: "/brass-core",
+          image_brief: "Brass Core on a trombone, cut-out on a dark backdrop, landscape",
         },
       ],
     },
     {
       type: "site_text_media",
       primary: {
-        eyebrow: "Built to your choice",
         title: "Why you will not find a price list here",
         body:
           "Each self-playing instrument is built around the instrument you choose, so the price follows your choices. Automating a Chinese accordion costs far less than an Italian one. For a pipe instrument you can have us make the pipes, or deliver your own. The same goes for drums, bars and cases.\n\nTell us what you have in mind and we send you a quote for exactly that instrument.",
@@ -93,54 +83,38 @@ export default {
       items: [
         { point: "The instrument of your choice: budget or top quality" },
         { point: "Our pipes or your own" },
-        { point: "Brass Core: fixed price, shipped from stock" },
+        { point: "Brass Core: one fixed price" },
       ],
     },
     {
       type: "site_text_media",
       primary: {
-        eyebrow: "One ensemble",
-        title: "Every self-playing instrument speaks MIDI",
+        title: "Play them alone or as one ensemble",
         body:
-          "Each instrument works on its own. Connect them and they play as one band: an accordion, a percussion unit and a xylophone can follow the same arrangement, each taking its own part.\n\nThe Accordion Pedestal and Cube have MIDI in, out and thru. The Bellow Organ can lead the others as MIDI master or follow them as slave. The same instruments can be built into the façade of a new organ.",
+          "Every instrument speaks standard MIDI. Play live from a keyboard, sequencer or DAW, or connect several instruments and let each one take its own part of the same arrangement.\n\nVirtual Orchestrion drives the whole ensemble from one screen. The same instruments can also be built into the façade of a new Decap organ.",
         media_side: "Image right",
-        aspect: "Landscape 4:3",
-        cta_label: "New organs",
-        cta_link: "/organs",
-        image_brief: "Three instruments side by side with their MIDI cables visible between them, workshop floor, 4:3",
-        tone: "Tinted",
-      },
-      items: [
-        { point: "Use one instrument alone or several together" },
-        { point: "Standard MIDI: General MIDI drum notes on the percussion" },
-        { point: "Play live from a keyboard, sequencer or DAW" },
-      ],
-    },
-    {
-      type: "site_text_media",
-      primary: {
-        eyebrow: "Player and music",
-        title: "One player for the whole ensemble",
-        body:
-          "Virtual Orchestrion is the player for the whole Decap ensemble. It sends each instrument its part and shows the music as an animated orchestrion or as a book. When an arrangement calls for ranks your instrument does not have, the player adds them with samples we recorded in our own workshop.\n\nA music shop with copy-protected arrangements for Decap instruments is coming soon.",
-        media_side: "Image left",
         aspect: "Landscape 4:3",
         cta_label: "Virtual Orchestrion",
         cta_link: "/virtual-orchestrion",
-        image_brief: "Laptop running Virtual Orchestrion in front of an Accordion Pedestal, screen readable, 4:3",
+        image_brief: "A pianist and a self-playing accordion performing together on stage, 4:3",
+        tone: "Tinted",
       },
+      items: [
+        { point: "MIDI in, out and thru on the Accordion Pedestal and Cube" },
+        { point: "General MIDI drum notes on the percussion" },
+        { point: "Live from a keyboard, sequencer or DAW" },
+      ],
     },
     {
       type: "site_faq",
       primary: {
-        eyebrow: "Questions",
         title: "Choosing a self-playing instrument",
       },
       items: [
         {
           question: "Which instrument suits which use?",
           answer:
-            "- **Café, shop window or home:** the Accordion Pedestal or Cube, with accompaniment from its own speakers.\n- **Events and touring:** the Cube formats are compact and transport-friendly.\n- **Street and outdoor play:** the hand-turned [Bellow Organ](/bellow-organ).\n- **Your own performances or installations:** [Brass Core](/brass-core) plays the brass part you feed it.\n\nNot sure? Tell us where it will play and we suggest a set-up.",
+            "- **Café, shop window or home:** the Accordion Pedestal or Cube, with accompaniment from its own speakers.\n- **Events and touring:** the Cube formats are compact and transport-friendly.\n- **Your own performances or installations:** [Brass Core](/brass-core) plays the brass part you feed it.\n\nNot sure? Tell us where it will play and we suggest a set-up.",
         },
         {
           question: "Can the instruments play together?",
@@ -155,7 +129,11 @@ export default {
         {
           question: "What is the difference between the self-playing instruments and Brass Core?",
           answer:
-            "The self-playing instruments come with a player and music, ready to play. Brass Core, part of our [Orchestrionix](/orchestrionix) line, has no music library: it turns your own audio into real brass sound.",
+            "The self-playing instruments are complete acoustic instruments that play over MIDI. [Brass Core](/brass-core), part of our [Orchestrionix](/orchestrionix) line, plays a trumpet or trombone from your own audio.",
+        },
+        {
+          question: "Can these instruments be built into an organ?",
+          answer: "Yes. The accordion, pipes and percussion can be built into the façade of a new [Decap organ](/organs).",
         },
         {
           question: "Do you deliver outside Belgium?",
