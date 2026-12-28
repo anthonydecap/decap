@@ -154,11 +154,9 @@ export default {
         eyebrow: "Which Decap?",
         title: "Two Decap workshops, one founder",
         body:
-          "Two organ businesses carry the Decap name today, and both descend from Aloïs Decap.\n\n- **Gebroeders Decap Antwerpen** (Decap Brothers, Antwerp) continues from the partnership Aloïs's sons formed in Antwerp after the First World War.\n- **Decap Herentals** goes back to 1933, when Frans Decap set up his own workshop in Herentals. This is the Decap you are reading about.\n\nThe two companies are independent of each other and on friendly terms. If you have a Decap organ and are not sure which workshop built it, send us a photo of the façade and any nameplate. We will tell you what we can.",
+          "Two organ businesses carry the Decap name today, and both descend from Aloïs Decap.\n\n- **Gebroeders Decap Antwerpen** (Decap Brothers, Antwerp) continues from the partnership Aloïs's sons formed in Antwerp after the First World War.\n- **Decap Herentals** goes back to 1933, when Frans Decap set up his own workshop in Herentals. This is the Decap you are reading about.",
         media_side: "Image left",
         aspect: "Landscape 4:3",
-        cta_label: "Send us a photo",
-        cta_link: "/contact",
         image_brief: "Scan of archive photo of a historic Decap organ façade with the Decap name visible, 4:3",
       },
     },
