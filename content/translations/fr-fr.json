@@ -2108,5 +2108,8 @@
  "Tell us about your workshop and your organ project. We reply personally.": "Parlez-nous de votre atelier et de votre projet d'orgue. Nous vous répondons personnellement.",
  "Your workshop, the organ (new, façade or existing), the number of pipes and what you would like smARTvalve to do…": "Votre atelier, l'orgue (neuf, façade ou existant), le nombre de tuyaux et ce que vous attendez de smARTvalve…",
  "smARTvalve for Organ Builders | Proportional Pipe Valve System": "smARTvalve pour facteurs d'orgues | Système de soupapes proportionnelles",
- "smARTvalve is a complete wind system for organ builders: proportional pipe valves in their own chest with a built-in blower. Fits any organ, plays from any MIDI.": "smARTvalve est un système de vent complet pour facteurs d'orgues : des soupapes proportionnelles dans leur propre sommier avec soufflerie intégrée. S'adapte à tout orgue, piloté par tout MIDI."
+ "smARTvalve is a complete wind system for organ builders: proportional pipe valves in their own chest with a built-in blower. Fits any organ, plays from any MIDI.": "smARTvalve est un système de vent complet pour facteurs d'orgues : des soupapes proportionnelles dans leur propre sommier avec soufflerie intégrée. S'adapte à tout orgue, piloté par tout MIDI.",
+ "Designed for your organ in PipeCreator": "Conçu pour votre orgue dans PipeCreator",
+ "We design the valve panels and the pipe layout of every smARTvalve chest in PipeCreator, our own software. In its 3D view, PipeViewer, you and your team see the organ before it is built.": "Nous concevons les panneaux de soupapes et la disposition des tuyaux de chaque sommier smARTvalve dans PipeCreator, notre propre logiciel. Dans sa vue 3D, PipeViewer, vous et votre équipe voyez l'orgue avant qu'il soit construit.",
+ "See the organ before it is built": "Voyez l'orgue avant qu'il soit construit"
 }

@@ -437,11 +437,9 @@ export default {
   },
   "smartvalve-for-organ-builders": {
     "0": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest with its pipes in a flight case, next to a person for scale" },
-    "3.0": { "prismic": "https://images.prismic.io/decap/vCNNMbyfmCOpn_k2_decap-smartvalves-in-their-windchest.jpg", "alt": "smARTvalves mounted and wired inside their chest" },
-    "3.1": { "prismic": "https://images.prismic.io/decap/845WRgmgYCeMsVjs_decap-topside-of-a-valve-panel.jpg", "alt": "A CNC-milled smARTvalve valve panel" },
-    "4": { "prismic": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png", "alt": "A single smARTvalve with its pressure sensor and processor" },
-    "6": { "prismic": "https://images.prismic.io/decap/IWKJJma9LmOjjrPe_decap-smartvalve-samples.jpg", "alt": "smARTvalves with their electronics in the Herentals workshop" },
-    "7": { "prismic": "https://images.prismic.io/decap/aKHtJqTt2nPbaZIm_smARTvalve_PhotoRealistic.png", "alt": "A smARTvalve seen from above, with its processor board" },
-    "9": { "prismic": "https://images.prismic.io/decap/ERK2w3GP4XYKI6GS_pipepanel_v3.png", "alt": "An organ pipe on its smARTvalve valve panel" }
+    "2.0": { "prismic": "https://images.prismic.io/decap/vCNNMbyfmCOpn_k2_decap-smartvalves-in-their-windchest.jpg", "alt": "smARTvalves mounted and wired inside their chest" },
+    "2.1": { "prismic": "https://images.prismic.io/decap/845WRgmgYCeMsVjs_decap-topside-of-a-valve-panel.jpg", "alt": "A CNC-milled smARTvalve valve panel" },
+    "3": { "prismic": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png", "alt": "A single smARTvalve with its pressure sensor and processor" },
+    "5": { "prismic": "https://images.prismic.io/decap/ERK2w3GP4XYKI6GS_pipepanel_v3.png", "alt": "An organ pipe on its smARTvalve valve panel" }
   }
 };
