@@ -10,7 +10,6 @@ import { prismicLinkHref, urlLangFromPathname } from "@/lib/prismic-link";
 import { isHiddenShopLink } from "@/lib/shop-visibility";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
-import { BrandText } from "@/components/BrandText";
 
 /*
  * Shared building blocks for the theme-aware "site" slices (hero, text_media, card_grid, …).
@@ -213,9 +212,7 @@ export function SiteButton({
         className,
       )}
     >
-      <span>
-        <BrandText>{label}</BrandText>
-      </span>
+      <span>{label}</span>
       {variant === "text" && <span aria-hidden="true">→</span>}
     </SiteLink>
   );

@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-28T23:09:45+0000",
+ "basedOn": "2026-12-28T23:26:56+0000",
  "doc": {
   "id": "atd5txEAACwAa3T7",
   "uid": "smartvalve-for-organ-builders",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azLsPBEAACcAL7-a&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azLwQREAACoAL8Wo&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T15:03:04+0000",
-  "last_publication_date": "2026-12-28T23:09:45+0000",
+  "last_publication_date": "2026-12-28T23:26:56+0000",
   "slugs": [
    "smartvalve-for-organ-builders"
   ],
@@ -36,7 +36,7 @@
      "spans": []
     }
    ],
-   "theme": "smartvalve",
+   "theme": "decap",
    "slices": [
     {
      "slice_type": "site_hero",
@@ -128,7 +128,7 @@
        },
        {
         "type": "list-item",
-        "text": "The valve panel: milled for each organ, with channels so every valve senses the pressure inside and outside the chest",
+        "text": "The valve panel: made to measure for each organ, with channels so every valve senses the pressure inside and outside the chest",
         "spans": [
          {
           "type": "strong",
@@ -287,26 +287,26 @@
      "variation": "default",
      "version": "initial",
      "primary": {
-      "title": "Designed for your organ in PipeCreator",
+      "title": "Any pipe layout you can draw",
       "body": [
        {
         "type": "paragraph",
-        "text": "We design the valve panels and the pipe layout of every smARTvalve chest in PipeCreator, our own software. In its 3D view, PipeViewer, you and your team see the organ before it is built.",
+        "text": "The valve panel is our own design, but it does not limit yours. Its width and depth are made to measure, and the pipes can stand in any arrangement the façade asks for: a straight row, an arc, a bent arch or a layout of your own.",
         "spans": []
        },
        {
         "type": "paragraph",
-        "text": "Once the organ plays, PipeCreator shows a live pressure curve for every pipe next to the expected curve, and a diagnostics table for all valves.",
+        "text": "We design the valve panels and the pipe layout in PipeCreator, our own software. In its 3D view, PipeViewer, you and your team see the organ before it is built. Once it plays, PipeCreator shows a live pressure curve and diagnostics for every valve.",
         "spans": []
        }
       ],
       "media_side": "Image right",
       "aspect": "Landscape 4:3",
-      "image_brief": "3D render of a smARTvalve chest with pipes, next to a person for scale",
+      "image_brief": "3D render of a smARTvalve chest with pipes in a curved layout, next to a person for scale",
       "image": {
        "id": "Qv103MQuq0dpr4mv",
        "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
-       "alt": "A smARTvalve chest with three ranks in 3D, next to a person for scale",
+       "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
        "copyright": null,
        "dimensions": {
         "width": 1840,
