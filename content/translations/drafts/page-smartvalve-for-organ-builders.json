@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-04T21:26:41+0000",
+ "basedOn": "2026-12-26T22:07:57+0000",
  "doc": {
   "id": "atd5txEAACwAa3T7",
   "uid": "smartvalve-for-organ-builders",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azFzoxEAAC0ALYo_&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T15:03:04+0000",
-  "last_publication_date": "2026-12-04T21:26:41+0000",
+  "last_publication_date": "2026-12-26T22:07:57+0000",
   "slugs": [
    "smartvalve-for-organ-builders"
   ],
@@ -39,279 +39,336 @@
    "theme": "smartvalve",
    "slices": [
     {
+     "slice_type": "site_hero",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "items": [],
      "primary": {
       "layout": "Split",
       "eyebrow": "smARTvalve for organ builders",
-      "title": "A proportional pipe valve with its own sensor and processor",
+      "title": "A complete wind system for every pipe",
       "intro": [
        {
         "type": "paragraph",
-        "text": "smARTvalve measures and corrects the wind to every single pipe 2,000 times a second, and lets each pipe play anywhere from silence to four times its voiced pressure. Your pipes keep their voice; the organ gains dynamics, expression and stops that are set in software. Designed and built by Decap in Herentals, and proven on the concert stage many times.",
+        "text": "Proportional pipe valves, delivered in their own smARTvalve chest with built-in blower. Built into any façade or organ, played from any MIDI source.",
         "spans": []
        }
       ],
-      "primary_cta_label": "Request technical documentation",
+      "primary_cta_label": "Request documentation",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "4979bc52-2b1d-4d2c-91c4-752023260c1b",
        "url": "#contact-form"
       },
       "secondary_cta_label": "Discover smARTvalve",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "f08f05b2-2b02-4a4c-af7e-e800369244e8",
        "url": "/smartvalve"
       },
-      "note": "For new organs, and for existing ones by replacing the pipe panels. Prices on request.",
+      "image_shape": "Landscape 4:3",
+      "image_fit": "Cover",
+      "image_brief": "A smARTvalve chest with its pipes in a flight case, a person next to it for scale",
       "image": {
-       "dimensions": {
-        "width": 1417,
-        "height": 1890
-       },
-       "alt": "A metal organ pipe mounted on a smARTvalve",
+       "id": "Qv103MQuq0dpr4mv",
+       "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
+       "alt": "A smARTvalve chest with its pipes in a flight case, next to a person for scale",
        "copyright": null,
-       "url": "https://images.prismic.io/decap/ERK2w3GP4XYKI6GS_pipepanel_v3.png?auto=format,compress",
-       "id": "ERK2w3GP4XYKI6GS",
+       "dimensions": {
+        "width": 1840,
+        "height": 1380
+       },
        "edit": {
         "x": 0,
         "y": 0,
         "zoom": 1,
         "background": "transparent"
        }
-      },
-      "mux_video": null,
-      "image_brief": "A row of smARTvalves mounted under pipes on a wind chest, dark background, low side light, portrait 4:5",
-      "image_shape": "Default",
-      "image_fit": "Auto",
-      "image_position": "Center",
-      "image_zoom": "100%",
-      "overlay": "Medium",
-      "blur": "None",
-      "dim": "None",
-      "color_effect": "None",
-      "vignette": false,
-      "slow_zoom": false,
-      "tone": "Default"
+      }
      },
-     "id": "site_hero$34f31373-b998-4a83-b998-748a1fb77936",
-     "slice_type": "site_hero",
-     "slice_label": null
+     "items": []
     },
     {
+     "slice_type": "site_statement",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "items": [
-      {
-       "label": "a second, the pressure at every pipe is measured and corrected",
-       "value": "2,000×",
-       "note": null
-      },
-      {
-       "label": "of the voiced pressure, in real time while you play",
-       "value": "0–400%",
-       "note": null
-      },
-      {
-       "label": "to full pressure, without overshoot or dip",
-       "value": "10 ms",
-       "note": null
-      },
-      {
-       "label": "optical MIDI, over 200 m and more",
-       "value": "3 Mbaud",
-       "note": null
-      }
-     ],
      "primary": {
-      "eyebrow": null,
-      "title": null,
-      "intro": [],
-      "layout": "Stats",
-      "tone": "Default"
+      "statement": "smARTvalve is not a loose valve. *It is a system, and every part is built for the others.*",
+      "caption": [
+       {
+        "type": "paragraph",
+        "text": "The valves, the valve panel they sit in, the electronics and the blower are designed, built and calibrated together in Herentals. That is how every pipe gets exactly the wind it needs, 2,000 times a second.",
+        "spans": []
+       }
+      ]
      },
-     "id": "site_facts$679a0ecf-eefd-4b32-bdf0-45764a00fbcb",
+     "items": []
+    },
+    {
      "slice_type": "site_facts",
-     "slice_label": null
-    },
-    {
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "primary": {
+      "layout": "Stats"
+     },
      "items": [
       {
-       "point": "Dynamic control of percussion and wind since the dance organ years"
+       "value": "2,000×",
+       "label": "a second, the pressure at every pipe is measured and corrected"
       },
       {
-       "point": "Modular, transportable construction"
+       "value": "0-400%",
+       "label": "of the voiced pressure, in real time while you play"
       },
       {
-       "point": "Wind chests built for changing temperatures and repeated set-ups"
+       "value": "10 ms",
+       "label": "to full pressure, without overshoot or dip"
       },
       {
-       "point": "All software in-house: CNC programs, valve control and player"
+       "value": "3 Mbaud",
+       "label": "optical MIDI, over 200 m and more"
       }
-     ],
+     ]
+    },
+    {
+     "slice_type": "site_bento",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
      "primary": {
-      "style": "Standard",
-      "eyebrow": "Why from Decap",
-      "title": "Ninety years of dynamics, now in every pipe",
-      "body": [
+      "title": "Inside a smARTvalve chest",
+      "intro": [
        {
         "type": "paragraph",
-        "text": "We are musicians first, and for 90 years we have worked on organs that play with more feeling. On our dance organs the drums play hard or soft, the wind pressure changes per wind chest and ranks play vibrato. smARTvalve is where that experience led: the same control, for every single pipe.",
-        "spans": []
-       },
-       {
-        "type": "paragraph",
-        "text": "For us the church organ is one of the most beautiful and most musical instruments there is. While we developed smARTvalve, we could only dream of what it would do for one: more effects, more ways of playing, more colours.",
-        "spans": []
-       },
-       {
-        "type": "paragraph",
-        "text": "Our dance organ experience helps here too. Dance organs had to be transportable and rebuildable, so we build every organ as modular units in a façade. That is why a transportable church organ like L'Explorateur fits our workshop so well. And our wind chests are built for hard conditions, such as changes in temperature, because dance organs played in spiegeltents that were put up and taken down again and again.",
+        "text": "Every smARTvalve chest is a complete, self-contained unit. Connect power and MIDI, set the pipes on top, and it plays.",
         "spans": []
        }
       ],
+      "tone": "Dark band"
+     },
+     "items": [
+      {
+       "size": "Large",
+       "style": "Dark",
+       "title": "smARTvalves",
+       "body": "One proportional valve per pipe, each with its own pressure sensor, processor and silent voice-coil drive.",
+       "image_brief": "smARTvalves mounted in their chest, wired up",
+       "image": {
+        "id": "vCNNMbyfmCOpn_k2",
+        "url": "https://images.prismic.io/decap/vCNNMbyfmCOpn_k2_decap-smartvalves-in-their-windchest.jpg?auto=format,compress",
+        "alt": "smARTvalves mounted and wired inside their chest",
+        "copyright": null,
+        "dimensions": {
+         "width": 941,
+         "height": 1672
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      },
+      {
+       "size": "Small",
+       "style": "Light",
+       "title": "The valve panel",
+       "body": "Milled for each organ, with built-in channels so every valve senses the pressure inside and outside the chest.",
+       "image_brief": "Topside of a CNC-milled valve panel",
+       "image": {
+        "id": "845WRgmgYCeMsVjs",
+        "url": "https://images.prismic.io/decap/845WRgmgYCeMsVjs_decap-topside-of-a-valve-panel.jpg?auto=format,compress",
+        "alt": "A CNC-milled smARTvalve valve panel",
+        "copyright": null,
+        "dimensions": {
+         "width": 1086,
+         "height": 1448
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      },
+      {
+       "size": "Small",
+       "style": "Light",
+       "visual": "Chip",
+       "title": "Divider and control boards",
+       "body": "smARTvalve divider boards and control boards inside the chest connect every valve to MIDI."
+      },
+      {
+       "size": "Small",
+       "style": "Accent",
+       "visual": "Wind",
+       "title": "Built-in blower",
+       "body": "Every chest has its own speed-controlled blower. No reservoir, no regulator."
+      },
+      {
+       "size": "Small",
+       "style": "Light",
+       "visual": "Ports",
+       "title": "Optical MIDI",
+       "body": "One light cable to the console, 200 m and more, free of electrical interference."
+      }
+     ]
+    },
+    {
+     "slice_type": "site_text_media",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "Why smARTvalve comes as a complete chest",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "A smARTvalve regulates the wind a few millimetres from the pipe foot. To do that 2,000 times a second, it relies on the valve panel's pressure channels, on the boards that drive it and on a blower that works with it. Take one valve out of that system and it cannot do its job.",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "That is why we supply smARTvalve to organ builders as complete smARTvalve chests, designed for their organ and tested in our workshop before delivery. We do not sell loose valves or kits for self-assembly.",
+        "spans": []
+       }
+      ],
+      "media_side": "Image right",
+      "aspect": "Square",
+      "media_background": "Card",
+      "image_brief": "A single smARTvalve with its electronics, product shot",
       "image": {
+       "id": "xrM343reak784Vv6",
+       "url": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png?auto=format,compress",
+       "alt": "A single smARTvalve with its pressure sensor and processor",
+       "copyright": null,
        "dimensions": {
         "width": 2048,
         "height": 2048
        },
-       "alt": "A smARTvalve with its electronics on top",
-       "copyright": null,
-       "url": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png?auto=format,compress",
-       "id": "xrM343reak784Vv6",
        "edit": {
         "x": 0,
         "y": 0,
         "zoom": 1,
         "background": "transparent"
        }
-      },
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "A Decap dance organ façade split into its modular units in the workshop, ready for transport, 4:3",
-      "media_side": "Image right",
-      "aspect": "Landscape 4:3",
-      "media_background": "Card",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Default"
+      }
      },
-     "id": "site_text_media$ebef6ba0-04de-4daf-b3b8-22c6e48f717e",
-     "slice_type": "site_text_media",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [],
-     "primary": {
-      "eyebrow": null,
-      "statement": "The dynamics were always *hidden in the pipe.* smARTvalve lets you *play them.*",
-      "caption": [
-       {
-        "type": "paragraph",
-        "text": "Not by changing the pipe, but by giving it exactly the wind it needs, note by note, 2,000 times a second.",
-        "spans": []
-       }
-      ],
-      "tone": "Default"
-     },
-     "id": "site_statement$3ea75cfa-0f61-4e8a-95aa-6b3e34044a75",
-     "slice_type": "site_statement",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
      "items": [
       {
-       "image": {},
-       "image_brief": null,
-       "tag": "Generation 1",
-       "title": "On/off valve",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "A magnet opens the valve fully or closes it. Reliable and simple, but every note speaks the same way, however the key is played.",
-         "spans": []
-        }
-       ],
-       "price": null,
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
+       "point": "Designed per organ, from the valve panel to the pipe layout"
       },
       {
-       "image": {},
-       "image_brief": null,
-       "tag": "Generation 2",
-       "title": "Position-following valve",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "The valve opening follows the key travel, so the organist shapes the attack. Once the key is down, the pipe stays where it is.",
-         "spans": []
-        }
-       ],
-       "price": null,
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
+       "point": "Calibrated and tested as one unit in Herentals"
       },
       {
-       "image": {},
-       "image_brief": null,
-       "tag": "smARTvalve",
-       "title": "Closed-loop wind control",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "A pressure sensor and processor in every valve regulate the wind to its pipe, 2,000 times a second, during the attack and while the note sounds. It can follow the key, or anything else you map to it.",
-         "spans": []
-        }
-       ],
-       "price": null,
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
+       "point": "Supplied to organ builders and organ projects"
       }
-     ],
+     ]
+    },
+    {
+     "slice_type": "site_card_grid",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
      "primary": {
-      "eyebrow": "Three generations of pipe valves",
-      "title": "From open-or-closed to every pipe under control",
+      "title": "A complete system that works with any organ",
       "intro": [
        {
         "type": "paragraph",
-        "text": "Electric actions have long treated a pipe valve as a switch. Newer valves follow the key. smARTvalve goes one step further: it controls the wind itself.",
+        "text": "Complete does not mean closed. smARTvalve chests are made to fit into the organs and workflows organ builders already have.",
         "spans": []
        }
       ],
-      "columns": "3",
+      "columns": "2",
       "card_style": "Text cards",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Default"
+      "tone": "Tinted"
      },
-     "id": "site_card_grid$afa3b69d-1456-46bf-a9cb-f91d0f822d8a",
-     "slice_type": "site_card_grid",
-     "slice_label": null
+     "items": [
+      {
+       "title": "In a new organ or façade",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Chests are modular units, so they fit any façade or case, fixed or transportable. A full smARTvalve organ sets everything in software.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "title": "Inside an existing organ",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "smARTvalve chests can be built into an existing organ, to add ranks or new possibilities without rebuilding the instrument.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "title": "Alongside an existing organ",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "A smARTvalve chest can play together with an existing organ and its control system. We look at the limits of the original system per project.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "title": "Played from anything that sends MIDI",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "A console with MIDI output, a sequencer, a DAW or a computer. Every parameter is a standard MIDI controller.",
+         "spans": []
+        }
+       ]
+      }
+     ]
     },
     {
+     "slice_type": "site_text_media",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "primary": {
+      "title": "Exactly the right pressure, whatever the chest does",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "Each valve measures and corrects the pressure to its pipe 2,000 times a second. In full chords, and even at half the normal chest pressure, every pipe gets exactly the pressure it is meant to have.",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "The pressure a pipe is voiced at is its Voiced Pipe Pressure, or VPP. You set it per pipe as a number, and it is stored in the valve. While you play, every pipe can go anywhere from 0 to 400% of its VPP: a pipe voiced at 80 mm plays anywhere between silence and 320 mm.",
+        "spans": []
+       }
+      ],
+      "media_side": "Image left",
+      "aspect": "Landscape 4:3",
+      "image_brief": "smARTvalves with their electronics on the workbench",
+      "tone": "Tinted",
+      "image": {
+       "id": "IWKJJma9LmOjjrPe",
+       "url": "https://images.prismic.io/decap/IWKJJma9LmOjjrPe_decap-smartvalve-samples.jpg?auto=format,compress",
+       "alt": "smARTvalves with their electronics in the Herentals workshop",
+       "copyright": null,
+       "dimensions": {
+        "width": 1672,
+        "height": 941
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      }
+     },
      "items": [
       {
        "point": "Full pressure in about 10 ms, without overshoot or dip"
@@ -320,240 +377,29 @@
        "point": "Self-calibrating: every valve learns from every attack"
       },
       {
-       "point": "Ignores the pipe's own tone, for a steady sound on long notes"
+       "point": "VPP set per pipe, stored in the valve"
       },
       {
        "point": "Silent voice-coil drive, not a solenoid"
       }
-     ],
-     "primary": {
-      "style": "Standard",
-      "eyebrow": "Real-time pressure",
-      "title": "Exactly the right pressure, whatever the chest does",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "smARTvalve is compact enough to sit inside the wind chest, a few millimetres from the pipe foot, for the fastest possible response. Its sensor and processor measure and correct the pipe pressure 2,000 times a second. Whatever the pressure in the chest, and however much air the pipe uses, the pipe gets exactly the pressure it is meant to have: in full chords, and even at half the normal chest pressure.",
-        "spans": []
-       },
-       {
-        "type": "paragraph",
-        "text": "No external regulator or reservoir is needed. Connect the blower, and smARTvalve does the rest.",
-        "spans": []
-       }
-      ],
-      "image": {
-       "dimensions": {
-        "width": 1672,
-        "height": 941
-       },
-       "alt": "smARTvalves with their electronics",
-       "copyright": null,
-       "url": "https://images.prismic.io/decap/IWKJJma9LmOjjrPe_decap-smartvalve-samples.jpg?auto=format,compress",
-       "id": "IWKJJma9LmOjjrPe",
-       "edit": {
-        "x": 0,
-        "y": 0,
-        "zoom": 1,
-        "background": "transparent"
-       }
-      },
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "Close-up of one smARTvalve with its electronics visible, dark background, 4:3",
-      "media_side": "Image right",
-      "aspect": "Landscape 4:3",
-      "media_background": "Card",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Default"
-     },
-     "id": "site_text_media$ce26b3e1-4b0b-47fd-ba60-2e3ea4b1dbe2",
+     ]
+    },
+    {
      "slice_type": "site_text_media",
-     "slice_label": null
-    },
-    {
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "items": [
-      {
-       "point": "VPP set per pipe, stored in the valve"
-      },
-      {
-       "point": "0–400% of the VPP, in real time"
-      },
-      {
-       "point": "A speed-controlled blower supplies the chest"
-      }
-     ],
      "primary": {
-      "style": "Standard",
-      "eyebrow": "Voiced Pipe Pressure",
-      "title": "Voice with a slider. Play up to four times the pressure.",
+      "title": "Expression no mechanical valve can play",
       "body": [
        {
         "type": "paragraph",
-        "text": "The pressure a pipe is voiced at is its Voiced Pipe Pressure, or VPP: the 100% level. You set it for each pipe as a simple number, and it is stored in the valve itself. Want an even rank, or a little more presence in the bass? Adjust it and store it.",
+        "text": "Because smARTvalve is fully digital, you decide what drives it. Map the key position to the valve opening and it behaves like a position-following valve. Map velocity, aftertouch, an expression pedal or an automation curve, and the same pipe does what no mechanical valve can.",
         "spans": []
        },
        {
         "type": "paragraph",
-        "text": "While you play, every pipe can go anywhere from 0 to 400% of its VPP, in real time. A pipe voiced at 80 mm plays anywhere between silence and 320 mm, and the speed-controlled blower supplies the chest pressure needed. An expression pedal, note velocity, aftertouch: anything that sends controller data can play it.",
-        "spans": []
-       }
-      ],
-      "image": {},
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "PipeCreator on screen with a VPP slider per pipe of a rank, next to the pipes, 4:3",
-      "media_side": "Image left",
-      "aspect": "Landscape 4:3",
-      "media_background": "Card",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Tinted"
-     },
-     "id": "site_text_media$e42a0517-8e56-4427-b8d2-23c489a93347",
-     "slice_type": "site_text_media",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [
-      {
-       "size": "Large",
-       "style": "Dark",
-       "visual": "Velocity",
-       "value": "5 ms – 12.7 s",
-       "value_label": null,
-       "title": "A full wind envelope for every note",
-       "body": "Delay, start level, attack, decay, sustain and release, each with its own curve: from a slow swell to a quick rise with a soft landing. Play the key again during the release and the pipe carries on, without a gap.",
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
-      },
-      {
-       "size": "Small",
-       "style": "Light",
-       "visual": "Pipe",
-       "value": null,
-       "value_label": null,
-       "title": "Speech",
-       "body": "A controlled pressure accent at the start of each note, from a gentle chiff to a pronounced attack. Velocity can set its depth.",
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
-      },
-      {
-       "size": "Small",
-       "style": "Accent",
-       "visual": "None",
-       "value": "25 Hz",
-       "value_label": "Vibrato 1",
-       "title": null,
-       "body": "From a slow wave to a fast flutter: a tremulant in every pipe.",
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
-      },
-      {
-       "size": "Small",
-       "style": "Light",
-       "visual": "None",
-       "value": "400 Hz+",
-       "value_label": "Vibrato 2, extended mode",
-       "title": null,
-       "body": "Into the audible range, where vibrato becomes part of the pipe's tone colour.",
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
-      },
-      {
-       "size": "Small",
-       "style": "Light",
-       "visual": "Chip",
-       "value": null,
-       "value_label": null,
-       "title": "Soft close or slap",
-       "body": "Choose how a note ends: a soft close, or a percussive slap.",
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
-      },
-      {
-       "size": "Wide",
-       "style": "Dark",
-       "visual": "Wind",
-       "value": null,
-       "value_label": null,
-       "title": "The whole organ breathes together",
-       "body": "Every pipe's vibrato locks smoothly to the MIDI clock, without the drift of a mechanical tremulant. Up to ±75% depth each, and each with its own envelope.",
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
-      },
-      {
-       "size": "Wide",
-       "style": "Light",
-       "visual": "None",
-       "value": null,
-       "value_label": null,
-       "title": "One key of a chord swells",
-       "body": "Polyphonic aftertouch sets the pressure of each sounding pipe on its own; channel aftertouch moves a whole rank.",
-       "link_label": null,
-       "link": {
-        "link_type": "Any"
-       }
-      }
-     ],
-     "primary": {
-      "eyebrow": "Built into every valve",
-      "title": "An envelope and two vibratos for every pipe",
-      "intro": [
-       {
-        "type": "paragraph",
-        "text": "Every smARTvalve has its own envelope generator and two LFOs, running on its own clock of 2,000 times a second. Every pipe follows its own shape with millisecond accuracy, independent of the others, yet in sync.",
-        "spans": []
-       }
-      ],
-      "tone": "Dark band"
-     },
-     "id": "site_bento$44365313-80ea-4e78-aec1-8e76ae01aeaa",
-     "slice_type": "site_bento",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [],
-     "primary": {
-      "style": "Standard",
-      "eyebrow": "Key position, or anything else",
-      "title": "Map any MIDI to any pipe",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "smARTvalve is fully digital, so you decide what drives it. Every parameter is a standard MIDI controller: VPP level, expression, envelope times and curves, speech, and vibrato speed, depth and envelope.",
-        "spans": []
-       },
-       {
-        "type": "paragraph",
-        "text": "Map the key position to the valve opening and it behaves exactly like a position-following valve. Map velocity, aftertouch, a controller or an automation curve from a sequencer or DAW, and the same pipe does what no mechanical valve can.",
+        "text": "Every valve also has its own wind envelope and two vibratos, running on its own clock and locked to the MIDI clock, so the whole organ breathes together.",
         "spans": []
        },
        {
@@ -563,12 +409,17 @@
        },
        {
         "type": "list-item",
-        "text": "Vibrato and tremolo per pipe, not per wind chest",
+        "text": "A full wind envelope and speech for every note",
         "spans": []
        },
        {
         "type": "list-item",
-        "text": "An envelope and speech for every note",
+        "text": "Two vibratos per pipe, up to ±75% depth each",
+        "spans": []
+       },
+       {
+        "type": "list-item",
+        "text": "Polyphonic aftertouch per pipe, channel aftertouch per rank",
         "spans": []
        },
        {
@@ -577,249 +428,118 @@
         "spans": []
        }
       ],
-      "image": {},
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "Screen of the smARTvalve software with a pressure curve, next to an organ keyboard, 4:3",
       "media_side": "Image right",
-      "aspect": "Landscape 4:3",
+      "aspect": "Square",
       "media_background": "Card",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Tinted"
+      "image_brief": "A smARTvalve seen from above, its processor board visible",
+      "image": {
+       "id": "aKHtJqTt2nPbaZIm",
+       "url": "https://images.prismic.io/decap/aKHtJqTt2nPbaZIm_smARTvalve_PhotoRealistic.png?auto=format,compress",
+       "alt": "A smARTvalve seen from above, with its processor board",
+       "copyright": null,
+       "dimensions": {
+        "width": 2048,
+        "height": 2048
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      }
      },
-     "id": "site_text_media$d41b4498-cc89-4a55-8000-420fe8c057ad",
-     "slice_type": "site_text_media",
-     "slice_label": null
+     "items": []
     },
     {
+     "slice_type": "site_video",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "items": [],
      "primary": {
-      "eyebrow": "Artistic research",
       "title": "One pipe, many sounds",
       "intro": [
        {
         "type": "paragraph",
-        "text": "With smARTvalve a single pipe is no longer limited to one characteristic sound. Real-time control of the wind pressure opens a new palette of sounds from traditional organ pipes. Here Mauricio Silva Orendain, who researches microtonality, plays pipes through smARTvalve with a MIDI gesture ring.",
+        "text": "With real-time control of the wind, a single pipe is no longer limited to one sound. Mauricio Silva Orendain, who researches microtonality, plays organ pipes through smARTvalve with a MIDI gesture ring.",
         "spans": []
        }
       ],
-      "mux_video": null,
       "video": {
-       "embed_url": "https://www.youtube.com/shorts/M4y9bnKHQeQ",
-       "title": "Gestural Organ (L'Explorateur)",
-       "author_name": "Mauricio Silva Orendain",
-       "author_url": "https://www.youtube.com/@mauriciosilvaorendain",
-       "type": "video",
-       "height": 200,
-       "width": 113,
-       "version": "1.0",
-       "provider_name": "YouTube",
-       "provider_url": "https://www.youtube.com/",
-       "thumbnail_height": 360,
-       "thumbnail_width": 480,
-       "thumbnail_url": "https://i.ytimg.com/vi/M4y9bnKHQeQ/hq2.jpg",
-       "html": "<iframe width=\"113\" height=\"200\" src=\"https://www.youtube.com/embed/M4y9bnKHQeQ?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Gestural Organ (L&#39;Explorateur)\"></iframe>"
+       "embed_url": "https://www.youtube.com/shorts/M4y9bnKHQeQ"
       },
-      "without_sound": false,
       "caption": "Mauricio Silva Orendain controls organ pipes through smARTvalve with a MIDI gesture ring.",
-      "poster": {},
-      "media_background": "Card",
-      "video_brief": "Mauricio Silva Orendain playing pipes through smARTvalve with a MIDI gesture ring",
-      "tone": "Default"
+      "video_brief": "Mauricio Silva Orendain playing pipes through smARTvalve with a MIDI gesture ring"
      },
-     "id": "site_video$daec494d-a0a1-4ee9-b976-f4d2c1c4119c",
-     "slice_type": "site_video",
-     "slice_label": null
+     "items": []
     },
     {
-     "variation": "default",
-     "version": "initial",
-     "items": [],
-     "primary": {
-      "quote": [
-       {
-        "type": "paragraph",
-        "text": "smARTvalve creates new and largely unexplored connections between digital languages and the physicality of the pipe as an acoustic sound generator. It opens the instrument to non-organists, and to theatre, sound installations and artistic research.",
-        "spans": []
-       }
-      ],
-      "name": "Mauricio Silva Orendain",
-      "role": "Researcher in microtonality",
-      "image": {},
-      "tone": "Default"
-     },
-     "id": "site_quote$ed2ac548-60e5-4b6c-b7d2-9540907990bd",
-     "slice_type": "site_quote",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [
-      {
-       "point": "Any combination of pipes as a stop"
-      },
-      {
-       "point": "Pressure settings per pipe, per stop"
-      },
-      {
-       "point": "Stops can be changed after installation"
-      }
-     ],
-     "primary": {
-      "style": "Standard",
-      "eyebrow": "Digital stops",
-      "title": "Stops set in software, in any combination",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "Because every pipe has its own processor and address, a stop is no longer fixed in the wind chest. With our software you assign any combination of pipes to a stop, each pipe with its own pressure settings. In an organ built fully on smARTvalve, the number of combinations is practically unlimited; when smARTvalve extends an existing organ, the original control system can set limits, and we look at that per project.",
-        "spans": []
-       },
-       {
-        "type": "paragraph",
-        "text": "The organ is not finished on delivery day: stops can be added or changed later, without touching the chest.",
-        "spans": []
-       }
-      ],
-      "image": {},
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "Screenshot of the stop configuration in the smARTvalve software, pipes grouped into stops, 4:3",
-      "media_side": "Image right",
-      "aspect": "Landscape 4:3",
-      "media_background": "Card",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Default"
-     },
-     "id": "site_text_media$45219ae8-52e7-4072-b076-dd2ec21a885f",
      "slice_type": "site_text_media",
-     "slice_label": null
-    },
-    {
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "items": [
-      {
-       "point": "Watchdog against hanging notes, and all-notes-off when a sequencer stops"
-      },
-      {
-       "point": "Firmware updates over MIDI, for all valves at once"
-      },
-      {
-       "point": "Every update verified by the valve itself"
-      }
-     ],
      "primary": {
-      "style": "Standard",
-      "eyebrow": "Optical MIDI and reliability",
-      "title": "Fast, safe and updatable, built for the concert stage",
+      "title": "Designed for your organ, stops set in software",
       "body": [
        {
         "type": "paragraph",
-        "text": "smARTvalves are connected over Optical MIDI at 3 Mbaud: about 100 times the speed of classic MIDI, over distances of 200 m and more. Light carries no electrical interference, so the console can stand wherever the organ needs it.",
+        "text": "We design the valve panels and the pipe layout for each organ in PipeCreator, our own software. In its 3D view, PipeViewer, you see your organ before it is built.",
         "spans": []
        },
        {
         "type": "paragraph",
-        "text": "Inside the organ, a high-capacity bus carries up to about 40,000 messages a second, and MIDI always gets priority. Read more about smARTvalve.",
-        "spans": [
-         {
-          "start": 115,
-          "end": 141,
-          "type": "hyperlink",
-          "data": {
-           "link_type": "Web",
-           "url": "/smartvalve"
-          }
-         }
-        ]
+        "text": "Because every pipe has its own address, a stop is no longer fixed in the chest. Assign any combination of pipes to a stop, each with its own pressure settings, and change stops after installation. Once the organ plays, PipeCreator shows a live pressure curve and diagnostics for every valve.",
+        "spans": []
        }
       ],
-      "image": {},
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "Optical MIDI cable plugged into a smARTvalve controller, glowing connector, dark background, 4:3",
       "media_side": "Image left",
-      "aspect": "Landscape 4:3",
-      "media_background": "Card",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Default"
-     },
-     "id": "site_text_media$25626c33-4448-4975-a2c1-90553853cdfe",
-     "slice_type": "site_text_media",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [
-      {
-       "point": "Pipe panels and pipes designed in 3D"
-      },
-      {
-       "point": "See your organ before it is built"
-      },
-      {
-       "point": "Live pressure curve and diagnostics for every valve"
-      }
-     ],
-     "primary": {
-      "style": "Standard",
-      "eyebrow": "PipeCreator and PipeViewer",
-      "title": "Pipe panels designed for your organ, every pipe monitored",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "With smARTvalve, the pipe panels that carry the valves and pipes are designed for each organ. We do that in PipeCreator, our own software: in its 3D view, PipeViewer, we design the pipe panels and the pipes, so you see your organ in 3D before it is built. The same program designs our wooden pipes and sends them to the CNC.",
-        "spans": []
+      "aspect": "Portrait 4:5",
+      "image_brief": "Render of a pipe on its smARTvalve valve panel",
+      "image": {
+       "id": "ERK2w3GP4XYKI6GS",
+       "url": "https://images.prismic.io/decap/ERK2w3GP4XYKI6GS_pipepanel_v3.png?auto=format,compress",
+       "alt": "An organ pipe on its smARTvalve valve panel",
+       "copyright": null,
+       "dimensions": {
+        "width": 1417,
+        "height": 1890
        },
-       {
-        "type": "paragraph",
-        "text": "Once the organ plays, PipeCreator shows a live pressure curve for every pipe next to the expected curve, and a diagnostics table for all valves.",
-        "spans": []
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
        }
-      ],
-      "image": {},
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "PipeViewer on screen: a 3D pipe panel with its smARTvalves and pipes, 4:3",
-      "media_side": "Image right",
-      "aspect": "Landscape 4:3",
-      "media_background": "Card",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
-      "tone": "Tinted"
+      }
      },
-     "id": "site_text_media$26f393ec-98e5-4f45-871a-5a4597a3b2bd",
-     "slice_type": "site_text_media",
-     "slice_label": null
+     "items": [
+      {
+       "point": "Valve panels and pipe layout designed in 3D"
+      },
+      {
+       "point": "Digital stops in any combination"
+      },
+      {
+       "point": "Firmware updates over MIDI, verified by every valve"
+      }
+     ]
     },
     {
+     "slice_type": "site_facts",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "primary": {
+      "eyebrow": "At a glance",
+      "title": "smARTvalve specifications",
+      "layout": "Spec list"
+     },
      "items": [
+      {
+       "label": "Supplied as",
+       "value": "Complete smARTvalve chests",
+       "note": "Valves, valve panel, boards and blower, designed per organ"
+      },
       {
        "label": "Pressure control",
        "value": "Sensor and processor in every valve",
@@ -832,23 +552,18 @@
       },
       {
        "label": "Pressure range",
-       "value": "0–400% of the Voiced Pipe Pressure",
+       "value": "0-400% of the Voiced Pipe Pressure",
        "note": "VPP set per pipe, stored in the valve"
       },
       {
-       "label": "Regulation",
-       "value": "No external regulator or reservoir",
-       "note": "A speed-controlled blower supplies the chest"
+       "label": "Wind supply",
+       "value": "Built-in speed-controlled blower",
+       "note": "No external reservoir or regulator"
       },
       {
        "label": "Drive",
        "value": "Voice-coil actuator",
        "note": "Silent and proportional, not a solenoid"
-      },
-      {
-       "label": "Calibration",
-       "value": "Self-calibrating",
-       "note": "Learns from every attack"
       },
       {
        "label": "Wind envelope",
@@ -858,12 +573,12 @@
       {
        "label": "Vibratos",
        "value": "Two, up to ±75% each",
-       "note": "Up to 25 Hz and 50 Hz, extended mode above 400 Hz; locked to the MIDI clock"
+       "note": "Locked to the MIDI clock"
       },
       {
        "label": "Control",
-       "value": "Standard MIDI",
-       "note": "Polyphonic aftertouch per pipe, channel aftertouch per rank"
+       "value": "Standard MIDI, from any source",
+       "note": "Console, sequencer, DAW or computer"
       },
       {
        "label": "Connection",
@@ -871,36 +586,21 @@
        "note": "200 m and more"
       },
       {
-       "label": "Bus",
-       "value": "Up to about 40,000 messages a second",
-       "note": "MIDI always has priority"
-      },
-      {
        "label": "Safety",
-       "value": "Watchdog and automatic all-notes-off",
-       "note": null
+       "value": "Watchdog and automatic all-notes-off"
       },
       {
        "label": "Updates",
        "value": "Firmware over MIDI, all valves at once",
        "note": "Verified by every valve"
       }
-     ],
-     "primary": {
-      "eyebrow": "At a glance",
-      "title": "smARTvalve specifications",
-      "intro": [],
-      "layout": "Spec list",
-      "tone": "Default"
-     },
-     "id": "site_facts$4f15f75e-1a3d-4d59-a789-6a4a2d2f0c28",
-     "slice_type": "site_facts",
-     "slice_label": null
+     ]
     },
     {
+     "slice_type": "site_quote",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "items": [],
      "primary": {
       "quote": [
        {
@@ -910,41 +610,39 @@
        }
       ],
       "name": "Studio 31, Basel",
-      "role": "On L'Explorateur, the transportable concert organ with smARTvalve on every pipe",
-      "image": {},
-      "tone": "Default"
+      "role": "On L'Explorateur, the transportable concert organ with smARTvalve on every pipe"
      },
-     "id": "site_quote$3ca90791-ebbe-4562-85b4-a589a538fc68",
-     "slice_type": "site_quote",
-     "slice_label": null
+     "items": []
     },
     {
+     "slice_type": "site_steps",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "primary": {
+      "eyebrow": "Working with us",
+      "title": "From first question to a playing organ"
+     },
      "items": [
       {
        "title": "Tell us about the project",
        "body": [
         {
          "type": "paragraph",
-         "text": "A new organ or an existing one, the wind chests, the number of pipes and what you want the instrument to do.",
+         "text": "A new organ, a façade or an existing instrument: the number of pipes, the space and what the organ should do.",
          "spans": []
         }
-       ],
-       "image": {},
-       "image_brief": null
+       ]
       },
       {
        "title": "Technical documentation",
        "body": [
         {
          "type": "paragraph",
-         "text": "Specifications, dimensions and wiring for your project, so your team can judge the integration.",
+         "text": "Specifications, dimensions and connections for your project, so your team can plan the integration.",
          "spans": []
         }
-       ],
-       "image": {},
-       "image_brief": null
+       ]
       },
       {
        "title": "Demonstration",
@@ -954,53 +652,45 @@
          "text": "Hear smARTvalve on organ pipes, in our Herentals workshop or by video call.",
          "spans": []
         }
-       ],
-       "image": {},
-       "image_brief": null
+       ]
       },
       {
-       "title": "Integration support",
+       "title": "Chests designed and built",
        "body": [
         {
          "type": "paragraph",
-         "text": "We support your team with the installation, the configuration of the valves and the digital stops.",
+         "text": "We design the smARTvalve chests for your organ, build and test them, and support your team with installation and configuration.",
          "spans": []
         }
-       ],
-       "image": {},
-       "image_brief": null
+       ]
       }
-     ],
-     "primary": {
-      "eyebrow": "Working with us",
-      "title": "From first question to a playing organ",
-      "intro": [],
-      "tone": "Default"
-     },
-     "id": "site_steps$81a1b94d-884a-42cc-b273-ae8111e3b583",
-     "slice_type": "site_steps",
-     "slice_label": null
+     ]
     },
     {
+     "slice_type": "site_faq",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "primary": {
+      "title": "Questions from organ builders"
+     },
      "items": [
       {
-       "question": "Can smARTvalve behave like a classic valve?",
+       "question": "Can I buy a few loose smARTvalves?",
        "answer": [
         {
          "type": "paragraph",
-         "text": "Yes. smARTvalve is fully digital: it can work as an on/off valve, follow the key position, or respond to velocity, aftertouch and any other MIDI you map to it. You choose per pipe and per stop.",
+         "text": "No. smARTvalve only works as part of its own system: the valve panel with its pressure channels, the divider and control boards, and the built-in blower. We supply it to organ builders as complete smARTvalve chests, designed for the organ. We do not sell loose valves or kits for self-assembly.",
          "spans": []
         }
        ]
       },
       {
-       "question": "Can it go into an existing organ?",
+       "question": "Can smARTvalve go into an existing organ?",
        "answer": [
         {
          "type": "paragraph",
-         "text": "Yes. smARTvalves are mounted on a pipe panel, so an existing organ can be converted by replacing its pipe panels. In a full smARTvalve organ everything is set in software; when smARTvalve extends an existing installation, the limits of its original control system apply. We look at every project first.",
+         "text": "Yes. smARTvalve chests can be built into an existing organ or set up alongside it, and play together with it. In a full smARTvalve organ everything is set in software; when smARTvalve extends an existing installation, the limits of its original control system apply. We look at every project first.",
          "spans": []
         }
        ]
@@ -1010,17 +700,27 @@
        "answer": [
         {
          "type": "paragraph",
-         "text": "Anything that speaks MIDI: a console with MIDI output, a sequencer, a DAW or a computer. Every parameter is a standard MIDI controller. Over Optical MIDI the console can be 200 m or more away.",
+         "text": "Anything that sends MIDI: a console with MIDI output, a sequencer, a DAW or a computer. Every parameter is a standard MIDI controller. Over Optical MIDI the console can be 200 m or more away.",
          "spans": []
         }
        ]
       },
       {
-       "question": "Do I still need wind regulators or reservoirs?",
+       "question": "Do I need wind regulators or reservoirs?",
        "answer": [
         {
          "type": "paragraph",
-         "text": "No. Every smARTvalve regulates its own pipe, 2,000 times a second, whatever the chest pressure. A speed-controlled blower supplies the chest; the valves do the rest.",
+         "text": "No. Every smARTvalve chest has its own speed-controlled blower, and every valve regulates its own pipe 2,000 times a second.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Can smARTvalve behave like a classic valve?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes. It can work as an on/off valve, follow the key position, or respond to velocity, aftertouch and any other MIDI you map to it. You choose per pipe and per stop.",
          "spans": []
         }
        ]
@@ -1036,16 +736,6 @@
        ]
       },
       {
-       "question": "What are digital stops?",
-       "answer": [
-        {
-         "type": "paragraph",
-         "text": "Stops defined in software instead of in the wind chest. You assign any combination of pipes to a stop, with its own pressure settings, and you can change stops after installation.",
-         "spans": []
-        }
-       ]
-      },
-      {
        "question": "Is smARTvalve proven in practice?",
        "answer": [
         {
@@ -1053,9 +743,9 @@
          "text": "Yes. smARTvalve plays in L'Explorateur, Yves Rechsteiner's transportable concert organ with smARTvalve on every pipe: more than 30 performances since 2023, and set up in under two hours from the truck arriving. Read the case study.",
          "spans": [
           {
+           "type": "hyperlink",
            "start": 211,
            "end": 230,
-           "type": "hyperlink",
            "data": {
             "link_type": "Web",
             "url": "/work/yves-rechsteiner"
@@ -1075,28 +765,20 @@
         }
        ]
       }
-     ],
-     "primary": {
-      "eyebrow": null,
-      "title": "Questions from organ builders",
-      "intro": [],
-      "tone": "Default"
-     },
-     "id": "site_faq$58c3f586-d4e7-4119-b8b1-58bf410574c2",
-     "slice_type": "site_faq",
-     "slice_label": null
+     ]
     },
     {
+     "slice_type": "contact_form",
+     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "items": [],
      "primary": {
       "eyebrow": "For organ builders",
       "title": "Request documentation or a demonstration",
       "intro": [
        {
         "type": "paragraph",
-        "text": "Tell us about your workshop and your project. We reply personally.",
+        "text": "Tell us about your workshop and your organ project. We reply personally.",
         "spans": []
        }
       ],
@@ -1105,7 +787,7 @@
       "default_topic": "Technical documentation",
       "show_phone": true,
       "show_location": false,
-      "message_placeholder": "Your workshop, the organ (new or existing), the wind chests, the number of pipes and what you would like smARTvalve to do…",
+      "message_placeholder": "Your workshop, the organ (new, façade or existing), the number of pipes and what you would like smARTvalve to do…",
       "submit_label": "Send request",
       "success_title": "Thank you",
       "success_body": [
@@ -1132,9 +814,9 @@
         "text": "info@decap.be",
         "spans": [
          {
+          "type": "hyperlink",
           "start": 0,
           "end": 13,
-          "type": "hyperlink",
           "data": {
            "link_type": "Web",
            "url": "mailto:info@decap.be"
@@ -1147,16 +829,13 @@
         "text": "smARTvalve is designed, built and programmed in our own workshop.",
         "spans": []
        }
-      ],
-      "tone": "Default"
+      ]
      },
-     "id": "contact_form$b7be4127-a465-4158-8bc6-6d4a01a55b9b",
-     "slice_type": "contact_form",
-     "slice_label": null
+     "items": []
     }
    ],
-   "meta_title": "Proportional Pipe Valves for Organ Builders | smARTvalve",
-   "meta_description": "smARTvalve: a proportional pipe valve with its own sensor and processor. Pressure corrected 2,000 times a second, 0–400% of the voiced pressure, all over MIDI.",
+   "meta_title": "smARTvalve for Organ Builders | Proportional Pipe Valve System",
+   "meta_description": "smARTvalve is a complete wind system for organ builders: proportional pipe valves in their own chest with a built-in blower. Fits any organ, plays from any MIDI.",
    "meta_image": {}
   }
  }

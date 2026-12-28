@@ -100,6 +100,7 @@ function resolveCopiedItems(doc) {
  * URL), `{ artist, alt }` reuses that artist's portrait from the home page's artist slider.
  */
 /** Existing media library assets by filename, so an image is uploaded only once across runs. */
+const allAssets = [];
 async function loadExistingAssets() {
   const byName = new Map();
   if (!writeToken) return byName;
@@ -112,6 +113,7 @@ async function loadExistingAssets() {
     const page = await res.json();
     // Duplicates (same filename): always use the oldest copy, so every run picks the same one.
     for (const a of page.items ?? []) {
+      allAssets.push(a);
       const known = byName.get(a.filename);
       if (!known || a.created_at < known.created_at) byName.set(a.filename, a);
     }
@@ -120,7 +122,8 @@ async function loadExistingAssets() {
   return byName;
 }
 const existingAssets = await loadExistingAssets();
-const existingAssetsByUrl = new Map([...existingAssets.values()].map((a) => [a.url.split("?")[0], a]));
+// Every copy by its exact URL: a `{ prismic }` slot names the copy placed by hand in Prismic, not always the oldest.
+const existingAssetsByUrl = new Map(allAssets.map((a) => [a.url.split("?")[0], a]));
 const assetField = (a, alt) => ({
   id: a.id,
   url: a.url,
