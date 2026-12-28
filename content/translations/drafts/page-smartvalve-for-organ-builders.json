@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-26T22:07:57+0000",
+ "basedOn": "2026-12-28T23:09:45+0000",
  "doc": {
   "id": "atd5txEAACwAa3T7",
   "uid": "smartvalve-for-organ-builders",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azFzoxEAAC0ALYo_&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azLsPBEAACcAL7-a&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T15:03:04+0000",
-  "last_publication_date": "2026-12-26T22:07:57+0000",
+  "last_publication_date": "2026-12-28T23:09:45+0000",
   "slugs": [
    "smartvalve-for-organ-builders"
   ],
@@ -45,12 +45,11 @@
      "version": "initial",
      "primary": {
       "layout": "Split",
-      "eyebrow": "smARTvalve for organ builders",
-      "title": "A complete wind system for every pipe",
+      "title": "smARTvalve chests for organ builders",
       "intro": [
        {
         "type": "paragraph",
-        "text": "Proportional pipe valves, delivered in their own smARTvalve chest with built-in blower. Built into any façade or organ, played from any MIDI source.",
+        "text": "Proportional pipe valves, supplied as complete chests with their own valve panel, electronics and blower. Built into any organ, played from any MIDI source.",
         "spans": []
        }
       ],
@@ -66,15 +65,15 @@
       },
       "image_shape": "Landscape 4:3",
       "image_fit": "Cover",
-      "image_brief": "A smARTvalve chest with its pipes in a flight case, a person next to it for scale",
+      "image_brief": "A church interior with an organ console in the choir",
       "image": {
-       "id": "Qv103MQuq0dpr4mv",
-       "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
-       "alt": "A smARTvalve chest with its pipes in a flight case, next to a person for scale",
+       "id": "aZpCkMFoBIGEgnuG",
+       "url": "https://images.prismic.io/decap/aZpCkMFoBIGEgnuG_WhatsAppImage2026-02-21at20.24.06-2-.jpeg?auto=format,compress",
+       "alt": "A neo-Gothic church interior with an organ console in the choir",
        "copyright": null,
        "dimensions": {
-        "width": 1840,
-        "height": 1380
+        "width": 1600,
+        "height": 1200
        },
        "edit": {
         "x": 0,
@@ -104,107 +103,72 @@
      "items": []
     },
     {
-     "slice_type": "site_bento",
-     "slice_label": null,
-     "variation": "default",
-     "version": "initial",
-     "primary": {
-      "title": "Inside a smARTvalve chest",
-      "intro": [
-       {
-        "type": "paragraph",
-        "text": "Every smARTvalve chest is a complete, self-contained unit. Connect power and MIDI, set the pipes on top, and it plays.",
-        "spans": []
-       }
-      ],
-      "tone": "Dark band"
-     },
-     "items": [
-      {
-       "size": "Large",
-       "style": "Dark",
-       "title": "smARTvalves",
-       "body": "One proportional valve per pipe, each with its own pressure sensor, processor and silent voice-coil drive.",
-       "image_brief": "smARTvalves mounted in their chest, wired up",
-       "image": {
-        "id": "vCNNMbyfmCOpn_k2",
-        "url": "https://images.prismic.io/decap/vCNNMbyfmCOpn_k2_decap-smartvalves-in-their-windchest.jpg?auto=format,compress",
-        "alt": "smARTvalves mounted and wired inside their chest",
-        "copyright": null,
-        "dimensions": {
-         "width": 941,
-         "height": 1672
-        },
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      },
-      {
-       "size": "Small",
-       "style": "Light",
-       "title": "The valve panel",
-       "body": "Milled for each organ, with built-in channels so every valve senses the pressure inside and outside the chest.",
-       "image_brief": "Topside of a CNC-milled valve panel",
-       "image": {
-        "id": "845WRgmgYCeMsVjs",
-        "url": "https://images.prismic.io/decap/845WRgmgYCeMsVjs_decap-topside-of-a-valve-panel.jpg?auto=format,compress",
-        "alt": "A CNC-milled smARTvalve valve panel",
-        "copyright": null,
-        "dimensions": {
-         "width": 1086,
-         "height": 1448
-        },
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      },
-      {
-       "size": "Small",
-       "style": "Light",
-       "visual": "Chip",
-       "title": "Divider and control boards",
-       "body": "smARTvalve divider boards and control boards inside the chest connect every valve to MIDI."
-      },
-      {
-       "size": "Wide",
-       "style": "Accent",
-       "visual": "Wind",
-       "title": "Built-in blower",
-       "body": "Every chest has its own speed-controlled blower. No reservoir, no regulator."
-      }
-     ]
-    },
-    {
      "slice_type": "site_text_media",
      "slice_label": null,
      "variation": "default",
      "version": "initial",
      "primary": {
-      "title": "Why smARTvalve comes as a complete chest",
+      "title": "What a smARTvalve chest contains",
       "body": [
        {
         "type": "paragraph",
-        "text": "A smARTvalve regulates the wind a few millimetres from the pipe foot. To do that 2,000 times a second, it relies on the valve panel's pressure channels, on the boards that drive it and on a blower that works with it. Take one valve out of that system and it cannot do its job.",
+        "text": "Every smARTvalve chest is a complete, self-contained unit, designed for your organ and tested in our Herentals workshop before delivery.",
         "spans": []
        },
        {
+        "type": "list-item",
+        "text": "smARTvalves: one proportional valve per pipe, each with its own pressure sensor and processor",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 12
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "The valve panel: milled for each organ, with channels so every valve senses the pressure inside and outside the chest",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 16
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "Divider and control boards: they connect every valve to MIDI",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 27
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "A built-in blower: speed-controlled, so the chest needs no reservoir or regulator",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 18
+         }
+        ]
+       },
+       {
         "type": "paragraph",
-        "text": "That is why we supply smARTvalve to organ builders as complete smARTvalve chests, designed for their organ and tested in our workshop before delivery. We do not sell loose valves or kits for self-assembly.",
+        "text": "A valve cannot do its job outside this system. That is why we do not sell loose valves or kits for self-assembly.",
         "spans": []
        }
       ],
       "media_side": "Image right",
       "aspect": "Square",
       "media_background": "Card",
-      "image_brief": "A single smARTvalve with its electronics, product shot",
+      "image_brief": "A single smARTvalve, product shot",
       "image": {
        "id": "xrM343reak784Vv6",
        "url": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png?auto=format,compress",
@@ -222,78 +186,100 @@
        }
       }
      },
-     "items": [
-      {
-       "point": "Designed per organ, from the valve panel to the pipe layout"
-      },
-      {
-       "point": "Calibrated and tested as one unit in Herentals"
-      },
-      {
-       "point": "Supplied to organ builders and organ projects"
-      }
-     ]
+     "items": []
     },
     {
-     "slice_type": "site_card_grid",
+     "slice_type": "site_text_media",
      "slice_label": null,
      "variation": "default",
      "version": "initial",
      "primary": {
-      "title": "A complete system that works with any organ",
-      "intro": [
+      "title": "Built into any organ",
+      "body": [
        {
         "type": "paragraph",
-        "text": "Complete does not mean closed. smARTvalve chests are made to fit into the organs and workflows organ builders already have.",
+        "text": "smARTvalve chests are modular units. That makes them easy to place wherever the organ needs them:",
+        "spans": []
+       },
+       {
+        "type": "list-item",
+        "text": "In a new organ or façade, fixed or transportable",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 24
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "Inside an existing organ, to add ranks or new possibilities without rebuilding the instrument",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 24
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "Alongside an existing organ, playing together with it and its control system. We look at the limits of the original system per project.",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 27
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "The chests play from anything that sends MIDI: a console, a sequencer, a DAW or a computer.",
         "spans": []
        }
       ],
-      "columns": "2",
-      "card_style": "Text cards",
-      "tone": "Tinted"
-     },
-     "items": [
-      {
-       "title": "In a new organ or façade",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "Chests are modular units, so they fit any façade or case, fixed or transportable. A full smARTvalve organ sets everything in software.",
-         "spans": []
-        }
-       ]
-      },
-      {
-       "title": "Inside an existing organ",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "smARTvalve chests can be built into an existing organ, to add ranks or new possibilities without rebuilding the instrument.",
-         "spans": []
-        }
-       ]
-      },
-      {
-       "title": "Alongside an existing organ",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "A smARTvalve chest can play together with an existing organ and its control system. We look at the limits of the original system per project.",
-         "spans": []
-        }
-       ]
-      },
-      {
-       "title": "Played from anything that sends MIDI",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "A console with MIDI output, a sequencer, a DAW or a computer. Every parameter is a standard MIDI controller.",
-         "spans": []
-        }
-       ]
+      "media_side": "Image left",
+      "aspect": "Landscape 4:3",
+      "tone": "Tinted",
+      "image_brief": "Technicians assembling a modular organ from flight cases",
+      "image": {
+       "id": "aZoU0sFoBIGEgnqJ",
+       "url": "https://images.prismic.io/decap/aZoU0sFoBIGEgnqJ_make_the_right_person_not_look_Nano_Banana_Pro_39684.jpg?auto=format,compress",
+       "alt": "Three technicians assembling a modular organ from flight cases",
+       "copyright": null,
+       "dimensions": {
+        "width": 2528,
+        "height": 1696
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
       }
-     ]
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_quote",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "quote": [
+       {
+        "type": "paragraph",
+        "text": "This technology essentially turns a pipe organ into a physical synthesizer.",
+        "spans": []
+       }
+      ],
+      "name": "Studio 31, Basel",
+      "role": "On L'Explorateur, the transportable concert organ with smARTvalve on every pipe"
+     },
+     "items": []
     },
     {
      "slice_type": "site_text_media",
@@ -314,17 +300,17 @@
         "spans": []
        }
       ],
-      "media_side": "Image left",
-      "aspect": "Portrait 4:5",
-      "image_brief": "Render of a pipe on its smARTvalve valve panel",
+      "media_side": "Image right",
+      "aspect": "Landscape 4:3",
+      "image_brief": "3D render of a smARTvalve chest with pipes, next to a person for scale",
       "image": {
-       "id": "ERK2w3GP4XYKI6GS",
-       "url": "https://images.prismic.io/decap/ERK2w3GP4XYKI6GS_pipepanel_v3.png?auto=format,compress",
-       "alt": "An organ pipe on its smARTvalve valve panel",
+       "id": "Qv103MQuq0dpr4mv",
+       "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
+       "alt": "A smARTvalve chest with three ranks in 3D, next to a person for scale",
        "copyright": null,
        "dimensions": {
-        "width": 1417,
-        "height": 1890
+        "width": 1840,
+        "height": 1380
        },
        "edit": {
         "x": 0,
@@ -333,34 +319,6 @@
         "background": "transparent"
        }
       }
-     },
-     "items": [
-      {
-       "point": "Valve panels and pipe layout designed in 3D"
-      },
-      {
-       "point": "See the organ before it is built"
-      },
-      {
-       "point": "Live pressure curve and diagnostics for every valve"
-      }
-     ]
-    },
-    {
-     "slice_type": "site_quote",
-     "slice_label": null,
-     "variation": "default",
-     "version": "initial",
-     "primary": {
-      "quote": [
-       {
-        "type": "paragraph",
-        "text": "This technology essentially turns a pipe organ into a physical synthesizer.",
-        "spans": []
-       }
-      ],
-      "name": "Studio 31, Basel",
-      "role": "On L'Explorateur, the transportable concert organ with smARTvalve on every pipe"
      },
      "items": []
     },
@@ -544,8 +502,8 @@
      "items": []
     }
    ],
-   "meta_title": "smARTvalve for Organ Builders | Proportional Pipe Valve System",
-   "meta_description": "smARTvalve is a complete wind system for organ builders: proportional pipe valves in their own chest with a built-in blower. Fits any organ, plays from any MIDI.",
+   "meta_title": "smARTvalve Chests for Organ Builders | Proportional Pipe Valves",
+   "meta_description": "smARTvalve for organ builders: proportional pipe valves supplied as complete chests with valve panel, electronics and built-in blower. Fits any organ, any MIDI.",
    "meta_image": {}
   }
  }

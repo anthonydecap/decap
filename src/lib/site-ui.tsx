@@ -160,14 +160,14 @@ export const siteRichText: JSXMapSerializer = {
   paragraph: ({ children }) => <p className="[&+p]:mt-4">{children}</p>,
   heading3: ({ children }) => <h3 className="site-heading mt-8 text-xl text-ink first:mt-0 sm:text-2xl">{children}</h3>,
   strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
-  list: ({ children }) => <ul className="mt-4 space-y-2">{children}</ul>,
+  list: ({ children }) => <ul className="mt-4 space-y-2 [&+p]:mt-4">{children}</ul>,
   listItem: ({ children }) => (
     <li className="flex gap-3">
       <span className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-soft" aria-hidden="true" />
       <span>{children}</span>
     </li>
   ),
-  oList: ({ children }) => <ol className="mt-4 list-decimal space-y-2 pl-5">{children}</ol>,
+  oList: ({ children }) => <ol className="mt-4 list-decimal space-y-2 pl-5 [&+p]:mt-4">{children}</ol>,
   hyperlink: ({ node, children }) => (
     <SiteLink
       field={node.data}
