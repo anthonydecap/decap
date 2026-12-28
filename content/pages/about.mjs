@@ -189,7 +189,7 @@ export default {
         { point: "Wooden organ pipes milled on our 5-axis CNC, with PipeCreator software we wrote ourselves" },
         { point: "Voicing by our own voicers" },
         { point: "smARTvalve, MIDI conversion units and the control electronics for our instruments" },
-        { point: "Virtual Orchestrion and MIDIMapper, our player and arranger software" },
+        { point: "Virtual Orchestrion, our player software" },
         { point: "Organs built as modular units in a façade: transportable and rebuildable" },
         { point: "Self-playing instruments: accordion, pipes, percussion and mallet percussion" },
       ],

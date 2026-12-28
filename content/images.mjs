@@ -234,46 +234,16 @@ export default {
     }
   },
   "about": {
-    "0": {
-      "file": "content/media/decap-tony-decap-and-francois-decap-belcanto-orgel-without-facade.jpg",
-      "alt": "Tony Decap and François Decap in the Herentals workshop in front of an organ without its façade"
-    },
-    "1": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/image-6-1.png",
-      "alt": "Archive photos: an early Decap delivery truck, a Monte Carlo organ and a family portrait"
-    },
-    "4": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/20221008_mohaibalazs_074-2.jpeg",
-      "alt": "Historic Decap orchestrion façade with the Decap name"
-    },
-    "5": {
-      "file": "content/media/decap-frank-decap-organ-restoration-workshop-in-warm-light.jpg",
-      "alt": "Restoration in progress: organ parts on the workbench in warm light"
-    },
-    "6": {
-      "file": "content/media/decap-topside-of-a-valve-panel.jpg",
-      "alt": "A CNC-milled valve panel in the Herentals workshop"
-    },
-    "3.9": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Products-AccordionPedestal-05.jpg",
-      "alt": "Accordion Pedestal"
-    },
-    "3.11": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/20221008_mohaibalazs_074-2-1.png",
-      "alt": "Organ pipe parts from the CNC"
-    },
-    "3.12": {
-      "url": "https://orchestrionix.com/wp-content/uploads/2023/08/20221008_mohaibalazs_074-2-2.jpeg",
-      "alt": "A stage production with L'Explorateur"
-    },
-    "3.6": {
-      "file": "content/media/decap-old-retro-of-francois-decap-and-the-delivery-of-a-new-organ.jpg",
-      "alt": "Archive photo: François Decap at the delivery of a new organ"
-    },
-    "3.10": {
-      "file": "content/media/decap-guido-belcanto-balzaal-der-gebroken-harten-poster.jpg",
-      "alt": "Poster of Balzaal der Gebroken Harten: Guido Belcanto dancing in front of the Decap organ"
-    }
+    "0": { "prismic": "https://images.prismic.io/decap/wkMl4cZde7v3bU3q_decap-tony-decap-and-francois-decap-belcanto-orgel-without-facade.jpg", "alt": "Tony and François Decap with the Belcanto organ before its façade was fitted" },
+    "1": { "prismic": "https://images.prismic.io/decap/HTmGCsJi26Fxxb-s_image-6-1.png", "alt": "Archive photos: an early Decap delivery truck, a Monte Carlo organ and a family portrait" },
+    "2": { "prismic": "https://images.prismic.io/decap/K3WOUn4yjwrpSmeY_images.jpeg", "alt": "A Decap dance organ lit up in a dance hall under chandeliers" },
+    "4": { "prismic": "https://images.prismic.io/decap/G8pXeBWSwrH60h9u_20221008_mohaibalazs_074-2.jpeg", "alt": "Historic Decap orchestrion façade with the Decap name" },
+    "5": { "prismic": "https://images.prismic.io/decap/jb6dI5hKHP7T_8l0_decap-frank-decap-organ-restoration-workshop-in-warm-light.jpg", "alt": "Restoration in progress: organ parts on the workbench in warm light" },
+    "3.6": { "prismic": "https://images.prismic.io/decap/pRb8dS7VJO7ZQvXP_decap-old-retro-of-francois-decap-and-the-delivery-of-a-new-organ.jpg", "alt": "Archive photo: François Decap at the delivery of a new organ" },
+    "3.9": { "prismic": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png", "alt": "Accordion Pedestal in gloss black" },
+    "3.10": { "prismic": "https://images.prismic.io/decap/QPSmzpqCWIbSocoG_decap-guido-belcanto-balzaal-der-gebroken-harten-poster.jpg", "alt": "Poster of Balzaal der Gebroken Harten: Guido Belcanto dancing in front of the Decap organ" },
+    "3.11": { "prismic": "https://images.prismic.io/decap/XPsxOBJmiIQeZODW_CMrVMnDtUuR9Cyvi.png", "alt": "A wooden pipe part designed in 3D for the CNC" },
+    "3.12": { "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png", "alt": "A smARTvalve seen from above, with its processor board" }
   },
   "work": {
     "1.0": {
@@ -466,13 +436,12 @@ export default {
     }
   },
   "smartvalve-for-organ-builders": {
-    "0": {
-      "file": "content/media/decap-smartvalves-in-their-windchest.jpg",
-      "alt": "smARTvalves mounted in their wind chest"
-    },
-    "5": {
-      "file": "content/media/decap-smartvalve-samples.jpg",
-      "alt": "smARTvalves with their electronics"
-    }
+    "0": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest with its pipes in a flight case, next to a person for scale" },
+    "3.0": { "prismic": "https://images.prismic.io/decap/vCNNMbyfmCOpn_k2_decap-smartvalves-in-their-windchest.jpg", "alt": "smARTvalves mounted and wired inside their chest" },
+    "3.1": { "prismic": "https://images.prismic.io/decap/845WRgmgYCeMsVjs_decap-topside-of-a-valve-panel.jpg", "alt": "A CNC-milled smARTvalve valve panel" },
+    "4": { "prismic": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png", "alt": "A single smARTvalve with its pressure sensor and processor" },
+    "6": { "prismic": "https://images.prismic.io/decap/IWKJJma9LmOjjrPe_decap-smartvalve-samples.jpg", "alt": "smARTvalves with their electronics in the Herentals workshop" },
+    "7": { "prismic": "https://images.prismic.io/decap/aKHtJqTt2nPbaZIm_smARTvalve_PhotoRealistic.png", "alt": "A smARTvalve seen from above, with its processor board" },
+    "9": { "prismic": "https://images.prismic.io/decap/ERK2w3GP4XYKI6GS_pipepanel_v3.png", "alt": "An organ pipe on its smARTvalve valve panel" }
   }
 };

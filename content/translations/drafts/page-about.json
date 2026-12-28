@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-19T02:06:27+0000",
+ "basedOn": "2026-12-26T22:07:57+0000",
  "doc": {
   "id": "atc3nREAACwAavRC",
   "uid": "about",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3nREAACwAavRC%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azFzoxEAAC0ALYo_&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3nREAACwAavRC%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T09:50:59+0000",
-  "last_publication_date": "2026-12-19T02:06:27+0000",
+  "last_publication_date": "2026-12-26T22:07:57+0000",
   "slugs": [
    "about-decap-herentals"
   ],
@@ -56,13 +56,13 @@
       "primary_cta_label": "Our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "457a683c-ac89-44cc-b3eb-5c499d3a0538",
+       "key": "0191c9a1-12b6-4945-977e-14e3fe43d1cc",
        "url": "/organs"
       },
       "secondary_cta_label": "Contact the workshop",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "0c1b8caf-276b-4344-ba68-e48d0e69f5c6",
+       "key": "eadc8cfb-3084-4c85-8461-36f5a97210f0",
        "url": "/contact"
       },
       "note": null,
@@ -586,11 +586,6 @@
           "type": "strong"
          }
         ]
-       },
-       {
-        "type": "paragraph",
-        "text": "The two companies are independent of each other and on friendly terms. If you have a Decap organ and are not sure which workshop built it, send us a photo of the façade and any nameplate. We will tell you what we can.",
-        "spans": []
        }
       ],
       "image": {
@@ -617,11 +612,9 @@
       "media_side": "Image left",
       "aspect": "Landscape 4:3",
       "media_background": "Card",
-      "cta_label": "Send us a photo",
+      "cta_label": null,
       "cta_link": {
-       "link_type": "Web",
-       "key": "ed0543c3-bc87-4d53-b801-49776f2c78e6",
-       "url": "/contact"
+       "link_type": "Any"
       },
       "tone": "Default"
      },
@@ -759,13 +752,13 @@
       "primary_cta_label": "See our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "64e0a8ee-d592-4f93-8ef4-e94c5150390c",
+       "key": "7529184c-2a37-41e9-8866-cfdf031b2170",
        "url": "/organs"
       },
       "secondary_cta_label": "Request a consultation",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "8a7da2a7-c5d1-4ee4-ab39-a63ead8e79e5",
+       "key": "bd0cee28-dd35-429e-b057-84db253759cd",
        "url": "/contact"
       },
       "image": {},

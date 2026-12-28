@@ -170,6 +170,12 @@ Existing Prismic pages (keep): `accordion`, `pipes`, `percussion-unit`, `mallet-
 - **Any MIDI can be mapped to smARTvalve:** e.g. the key position can drive the valve opening, so
   smARTvalve can behave exactly like a position-following ("linear") valve, as one mapping among
   countless others (velocity, aftertouch, CC, pressure curves, LFOs…). (user, 2026-10-20)
+- **smARTvalve is a system, sold only as complete smARTvalve chests (user, 2026-12-28):** the valves sit in
+  their own proprietary **valve panel**, which has channels so each valve senses the pressure inside and
+  outside the chest; inside the chest are **smARTvalve divider boards** and **control boards**; every
+  smARTvalve chest has its **own built-in blower**. No loose valves, no kits for self-assembly (many DIY
+  inquiries; target is professional organ builders). The system is open: chests can be built into any
+  façade or existing organ, used together with existing organs, and controlled by anything that sends MIDI.
 - **For organ builders (B2B):** no public prices. Message: the technology is available and goes
   further than any other valve. Never name competitors (e.g. Orgelpunkt Linear Valve L1) on the site;
   compare categories (on/off valve, position-following valve, closed-loop smARTvalve) instead.
