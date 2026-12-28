@@ -2,8 +2,8 @@ import { Fragment } from "react";
 
 /**
  * "smARTvalve" in its rainbow gradient (class in globals.css), so the product is instantly
- * recognisable. Only for buttons, labels, badges and pills, never for running text, headings,
- * eyebrows or menus. No other brand gets a gradient.
+ * recognisable. Only for labels, badges and pills, never for buttons (Anthony, 2026-12-29), running
+ * text, headings, eyebrows or menus. No other brand gets a gradient.
  */
 const SMARTVALVE = /(smart ?valves?)/gi;
 
