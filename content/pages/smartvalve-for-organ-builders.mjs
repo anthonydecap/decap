@@ -4,6 +4,9 @@
  * control boards, built-in blower, all in a smARTvalve chest), supplied to organ builders. No loose valves, no
  * self-assembly. The system is open: chests go into any façade or existing organ, play alongside an existing organ,
  * and take any MIDI. No prices, no competitor names, never name partners.
+ * Audience (Anthony, 2026-12-29): organ builders who want to build organs with this technology, and see how cost
+ * effective it is: no large blowers, no regulating chambers, none of the labour of the big mechanical parts.
+ * We have no technical documentation to hand out: never offer it.
  * Nothing that is already on /smartvalve (technology, expression, VPP, digital stops, Optical MIDI, specs, lab videos):
  * this page is about buying and integrating chests, and links to /smartvalve for the rest.
  */
@@ -13,15 +16,15 @@ export default {
   title: "smARTvalve for organ builders",
   theme: "decap",
   meta_title: "smARTvalve Chests for Organ Builders | Proportional Pipe Valves",
-  meta_description: "smARTvalve for organ builders: proportional pipe valves supplied as complete chests with valve panel, electronics and built-in blower. Fits any organ, any MIDI.",
+  meta_description: "smARTvalve chests for organ builders: proportional pipe valves with built-in blower. No large blowers, no regulating chambers, less mechanical work.",
   slices: [
     {
       type: "site_hero",
       primary: {
         layout: "Split",
         title: "smARTvalve chests for organ builders",
-        intro: "Proportional pipe valves, supplied as complete chests with their own valve panel, electronics and blower. Built into any organ, played from any MIDI source.",
-        primary_cta_label: "Request documentation",
+        intro: "Build organs with the latest pipe valve technology, without large blowers, regulating chambers or the labour of heavy mechanical parts.",
+        primary_cta_label: "Discuss your project",
         primary_cta_link: "#contact-form",
         secondary_cta_label: "Discover smARTvalve",
         secondary_cta_link: "/smartvalve",
@@ -35,6 +38,14 @@ export default {
       primary: {
         statement: "smARTvalve is not a loose valve. *It is a system, and every part is built for the others.*",
         caption: "The valves, the valve panel they sit in, the electronics and the blower are designed, built and calibrated together in Herentals. That is how every pipe gets exactly the wind it needs, 2,000 times a second."
+      }
+    },
+    {
+      type: "site_text_media",
+      primary: {
+        title: "Less to build, less to house",
+        body: "In a traditional organ, much of the cost goes into the wind system and the mechanics around the pipes. A smARTvalve chest brings its own wind and regulates every pipe electronically, so a large part of that work disappears:\n\n- **No large blowers:** every chest has its own compact, speed-controlled blower\n- **No regulating chambers:** there are no reservoirs or regulators to build or maintain, because every valve controls the pressure at its own pipe\n- **No heavy mechanical parts:** no key or stop action to build and adjust, and much less workshop labour\n\nThe organ takes less space, less material and fewer hours to build. Your craft goes into the pipes, the case and the sound.",
+        media_side: "Image right"
       }
     },
     {
@@ -89,8 +100,8 @@ export default {
           body: "A new organ, a façade or an existing instrument: the number of pipes, the space and what the organ should do."
         },
         {
-          title: "Technical documentation",
-          body: "Specifications, dimensions and connections for your project, so your team can plan the integration."
+          title: "A proposal for your organ",
+          body: "We work out the chests and the pipe layout for your project, and what that saves on wind system and mechanics."
         },
         {
           title: "Demonstration",
@@ -130,17 +141,17 @@ export default {
       type: "contact_form",
       primary: {
         eyebrow: "For organ builders",
-        title: "Request documentation or a demonstration",
+        title: "Discuss your project or ask for a demonstration",
         intro: "Tell us about your workshop and your organ project. We reply personally.",
         recipient: "decap",
-        topics: "Technical documentation, Demonstration, Proposal for a project, Integration question",
-        default_topic: "Technical documentation",
+        topics: "Proposal for a project, Demonstration, Integration question",
+        default_topic: "Proposal for a project",
         show_phone: true,
         show_location: false,
         message_placeholder: "Your workshop, the organ (new, façade or existing), the number of pipes and what you would like smARTvalve to do…",
         submit_label: "Send request",
         success_title: "Thank you",
-        success_body: "Your request is with us. We reply personally with the information you asked for.",
+        success_body: "Your request is with us. We reply personally.",
         aside_title: "Decap Herentals",
         aside_body: "Langepad 51C, 2200 Herentals, Belgium\n\n+32 14 22 44 94\n\n[info@decap.be](mailto:info@decap.be)\n\nsmARTvalve is designed, built and programmed in our own workshop."
       }

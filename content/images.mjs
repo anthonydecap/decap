@@ -437,8 +437,8 @@ export default {
   },
   "smartvalve-for-organ-builders": {
     "0": { "prismic": "https://images.prismic.io/decap/aZpCkMFoBIGEgnuG_WhatsAppImage2026-02-21at20.24.06-2-.jpeg", "alt": "A neo-Gothic church interior with an organ console in the choir" },
-    "2": { "prismic": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png", "alt": "A single smARTvalve with its pressure sensor and processor" },
-    "3": { "prismic": "https://images.prismic.io/decap/aZoU0sFoBIGEgnqJ_make_the_right_person_not_look_Nano_Banana_Pro_39684.jpg", "alt": "Three technicians assembling a modular organ from flight cases" },
-    "5": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
+    "3": { "prismic": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png", "alt": "A single smARTvalve with its pressure sensor and processor" },
+    "4": { "prismic": "https://images.prismic.io/decap/aZoU0sFoBIGEgnqJ_make_the_right_person_not_look_Nano_Banana_Pro_39684.jpg", "alt": "Three technicians assembling a modular organ from flight cases" },
+    "6": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
   }
 };

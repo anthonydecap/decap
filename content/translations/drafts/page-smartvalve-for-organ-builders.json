@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-28T23:26:56+0000",
+ "basedOn": "2026-12-29T11:41:06+0000",
  "doc": {
   "id": "atd5txEAACwAa3T7",
   "uid": "smartvalve-for-organ-builders",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azLwQREAACoAL8Wo&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOcUhEAACwAMM01&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atd5txEAACwAa3T7%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T15:03:04+0000",
-  "last_publication_date": "2026-12-28T23:26:56+0000",
+  "last_publication_date": "2026-12-29T11:41:06+0000",
   "slugs": [
    "smartvalve-for-organ-builders"
   ],
@@ -49,11 +49,11 @@
       "intro": [
        {
         "type": "paragraph",
-        "text": "Proportional pipe valves, supplied as complete chests with their own valve panel, electronics and blower. Built into any organ, played from any MIDI source.",
+        "text": "Build organs with the latest pipe valve technology, without large blowers, regulating chambers or the labour of heavy mechanical parts.",
         "spans": []
        }
       ],
-      "primary_cta_label": "Request documentation",
+      "primary_cta_label": "Discuss your project",
       "primary_cta_link": {
        "link_type": "Web",
        "url": "#contact-form"
@@ -99,6 +99,62 @@
         "spans": []
        }
       ]
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_text_media",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "Less to build, less to house",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "In a traditional organ, much of the cost goes into the wind system and the mechanics around the pipes. A smARTvalve chest brings its own wind and regulates every pipe electronically, so a large part of that work disappears:",
+        "spans": []
+       },
+       {
+        "type": "list-item",
+        "text": "No large blowers: every chest has its own compact, speed-controlled blower",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 17
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "No regulating chambers: there are no reservoirs or regulators to build or maintain, because every valve controls the pressure at its own pipe",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 23
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "No heavy mechanical parts: no key or stop action to build and adjust, and much less workshop labour",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 26
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "The organ takes less space, less material and fewer hours to build. Your craft goes into the pipes, the case and the sound.",
+        "spans": []
+       }
+      ],
+      "media_side": "Image right"
      },
      "items": []
     },
@@ -343,11 +399,11 @@
        ]
       },
       {
-       "title": "Technical documentation",
+       "title": "A proposal for your organ",
        "body": [
         {
          "type": "paragraph",
-         "text": "Specifications, dimensions and connections for your project, so your team can plan the integration.",
+         "text": "We work out the chests and the pipe layout for your project, and what that saves on wind system and mechanics.",
          "spans": []
         }
        ]
@@ -442,7 +498,7 @@
      "version": "initial",
      "primary": {
       "eyebrow": "For organ builders",
-      "title": "Request documentation or a demonstration",
+      "title": "Discuss your project or ask for a demonstration",
       "intro": [
        {
         "type": "paragraph",
@@ -451,8 +507,8 @@
        }
       ],
       "recipient": "decap",
-      "topics": "Technical documentation, Demonstration, Proposal for a project, Integration question",
-      "default_topic": "Technical documentation",
+      "topics": "Proposal for a project, Demonstration, Integration question",
+      "default_topic": "Proposal for a project",
       "show_phone": true,
       "show_location": false,
       "message_placeholder": "Your workshop, the organ (new, façade or existing), the number of pipes and what you would like smARTvalve to do…",
@@ -461,7 +517,7 @@
       "success_body": [
        {
         "type": "paragraph",
-        "text": "Your request is with us. We reply personally with the information you asked for.",
+        "text": "Your request is with us. We reply personally.",
         "spans": []
        }
       ],
@@ -503,7 +559,7 @@
     }
    ],
    "meta_title": "smARTvalve Chests for Organ Builders | Proportional Pipe Valves",
-   "meta_description": "smARTvalve for organ builders: proportional pipe valves supplied as complete chests with valve panel, electronics and built-in blower. Fits any organ, any MIDI.",
+   "meta_description": "smARTvalve chests for organ builders: proportional pipe valves with built-in blower. No large blowers, no regulating chambers, less mechanical work.",
    "meta_image": {}
   }
  }
