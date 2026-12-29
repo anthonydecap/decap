@@ -469,3 +469,5 @@ building. Designed and built by Decap in Herentals, Belgium; proven on the conce
   these pipe panels in 3D, and the pipes too. Customers can view their own organ in 3D in advance.
   **Not the Organ Composer** (the website configurator is a separate thing). (Decap, 2026-10-29)
 - Wooden pipes designed in-house and CNC-made to measure.
+
+- **smARTvalve for organ builders: audience and cost angle (user, 2026-12-29):** the page is for organ builders who want to build organs with this technology and see how cost effective it is: no large blowers, no regulating chambers, none of the labour of the big mechanical parts. Decap has no technical documentation to hand out; never offer it.

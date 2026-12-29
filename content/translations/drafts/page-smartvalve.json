@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-19T01:42:39+0000",
+ "basedOn": "2026-12-26T22:07:56+0000",
  "doc": {
   "id": "ZBHc0BAAACoAz4-X",
   "uid": "smartvalve",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22ZBHc0BAAACoAz4-X%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOcUhEAACwAMM01&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22ZBHc0BAAACoAz4-X%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2025-07-15T19:12:04+0000",
-  "last_publication_date": "2026-12-19T01:42:39+0000",
+  "last_publication_date": "2026-12-26T22:07:56+0000",
   "slugs": [
    "smartvalve"
   ],
@@ -16,15 +16,15 @@
   "lang": "en-us",
   "alternate_languages": [
    {
-    "id": "axNH8xIAACgAa_cN",
-    "type": "page",
-    "lang": "nl-be",
-    "uid": "smartvalve"
-   },
-   {
     "id": "axNH8RIAAC0Aa_cI",
     "type": "page",
     "lang": "fr-fr",
+    "uid": "smartvalve"
+   },
+   {
+    "id": "axNH8xIAACgAa_cN",
+    "type": "page",
+    "lang": "nl-be",
     "uid": "smartvalve"
    }
   ],
@@ -76,7 +76,7 @@
       },
       "background_video": {
        "link_type": "Web",
-       "key": "0a8ff61d-8b7a-4780-9bc1-79dca7c1658f",
+       "key": "17e1d9af-965e-4319-a22b-cd9a592f48df",
        "url": "https://stream.mux.com/jICEIVGWf78011cV6iYuEoJddL6D01nduJkTmi8nFtfl4.m3u8"
       },
       "overlay_opacity": null,
@@ -242,7 +242,7 @@
      "version": "initial",
      "items": [],
      "primary": {
-      "style": null,
+      "style": "Cinema",
       "eyebrow": null,
       "title": "Inside the smARTvalve",
       "intro": [
@@ -286,7 +286,7 @@
        "step_number": 1,
        "step_video": {
         "link_type": "Web",
-        "key": "8f530dc5-5730-403c-a74b-357da96e8279",
+        "key": "a487dbc6-dadc-4800-9025-fcdb06f1830e",
         "url": "https://stream.mux.com/R8PE5F2GU7pDiYz1wR7iqHhpDH0200pN2zsjKVLNRK4bw.m3u8"
        },
        "step_image": {}
@@ -297,7 +297,7 @@
        "step_number": 2,
        "step_video": {
         "link_type": "Web",
-        "key": "f6984f0c-ad3b-46a1-9555-a31a0754dab1",
+        "key": "fc444677-0c40-41ec-a05c-1c54dc9645da",
         "url": "https://stream.mux.com/jTd6xhs5Kbx02cmTs887mUyHaFPVcSFBDEVrPFD0201iP4.m3u8"
        },
        "step_image": {}
@@ -308,7 +308,7 @@
        "step_number": 3,
        "step_video": {
         "link_type": "Web",
-        "key": "8dd8ded6-bc5b-4a9a-a0e8-215725670b14",
+        "key": "e4a964f5-4c7a-461f-8e50-c57e4bf43106",
         "url": "https://stream.mux.com/iujtj6Hv520202AUEKFEHoZ9SKIRNJMXYyKDnOLO01MjtY.m3u8"
        },
        "step_image": {}
@@ -319,7 +319,7 @@
        "step_number": 4,
        "step_video": {
         "link_type": "Web",
-        "key": "57fbfba1-7a14-4635-a43d-ceab758ecaf0",
+        "key": "cd939c71-db6b-4e95-9262-1c70d80622e8",
         "url": "https://stream.mux.com/SymnsrJ9qdDBss91ZFIV7JSXDvofQIvdobnBjrAmLlw.m3u8"
        },
        "step_image": {}
@@ -489,7 +489,9 @@
        "link_label": null,
        "link": {
         "link_type": "Any"
-       }
+       },
+       "image": {},
+       "image_brief": null
       },
       {
        "size": "Small",
@@ -502,7 +504,9 @@
        "link_label": null,
        "link": {
         "link_type": "Any"
-       }
+       },
+       "image": {},
+       "image_brief": null
       },
       {
        "size": "Small",
@@ -515,7 +519,9 @@
        "link_label": null,
        "link": {
         "link_type": "Any"
-       }
+       },
+       "image": {},
+       "image_brief": null
       },
       {
        "size": "Small",
@@ -528,7 +534,9 @@
        "link_label": null,
        "link": {
         "link_type": "Any"
-       }
+       },
+       "image": {},
+       "image_brief": null
       },
       {
        "size": "Small",
@@ -541,7 +549,9 @@
        "link_label": null,
        "link": {
         "link_type": "Any"
-       }
+       },
+       "image": {},
+       "image_brief": null
       },
       {
        "size": "Wide",
@@ -554,7 +564,9 @@
        "link_label": null,
        "link": {
         "link_type": "Any"
-       }
+       },
+       "image": {},
+       "image_brief": null
       },
       {
        "size": "Wide",
@@ -567,7 +579,9 @@
        "link_label": null,
        "link": {
         "link_type": "Any"
-       }
+       },
+       "image": {},
+       "image_brief": null
       }
      ],
      "primary": {
@@ -1311,7 +1325,7 @@
       "cta_label": "Open the configurator",
       "cta_link": {
        "link_type": "Web",
-       "key": "298f30af-4886-4fea-b18b-50ef036f01c3",
+       "key": "36062f75-ca8b-4e40-8051-5a61378332e7",
        "url": "/configurator"
       },
       "tone": "Default"
@@ -1331,7 +1345,7 @@
       "body": [
        {
         "type": "paragraph",
-        "text": "Technical documentation, a demonstration and integration support for organ builders. Prices on request.",
+        "text": "Build organs with the latest pipe valve technology, without large blowers, regulating chambers or heavy mechanical parts.",
         "spans": []
        }
       ],
@@ -1340,14 +1354,12 @@
       "primary_cta_label": "smARTvalve for organ builders",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "099deb4f-cbf2-4868-b228-1101b15b0a66",
+       "key": "5e5f5a0d-4c97-482d-befb-c6ea7ba4f2bd",
        "url": "/smartvalve-for-organ-builders"
       },
-      "secondary_cta_label": "Request documentation",
+      "secondary_cta_label": null,
       "secondary_cta_link": {
-       "link_type": "Web",
-       "key": "beb40a21-87d2-4f6a-9a02-89811491a177",
-       "url": "/smartvalve-for-organ-builders#contact-form"
+       "link_type": "Any"
       },
       "image": {},
       "image_brief": null,

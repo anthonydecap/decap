@@ -2134,5 +2134,20 @@
  "Any pipe layout you can draw": "Elke pijpopstelling die u kunt tekenen",
  "The valve panel is our own design, but it does not limit yours. Its width and depth are made to measure, and the pipes can stand in any arrangement the façade asks for: a straight row, an arc, a bent arch or a layout of your own.": "Het ventielpaneel is ons eigen ontwerp, maar het beperkt het uwe niet. Breedte en diepte worden op maat gemaakt, en de pijpen kunnen in elke opstelling staan die de façade vraagt: een rechte rij, een boog, een geknikte boog of een opstelling naar eigen ontwerp.",
  "We design the valve panels and the pipe layout in PipeCreator, our own software. In its 3D view, PipeViewer, you and your team see the organ before it is built. Once it plays, PipeCreator shows a live pressure curve and diagnostics for every valve.": "We ontwerpen de ventielpanelen en de pijpopstelling in PipeCreator, onze eigen software. In de 3D-weergave, PipeViewer, zien u en uw team het orgel voor het gebouwd is. Zodra het speelt, toont PipeCreator een live drukcurve en diagnose voor elk ventiel.",
- "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale": "Een smARTvalve-windlade in 3D met de pijpen in een gebogen opstelling, naast een persoon als schaal"
+ "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale": "Een smARTvalve-windlade in 3D met de pijpen in een gebogen opstelling, naast een persoon als schaal",
+ "Build organs with the latest pipe valve technology, without large blowers, regulating chambers or the labour of heavy mechanical parts.": "Bouw orgels met de nieuwste ventieltechnologie, zonder grote windmachines, regelkamers of het werk van zware mechanische onderdelen.",
+ "Discuss your project": "Bespreek uw project",
+ "Less to build, less to house": "Minder te bouwen, minder plaats nodig",
+ "In a traditional organ, much of the cost goes into the wind system and the mechanics around the pipes. A smARTvalve chest brings its own wind and regulates every pipe electronically, so a large part of that work disappears:": "In een traditioneel orgel gaat een groot deel van de kosten naar het windsysteem en de mechaniek rond de pijpen. Een smARTvalve-windlade brengt haar eigen wind mee en regelt elke pijp elektronisch, zodat een groot deel van dat werk wegvalt:",
+ "<b>No large blowers:</b> every chest has its own compact, speed-controlled blower": "<b>Geen grote windmachines:</b> elke windlade heeft haar eigen compacte, toerengeregelde windmachine",
+ "<b>No regulating chambers:</b> there are no reservoirs or regulators to build or maintain, because every valve controls the pressure at its own pipe": "<b>Geen regelkamers:</b> geen magazijnbalgen of regelaars om te bouwen of te onderhouden, want elk ventiel regelt de druk aan zijn eigen pijp",
+ "<b>No heavy mechanical parts:</b> no key or stop action to build and adjust, and much less workshop labour": "<b>Geen zware mechanische onderdelen:</b> geen toets- of registertractuur om te bouwen en af te stellen, en veel minder werk in de werkplaats",
+ "The organ takes less space, less material and fewer hours to build. Your craft goes into the pipes, the case and the sound.": "Het orgel vraagt minder plaats, minder materiaal en minder bouwuren. Uw vakmanschap gaat naar de pijpen, de kast en de klank.",
+ "A proposal for your organ": "Een voorstel voor uw orgel",
+ "We work out the chests and the pipe layout for your project, and what that saves on wind system and mechanics.": "We werken de windladen en de pijpopstelling voor uw project uit, en wat dat bespaart op windsysteem en mechaniek.",
+ "Discuss your project or ask for a demonstration": "Bespreek uw project of vraag een demonstratie aan",
+ "Proposal for a project, Demonstration, Integration question": "Voorstel voor een project, Demonstratie, Vraag over integratie",
+ "Proposal for a project": "Voorstel voor een project",
+ "Your request is with us. We reply personally.": "Uw aanvraag is bij ons. We antwoorden persoonlijk.",
+ "smARTvalve chests for organ builders: proportional pipe valves with built-in blower. No large blowers, no regulating chambers, less mechanical work.": "smARTvalve-windladen voor orgelbouwers: proportionele ventielen met ingebouwde windmachine. Geen grote windmachines, geen regelkamers, minder mechaniek."
 }
