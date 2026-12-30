@@ -471,3 +471,12 @@ building. Designed and built by Decap in Herentals, Belgium; proven on the conce
 - Wooden pipes designed in-house and CNC-made to measure.
 
 - **smARTvalve for organ builders: audience and cost angle (user, 2026-12-29):** the page is for organ builders who want to build organs with this technology and see how cost effective it is: no large blowers, no regulating chambers, none of the labour of the big mechanical parts. Decap has no technical documentation to hand out; never offer it.
+
+- **The modular pipe organ: Decap's own block (user, 2026-12-30):** "Modular pipe organ" is its own product
+  block next to dance organs and smARTvalve: **the wind synthesizer**, the smARTvalve chests **sold individually**
+  and **configured in the configurator**. Vision: in a year or two the business is mostly (a) smARTvalve chests
+  supplied to big organ builders and (b) individual modular chests, the future bread and butter. For the first
+  time a top-of-the-range pipe organ fits at home, in the studio, in theatres, on stage and on the road; organs
+  with traditional valves are much more expensive and cannot be modular like this. Audience: everyone, from
+  contemporary musicians to music institutions; music schools struggle to offer the organ as a class because the
+  instrument is usually in a church, bound to that building and limited in every way. Page: /modular-pipe-organ.

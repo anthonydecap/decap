@@ -40,7 +40,8 @@ if (!writeToken && !dry && !todoOnly) throw new Error("PRISMIC_WRITE_TOKEN is mi
 const models = loadModels();
 const read = prismic.createClient(repo);
 const all = await read.dangerouslyGetAll({ lang: "*" });
-const english = withEnglishDrafts(all.filter((d) => d.lang === "en-us" && TYPES.includes(d.type) && (!only.length || only.includes(d.uid ?? d.type))));
+const inScope = (d) => d.lang === "en-us" && TYPES.includes(d.type) && (!only.length || only.includes(d.uid ?? d.type));
+const english = withEnglishDrafts(all.filter(inScope)).filter(inScope);
 const maps = Object.fromEntries(LANGS.map((l) => [l, existsSync(join(DIR, `${l}.json`)) ? JSON.parse(readFileSync(join(DIR, `${l}.json`), "utf8")) : {}]));
 
 // Every English text, with where it appears.

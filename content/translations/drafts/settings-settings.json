@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-04T22:22:55+0000",
+ "basedOn": "2026-12-20T12:21:19+0000",
  "doc": {
   "id": "ab6c7xEAACAAm_Z4",
   "uid": null,
   "url": null,
   "type": "settings",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayXmpBEAACcAs5pC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22ab6c7xEAACAAm_Z4%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOebhEAACcAMNFC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22ab6c7xEAACAAm_Z4%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-03-21T13:36:16+0000",
-  "last_publication_date": "2026-12-04T22:22:55+0000",
+  "last_publication_date": "2026-12-20T12:21:19+0000",
   "slugs": [
    "settings"
   ],
@@ -32,7 +32,7 @@
    "contact_button_text": "Contact",
    "contact_button_link": {
     "link_type": "Web",
-    "key": "0e133396-fba2-44db-b1da-25d3f13096f0",
+    "key": "bb0783ff-9959-473f-af8f-55ac0d25cd6f",
     "url": "/contact"
    },
    "navigation": [
@@ -40,7 +40,7 @@
      "label": "Organs",
      "link": {
       "link_type": "Web",
-      "key": "efa3df4a-2a8c-46e1-b7ef-90811ebbda60",
+      "key": "a24ad279-d85a-4512-8f69-ab927552dfe9",
       "url": "/organs"
      }
     },
@@ -48,7 +48,7 @@
      "label": "Organ pipes",
      "link": {
       "link_type": "Web",
-      "key": "09a04cc0-f740-4c54-bc6b-b48e1cd1d35e",
+      "key": "c196ad5d-e350-42b1-8c57-b0654bc77131",
       "url": "/organ-pipes"
      }
     },
@@ -56,7 +56,7 @@
      "label": "Instruments",
      "link": {
       "link_type": "Web",
-      "key": "9a324b81-70aa-4b6c-a008-a109a5c0c0ed",
+      "key": "8b83a795-97d3-4f19-800e-4af67c16e6a0",
       "url": "/instruments"
      }
     },
@@ -64,15 +64,22 @@
      "label": "smARTvalve",
      "link": {
       "link_type": "Web",
-      "key": "6897148d-b6f5-4faa-b5eb-1c338f5b5060",
+      "key": "5e71f140-dd63-4595-afe2-d84a69420f60",
       "url": "/smartvalve"
+     }
+    },
+    {
+     "label": "Modular pipe organ",
+     "link": {
+      "link_type": "Web",
+      "url": "/modular-pipe-organ"
      }
     },
     {
      "label": "Brass Core",
      "link": {
       "link_type": "Web",
-      "key": "a2cf1305-3514-43c5-8dee-5c9f6c22e7bb",
+      "key": "02211cfa-2658-488e-844e-3979f2e6fa1d",
       "url": "/brass-core"
      }
     },
@@ -80,7 +87,7 @@
      "label": "Software",
      "link": {
       "link_type": "Web",
-      "key": "c0dd7d8a-1a64-4a70-8bcb-ef11fa999348",
+      "key": "8fe3d566-a508-4872-83bf-3e236f7b071d",
       "url": "/software"
      }
     },
@@ -88,7 +95,7 @@
      "label": "Work",
      "link": {
       "link_type": "Web",
-      "key": "ddf1e546-3b24-4343-b627-fa06601b307c",
+      "key": "6eed7e5f-3229-4af6-87be-55293e6516aa",
       "url": "/work"
      }
     },
@@ -96,7 +103,7 @@
      "label": "About",
      "link": {
       "link_type": "Web",
-      "key": "811a27ea-c4ef-46ca-ab43-898689e58f0b",
+      "key": "e73023d3-34d8-4225-b6f8-6799838a519c",
       "url": "/about"
      }
     }
@@ -109,7 +116,7 @@
        "link_text": "New organs",
        "link_url": {
         "link_type": "Web",
-        "key": "04fff1cc-e4bd-4a5c-9afc-2ddf6b0a5a05",
+        "key": "140815f9-63ed-41d5-9a48-25b96d29f1c0",
         "url": "/organs"
        }
       },
@@ -117,7 +124,7 @@
        "link_text": "MIDI conversion",
        "link_url": {
         "link_type": "Web",
-        "key": "ba3ca53a-8b27-4df1-b261-291680fe2d86",
+        "key": "76615e55-6ead-460a-b132-2f98fc34e4a6",
         "url": "/midi-conversion"
        }
       },
@@ -125,7 +132,7 @@
        "link_text": "Organ pipes",
        "link_url": {
         "link_type": "Web",
-        "key": "32af2458-cfff-4c65-91be-8baf9bf4703b",
+        "key": "f47dde33-b182-435c-be60-032da247f513",
         "url": "/organ-pipes"
        }
       }
@@ -138,7 +145,7 @@
        "link_text": "Accordion Pedestal & Cube",
        "link_url": {
         "link_type": "Web",
-        "key": "9c409efe-230d-47e8-ba9a-8eaf78149fe5",
+        "key": "bff5068c-a05a-4590-aeeb-37e51b252b74",
         "url": "/accordion"
        }
       },
@@ -146,7 +153,7 @@
        "link_text": "Pipes",
        "link_url": {
         "link_type": "Web",
-        "key": "2528f816-e8e2-4f92-a685-7612dfb10f7b",
+        "key": "12a0064b-14d8-4ae4-b422-8e0f41770c6d",
         "url": "/pipes"
        }
       },
@@ -154,7 +161,7 @@
        "link_text": "Percussion Unit",
        "link_url": {
         "link_type": "Web",
-        "key": "ecdaf161-010a-4a94-aee3-46caf2e57969",
+        "key": "9b809121-0c35-4618-8868-98b1931d90be",
         "url": "/percussion-unit"
        }
       },
@@ -162,7 +169,7 @@
        "link_text": "Mallet Percussion",
        "link_url": {
         "link_type": "Web",
-        "key": "88e84147-9e6d-4c4f-ac9f-849443ca898a",
+        "key": "ecfbb25f-e813-4974-b28f-29c77da125bd",
         "url": "/mallet-percussion"
        }
       }
@@ -175,15 +182,22 @@
        "link_text": "smARTvalve",
        "link_url": {
         "link_type": "Web",
-        "key": "249fcc7c-d61d-4c3b-aefb-cf28bf2c090c",
+        "key": "7fefc804-afb4-4e41-aa4f-834d294ceccf",
         "url": "/smartvalve"
+       }
+      },
+      {
+       "link_text": "Modular pipe organ",
+       "link_url": {
+        "link_type": "Web",
+        "url": "/modular-pipe-organ"
        }
       },
       {
        "link_text": "For organ builders",
        "link_url": {
         "link_type": "Web",
-        "key": "78c2005f-acc9-4465-9e44-cb9047afdac6",
+        "key": "005ed04c-c0eb-4dd2-983a-e5131267473f",
         "url": "/smartvalve-for-organ-builders"
        }
       },
@@ -191,7 +205,7 @@
        "link_text": "Brass Core",
        "link_url": {
         "link_type": "Web",
-        "key": "793fcc3f-58fa-45da-bfe2-35a0da8a8ea8",
+        "key": "68e08d91-ff06-4f7a-9ad4-acb171f5bdae",
         "url": "/brass-core"
        }
       },
@@ -199,7 +213,7 @@
        "link_text": "Software",
        "link_url": {
         "link_type": "Web",
-        "key": "b5d1df98-f104-4062-8333-6afa721f7a22",
+        "key": "d0384bec-4f7e-4d92-a9c8-30e0465348d1",
         "url": "/software"
        }
       },
@@ -207,7 +221,7 @@
        "link_text": "Work",
        "link_url": {
         "link_type": "Web",
-        "key": "77ca2047-ebf5-402e-a90e-809fdb0de237",
+        "key": "5422970b-cebd-4a1f-9856-5aa0589800a0",
         "url": "/work"
        }
       },
@@ -215,7 +229,7 @@
        "link_text": "About",
        "link_url": {
         "link_type": "Web",
-        "key": "df6c4c8d-cb85-4399-a39e-44501fec2ea0",
+        "key": "fbe971ac-f1a0-492c-a263-9da3c2fa584d",
         "url": "/about"
        }
       },
@@ -223,7 +237,7 @@
        "link_text": "Contact",
        "link_url": {
         "link_type": "Web",
-        "key": "aade3da3-958e-4458-a51e-78c594c35ead",
+        "key": "38e9270b-98c0-4173-b3a7-f44e9a29fc3a",
         "url": "/contact"
        }
       }

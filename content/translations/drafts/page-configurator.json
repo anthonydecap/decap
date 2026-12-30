@@ -1,0 +1,287 @@
+{
+ "basedOn": "2026-12-06T09:16:57+0000",
+ "doc": {
+  "id": "axAl8xIAACsAZt8s",
+  "uid": "configurator",
+  "url": null,
+  "type": "page",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOebhEAACcAMNFC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22axAl8xIAACsAZt8s%22%29+%5D%5D",
+  "tags": [],
+  "first_publication_date": "2026-12-02T14:10:26+0000",
+  "last_publication_date": "2026-12-06T09:16:57+0000",
+  "slugs": [
+   "smartvalve-chest-configurator"
+  ],
+  "linked_documents": [],
+  "lang": "en-us",
+  "alternate_languages": [
+   {
+    "id": "axNH9hIAACsAa_cT",
+    "type": "page",
+    "lang": "fr-fr",
+    "uid": "configurator"
+   },
+   {
+    "id": "axNH-BIAACsAa_cY",
+    "type": "page",
+    "lang": "nl-be",
+    "uid": "configurator"
+   }
+  ],
+  "data": {
+   "title": [
+    {
+     "type": "heading1",
+     "text": "smARTvalve chest configurator",
+     "spans": []
+    }
+   ],
+   "theme": "smartvalve",
+   "slices": [
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "layout": "Centered",
+      "eyebrow": "smARTvalve",
+      "title": "Configure your smARTvalve chest",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "Choose the ranks and notes, the chest and its finish, and see your organ chest in 3D with a price estimate.",
+        "spans": []
+       }
+      ],
+      "primary_cta_label": null,
+      "primary_cta_link": {
+       "link_type": "Any"
+      },
+      "secondary_cta_label": null,
+      "secondary_cta_link": {
+       "link_type": "Any"
+      },
+      "note": null,
+      "image": {},
+      "mux_video": null,
+      "image_brief": null,
+      "image_shape": "Default",
+      "image_fit": "Auto",
+      "image_position": "Center",
+      "image_zoom": "100%",
+      "overlay": "Medium",
+      "blur": "None",
+      "dim": "None",
+      "color_effect": "None",
+      "vignette": false,
+      "slow_zoom": false,
+      "tone": "Default"
+     },
+     "id": "site_hero$ff2d4872-19a2-4611-8c7c-a7e3de4863df",
+     "slice_type": "site_hero",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "eyebrow": null,
+      "title": null,
+      "intro": [],
+      "tone": "Default"
+     },
+     "id": "smart_valve_module_configurator$44b1aa87-68c4-44ce-ad00-a3882bda49cb",
+     "slice_type": "smart_valve_module_configurator",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "title": "Start from a setup",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Open one of our standard setups or start with a blank chest. Add the ranks you want and set the notes each rank covers.",
+         "spans": []
+        }
+       ],
+       "image": {},
+       "image_brief": null
+      },
+      {
+       "title": "Choose the chest and its finish",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Pick a chest size, then the sides, the pipe panel and the stain of the pipes. The 3D view and the estimate follow every change.",
+         "spans": []
+        }
+       ],
+       "image": {},
+       "image_brief": null
+      },
+      {
+       "title": "Ask us about it",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Send us your configuration with your question, or save it as a PDF. We reply personally and confirm the final price in your quote.",
+         "spans": []
+        }
+       ],
+       "image": {},
+       "image_brief": null
+      }
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "From your choices to a quote",
+      "intro": [],
+      "tone": "Default"
+     },
+     "id": "site_steps$f8a2cf39-14c1-4314-8290-2ec7afed9ae4",
+     "slice_type": "site_steps",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "label": "a second, the pressure at every pipe is measured and corrected",
+       "value": "2,000×",
+       "note": null
+      },
+      {
+       "label": "of the voiced pressure, in real time while you play",
+       "value": "0–400%",
+       "note": null
+      },
+      {
+       "label": "to full pressure, without overshoot or dip",
+       "value": "10 ms",
+       "note": null
+      },
+      {
+       "label": "or reservoir needed: connect the blower, and smARTvalve does the rest",
+       "value": "No regulator",
+       "note": null
+      }
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "Every pipe its own valve",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "Every pipe on the chest gets its own smARTvalve: a proportional valve with its own sensor and processor, sitting in the wind chest a few millimetres from the pipe foot.",
+        "spans": []
+       }
+      ],
+      "layout": "Stats",
+      "tone": "Tinted"
+     },
+     "id": "site_facts$610113a2-e273-4146-9b84-eb16b42ebbaa",
+     "slice_type": "site_facts",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "question": "What is a rank?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "A rank is one register: a row of pipes, one pipe per note. In the configurator you choose the ranks and, for each one, the lowest and the highest note.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Is the price in the configurator final?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "No. The amount is an estimate, not a binding offer. Decap confirms the final price in your quote.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Why one smARTvalve per pipe?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "smARTvalve controls the wind pressure to every single pipe, individually. That is why the configurator counts one valve for every pipe on your chest.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Can I place the pipes myself?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes. Choose \"Arrange pipes\" on a rank to arrange its pipes on the chest in rows, shapes and your own order, and watch the result in 3D.",
+         "spans": []
+        }
+       ]
+      }
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "Questions about the configurator",
+      "intro": [],
+      "tone": "Default"
+     },
+     "id": "site_faq$acbf555e-a50c-4818-8373-89a3bb852f9b",
+     "slice_type": "site_faq",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "style": "Standard",
+      "eyebrow": null,
+      "title": "A pipe organ of your own",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "What owning one is like: at home, in the studio, on stage or in the music school.",
+        "spans": []
+       }
+      ],
+      "price": null,
+      "price_note": null,
+      "primary_cta_label": "The modular pipe organ",
+      "primary_cta_link": {
+       "link_type": "Web",
+       "url": "/modular-pipe-organ"
+      },
+      "secondary_cta_label": "Discover smARTvalve",
+      "secondary_cta_link": {
+       "link_type": "Web",
+       "url": "/smartvalve"
+      },
+      "image": {},
+      "image_brief": null,
+      "tone": "Default"
+     },
+     "id": "site_cta$cf6409ca-ae3a-4e89-b301-7ac3e08c5c75",
+     "slice_type": "site_cta",
+     "slice_label": null
+    }
+   ],
+   "meta_title": "Configure your smARTvalve chest | Decap",
+   "meta_description": "Choose ranks and notes, pick a chest size, place the pipes and see your smARTvalve organ chest in 3D with a price estimate. Ask us about your configuration.",
+   "meta_image": {}
+  }
+ }
+}

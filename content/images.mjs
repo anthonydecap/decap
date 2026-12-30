@@ -440,5 +440,12 @@ export default {
     "3": { "prismic": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png", "alt": "A single smARTvalve with its pressure sensor and processor" },
     "4": { "prismic": "https://images.prismic.io/decap/aZoU0sFoBIGEgnqJ_make_the_right_person_not_look_Nano_Banana_Pro_39684.jpg", "alt": "Three technicians assembling a modular organ from flight cases" },
     "6": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
+  },
+  "modular-pipe-organ": {
+    "0": { "prismic": "https://images.prismic.io/decap/-ZSpWiGWlMAAYL6__20221008_mohaibalazs_074-2-2.jpeg", "alt": "A stage production with L'Explorateur: four dancers in front of the organ" },
+    "2": { "prismic": "https://images.prismic.io/decap/aZCn_VWLo0XkEg-i_20221008_mohaibalazs_074-3-1-1.png", "alt": "Render of L'Explorateur's modules and pipework" },
+    "3": { "prismic": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg", "alt": "L'Explorateur's modules on stage, with dancers and smoke" },
+    "5": { "prismic": "https://images.prismic.io/decap/aZpCkMFoBIGEgnuG_WhatsAppImage2026-02-21at20.24.06-2-.jpeg", "alt": "A neo-Gothic church interior with an organ console in the choir" },
+    "6": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
   }
 };

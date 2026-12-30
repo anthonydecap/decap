@@ -1,0 +1,609 @@
+{
+ "basedOn": null,
+ "doc": {
+  "id": "azUzzxIAACcAMnOW",
+  "uid": "modular-pipe-organ",
+  "type": "page",
+  "lang": "en-us",
+  "tags": [],
+  "last_publication_date": null,
+  "data": {
+   "title": [
+    {
+     "type": "heading1",
+     "text": "The modular pipe organ",
+     "spans": []
+    }
+   ],
+   "theme": "decap",
+   "meta_title": "The Modular Pipe Organ: a Wind Synthesizer | Decap",
+   "meta_description": "The smARTvalve chest is a modular pipe organ, a wind synthesizer for home, studio, stage and school. Configure yours in 3D with a live price estimate.",
+   "slices": [
+    {
+     "slice_type": "site_hero",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "layout": "Split",
+      "eyebrow": "The wind synthesizer",
+      "title": "A pipe organ of your own",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "The smARTvalve chest is a modular pipe organ: top of the range, sized to your space, played from anything that sends MIDI.",
+        "spans": []
+       }
+      ],
+      "primary_cta_label": "Configure your chest",
+      "primary_cta_link": {
+       "link_type": "Web",
+       "url": "/configurator"
+      },
+      "secondary_cta_label": "How smARTvalve works",
+      "secondary_cta_link": {
+       "link_type": "Web",
+       "url": "/smartvalve"
+      },
+      "image_shape": "Landscape 4:3",
+      "image_fit": "Cover",
+      "image_brief": "A stage production with L'Explorateur: dancers in front of the organ",
+      "image": {
+       "id": "-ZSpWiGWlMAAYL6_",
+       "url": "https://images.prismic.io/decap/-ZSpWiGWlMAAYL6__20221008_mohaibalazs_074-2-2.jpeg?auto=format,compress",
+       "alt": "A stage production with L'Explorateur: four dancers in front of the organ",
+       "copyright": null,
+       "dimensions": {
+        "width": 815,
+        "height": 542
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      }
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_statement",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "statement": "A top-of-the-range pipe organ no longer needs a building. *One chest, a power socket and MIDI, and you play.*",
+      "caption": [
+       {
+        "type": "paragraph",
+        "text": "Decap has built modular, transportable organs for more than a century. The smARTvalve chest takes the idea further: pipes, valves, electronics and blower in one unit, with more expression than any traditional organ action.",
+        "spans": []
+       }
+      ]
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_text_media",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "One chest is a whole organ",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "A smARTvalve chest is a complete instrument: your pipes on a made-to-measure chest, one smARTvalve at every pipe, the control electronics and a built-in blower. Connect power and a MIDI source, and it plays.",
+        "spans": []
+       },
+       {
+        "type": "list-item",
+        "text": "Your pipes: choose the ranks and the notes each rank covers",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 11
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "Your layout: pipes in a straight row, an arc or any arrangement you draw",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 12
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "Your sound: the wind at every pipe is controlled individually, 2,000 times a second, with stops defined in software",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 11
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "That much control has a name: the wind synthesizer. Wind and pipes, played with the freedom of a synthesizer.",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "And when you need more than one chest, they combine: L'Explorateur, the mobile concert organ, is built from them.",
+        "spans": []
+       }
+      ],
+      "media_side": "Image right",
+      "aspect": "Landscape 4:3",
+      "image_brief": "Render of L'Explorateur's modules and pipework",
+      "image": {
+       "id": "aZCn_VWLo0XkEg-i",
+       "url": "https://images.prismic.io/decap/aZCn_VWLo0XkEg-i_20221008_mohaibalazs_074-3-1-1.png?auto=format,compress",
+       "alt": "Render of L'Explorateur's modules and pipework",
+       "copyright": null,
+       "dimensions": {
+        "width": 710,
+        "height": 542
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      }
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_text_media",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "At home, in the studio, on stage",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "A chest stands where the music happens:",
+        "spans": []
+       },
+       {
+        "type": "list-item",
+        "text": "At home: a pipe organ in the living room, at a volume the room allows, because smARTvalve sets the wind of every pipe while you play",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 8
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "In the studio: driven straight from your DAW and recorded like any acoustic instrument",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 14
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "On stage and in the theatre: chests move as units, set up fast and travel well",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 28
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "And when the show moves on, the organ moves with it.",
+        "spans": []
+       }
+      ],
+      "media_side": "Image left",
+      "aspect": "Landscape 4:3",
+      "image_brief": "L'Explorateur's modules on stage, with dancers and smoke",
+      "image": {
+       "id": "Noqm3xfDvZ1uZkzk",
+       "url": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg?auto=format,compress",
+       "alt": "L'Explorateur's modules on stage, with dancers and smoke",
+       "copyright": null,
+       "dimensions": {
+        "width": 710,
+        "height": 499
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      }
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_facts",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "layout": "Stats",
+      "title": "Proven on the road",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "L'Explorateur, Yves Rechsteiner's mobile concert organ, is built from smARTvalve chests.",
+        "spans": []
+       }
+      ],
+      "tone": "Tinted"
+     },
+     "items": [
+      {
+       "value": "30+",
+       "label": "performances since 2023, in churches, museums and theatres"
+      },
+      {
+       "value": "Under 2 h",
+       "label": "from the truck arriving to a playing organ"
+      },
+      {
+       "value": "20 m³",
+       "label": "one van moves the whole organ"
+      }
+     ]
+    },
+    {
+     "slice_type": "site_text_media",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "The organ class, without the church",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "Teaching the pipe organ usually means borrowing one: an instrument in a church, available when the building is free, fixed where it stands.",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "A smARTvalve chest puts the organ inside the school:",
+        "spans": []
+       },
+       {
+        "type": "list-item",
+        "text": "Always there: students practise when the timetable says so, not when the church is free",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 13
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "It moves: from classroom to rehearsal room to concert hall",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 9
+         }
+        ]
+       },
+       {
+        "type": "list-item",
+        "text": "It speaks MIDI: any keyboard in the building can drive it, and what students write in a DAW can play on pipes",
+        "spans": [
+         {
+          "type": "strong",
+          "start": 0,
+          "end": 15
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "For music schools, academies and conservatories, the organ becomes a school instrument, as available as the piano in the next room.",
+        "spans": []
+       }
+      ],
+      "media_side": "Image right",
+      "aspect": "Landscape 4:3",
+      "tone": "Tinted",
+      "image_brief": "A neo-Gothic church interior with an organ console in the choir",
+      "image": {
+       "id": "aZpCkMFoBIGEgnuG",
+       "url": "https://images.prismic.io/decap/aZpCkMFoBIGEgnuG_WhatsAppImage2026-02-21at20.24.06-2-.jpeg?auto=format,compress",
+       "alt": "A neo-Gothic church interior with an organ console in the choir",
+       "copyright": null,
+       "dimensions": {
+        "width": 1600,
+        "height": 1200
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      }
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_text_media",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "Design yours in 3D",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "Choose the ranks and the notes, the chest and its finish, and place every pipe. The configurator shows your organ in 3D, next to a person for scale, with a live price estimate.",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "Save your configuration as a PDF, or send it to us with your questions. We reply personally, and the final price comes in your quote.",
+        "spans": []
+       }
+      ],
+      "cta_label": "Open the configurator",
+      "cta_link": {
+       "link_type": "Web",
+       "url": "/configurator"
+      },
+      "media_side": "Image left",
+      "aspect": "Landscape 4:3",
+      "image_brief": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
+      "image": {
+       "id": "Qv103MQuq0dpr4mv",
+       "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
+       "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
+       "copyright": null,
+       "dimensions": {
+        "width": 1840,
+        "height": 1380
+       },
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      }
+     },
+     "items": []
+    },
+    {
+     "slice_type": "site_steps",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "From your configuration to your organ"
+     },
+     "items": [
+      {
+       "title": "Configure your chest",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Start from a standard setup or a blank chest. The 3D view and the price estimate follow every choice you make.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "title": "A proposal, personally",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Send us your configuration or your questions. We go through it together and confirm everything in a quote.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "title": "Built in Herentals",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Pipes, chest, valves, electronics and blower: built, voiced and tested as one instrument in our own workshop.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "title": "It moves in",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "We deliver and set up the organ where it will play, and show you everything it can do.",
+         "spans": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slice_type": "site_faq",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "Questions about owning one"
+     },
+     "items": [
+      {
+       "question": "Is it a pipe organ or a digital instrument?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "A pipe organ. The blower in the chest makes wind, the wind plays your pipes, and smARTvalve controls that wind at every single pipe. The control is digital; the sound never is.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Isn't a pipe organ too loud for a room?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest can fill a hall or play at room volume.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "What do I play it from?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Anything that sends MIDI: a keyboard, an organ console, a sequencer or your DAW. How it responds is a mapping: it can behave like a traditional organ action, follow velocity, or react to any controller you choose.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Can it go on the road?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes, that is what modular means: chests move as units and combine on site. Yves Rechsteiner's L'Explorateur travels this way, playing within two hours of the truck arriving. Read the case study.",
+         "spans": [
+          {
+           "type": "hyperlink",
+           "start": 174,
+           "end": 193,
+           "data": {
+            "link_type": "Web",
+            "url": "/work/yves-rechsteiner"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "question": "What does it cost?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "The configurator shows a live estimate while you design. It is not a binding offer: we confirm the final price in your quote.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "I am an organ builder. Is this page for me?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "This page is about owning a chest yourself. If you build organs for others, see smARTvalve for organ builders: the same system, supplied to your workshop.",
+         "spans": [
+          {
+           "type": "hyperlink",
+           "start": 80,
+           "end": 109,
+           "data": {
+            "link_type": "Web",
+            "url": "/smartvalve-for-organ-builders"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slice_type": "contact_form",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "eyebrow": "For musicians and institutions",
+      "title": "Tell us where it will play",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "A home, a studio, a school or a stage: tell us about the place and the music. We reply personally.",
+        "spans": []
+       }
+      ],
+      "recipient": "decap",
+      "topics": "Proposal for a chest, Demonstration, Question about a configuration",
+      "default_topic": "Proposal for a chest",
+      "show_phone": true,
+      "show_location": false,
+      "message_placeholder": "Where the organ will play, the music you have in mind, and your configuration if you saved one…",
+      "submit_label": "Send request",
+      "success_title": "Thank you",
+      "success_body": [
+       {
+        "type": "paragraph",
+        "text": "Your request is with us. We reply personally.",
+        "spans": []
+       }
+      ],
+      "aside_title": "Decap Herentals",
+      "aside_body": [
+       {
+        "type": "paragraph",
+        "text": "Langepad 51C, 2200 Herentals, Belgium",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "+32 14 22 44 94",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "info@decap.be",
+        "spans": [
+         {
+          "type": "hyperlink",
+          "start": 0,
+          "end": 13,
+          "data": {
+           "link_type": "Web",
+           "url": "mailto:info@decap.be"
+          }
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "Every smARTvalve chest is designed, built and voiced in our own workshop.",
+        "spans": []
+       }
+      ]
+     },
+     "items": []
+    }
+   ]
+  }
+ }
+}

@@ -8,10 +8,10 @@ type Link = { label: string; link: { url: string } };
 type FooterSection = { section_title: string; section_links: { link_text: string; link_url: { url: string } }[] };
 
 const NAV: Record<UrlLocale, [string, string][]> = {
-  en: [["Organs", "/organs"], ["Organ pipes", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"]],
-  fr: [["Orgues", "/organs"], ["Tuyaux d’orgue", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"]],
-  nl: [["Orgels", "/organs"], ["Orgelpijpen", "/organ-pipes"], ["Instrumenten", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"]],
-  de: [["Orgeln", "/organs"], ["Orgelpfeifen", "/organ-pipes"], ["Instrumente", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"]],
+  en: [["Organs", "/organs"], ["Organ pipes", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Modular pipe organ", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"]],
+  fr: [["Orgues", "/organs"], ["Tuyaux d’orgue", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Orgue modulaire", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"]],
+  nl: [["Orgels", "/organs"], ["Orgelpijpen", "/organ-pipes"], ["Instrumenten", "/instruments"], ["smARTvalve", "/smartvalve"], ["Modulair pijporgel", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"]],
+  de: [["Orgeln", "/organs"], ["Orgelpfeifen", "/organ-pipes"], ["Instrumente", "/instruments"], ["smARTvalve", "/smartvalve"], ["Modulare Pfeifenorgel", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"]],
 };
 
 const INSTRUMENTS: [string, string][] = [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]];
@@ -20,22 +20,22 @@ const FOOTER: Record<UrlLocale, [string, [string, string][]][]> = {
   en: [
     ["Organs", [["New organs", "/organs"], ["MIDI conversion", "/midi-conversion"], ["Organ pipes", "/organ-pipes"]]],
     ["Instruments", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["For organ builders", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"], ["Contact", "/contact"]]],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Modular pipe organ", "/modular-pipe-organ"], ["For organ builders", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"], ["Contact", "/contact"]]],
   ],
   fr: [
     ["Orgues", [["Nouveaux orgues", "/organs"], ["Conversion MIDI", "/midi-conversion"], ["Tuyaux d’orgue", "/organ-pipes"]]],
     ["Instruments", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Pour les facteurs d’orgues", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"], ["Contact", "/contact"]]],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Orgue modulaire", "/modular-pipe-organ"], ["Pour les facteurs d’orgues", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"], ["Contact", "/contact"]]],
   ],
   nl: [
     ["Orgels", [["Nieuwe orgels", "/organs"], ["MIDI-ombouw", "/midi-conversion"], ["Orgelpijpen", "/organ-pipes"]]],
     ["Instrumenten", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Voor orgelbouwers", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"], ["Contact", "/contact"]]],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Modulair pijporgel", "/modular-pipe-organ"], ["Voor orgelbouwers", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"], ["Contact", "/contact"]]],
   ],
   de: [
     ["Orgeln", [["Neue Orgeln", "/organs"], ["MIDI-Umbau", "/midi-conversion"], ["Orgelpfeifen", "/organ-pipes"]]],
     ["Instrumente", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Für Orgelbauer", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"], ["Kontakt", "/contact"]]],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Modulare Pfeifenorgel", "/modular-pipe-organ"], ["Für Orgelbauer", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"], ["Kontakt", "/contact"]]],
   ],
 };
 

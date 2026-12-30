@@ -95,10 +95,12 @@ export default {
     {
       type: "site_cta",
       primary: {
-        title: "More about smARTvalve",
-        body: "How the valve works, what it does for the sound and where it already plays.",
-        primary_cta_label: "Discover smARTvalve",
-        primary_cta_link: "/smartvalve",
+        title: "A pipe organ of your own",
+        body: "What owning one is like: at home, in the studio, on stage or in the music school.",
+        primary_cta_label: "The modular pipe organ",
+        primary_cta_link: "/modular-pipe-organ",
+        secondary_cta_label: "Discover smARTvalve",
+        secondary_cta_link: "/smartvalve",
       },
     },
   ],
