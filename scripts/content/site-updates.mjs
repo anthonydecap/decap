@@ -8,27 +8,27 @@ const web = (url) => ({ link_type: "Web", url });
 
 /** Menu and footer labels per language (paths stay the same; the site adds the language prefix). */
 export const NAV = {
-  "en-us": [["Organs", "/organs"], ["Organ pipes", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"]],
-  "fr-fr": [["Orgues", "/organs"], ["Tuyaux d’orgue", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"]],
-  "nl-be": [["Orgels", "/organs"], ["Orgelpijpen", "/organ-pipes"], ["Instrumenten", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"]],
-  "de-de": [["Orgeln", "/organs"], ["Orgelpfeifen", "/organ-pipes"], ["Instrumente", "/instruments"], ["smARTvalve", "/smartvalve"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"]],
+  "en-us": [["Organs", "/organs"], ["Organ pipes", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Modular pipe organ", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"]],
+  "fr-fr": [["Orgues", "/organs"], ["Tuyaux d’orgue", "/organ-pipes"], ["Instruments", "/instruments"], ["smARTvalve", "/smartvalve"], ["Orgue modulaire", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"]],
+  "nl-be": [["Orgels", "/organs"], ["Orgelpijpen", "/organ-pipes"], ["Instrumenten", "/instruments"], ["smARTvalve", "/smartvalve"], ["Modulair pijporgel", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"]],
+  "de-de": [["Orgeln", "/organs"], ["Orgelpfeifen", "/organ-pipes"], ["Instrumente", "/instruments"], ["smARTvalve", "/smartvalve"], ["Modulare Pfeifenorgel", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"]],
 };
 
 const FOOTER_I18N = {
   "fr-fr": { contact: "Contact", sections: [
     ["Orgues", [["Nouveaux orgues", "/organs"], ["Conversion MIDI", "/midi-conversion"], ["Tuyaux d’orgue", "/organ-pipes"]]],
     ["Instruments", [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]]],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Pour les facteurs d’orgues", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"], ["Contact", "/contact"]]],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Orgue modulaire", "/modular-pipe-organ"], ["Pour les facteurs d’orgues", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"], ["Contact", "/contact"]]],
   ], address: "Langepad 51C\n2200 Herentals, Belgique" },
   "nl-be": { contact: "Contact", sections: [
     ["Orgels", [["Nieuwe orgels", "/organs"], ["MIDI-ombouw", "/midi-conversion"], ["Orgelpijpen", "/organ-pipes"]]],
     ["Instrumenten", [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]]],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Voor orgelbouwers", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"], ["Contact", "/contact"]]],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Modulair pijporgel", "/modular-pipe-organ"], ["Voor orgelbouwers", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"], ["Contact", "/contact"]]],
   ], address: "Langepad 51C\n2200 Herentals, België" },
   "de-de": { contact: "Kontakt", sections: [
     ["Orgeln", [["Neue Orgeln", "/organs"], ["MIDI-Umbau", "/midi-conversion"], ["Orgelpfeifen", "/organ-pipes"]]],
     ["Instrumente", [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]]],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Für Orgelbauer", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"], ["Kontakt", "/contact"]]],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Modulare Pfeifenorgel", "/modular-pipe-organ"], ["Für Orgelbauer", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"], ["Kontakt", "/contact"]]],
   ], address: "Langepad 51C\n2200 Herentals, Belgien" },
 };
 
@@ -57,7 +57,7 @@ export const SETTINGS_LANGS = Object.keys(FOOTER_I18N);
 const footer = [
   ["Organs", [["New organs", "/organs"], ["MIDI conversion", "/midi-conversion"], ["Organ pipes", "/organ-pipes"]]],
   ["Instruments", [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]]],
-  ["Decap", [["smARTvalve", "/smartvalve"], ["For organ builders", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"], ["Contact", "/contact"]]],
+  ["Decap", [["smARTvalve", "/smartvalve"], ["Modular pipe organ", "/modular-pipe-organ"], ["For organ builders", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"], ["Contact", "/contact"]]],
 ];
 
 export const siteUpdates = [

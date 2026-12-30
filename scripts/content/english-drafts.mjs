@@ -25,10 +25,18 @@ export function saveEnglishDraft(draft) {
 export function withEnglishDrafts(english) {
   if (!existsSync(DIR)) return english;
   const drafts = new Map();
+  const unpublished = [];
   for (const name of readdirSync(DIR).filter((n) => n.endsWith(".json"))) {
     const { basedOn, doc } = JSON.parse(readFileSync(join(DIR, name), "utf8"));
     const live = english.find((d) => d.id === doc.id);
-    if (!live) continue;
+    if (!live) {
+      // A document that exists only in the Migration release (never published): translate the draft.
+      if (basedOn === null) {
+        console.log(`draft  ${name}: new document, translating the draft from the Migration release`);
+        unpublished.push(doc);
+      }
+      continue;
+    }
     if (live.last_publication_date !== basedOn) {
       console.log(`draft  ${name}: English was published since, using the published version (file can be deleted)`);
       continue;
@@ -36,5 +44,5 @@ export function withEnglishDrafts(english) {
     console.log(`draft  ${name}: translating the English draft from the Migration release`);
     drafts.set(doc.id, { ...live, data: doc.data });
   }
-  return english.map((d) => drafts.get(d.id) ?? d);
+  return [...english.map((d) => drafts.get(d.id) ?? d), ...unpublished];
 }
