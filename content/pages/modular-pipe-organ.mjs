@@ -12,6 +12,7 @@
  * any-MIDI mapping). Traditional-valve comparison stays on category level.
  * This page replaces /pipes (user, 2026-12-30): wooden or metal pipes, every chest has its own built-in blower.
  * The century of transportable organs is about DANCE organs; a transportable pipe organ as in church is the new part.
+ * Never mention delivery or set-up by Decap here: that is only for dance organs (user, 2026-12-30).
  * The FAQ answer on metal pipes says the configurator shows wooden ranks: change it when metal ranks are added there.
  */
 export default {
@@ -120,10 +121,6 @@ export default {
         {
           title: "Built in Herentals",
           body: "Pipes, chest, valves, electronics and blower: built, voiced and tested as one instrument in our own workshop."
-        },
-        {
-          title: "It moves in",
-          body: "We deliver and set up the organ where it will play, and show you everything it can do."
         }
       ]
     },
@@ -143,7 +140,7 @@ export default {
         },
         {
           question: "Isn't a pipe organ too loud for a room?",
-          answer: "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest can fill a hall or play at room volume."
+          answer: "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest plays softly in a room and louder on a stage."
         },
         {
           question: "What do I play it from?",

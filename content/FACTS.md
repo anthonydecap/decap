@@ -163,8 +163,8 @@ Existing Prismic pages (keep): `accordion`, `pipes`, `percussion-unit`, `mallet-
   years; smARTvalve developed end 2023 to end 2025, designed by Tony Decap. The valve regulates the
   wind "a few millimetres from the pipe's foot": it measures the pressure drop on the input side and
   opens further to compensate, so pressure stays stable when many pipes sound. No regulators
-  needed: a blower and a distribution box (**an earlier version**; today every smARTvalve chest has its own
-  built-in blower, user 2026-12-30). Set-up with smARTvalve "less than 2 hours from the truck
+  needed: a blower and a distribution box (an earlier version of the chests; L'Explorateur still has it, but
+  is **being upgraded** to the new chests, each with its own built-in blower, user 2026-12-30). Set-up with smARTvalve "less than 2 hours from the truck
   arriving to playing". Built to fit a 20 m³ van, max. 1,200 kg. More than 30 performances since
   2023 (churches, museums, theatres; repertoire incl. Vierne, Fauré, Poulenc's Organ Concerto).
   Residencies with the duo Gamut (Berlin) and George Rahi (Toronto). Rechsteiner: organ builders
@@ -489,3 +489,5 @@ building. Designed and built by Decap in Herentals, Belgium; proven on the conce
 - **Pipes and blower of the modular pipe organ (user, 2026-12-30):** wooden **or metal** pipes (the configurator shows
   only our wooden ranks for now). Every chest has its **own built-in blower**; an earlier smARTvalve version used an
   external one. The page replaces /pipes.
+- **Delivery and set-up by Decap (user, 2026-12-30):** "we deliver and set up the organ where it will play" is true in
+  every country, but **only for dance organs**. For modular pipe organs never mention delivery or set-up.
