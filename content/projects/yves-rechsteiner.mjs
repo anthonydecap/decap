@@ -79,10 +79,11 @@ export default {
         body:
           "In a classic organ, all pipes on a wind chest share the same wind. In L'Explorateur every pipe has its own smARTvalve, a few millimetres from the pipe foot. The valve measures the pressure drop on its input side and opens further to compensate, so every pipe keeps its wind when many pipes sound at once.\n\nThe first valves were small loudspeakers converted into valves. smARTvalve, the second generation, was designed by Tony Decap and produced industrially. For the organist it means control over each note: *“you can define the nature of the attack of the sound.”*",
         media_side: "Image right",
-        aspect: "Landscape 4:3",
+        aspect: "Square",
+        media_background: "Same as section",
         cta_label: "How smARTvalve works",
         cta_link: "/smartvalve",
-        image_brief: "Close-up of the smARTvalves under the pipes inside L'Explorateur, dark background, 4:3",
+        image_brief: "One smARTvalve with its electronics on top, as a cut-out",
       },
       items: [
         { point: "One valve and one processor per pipe" },
