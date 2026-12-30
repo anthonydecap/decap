@@ -2,7 +2,7 @@
   "id": "site_gallery",
   "type": "SharedSlice",
   "name": "SiteGallery",
-  "description": "Photo portfolio: photos in justified rows with one small label each, filter pills and a full-screen view.",
+  "description": "Photos in rounded frames, in rows that fill the width, with the name underneath and a full-screen view.",
   "variations": [
     {
       "id": "default",
@@ -74,7 +74,7 @@
         "title": {
           "type": "Text",
           "config": {
-            "label": "Name (shown on hover and full screen)",
+            "label": "Name (under the photo and full screen)",
             "placeholder": ""
           }
         },

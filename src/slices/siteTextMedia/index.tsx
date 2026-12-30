@@ -8,6 +8,7 @@ import { type SliceComponentProps } from "@prismicio/react";
 import clsx from "clsx";
 import { FadeIn, FadeInStagger } from "@/components/FadeIn";
 import { MediaSlot } from "@/components/MediaSlot";
+import { WholePicture } from "@/components/WholePicture";
 import { MuxVideoLayer, resolveMuxHlsUrl } from "@/lib/mux-video";
 import {
   Eyebrow,
@@ -24,11 +25,12 @@ import {
 import { useUiCopy } from "@/lib/ui-copy";
 import { PauseToggle } from "../siteHero/PauseButton";
 
-const ASPECTS: Record<string, string> = {
-  "Landscape 4:3": "aspect-[4/3]",
-  Square: "aspect-square",
-  "Portrait 4:5": "aspect-[4/5]",
-  "Wide 16:9": "aspect-[16/9]",
+/** "Media shape" as a class for the frame and as width / height. */
+const ASPECTS: Record<string, { frame: string; shape: number }> = {
+  "Landscape 4:3": { frame: "aspect-[4/3]", shape: 4 / 3 },
+  Square: { frame: "aspect-square", shape: 1 },
+  "Portrait 4:5": { frame: "aspect-[4/5]", shape: 4 / 5 },
+  "Wide 16:9": { frame: "aspect-[16/9]", shape: 16 / 9 },
 };
 
 const PAUSE_SPOT = "absolute bottom-3 right-3 sm:bottom-4 sm:right-4";
@@ -81,7 +83,7 @@ const SiteTextMedia: FC<SliceComponentProps<any>> = ({ slice }) => {
     .map((i: any) => i?.point)
     .filter(Boolean);
   const imageLeft = p.media_side === "Image left";
-  const aspect = ASPECTS[p.aspect] ?? ASPECTS["Landscape 4:3"];
+  const { frame: aspect, shape } = ASPECTS[p.aspect] ?? ASPECTS["Landscape 4:3"];
   // "Same as section": no card behind the media, images are shown whole on the section color
   const bare = p.media_background === "Same as section";
   const frame = clsx(
@@ -94,6 +96,15 @@ const SiteTextMedia: FC<SliceComponentProps<any>> = ({ slice }) => {
   const brief = p.image_brief || `Image for “${p.title || "this section"}”`;
   // No image, film or video (production): the text alone, no empty column.
   const hasMedia = !!muxUrl || !!videoUrl || showsMedia(isFilled.image(p.image), brief);
+  // Image fit "Auto": whole where the picture stands on its own (a Showcase block, or without a card) and when it is
+  // clearly upright in a wider frame; otherwise it fills the frame, so it lines up with the text beside it.
+  const whole =
+    isFilled.image(p.image) &&
+    p.image_fit !== "Cover" &&
+    (p.image_fit === "Contain" ||
+      isShowcase(p) ||
+      bare ||
+      p.image.dimensions.width / p.image.dimensions.height < 0.87 * Math.min(shape, 1));
 
   // The image, a Mux stream or an mp4: shared by both styles.
   const media = (
@@ -125,14 +136,15 @@ const SiteTextMedia: FC<SliceComponentProps<any>> = ({ slice }) => {
             label={p.image?.alt || p.title || undefined}
           />
         </div>
-      ) : (
-        <MediaSlot
+      ) : whole ? (
+        <WholePicture
           field={p.image}
-          brief={brief}
-          aspect={aspect}
-          fit={bare ? "contain" : "auto"}
-          backdrop={!bare}
+          shape={shape}
+          card={!bare && !isShowcase(p)}
+          sizes={isShowcase(p) ? "(min-width: 1024px) 896px, 100vw" : undefined}
         />
+      ) : (
+        <MediaSlot field={p.image} brief={brief} aspect={aspect} fit="cover" />
       )}
     </>
   );
