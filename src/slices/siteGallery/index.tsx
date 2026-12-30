@@ -173,7 +173,8 @@ const SiteGallery: FC<SliceComponentProps<any>> = ({ slice }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -80px" }}
               transition={{ duration: 0.7, delay: Math.min(n, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              style={{ flexGrow: r, flexBasis: `calc(var(--row) * ${r})` }}
+              // × 100: CSS only fills the row when the grow factors add up to 1 or more, and an upright photo alone is below 1
+              style={{ flexGrow: r * 100, flexBasis: `calc(var(--row) * ${r})` }}
               className="min-w-0 transition-opacity duration-500 group-hover/sheet:opacity-45 hover:!opacity-100 has-[:focus-visible]:!opacity-100"
             >
               {filled ? (
@@ -217,7 +218,7 @@ const SiteGallery: FC<SliceComponentProps<any>> = ({ slice }) => {
             </motion.li>
           );
         })}
-        <li aria-hidden="true" className="h-0 grow-[10] basis-0" />
+        <li aria-hidden="true" className="h-0 grow-[1000] basis-0" />
       </motion.ul>
 
       <Lightbox items={viewable} index={open} onIndex={setOpen} reduce={!!reduce} />

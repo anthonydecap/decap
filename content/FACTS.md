@@ -263,6 +263,11 @@ Existing Prismic pages (keep): `accordion`, `pipes`, `percussion-unit`, `mallet-
 - **Artists who worked with Decap organs/instruments** (all confirmed real): Guido Belcanto, Gamut
   Inc, Maxime Denuc, Yves Rechsteiner, Stephan Eicher, Pat Metheny, Walter Hus, Circus Ronaldo.
   Mention them by name (artist slider with existing portraits); no full case study needed.
+- **The smARTvalve film (user, 2026-12-30):** "Inside The smARTvalve: A Revolution in Organ Building", YouTube JmggWKuP3Gw,
+  33 minutes, in English, presented by Seppe Verbist ("Tony's right-hand man" in Decap's own description). Chapters there: 00:00 the
+  Decap legacy, 04:03 limitations of pipe organs, 06:31 introducing the smart valve, 09:24 ADSR and sonic potential, 12:13 spacey cave
+  reverb, 15:09 modular idea, 19:18 L'Explorateur in the field, 26:59 Maxime Denuc, Elevations, 29:13 future of organs. On
+  /modular-pipe-organ inside the page width (user: not full width) and on /smartvalve.
 - **Videos (YouTube):** BELEM / Walter Hus / The Mekanics uIrJGwcmgwY; Gamut playing L'Explorateur
   IvDFsVgjlno; Guido Belcanto with the Belcanto organ 0kfG-wFjMDk; Mauricio Silva Orendain
   (researcher in microtonality) playing pipes through smARTvalve with a MIDI gesture ring

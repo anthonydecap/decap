@@ -16,6 +16,9 @@
  * Main point (user, 2026-12-30): a chest is a module, made to be combined. It can join a traditional organ and add far more
  * possibilities, and for a big hall you add modules (a Principal, a Traverse flute). Keep this in the hero, block 3 and the FAQ.
  * The FAQ answer on metal pipes says the configurator shows wooden ranks: change it when metal ranks are added there.
+ * The film stays inside the page width (user, 2026-12-30: not full width). Its chapters are the ones in the YouTube description.
+ * The gallery belongs to the user, who adds photos of the modules in Prismic. So never rebuild this page from this file with
+ * migrate.mjs: that would drop their photos. Edit the live documents instead.
  */
 export default {
   type: "page",
@@ -81,6 +84,21 @@ export default {
       ]
     },
     {
+      type: "site_film",
+      primary: {
+        style: "Editorial",
+        title: "See how it works",
+        intro: "Seppe Verbist, Tony Decap's right-hand man, explains smARTvalve and the modular idea, and shows L'Explorateur in the field. 33\u00a0minutes, in\u00a0English.",
+        video: "https://www.youtube.com/watch?v=JmggWKuP3Gw"
+      },
+      items: [
+        { time: "6:31", label: "Introducing smARTvalve" },
+        { time: "15:09", label: "The modular idea" },
+        { time: "19:18", label: "L'Explorateur in the field" },
+        { time: "29:13", label: "The future of the organ" }
+      ]
+    },
+    {
       type: "site_text_media",
       primary: {
         title: "At home, in the studio, on stage",
@@ -102,6 +120,20 @@ export default {
         { value: "30+", label: "performances since 2023, in churches, museums and theatres" },
         { value: "Under 2 h", label: "from the truck arriving to a playing organ" },
         { value: "20 m³", label: "one van moves the whole organ" }
+      ]
+    },
+    {
+      type: "site_gallery",
+      primary: {
+        title: "Our modules in the field",
+        show_filters: false
+      },
+      items: [
+        { title: "A module on stage", fit: "Fill the frame", image_brief: "One module on a dark stage, beside a microphone" },
+        { title: "L'Explorateur with drums and guitar", fit: "Fill the frame", image_brief: "L'Explorateur on stage with a band" },
+        { title: "Two modules side by side", fit: "Fill the frame", image_brief: "Two modules on their flight cases, in daylight" },
+        { title: "L'Explorateur up close", fit: "Fill the frame", image_brief: "L'Explorateur's modules close up, metal and wooden pipes" },
+        { title: "Gamut Inc. with L'Explorateur", fit: "Fill the frame", image_brief: "Artists in front of L'Explorateur in a church" }
       ]
     },
     {
