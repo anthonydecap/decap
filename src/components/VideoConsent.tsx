@@ -41,7 +41,7 @@ export function useVideoConsent(provider: string, play: () => void): { requestPl
       aria-modal="false"
       aria-label={copy.a11y.videoNotice}
       aria-describedby={textId}
-      className="absolute inset-0 z-10 flex items-center justify-center bg-black/75 p-6 text-center text-white backdrop-blur-sm"
+      className="absolute inset-0 z-10 flex rounded-[inherit] items-center justify-center bg-black/75 p-6 text-center text-white backdrop-blur-sm"
     >
       <div className="max-w-sm">
         <p id={textId} className="text-sm leading-relaxed sm:text-base">

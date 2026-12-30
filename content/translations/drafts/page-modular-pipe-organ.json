@@ -1,12 +1,33 @@
 {
- "basedOn": null,
+ "basedOn": "2026-12-30T18:46:56+0000",
  "doc": {
   "id": "azUzzxIAACcAMnOW",
   "uid": "modular-pipe-organ",
+  "url": null,
   "type": "page",
-  "lang": "en-us",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azVRphIAAC4AMqE4&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22azUzzxIAACcAMnOW%22%29+%5D%5D",
   "tags": [],
-  "last_publication_date": null,
+  "first_publication_date": "2026-12-30T18:46:56+0000",
+  "last_publication_date": "2026-12-30T18:46:56+0000",
+  "slugs": [
+   "the-modular-pipe-organ"
+  ],
+  "linked_documents": [],
+  "lang": "en-us",
+  "alternate_languages": [
+   {
+    "id": "azU05RIAACoAMnVt",
+    "type": "page",
+    "lang": "nl-be",
+    "uid": "modular-pipe-organ"
+   },
+   {
+    "id": "azU04xIAACsAMnVl",
+    "type": "page",
+    "lang": "fr-fr",
+    "uid": "modular-pipe-organ"
+   }
+  ],
   "data": {
    "title": [
     {
@@ -16,14 +37,11 @@
     }
    ],
    "theme": "decap",
-   "meta_title": "The Modular Pipe Organ: a Wind Synthesizer | Decap",
-   "meta_description": "The smARTvalve chest is a modular pipe organ for home, studio, stage and school. Combine several, or add one to an existing organ. Configure yours in 3D.",
    "slices": [
     {
-     "slice_type": "site_hero",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [],
      "primary": {
       "layout": "Split",
       "eyebrow": "The wind synthesizer",
@@ -38,41 +56,56 @@
       "primary_cta_label": "Configure your chest",
       "primary_cta_link": {
        "link_type": "Web",
+       "key": "bf919591-ab39-48c9-9e6c-b77aba8fa806",
        "url": "/configurator"
       },
       "secondary_cta_label": "How smARTvalve works",
       "secondary_cta_link": {
        "link_type": "Web",
+       "key": "999dc713-a35a-4050-89e0-89b0b7b1eade",
        "url": "/smartvalve"
       },
-      "image_shape": "Landscape 4:3",
-      "image_fit": "Cover",
-      "image_brief": "A stage production with L'Explorateur: dancers in front of the organ",
+      "note": null,
       "image": {
-       "id": "-ZSpWiGWlMAAYL6_",
-       "url": "https://images.prismic.io/decap/-ZSpWiGWlMAAYL6__20221008_mohaibalazs_074-2-2.jpeg?auto=format,compress",
-       "alt": "A stage production with L'Explorateur: four dancers in front of the organ",
-       "copyright": null,
        "dimensions": {
         "width": 815,
         "height": 542
        },
+       "alt": "A stage production with L'Explorateur: four dancers in front of the organ",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/-ZSpWiGWlMAAYL6__20221008_mohaibalazs_074-2-2.jpeg?auto=format,compress",
+       "id": "-ZSpWiGWlMAAYL6_",
        "edit": {
         "x": 0,
         "y": 0,
         "zoom": 1,
         "background": "transparent"
        }
-      }
+      },
+      "mux_video": null,
+      "image_brief": "A stage production with L'Explorateur: dancers in front of the organ",
+      "image_shape": "Landscape 4:3",
+      "image_fit": "Cover",
+      "image_position": "Center",
+      "image_zoom": "100%",
+      "overlay": "Medium",
+      "blur": "None",
+      "dim": "None",
+      "color_effect": "None",
+      "vignette": false,
+      "slow_zoom": false,
+      "tone": "Default"
      },
-     "items": []
+     "id": "site_hero$3a58ed37-e598-4519-8c4b-22bc6c66b0be",
+     "slice_type": "site_hero",
+     "slice_label": null
     },
     {
-     "slice_type": "site_statement",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [],
      "primary": {
+      "eyebrow": null,
       "statement": "For the first time, a pipe organ like the one in church travels reliably. *One chest, a power socket and MIDI, and you play.*",
       "caption": [
        {
@@ -80,16 +113,20 @@
         "text": "Decap has built modular, transportable dance organs for more than a century. That knowledge now goes into the smARTvalve chest: pipes, valves, electronics and blower in one unit, with more expression than any traditional organ action.",
         "spans": []
        }
-      ]
+      ],
+      "tone": "Default"
      },
-     "items": []
+     "id": "site_statement$377773ae-388f-472a-899d-9fec7b139881",
+     "slice_type": "site_statement",
+     "slice_label": null
     },
     {
-     "slice_type": "site_text_media",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [],
      "primary": {
+      "style": "Standard",
+      "eyebrow": null,
       "title": "One chest is a whole organ",
       "body": [
        {
@@ -102,9 +139,9 @@
         "text": "Your pipes: wooden or metal; you choose the ranks and the notes each rank covers",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 11
+          "end": 11,
+          "type": "strong"
          }
         ]
        },
@@ -113,9 +150,9 @@
         "text": "Your layout: pipes in a straight row, an arc or any arrangement you draw",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 12
+          "end": 12,
+          "type": "strong"
          }
         ]
        },
@@ -124,9 +161,9 @@
         "text": "Your sound: the wind at every pipe is controlled individually, 2,000 times a second, with stops defined in software",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 11
+          "end": 11,
+          "type": "strong"
          }
         ]
        },
@@ -136,18 +173,153 @@
         "spans": []
        }
       ],
-      "media_side": "Image right",
-      "aspect": "Square",
-      "media_background": "Same as section",
-      "image_brief": "One modular pipe organ as a cut-out: wooden pipes on a chest in a flight case",
       "image": {
-       "id": "aZohmMFoBIGEgnqj",
-       "url": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png?auto=format,compress",
-       "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case",
-       "copyright": "",
        "dimensions": {
         "width": 1280,
         "height": 1280
+       },
+       "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png?auto=format,compress",
+       "id": "aZohmMFoBIGEgnqj",
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      },
+      "mux_video": null,
+      "video": {
+       "link_type": "Media"
+      },
+      "image_brief": "One modular pipe organ as a cut-out: wooden pipes on a chest in a flight case",
+      "media_side": "Image right",
+      "aspect": "Square",
+      "media_background": "Same as section",
+      "cta_label": null,
+      "cta_link": {
+       "link_type": "Any"
+      },
+      "tone": "Default"
+     },
+     "id": "site_text_media$8d5856d3-4cb1-4e11-acef-ee7b69cc2865",
+     "slice_type": "site_text_media",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "image": {
+        "dimensions": {
+         "width": 944,
+         "height": 708
+        },
+        "alt": "L'Explorateur's modules left and right of the altar in a church, with the console in the centre",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/d2tRfULhmmdGILON_decap-modular-organ-chests-in-a-church.jpg?auto=format,compress",
+        "id": "d2tRfULhmmdGILON",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "image_brief": "Modular chests left and right of the altar in a church, the console in the centre",
+       "tag": null,
+       "title": "New possibilities for an existing organ",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Place a chest with a traditional organ and they play together. The chest adds what traditional valves can't do: wind that follows your playing at every pipe, and stops made in software. It has its own blower, so the organ itself does not have to be rebuilt.",
+         "spans": []
+        }
+       ],
+       "price": null,
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       }
+      },
+      {
+       "image": {
+        "dimensions": {
+         "width": 1600,
+         "height": 1066
+        },
+        "alt": "L'Explorateur's console in front of its modules with metal pipes",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/aZpC1sFoBIGEgnuJ_WhatsAppImage2026-02-21at20.24.06-6-.jpeg?auto=format,compress",
+        "id": "aZpC1sFoBIGEgnuJ",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "image_brief": "An organ console in front of several pipe modules on stage",
+       "tag": null,
+       "title": "More modules for a bigger hall",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "One chest can already fill a hall. For a bigger one you add modules: a Principal, a Traverse flute or any other rank. Together they play as one organ, like the twelve modules of L'Explorateur.",
+         "spans": []
+        }
+       ],
+       "price": null,
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       }
+      }
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "Made to be combined, even with a traditional organ",
+      "intro": [],
+      "columns": "2",
+      "card_style": "Case cards",
+      "cta_label": null,
+      "cta_link": {
+       "link_type": "Any"
+      },
+      "tone": "Tinted"
+     },
+     "id": "site_card_grid$d01e65c9-b8ba-4242-830c-298ad22dc305",
+     "slice_type": "site_card_grid",
+     "slice_label": null
+    },
+    {
+     "slice_type": "site_film",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "style": "Editorial",
+      "title": "See how it works",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "Seppe Verbist, Tony Decap's right-hand man, explains smARTvalve and the modular idea, and shows L'Explorateur in the field. 33 minutes, in English.",
+        "spans": []
+       }
+      ],
+      "video": {
+       "embed_url": "https://www.youtube.com/watch?v=JmggWKuP3Gw"
+      },
+      "poster": {
+       "id": "0SmfzgZTBhKKUz6r",
+       "url": "https://images.prismic.io/decap/0SmfzgZTBhKKUz6r_decap-smartvalve-chest-in-flight-case-film.jpg?auto=format,compress",
+       "alt": "A smARTvalve chest with wooden pipes in its flight case, next to the Decap logo",
+       "copyright": null,
+       "dimensions": {
+        "width": 1266,
+        "height": 712
        },
        "edit": {
         "x": 0,
@@ -157,82 +329,32 @@
        }
       }
      },
-     "items": []
-    },
-    {
-     "slice_type": "site_card_grid",
-     "slice_label": null,
-     "variation": "default",
-     "version": "initial",
-     "primary": {
-      "title": "Made to be combined, even with a traditional organ",
-      "columns": "2",
-      "card_style": "Case cards",
-      "tone": "Tinted"
-     },
      "items": [
       {
-       "title": "New possibilities for an existing organ",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "Place a chest with a traditional organ and they play together. The chest adds what traditional valves can't do: wind that follows your playing at every pipe, and stops made in software. It has its own blower, so the organ itself does not have to be rebuilt.",
-         "spans": []
-        }
-       ],
-       "image_brief": "Modular chests left and right of the altar in a church, the console in the centre",
-       "image": {
-        "id": "d2tRfULhmmdGILON",
-        "url": "https://images.prismic.io/decap/d2tRfULhmmdGILON_decap-modular-organ-chests-in-a-church.jpg?auto=format,compress",
-        "alt": "L'Explorateur's modules left and right of the altar in a church, with the console in the centre",
-        "copyright": null,
-        "dimensions": {
-         "width": 944,
-         "height": 708
-        },
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
+       "time": "6:31",
+       "label": "Introducing smARTvalve"
       },
       {
-       "title": "More modules for a bigger hall",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "One chest can already fill a hall. For a bigger one you add modules: a Principal, a Traverse flute or any other rank. Together they play as one organ, like the twelve modules of L'Explorateur.",
-         "spans": []
-        }
-       ],
-       "image_brief": "An organ console in front of several pipe modules on stage",
-       "image": {
-        "id": "aZpC1sFoBIGEgnuJ",
-        "url": "https://images.prismic.io/decap/aZpC1sFoBIGEgnuJ_WhatsAppImage2026-02-21at20.24.06-6-.jpeg?auto=format,compress",
-        "alt": "L'Explorateur's console in front of its modules with metal pipes",
-        "copyright": null,
-        "dimensions": {
-         "width": 1600,
-         "height": 1066
-        },
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
+       "time": "15:09",
+       "label": "The modular idea"
+      },
+      {
+       "time": "19:18",
+       "label": "L'Explorateur in the field"
+      },
+      {
+       "time": "29:13",
+       "label": "The future of the organ"
       }
      ]
     },
     {
-     "slice_type": "site_text_media",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [],
      "primary": {
+      "style": "Standard",
+      "eyebrow": null,
       "title": "At home, in the studio, on stage",
       "body": [
        {
@@ -245,9 +367,9 @@
         "text": "At home: a pipe organ in the living room, at a volume the room allows, because smARTvalve sets the wind of every pipe while you play",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 8
+          "end": 8,
+          "type": "strong"
          }
         ]
        },
@@ -256,9 +378,9 @@
         "text": "In the studio: driven straight from your DAW and recorded like any acoustic instrument",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 14
+          "end": 14,
+          "type": "strong"
          }
         ]
        },
@@ -267,9 +389,9 @@
         "text": "On stage and in the theatre: chests move as units and set up fast, and an optional transport lid protects the pipes on the road",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 28
+          "end": 28,
+          "type": "strong"
          }
         ]
        },
@@ -279,35 +401,62 @@
         "spans": []
        }
       ],
-      "media_side": "Image left",
-      "aspect": "Landscape 4:3",
-      "image_brief": "L'Explorateur's modules on stage, with dancers and smoke",
       "image": {
-       "id": "Noqm3xfDvZ1uZkzk",
-       "url": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg?auto=format,compress",
-       "alt": "L'Explorateur's modules on stage, with dancers and smoke",
-       "copyright": null,
        "dimensions": {
         "width": 710,
         "height": 499
        },
+       "alt": "L'Explorateur's modules on stage, with dancers and smoke",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg?auto=format%2Ccompress&rect=0%2C0%2C710%2C499&w=710&h=499",
+       "id": "Noqm3xfDvZ1uZkzk",
        "edit": {
         "x": 0,
         "y": 0,
         "zoom": 1,
         "background": "transparent"
        }
-      }
+      },
+      "mux_video": null,
+      "video": {
+       "link_type": "Media"
+      },
+      "image_brief": "L'Explorateur's modules on stage, with dancers and smoke",
+      "media_side": "Image left",
+      "aspect": "Landscape 4:3",
+      "media_background": "Card",
+      "cta_label": null,
+      "cta_link": {
+       "link_type": "Any"
+      },
+      "tone": "Default"
      },
-     "items": []
+     "id": "site_text_media$9e736ddf-53db-4b37-8f5c-9d7a29f170d6",
+     "slice_type": "site_text_media",
+     "slice_label": null
     },
     {
-     "slice_type": "site_facts",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [
+      {
+       "label": "performances since 2023, in churches, museums and theatres",
+       "value": "30+",
+       "note": null
+      },
+      {
+       "label": "from the truck arriving to a playing organ",
+       "value": "Under 2 h",
+       "note": null
+      },
+      {
+       "label": "one van moves the whole organ",
+       "value": "20 m³",
+       "note": null
+      }
+     ],
      "primary": {
-      "layout": "Stats",
+      "eyebrow": null,
       "title": "Proven on the road",
       "intro": [
        {
@@ -316,29 +465,137 @@
         "spans": []
        }
       ],
+      "layout": "Stats",
       "tone": "Tinted"
      },
-     "items": [
-      {
-       "value": "30+",
-       "label": "performances since 2023, in churches, museums and theatres"
-      },
-      {
-       "value": "Under 2 h",
-       "label": "from the truck arriving to a playing organ"
-      },
-      {
-       "value": "20 m³",
-       "label": "one van moves the whole organ"
-      }
-     ]
+     "id": "site_facts$493c88b8-247f-4537-a5ea-9a7d3519c35b",
+     "slice_type": "site_facts",
+     "slice_label": null
     },
     {
-     "slice_type": "site_text_media",
+     "slice_type": "site_gallery",
      "slice_label": null,
      "variation": "default",
      "version": "initial",
      "primary": {
+      "title": "Our modules in the field",
+      "show_filters": false
+     },
+     "items": [
+      {
+       "title": "A module on stage",
+       "fit": "Fill the frame",
+       "image_brief": "One module on a dark stage, beside a microphone",
+       "image": {
+        "id": "q7OSBt-TsSJeUNL-",
+        "url": "https://images.prismic.io/decap/q7OSBt-TsSJeUNL-_WhatsAppImage2026-11-11at21.05.10.jpeg?auto=format,compress",
+        "alt": "Organ pipes on a flight case on a dark stage, beside a microphone in a purple spotlight",
+        "copyright": null,
+        "dimensions": {
+         "width": 1200,
+         "height": 1600
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      },
+      {
+       "title": "L'Explorateur with drums and guitar",
+       "fit": "Fill the frame",
+       "image_brief": "L'Explorateur on stage with a band",
+       "image": {
+        "id": "aA4KG0nOV6k3yJwG",
+        "url": "https://images.prismic.io/decap/aA4KG0nOV6k3yJwG_decap-lexplorateur-organ-on-stage-with-band.jpg?auto=format,compress",
+        "alt": "An organist, a drummer and an electric guitarist on stage in front of L'Explorateur's modules",
+        "copyright": null,
+        "dimensions": {
+         "width": 1317,
+         "height": 850
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      },
+      {
+       "title": "Two modules side by side",
+       "fit": "Fill the frame",
+       "image_brief": "Two modules on their flight cases, in daylight",
+       "image": {
+        "id": "Tekl9_poQDe5C7vn",
+        "url": "https://images.prismic.io/decap/Tekl9_poQDe5C7vn_decap-modular-organ-two-modules-outdoors.jpg?auto=format,compress",
+        "alt": "Two modules with black wooden pipes, each on its own flight case, against a rough concrete wall",
+        "copyright": null,
+        "dimensions": {
+         "width": 774,
+         "height": 1178
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      },
+      {
+       "title": "L'Explorateur up close",
+       "fit": "Fill the frame",
+       "image_brief": "L'Explorateur's modules close up, metal and wooden pipes",
+       "image": {
+        "id": "aZosEsFoBIGEgnq0",
+        "url": "https://images.prismic.io/decap/aZosEsFoBIGEgnq0_WhatsAppImage2026-02-21at20.24.06.jpeg?auto=format,compress",
+        "alt": "L'Explorateur's modules up close: metal and wooden pipes in black frames, in front of a brick wall",
+        "copyright": null,
+        "dimensions": {
+         "width": 1600,
+         "height": 1200
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      },
+      {
+       "title": "Gamut Inc. with L'Explorateur",
+       "fit": "Fill the frame",
+       "image_brief": "Artists in front of L'Explorateur in a church",
+       "image": {
+        "id": "aZT9UlWLo0XkEm6Z",
+        "url": "https://images.prismic.io/decap/aZT9UlWLo0XkEm6Z_Screenshot2026-02-18at00.41.57.png?auto=format,compress",
+        "alt": "Marion and Maciej of Gamut Inc. in a church, testing L'Explorateur",
+        "copyright": null,
+        "dimensions": {
+         "width": 991,
+         "height": 544
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "style": "Standard",
+      "eyebrow": null,
       "title": "The organ class, without the church",
       "body": [
        {
@@ -356,9 +613,9 @@
         "text": "Always there: students practise when the timetable says so, not when the church is free",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 13
+          "end": 13,
+          "type": "strong"
          }
         ]
        },
@@ -367,9 +624,9 @@
         "text": "It moves: from classroom to rehearsal room to concert hall",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 9
+          "end": 9,
+          "type": "strong"
          }
         ]
        },
@@ -378,9 +635,9 @@
         "text": "It speaks MIDI: any keyboard in the building can drive it, and what students write in a DAW can play on pipes",
         "spans": [
          {
-          "type": "strong",
           "start": 0,
-          "end": 15
+          "end": 15,
+          "type": "strong"
          }
         ]
        },
@@ -390,35 +647,47 @@
         "spans": []
        }
       ],
-      "media_side": "Image right",
-      "aspect": "Wide 16:9",
-      "tone": "Tinted",
-      "image_brief": "A young musician playing smARTvalve from a laptop, beside an organ console",
       "image": {
-       "id": "aZcI8MFoBIGEgjhv",
-       "url": "https://images.prismic.io/decap/aZcI8MFoBIGEgjhv_Screenshot2026-02-19at13.57.04.png?auto=format,compress",
-       "alt": "Playing smARTvalve from a laptop and MIDI controllers beside an organ console",
-       "copyright": null,
        "dimensions": {
         "width": 1882,
         "height": 1016
        },
+       "alt": "Playing smARTvalve from a laptop and MIDI controllers beside an organ console",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/aZcI8MFoBIGEgjhv_Screenshot2026-02-19at13.57.04.png?auto=format,compress",
+       "id": "aZcI8MFoBIGEgjhv",
        "edit": {
         "x": 0,
         "y": 0,
         "zoom": 1,
         "background": "transparent"
        }
-      }
+      },
+      "mux_video": null,
+      "video": {
+       "link_type": "Media"
+      },
+      "image_brief": "A young musician playing smARTvalve from a laptop, beside an organ console",
+      "media_side": "Image right",
+      "aspect": "Wide 16:9",
+      "media_background": "Card",
+      "cta_label": null,
+      "cta_link": {
+       "link_type": "Any"
+      },
+      "tone": "Tinted"
      },
-     "items": []
+     "id": "site_text_media$91b8365f-ba03-4506-b14e-fe3b2df7ecdf",
+     "slice_type": "site_text_media",
+     "slice_label": null
     },
     {
-     "slice_type": "site_text_media",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [],
      "primary": {
+      "style": "Standard",
+      "eyebrow": null,
       "title": "Design yours in 3D",
       "body": [
        {
@@ -432,41 +701,45 @@
         "spans": []
        }
       ],
-      "cta_label": "Open the configurator",
-      "cta_link": {
-       "link_type": "Web",
-       "url": "/configurator"
-      },
-      "media_side": "Image left",
-      "aspect": "Landscape 4:3",
-      "image_brief": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
       "image": {
-       "id": "Qv103MQuq0dpr4mv",
-       "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
-       "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
-       "copyright": null,
        "dimensions": {
         "width": 1840,
         "height": 1380
        },
+       "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
+       "id": "Qv103MQuq0dpr4mv",
        "edit": {
         "x": 0,
         "y": 0,
         "zoom": 1,
         "background": "transparent"
        }
-      }
+      },
+      "mux_video": null,
+      "video": {
+       "link_type": "Media"
+      },
+      "image_brief": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
+      "media_side": "Image left",
+      "aspect": "Landscape 4:3",
+      "media_background": "Card",
+      "cta_label": "Open the configurator",
+      "cta_link": {
+       "link_type": "Web",
+       "key": "44aebb01-878e-4085-bc16-08ca36e1118e",
+       "url": "/configurator"
+      },
+      "tone": "Default"
      },
-     "items": []
+     "id": "site_text_media$296fed1d-7f8e-44d2-a43e-3f67d5bd7e9c",
+     "slice_type": "site_text_media",
+     "slice_label": null
     },
     {
-     "slice_type": "site_steps",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "primary": {
-      "title": "From your configuration to your organ"
-     },
      "items": [
       {
        "title": "Configure your chest",
@@ -476,7 +749,9 @@
          "text": "Start from a standard setup or a blank chest. The 3D view and the price estimate follow every choice you make.",
          "spans": []
         }
-       ]
+       ],
+       "image": {},
+       "image_brief": null
       },
       {
        "title": "A proposal, personally",
@@ -486,7 +761,9 @@
          "text": "Send us your configuration or your questions. We go through it together and confirm everything in a quote.",
          "spans": []
         }
-       ]
+       ],
+       "image": {},
+       "image_brief": null
       },
       {
        "title": "Built in Herentals",
@@ -496,18 +773,24 @@
          "text": "Pipes, chest, valves, electronics and blower: built, voiced and tested as one instrument in our own workshop.",
          "spans": []
         }
-       ]
+       ],
+       "image": {},
+       "image_brief": null
       }
-     ]
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "From your configuration to your organ",
+      "intro": [],
+      "tone": "Default"
+     },
+     "id": "site_steps$e4ab3858-883f-4e44-b865-559341675303",
+     "slice_type": "site_steps",
+     "slice_label": null
     },
     {
-     "slice_type": "site_faq",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
-     "primary": {
-      "title": "Questions about owning one"
-     },
      "items": [
       {
        "question": "Is it a pipe organ or a digital instrument?",
@@ -567,9 +850,9 @@
          "text": "Yes, that is what modular means: chests move as units and combine on site. Yves Rechsteiner's L'Explorateur travels this way, playing within two hours of the truck arriving. Read the case study.",
          "spans": [
           {
-           "type": "hyperlink",
            "start": 174,
            "end": 193,
+           "type": "hyperlink",
            "data": {
             "link_type": "Web",
             "url": "/work/yves-rechsteiner"
@@ -597,9 +880,9 @@
          "text": "This page is about owning a chest yourself. If you build organs for others, see smARTvalve for organ builders: the same system, supplied to your workshop.",
          "spans": [
           {
-           "type": "hyperlink",
            "start": 80,
            "end": 109,
+           "type": "hyperlink",
            "data": {
             "link_type": "Web",
             "url": "/smartvalve-for-organ-builders"
@@ -609,13 +892,21 @@
         }
        ]
       }
-     ]
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "Questions about owning one",
+      "intro": [],
+      "tone": "Default"
+     },
+     "id": "site_faq$14b6e878-a934-4fee-b523-1efa7896aa7b",
+     "slice_type": "site_faq",
+     "slice_label": null
     },
     {
-     "slice_type": "contact_form",
-     "slice_label": null,
      "variation": "default",
      "version": "initial",
+     "items": [],
      "primary": {
       "eyebrow": "For musicians and institutions",
       "title": "Tell us where it will play",
@@ -658,9 +949,9 @@
         "text": "info@decap.be",
         "spans": [
          {
-          "type": "hyperlink",
           "start": 0,
           "end": 13,
+          "type": "hyperlink",
           "data": {
            "link_type": "Web",
            "url": "mailto:info@decap.be"
@@ -673,11 +964,17 @@
         "text": "Every smARTvalve chest is designed, built and voiced in our own workshop.",
         "spans": []
        }
-      ]
+      ],
+      "tone": "Default"
      },
-     "items": []
+     "id": "contact_form$70127210-6b48-477f-a999-758895bab1d4",
+     "slice_type": "contact_form",
+     "slice_label": null
     }
-   ]
+   ],
+   "meta_title": "The Modular Pipe Organ: a Wind Synthesizer | Decap",
+   "meta_description": "The smARTvalve chest is a modular pipe organ for home, studio, stage and school. Combine several, or add one to an existing organ. Configure yours in 3D.",
+   "meta_image": {}
   }
  }
 }
