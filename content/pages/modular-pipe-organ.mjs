@@ -17,8 +17,8 @@
  * possibilities, and for a big hall you add modules (a Principal, a Traverse flute). Keep this in the hero, block 3 and the FAQ.
  * The FAQ answer on metal pipes says the configurator shows wooden ranks: change it when metal ranks are added there.
  * The film stays inside the page width (user, 2026-12-30: not full width). Its chapters are the ones in the YouTube description.
- * The gallery belongs to the user, who adds photos of the modules in Prismic. So never rebuild this page from this file with
- * migrate.mjs: that would drop their photos. Edit the live documents instead.
+ * The pictures belong to the user, who changes them in Prismic (user, 2026-12-30: "make sure to not overwrite them"). So never
+ * rebuild this page from this file with migrate.mjs: that would drop their pictures. Edit the live documents instead.
  */
 export default {
   type: "page",
@@ -40,8 +40,8 @@ export default {
         secondary_cta_label: "How smARTvalve works",
         secondary_cta_link: "/smartvalve",
         image_shape: "Landscape 4:3",
-        image_fit: "Cover",
-        image_brief: "A stage production with L'Explorateur: dancers in front of the organ"
+        image_fit: "Contain",
+        image_brief: "One modular pipe organ as a cut-out: wooden pipes on a chest in a flight case"
       }
     },
     {
@@ -59,7 +59,7 @@ export default {
         media_side: "Image right",
         aspect: "Square",
         media_background: "Same as section",
-        image_brief: "One modular pipe organ as a cut-out: wooden pipes on a chest in a flight case"
+        image_brief: "One module with metal pipes in a large hall"
       }
     },
     {
@@ -74,12 +74,12 @@ export default {
         {
           title: "New possibilities for an existing organ",
           body: "Place a chest with a traditional organ and they play together. The chest adds what traditional valves can't do: wind that follows your playing at every pipe, and stops made in software. It has its own blower, so the organ itself does not have to be rebuilt.",
-          image_brief: "Modular chests left and right of the altar in a church, the console in the centre"
+          image_brief: "Several modules in a church"
         },
         {
           title: "More modules for a bigger hall",
           body: "One chest can already fill a hall. For a bigger one you add modules: a Principal, a Traverse flute or any other rank. Together they play as one organ, like the twelve modules of L'Explorateur.",
-          image_brief: "An organ console in front of several pipe modules on stage"
+          image_brief: "An organist and other musicians on stage in front of several pipe modules"
         }
       ]
     },
@@ -123,20 +123,6 @@ export default {
       ]
     },
     {
-      type: "site_gallery",
-      primary: {
-        title: "Our modules in the field",
-        show_filters: false
-      },
-      items: [
-        { title: "A module on stage", fit: "Fill the frame", image_brief: "One module on a dark stage, beside a microphone" },
-        { title: "L'Explorateur with drums and guitar", fit: "Fill the frame", image_brief: "L'Explorateur on stage with a band" },
-        { title: "Two modules side by side", fit: "Fill the frame", image_brief: "Two modules on their flight cases, in daylight" },
-        { title: "L'Explorateur up close", fit: "Fill the frame", image_brief: "L'Explorateur's modules close up, metal and wooden pipes" },
-        { title: "Gamut Inc. with L'Explorateur", fit: "Fill the frame", image_brief: "Artists in front of L'Explorateur in a church" }
-      ]
-    },
-    {
       type: "site_text_media",
       primary: {
         title: "The organ class, without the church",
@@ -150,6 +136,7 @@ export default {
     {
       type: "site_text_media",
       primary: {
+        style: "Showcase",
         title: "Design yours in 3D",
         body: "Choose the ranks and the notes, the chest and its finish, and place every pipe. The configurator shows your organ in 3D, next to a person for scale, with a live price estimate.\n\nSave your configuration as a PDF, or send it to us with your questions. Do you want several modules, or a chest for an existing organ? Say so in your request. We reply personally, and the final price comes in your quote.",
         cta_label: "Open the configurator",
@@ -158,6 +145,20 @@ export default {
         aspect: "Landscape 4:3",
         image_brief: "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale"
       }
+    },
+    {
+      type: "site_gallery",
+      primary: {
+        title: "Our modules in the field",
+        show_filters: false
+      },
+      items: [
+        { title: "A module on stage", fit: "Fill the frame", image_brief: "One module on a dark stage, beside a microphone" },
+        { title: "L'Explorateur with drums and guitar", fit: "Fill the frame", image_brief: "L'Explorateur on stage with a band" },
+        { title: "Two modules side by side", fit: "Fill the frame", image_brief: "Two modules on their flight cases, in daylight" },
+        { title: "L'Explorateur up close", fit: "Fill the frame", image_brief: "L'Explorateur's modules close up, metal and wooden pipes" },
+        { title: "Gamut Inc. with L'Explorateur", fit: "Fill the frame", image_brief: "Artists in front of L'Explorateur in a church" }
+      ]
     },
     {
       type: "site_steps",

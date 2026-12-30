@@ -444,18 +444,18 @@ export default {
     "6": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
   },
   "modular-pipe-organ": {
-    "0": { "prismic": "https://images.prismic.io/decap/-ZSpWiGWlMAAYL6__20221008_mohaibalazs_074-2-2.jpeg", "alt": "A stage production with L'Explorateur: four dancers in front of the organ" },
-    "2": { "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png", "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case" },
-    "3.0": { "prismic": "https://images.prismic.io/decap/d2tRfULhmmdGILON_decap-modular-organ-chests-in-a-church.jpg", "alt": "L'Explorateur's modules left and right of the altar in a church, with the console in the centre" },
-    "3.1": { "prismic": "https://images.prismic.io/decap/aZpC1sFoBIGEgnuJ_WhatsAppImage2026-02-21at20.24.06-6-.jpeg", "alt": "L'Explorateur's console in front of its modules with metal pipes" },
+    "0": { "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png", "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case" },
+    "2": { "prismic": "https://images.prismic.io/decap/c9XIx5YHeqgwtaaA_AVZ-MAXIMEDENUC-02328.jpg", "alt": "A module with metal pipes on the floor of a brick hall, with more modules on both sides" },
+    "3.0": { "prismic": "https://images.prismic.io/decap/jSEGnH3YRYBsI_XY_WhatsAppImage2026-02-21at20.24.06-9-.jpeg", "alt": "Three modules with metal pipes in black frames, in a church with painted walls" },
+    "3.1": { "prismic": "https://images.prismic.io/decap/YmUkrZ8nZQdX8-uQ_WhatsAppImage2026-02-21at20.24.06-8-.jpeg", "alt": "An organist and three saxophonists on a blue-lit stage, in front of several pipe modules" },
     "4:poster": { "prismic": "https://images.prismic.io/decap/0SmfzgZTBhKKUz6r_decap-smartvalve-chest-in-flight-case-film.jpg", "alt": "A smARTvalve chest with wooden pipes in its flight case, next to the Decap logo" },
     "5": { "prismic": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg", "alt": "L'Explorateur's modules on stage, with dancers and smoke" },
-    "7.0": { "prismic": "https://images.prismic.io/decap/q7OSBt-TsSJeUNL-_WhatsAppImage2026-11-11at21.05.10.jpeg", "alt": "Organ pipes on a flight case on a dark stage, beside a microphone in a purple spotlight" },
-    "7.1": { "prismic": "https://images.prismic.io/decap/aA4KG0nOV6k3yJwG_decap-lexplorateur-organ-on-stage-with-band.jpg", "alt": "An organist, a drummer and an electric guitarist on stage in front of L'Explorateur's modules" },
-    "7.2": { "prismic": "https://images.prismic.io/decap/Tekl9_poQDe5C7vn_decap-modular-organ-two-modules-outdoors.jpg", "alt": "Two modules with black wooden pipes, each on its own flight case, against a rough concrete wall" },
-    "7.3": { "prismic": "https://images.prismic.io/decap/aZosEsFoBIGEgnq0_WhatsAppImage2026-02-21at20.24.06.jpeg", "alt": "L'Explorateur's modules up close: metal and wooden pipes in black frames, in front of a brick wall" },
-    "7.4": { "prismic": "https://images.prismic.io/decap/aZT9UlWLo0XkEm6Z_Screenshot2026-02-18at00.41.57.png", "alt": "Marion and Maciej of Gamut Inc. in a church, testing L'Explorateur" },
-    "8": { "prismic": "https://images.prismic.io/decap/aZcI8MFoBIGEgjhv_Screenshot2026-02-19at13.57.04.png", "alt": "Playing smARTvalve from a laptop and MIDI controllers beside an organ console" },
-    "9": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
+    "7": { "prismic": "https://images.prismic.io/decap/aZcI8MFoBIGEgjhv_Screenshot2026-02-19at13.57.04.png", "alt": "Playing smARTvalve from a laptop and MIDI controllers beside an organ console" },
+    "8": { "prismic": "https://images.prismic.io/decap/SevsdCYmKvebqv9Y_decap-smartvalve-chest-configurator-3d-red-velvet.png", "alt": "A smARTvalve chest in 3D with red velvet sides and wooden pipes, next to a person for scale" },
+    "9.0": { "prismic": "https://images.prismic.io/decap/q7OSBt-TsSJeUNL-_WhatsAppImage2026-11-11at21.05.10.jpeg", "alt": "Organ pipes on a flight case on a dark stage, beside a microphone in a purple spotlight" },
+    "9.1": { "prismic": "https://images.prismic.io/decap/aA4KG0nOV6k3yJwG_decap-lexplorateur-organ-on-stage-with-band.jpg", "alt": "An organist, a drummer and an electric guitarist on stage in front of L'Explorateur's modules" },
+    "9.2": { "prismic": "https://images.prismic.io/decap/Tekl9_poQDe5C7vn_decap-modular-organ-two-modules-outdoors.jpg", "alt": "Two modules with black wooden pipes, each on its own flight case, against a rough concrete wall" },
+    "9.3": { "prismic": "https://images.prismic.io/decap/aZosEsFoBIGEgnq0_WhatsAppImage2026-02-21at20.24.06.jpeg", "alt": "L'Explorateur's modules up close: metal and wooden pipes in black frames, in front of a brick wall" },
+    "9.4": { "prismic": "https://images.prismic.io/decap/aZT9UlWLo0XkEm6Z_Screenshot2026-02-18at00.41.57.png", "alt": "Marion and Maciej of Gamut Inc. in a church, testing L'Explorateur" }
   }
 };
