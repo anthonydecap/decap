@@ -1,4 +1,4 @@
-/** Home page (Prismic page "home", replaces the placeholder slices). */
+/** Home page (Prismic page "home"). Synced to the live documents 2026-12-30 (tile styles, artists before timeline). */
 export default {
   "type": "page",
   "uid": "home",
@@ -27,7 +27,7 @@ export default {
       "items": [
         {
           "size": "Full",
-          "style": "Light",
+          "style": "Dark",
           "eyebrow": "Organs",
           "title": "Dance organs, built to order.",
           "tagline": "Organs made to dance to, from our Herentals workshop. Modular or fully bespoke.",
@@ -76,8 +76,8 @@ export default {
           "tagline": "A processor in every valve. Wind, dynamics and stops, controlled per pipe.",
           "primary_label": "Discover",
           "primary_link": "/smartvalve",
-          "secondary_label": "Configurator",
-          "secondary_link": "/configurator",
+          "secondary_label": "For organ builders",
+          "secondary_link": "/smartvalve-for-organ-builders",
           "show_buttons": true,
           "image_fit": "Cover",
           "image_position": "Center",
@@ -86,7 +86,23 @@ export default {
         },
         {
           "size": "Full",
-          "style": "Orchestrionix",
+          "style": "Dark",
+          "eyebrow": "Modular pipe organ",
+          "title": "A pipe organ of your own.",
+          "tagline": "The wind synthesizer: a whole organ in one modular chest. At home, in the studio, on stage or in school.",
+          "primary_label": "Learn more",
+          "primary_link": "/modular-pipe-organ",
+          "secondary_label": "Configure your chest",
+          "secondary_link": "/configurator",
+          "show_buttons": true,
+          "image_fit": "Cover",
+          "image_position": "Center",
+          "overlay": "Strong",
+          "image_brief": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale"
+        },
+        {
+          "size": "Full",
+          "style": "Light",
           "eyebrow": "Brass Core",
           "title": "A trumpet, played by sound.",
           "tagline": "A voice-coil embouchure for trumpet and trombone. No changes to the instrument.",
@@ -183,6 +199,28 @@ export default {
       }
     },
     {
+      "type": "home_artists",
+      "copyItemsFrom": {
+        "type": "page",
+        "uid": "home"
+      },
+      "primary": {
+        "title": "Also played on stage",
+        "description": "Our organs and instruments mostly play in homes, bars and dance halls. These artists take them on stage."
+      },
+      "items": [
+        {
+          "artist_name": "Pat Metheny"
+        },
+        {
+          "artist_name": "Walter Hus"
+        },
+        {
+          "artist_name": "Circus Ronaldo"
+        }
+      ]
+    },
+    {
       "type": "site_timeline",
       "primary": {
         "eyebrow": "Since 1895",
@@ -221,28 +259,6 @@ export default {
           "title": "The first wind synthesizer",
           "body": "smARTvalve in a transportable church organ: every pipe controlled on its own.",
           "highlight": true
-        }
-      ]
-    },
-    {
-      "type": "home_artists",
-      "copyItemsFrom": {
-        "type": "page",
-        "uid": "home"
-      },
-      "primary": {
-        "title": "Also played on stage",
-        "description": "Our organs and instruments mostly play in homes, bars and dance halls. These artists take them on stage."
-      },
-      "items": [
-        {
-          "artist_name": "Pat Metheny"
-        },
-        {
-          "artist_name": "Walter Hus"
-        },
-        {
-          "artist_name": "Circus Ronaldo"
         }
       ]
     },

@@ -27,15 +27,16 @@ export default {
       "file": "content/media/decap-smartvalve-samples.jpg",
       "alt": "smARTvalves with their electronics"
     },
-    "1.4": {
+    "1.4": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" },
+    "1.5": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/10/TROMBONE-Samenstelling_01_2023-Oct-16_10-42-03PM-000_CustomizedView21586800008.png",
       "alt": "Brass Core on a trombone"
     },
-    "1.5": {
+    "1.6": {
       "file": "content/media/decap-frank-decap-organ-restoration-workshop-in-warm-light.jpg",
       "alt": "Restoration in progress in the workshop"
     },
-    "1.6": {
+    "1.7": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Virtual-Organ-5-1.png",
       "alt": "Virtual Orchestrion on two screens"
     },

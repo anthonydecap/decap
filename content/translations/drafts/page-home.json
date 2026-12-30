@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-19T02:06:27+0000",
+ "basedOn": "2026-12-26T22:07:58+0000",
  "doc": {
   "id": "aHUKPBEAACcAdSwD",
   "uid": "home",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aHUKPBEAACcAdSwD%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOebhEAACcAMNFC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aHUKPBEAACcAdSwD%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2025-07-14T13:46:50+0000",
-  "last_publication_date": "2026-12-19T02:06:27+0000",
+  "last_publication_date": "2026-12-26T22:07:58+0000",
   "slugs": [
    "decap-herentals"
   ],
@@ -182,13 +182,13 @@
       "primary_cta_label": "Discover our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "c5ba2605-6510-405d-937b-3f44278c871a",
+       "key": "d834de96-5cef-4358-b75e-bafdee897b11",
        "url": "/organs"
       },
       "secondary_cta_label": "Self-playing instruments",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "5e74bdc8-f46b-4919-93a2-c9f07c57b7ed",
+       "key": "14d52b6b-94e4-4a6a-b6ee-563c10f8206b",
        "url": "/instruments"
       },
       "note": null,
@@ -225,7 +225,7 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "2414ffd6-831a-4c14-8022-762b5974bdc5",
+        "key": "09b91e8b-9f53-4f2a-8dc4-568ce2b6fe45",
         "url": "/organs"
        },
        "secondary_label": null,
@@ -271,13 +271,13 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "92f05fe3-7e42-4e29-8347-9c1c73c14e7d",
+        "key": "b100fb3c-a63a-4a31-b6e4-d8a1f53e020d",
         "url": "/instruments"
        },
        "secondary_label": "Accordion Pedestal",
        "secondary_link": {
         "link_type": "Web",
-        "key": "98623192-8200-4b39-876a-88aab3d361b2",
+        "key": "ad68e85a-8efb-43b1-bda8-133c5d4c0040",
         "url": "/accordion"
        },
        "show_buttons": false,
@@ -319,13 +319,13 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "d0b4913a-ed04-4e79-bc31-ff8d7d674f9d",
+        "key": "836f4abb-d057-4895-b8d0-5fc026cc3c67",
         "url": "/organ-pipes"
        },
        "secondary_label": "Order pipes",
        "secondary_link": {
         "link_type": "Web",
-        "key": "37c9cdb5-aca1-4b73-b3d6-780c30a2456d",
+        "key": "f9c041f8-385d-496c-9cd3-75018a50ccc4",
         "url": "/organ-pipes#contact-form"
        },
        "show_buttons": false,
@@ -367,14 +367,13 @@
        "primary_label": "Discover",
        "primary_link": {
         "link_type": "Web",
-        "key": "67b914ee-0405-4095-8a11-e7cf6f9bb5c6",
+        "key": "71dfc859-9e5c-40f5-97a4-36298c89e8d2",
         "url": "/smartvalve"
        },
-       "secondary_label": "Configurator",
+       "secondary_label": "For organ builders",
        "secondary_link": {
         "link_type": "Web",
-        "key": "6a393d7b-e7ec-46f3-bd24-93faff0f86a8",
-        "url": "/configurator"
+        "url": "/smartvalve-for-organ-builders"
        },
        "show_buttons": true,
        "image": {
@@ -407,6 +406,52 @@
       },
       {
        "size": "Full",
+       "style": "Dark",
+       "eyebrow": "Modular pipe organ",
+       "title": "A pipe organ of your own.",
+       "tagline": "The wind synthesizer: a whole organ in one modular chest. At home, in the studio, on stage or in school.",
+       "note": null,
+       "primary_label": "Learn more",
+       "primary_link": {
+        "link_type": "Web",
+        "url": "/modular-pipe-organ"
+       },
+       "secondary_label": "Configure your chest",
+       "secondary_link": {
+        "link_type": "Web",
+        "url": "/configurator"
+       },
+       "show_buttons": true,
+       "image": {
+        "id": "Qv103MQuq0dpr4mv",
+        "url": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg?auto=format,compress",
+        "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale",
+        "copyright": null,
+        "dimensions": {
+         "width": 1840,
+         "height": 1380
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "image_fit": "Cover",
+       "image_position": "Center",
+       "image_size": null,
+       "overlay": "Strong",
+       "blur": "None",
+       "dim": "None",
+       "color_effect": "None",
+       "vignette": false,
+       "hover_zoom": false,
+       "slow_zoom": true,
+       "image_brief": "smARTvalves mounted in their wind chest"
+      },
+      {
+       "size": "Full",
        "style": "Light",
        "eyebrow": "Brass Core",
        "title": "A trumpet, played by sound.",
@@ -415,13 +460,13 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "8227705f-e94a-48bf-9a36-6ca7e51d259d",
+        "key": "4e8bd4aa-b2f5-4679-ba7b-9aee5b1eddf0",
         "url": "/brass-core"
        },
        "secondary_label": "Order",
        "secondary_link": {
         "link_type": "Web",
-        "key": "a3a17688-8dfa-4347-9032-96385a6f159f",
+        "key": "8ad2c6ba-3825-44a2-8e8c-9919d9cb11e8",
         "url": "/brass-core#contact-form"
        },
        "show_buttons": false,
@@ -507,7 +552,7 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "c9ebc1c1-f4b0-4214-a0e8-eec4e9074acf",
+        "key": "ae15e554-7651-452a-a6a7-82967a55e676",
         "url": "/software"
        },
        "secondary_label": null,
@@ -578,7 +623,7 @@
        "title": "A self-playing accordion in the living room.",
        "link": {
         "link_type": "Web",
-        "key": "25228cac-b27f-4691-9113-8160efbfe224",
+        "key": "60628513-76ff-4213-9134-41eea772eea1",
         "url": "/accordion"
        }
       },
@@ -605,7 +650,7 @@
        "title": "Plays all evening, on its own.",
        "link": {
         "link_type": "Web",
-        "key": "fe297a8a-9bda-46a6-bcdc-ae2d19052930",
+        "key": "0041f531-02cf-4e01-832d-7ce6b47f5f44",
         "url": "/organs"
        }
       },
@@ -632,7 +677,7 @@
        "title": "Sized for the room, from café to festival.",
        "link": {
         "link_type": "Web",
-        "key": "615d4246-7a30-4291-8c5a-3651acd25dff",
+        "key": "483580b5-07ae-45e6-a751-25f02d037b3b",
         "url": "/organs"
        }
       },
@@ -659,7 +704,7 @@
        "title": "On tour and on display.",
        "link": {
         "link_type": "Web",
-        "key": "0bf031be-d2d7-4513-acd4-9062aecb2285",
+        "key": "dbd24231-89b7-48ba-a12e-279848724d49",
         "url": "/work"
        }
       }
@@ -727,7 +772,7 @@
       "cta_label": "Why a Decap plays differently",
       "cta_link": {
        "link_type": "Web",
-       "key": "6f247689-4f1b-46ba-bfb1-9f5fa28ff18f",
+       "key": "cdae413c-3595-490d-bde3-0ec306075205",
        "url": "/organs"
       },
       "tone": "Tinted"
@@ -1068,7 +1113,7 @@
       "primary_cta_label": "Contact the workshop",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "785ce2eb-32a9-4899-b295-ec284fe0358f",
+       "key": "b02d3173-c362-4a3c-b1da-29fd545340c0",
        "url": "/contact"
       },
       "secondary_cta_label": null,
