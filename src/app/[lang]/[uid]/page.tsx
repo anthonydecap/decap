@@ -4,17 +4,18 @@ import { SliceZone } from "@prismicio/react";
 
 import {
   DEFAULT_PRISMIC_LANG,
+  DEFAULT_URL_LANG,
   prismicLangToUrl,
   resolveUrlLang,
   urlLangToPrismic,
 } from "@/i18n";
 import { prismicGetByUID } from "@/lib/prismic-get-by-uid";
 import { createSliceContext } from "@/lib/slice-context";
-import { fallbackToDefaultLocale, withFallbackParams } from "@/lib/locale-fallback";
+import { fallbackToDefaultLocale, redirectReplacedPage, withFallbackParams } from "@/lib/locale-fallback";
 import { resolvePageTheme } from "@/lib/brand";
 import { PageThemeScope } from "@/components/PageThemeScope";
 import { existingLocalePathsFromDocument } from "@/lib/locale-path";
-import { HIDDEN_PAGE_UIDS } from "@/lib/hidden-pages";
+import { HIDDEN_PAGE_UIDS, REPLACED_PAGES } from "@/lib/hidden-pages";
 import { prismicMetadata } from "@/lib/prismic-metadata";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
@@ -26,6 +27,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const { lang, uid } = await params;
   const urlLang = resolveUrlLang(lang);
   const prismicLang = urlLangToPrismic(urlLang) ?? DEFAULT_PRISMIC_LANG;
+  await redirectReplacedPage(uid, urlLang);
 
   const client = createClient();
   const page =
@@ -53,6 +55,7 @@ export async function generateMetadata({
   const { lang, uid } = await params;
   const urlLang = resolveUrlLang(lang);
   const prismicLang = urlLangToPrismic(urlLang) ?? DEFAULT_PRISMIC_LANG;
+  await redirectReplacedPage(uid, urlLang);
 
   const client = createClient();
   // Same fallback as the page: an untranslated page redirects to English instead of a 404.
@@ -70,13 +73,16 @@ export async function generateMetadata({
 export async function generateStaticParams() {
   const client = createClient();
   const pages = await client.getAllByType("page", { lang: "*" });
+  // A replaced page keeps its redirect built ahead, also when its own document is archived.
+  const archived = [...REPLACED_PAGES.keys()].filter((uid) => !pages.some((page) => page.uid === uid));
 
-  return withFallbackParams(
-    pages
+  return withFallbackParams([
+    ...pages
       .filter((page) => page.uid !== "home")
       .map((page) => ({
         lang: prismicLangToUrl(page.lang),
         uid: page.uid,
       })),
-  );
+    ...archived.map((uid) => ({ lang: DEFAULT_URL_LANG, uid })),
+  ]);
 }

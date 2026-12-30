@@ -444,7 +444,7 @@ export default {
   },
   "modular-pipe-organ": {
     "0": { "prismic": "https://images.prismic.io/decap/-ZSpWiGWlMAAYL6__20221008_mohaibalazs_074-2-2.jpeg", "alt": "A stage production with L'Explorateur: four dancers in front of the organ" },
-    "2": { "prismic": "https://images.prismic.io/decap/aZCn_VWLo0XkEg-i_20221008_mohaibalazs_074-3-1-1.png", "alt": "Render of L'Explorateur's modules and pipework" },
+    "2": { "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png", "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case" },
     "3": { "prismic": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg", "alt": "L'Explorateur's modules on stage, with dancers and smoke" },
     "5": { "prismic": "https://images.prismic.io/decap/aZpCkMFoBIGEgnuG_WhatsAppImage2026-02-21at20.24.06-2-.jpeg", "alt": "A neo-Gothic church interior with an organ console in the choir" },
     "6": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }

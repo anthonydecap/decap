@@ -10,6 +10,9 @@
  * Rules: no prices beyond the configurator's live estimate, no lead-time promises, never name partners.
  * Claims grounded in content/FACTS.md (chest system 2026-12-28, L'Explorateur figures, volume-controllable,
  * any-MIDI mapping). Traditional-valve comparison stays on category level.
+ * This page replaces /pipes (user, 2026-12-30): wooden or metal pipes, every chest has its own built-in blower.
+ * The century of transportable organs is about DANCE organs; a transportable pipe organ as in church is the new part.
+ * The FAQ answer on metal pipes says the configurator shows wooden ranks: change it when metal ranks are added there.
  */
 export default {
   type: "page",
@@ -25,7 +28,7 @@ export default {
         layout: "Split",
         eyebrow: "The wind synthesizer",
         title: "A pipe organ of your own",
-        intro: "The smARTvalve chest is a modular pipe organ: top of the range, sized to your space, played from anything that sends MIDI.",
+        intro: "The smARTvalve chest is a modular pipe organ: top of the range, sized to your space, played from anything with MIDI.",
         primary_cta_label: "Configure your chest",
         primary_cta_link: "/configurator",
         secondary_cta_label: "How smARTvalve works",
@@ -38,25 +41,26 @@ export default {
     {
       type: "site_statement",
       primary: {
-        statement: "A top-of-the-range pipe organ no longer needs a building. *One chest, a power socket and MIDI, and you play.*",
-        caption: "Decap has built modular, transportable organs for more than a century. The smARTvalve chest takes the idea further: pipes, valves, electronics and blower in one unit, with more expression than any traditional organ action."
+        statement: "For the first time, a pipe organ like the one in church travels reliably. *One chest, a power socket and MIDI, and you play.*",
+        caption: "Decap has built modular, transportable dance organs for more than a century. That knowledge now goes into the smARTvalve chest: pipes, valves, electronics and blower in one unit, with more expression than any traditional organ action."
       }
     },
     {
       type: "site_text_media",
       primary: {
         title: "One chest is a whole organ",
-        body: "A smARTvalve chest is a complete instrument: your pipes on a made-to-measure chest, one smARTvalve at every pipe, the control electronics and a built-in blower. Connect power and a MIDI source, and it plays.\n\n- **Your pipes:** choose the ranks and the notes each rank covers\n- **Your layout:** pipes in a straight row, an arc or any arrangement you draw\n- **Your sound:** the wind at every pipe is controlled individually, 2,000 times a second, with stops defined in software\n\nThat much control has a name: the wind synthesizer. Wind and pipes, played with the freedom of a synthesizer.\n\nAnd when you need more than one chest, they combine: L'Explorateur, the mobile concert organ, is built from them.",
+        body: "A smARTvalve chest is a complete instrument: your pipes on a made-to-measure chest, one smARTvalve at every pipe, the control electronics and a built-in blower. Connect power and a MIDI source, and it plays.\n\n- **Your pipes:** wooden or metal; you choose the ranks and the notes each rank covers\n- **Your layout:** pipes in a straight row, an arc or any arrangement you draw\n- **Your sound:** the wind at every pipe is controlled individually, 2,000 times a second, with stops defined in software\n\nThat much control has a name: the wind synthesizer. Wind and pipes, played with the freedom of a synthesizer.\n\nAnd when you need more than one chest, they combine into a larger organ. L'Explorateur, the mobile concert organ, is built that way.",
         media_side: "Image right",
-        aspect: "Landscape 4:3",
-        image_brief: "Render of L'Explorateur's modules and pipework"
+        aspect: "Square",
+        media_background: "Same as section",
+        image_brief: "One modular pipe organ as a cut-out: wooden pipes on a chest in a flight case"
       }
     },
     {
       type: "site_text_media",
       primary: {
         title: "At home, in the studio, on stage",
-        body: "A chest stands where the music happens:\n\n- **At home:** a pipe organ in the living room, at a volume the room allows, because smARTvalve sets the wind of every pipe while you play\n- **In the studio:** driven straight from your DAW and recorded like any acoustic instrument\n- **On stage and in the theatre:** chests move as units, set up fast and travel well\n\nAnd when the show moves on, the organ moves with it.",
+        body: "A chest stands where the music happens:\n\n- **At home:** a pipe organ in the living room, at a volume the room allows, because smARTvalve sets the wind of every pipe while you play\n- **In the studio:** driven straight from your DAW and recorded like any acoustic instrument\n- **On stage and in the theatre:** chests move as units and set up fast, and an optional transport lid protects the pipes on the road\n\nAnd when the show moves on, the organ moves with it.",
         media_side: "Image left",
         aspect: "Landscape 4:3",
         image_brief: "L'Explorateur's modules on stage, with dancers and smoke"
@@ -67,7 +71,7 @@ export default {
       primary: {
         layout: "Stats",
         title: "Proven on the road",
-        intro: "L'Explorateur, Yves Rechsteiner's mobile concert organ, is built from smARTvalve chests.",
+        intro: "Yves Rechsteiner's concert organ L'Explorateur is built from smARTvalve chests.",
         tone: "Tinted"
       },
       items: [
@@ -132,6 +136,10 @@ export default {
         {
           question: "Is it a pipe organ or a digital instrument?",
           answer: "A pipe organ. The blower in the chest makes wind, the wind plays your pipes, and smARTvalve controls that wind at every single pipe. The control is digital; the sound never is."
+        },
+        {
+          question: "Can it have metal pipes?",
+          answer: "Yes, the pipes can be wooden or metal. The configurator shows our wooden ranks. If you want metal pipes, say so in your request and we include them in your quote."
         },
         {
           question: "Isn't a pipe organ too loud for a room?",

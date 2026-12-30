@@ -109,7 +109,8 @@ Existing Prismic pages (keep): `accordion`, `pipes`, `percussion-unit`, `mallet-
   vibrato/crescendo/diminuendo; MIDI in/out/thru; touchscreen MIDI/MP3 player with SD card;
   General MIDI sound module, speakers and subwoofer for accompaniment. Pedestal = freestanding;
   Cube = compact, transport-friendly.
-- **Pipes (Pipe Cube / Pedestal)**: up to 7 ranks; built-in silent multistage blower; pressure FX
+- **Pipes (Pipe Cube / Pedestal)**: replaced by the modular pipe organ (user, 2026-12-30), /pipes goes to
+  /modular-pipe-organ; kept here for the facts: up to 7 ranks; built-in silent multistage blower; pressure FX
   over MIDI (pitch wheel, mod wheel, LFO vibrato, slope, decay); any wooden or metal pipes; upgrade
   to smARTvalve per-pipe control.
 - **Percussion Unit**: drum kit plus tambourine, claves, woodblock, cowbell, shaker egg; full
@@ -162,7 +163,8 @@ Existing Prismic pages (keep): `accordion`, `pipes`, `percussion-unit`, `mallet-
   years; smARTvalve developed end 2023 to end 2025, designed by Tony Decap. The valve regulates the
   wind "a few millimetres from the pipe's foot": it measures the pressure drop on the input side and
   opens further to compensate, so pressure stays stable when many pipes sound. No regulators
-  needed: a blower and a distribution box. Set-up with smARTvalve "less than 2 hours from the truck
+  needed: a blower and a distribution box (**an earlier version**; today every smARTvalve chest has its own
+  built-in blower, user 2026-12-30). Set-up with smARTvalve "less than 2 hours from the truck
   arriving to playing". Built to fit a 20 m³ van, max. 1,200 kg. More than 30 performances since
   2023 (churches, museums, theatres; repertoire incl. Vierne, Fauré, Poulenc's Organ Concerto).
   Residencies with the duo Gamut (Berlin) and George Rahi (Toronto). Rechsteiner: organ builders
@@ -398,8 +400,8 @@ building. Designed and built by Decap in Herentals, Belgium; proven on the conce
   possible response.
 - Its pressure sensor and processor measure and correct the pipe pressure **2,000 times per second**.
 - Whatever the chest pressure, and however much air the pipe uses, the pipe always gets exactly the
-  pressure it is meant to have. **No external regulator or reservoir needed**: connect the blower,
-  and smARTvalve does the rest.
+  pressure it is meant to have. **No external regulator or reservoir needed**: the blower is
+  built into the chest (an earlier version had an external blower; user, 2026-12-30).
 
 **Voiced Pipe Pressure (VPP)**
 - The pressure a pipe is voiced at is its **Voiced Pipe Pressure (VPP)**: the 100% level.
@@ -480,3 +482,10 @@ building. Designed and built by Decap in Herentals, Belgium; proven on the conce
   with traditional valves are much more expensive and cannot be modular like this. Audience: everyone, from
   contemporary musicians to music institutions; music schools struggle to offer the organ as a class because the
   instrument is usually in a church, bound to that building and limited in every way. Page: /modular-pipe-organ.
+- **What is new about it (user, 2026-12-30):** Decap has built modular, transportable organs for more than a century,
+  but those were **dance organs**. Now, for the first time ever, a pipe organ **as in a church** is reliably
+  transportable, thanks to that century of knowledge. Never write "transportable organs for more than a century"
+  without saying dance organs.
+- **Pipes and blower of the modular pipe organ (user, 2026-12-30):** wooden **or metal** pipes (the configurator shows
+  only our wooden ranks for now). Every chest has its **own built-in blower**; an earlier smARTvalve version used an
+  external one. The page replaces /pipes.

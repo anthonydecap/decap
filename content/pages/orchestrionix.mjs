@@ -56,7 +56,7 @@ export default {
         },
         {
           title: "Self-playing instruments",
-          body: "The Accordion Pedestal and Cube, Pipes, Percussion Unit and Mallet Percussion.",
+          body: "The Accordion Pedestal and Cube, the modular pipe organ, the Percussion Unit and Mallet Percussion.",
           link_label: "Instruments",
           link: "/instruments",
         },

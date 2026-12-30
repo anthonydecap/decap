@@ -150,11 +150,10 @@
        }
       },
       {
-       "link_text": "Pipes",
+       "link_text": "Modular pipe organ",
        "link_url": {
         "link_type": "Web",
-        "key": "12a0064b-14d8-4ae4-b422-8e0f41770c6d",
-        "url": "/pipes"
+        "url": "/modular-pipe-organ"
        }
       },
       {
@@ -184,13 +183,6 @@
         "link_type": "Web",
         "key": "7fefc804-afb4-4e41-aa4f-834d294ceccf",
         "url": "/smartvalve"
-       }
-      },
-      {
-       "link_text": "Modular pipe organ",
-       "link_url": {
-        "link_type": "Web",
-        "url": "/modular-pipe-organ"
        }
       },
       {

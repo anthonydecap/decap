@@ -166,7 +166,7 @@ export default {
         {
           question: "Can it play together with my other Decap instruments?",
           answer:
-            "Yes. It speaks standard MIDI, so it can play along with [pipes](/pipes), [percussion](/percussion-unit) or a [Decap organ](/organs), each playing its own part. [Virtual Orchestrion](/virtual-orchestrion) controls the whole ensemble.",
+            "Yes. It speaks standard MIDI, so it can play along with [pipes](/modular-pipe-organ), [percussion](/percussion-unit) or a [Decap organ](/organs), each playing its own part. [Virtual Orchestrion](/virtual-orchestrion) controls the whole ensemble.",
         },
         {
           question: "Can I play it live?",

@@ -30,7 +30,7 @@ export default {
         eyebrow: "One ensemble",
         title: "Every instrument plays its own part",
         body:
-          "Connect an [Accordion Pedestal](/accordion), a [Percussion Unit](/percussion-unit), [Pipes](/pipes) or a complete organ, and Virtual Orchestrion drives them together from one arrangement. It also drives QRS pianos, so a player piano can join the band.\n\nWhatever you have not connected can still sound: the player hosts up to 8 VSTi and 8 DXi virtual instruments for the remaining parts.",
+          "Connect an [Accordion Pedestal](/accordion), a [Percussion Unit](/percussion-unit), a [modular pipe organ](/modular-pipe-organ) or a complete dance organ, and Virtual Orchestrion drives them together from one arrangement. It also drives QRS pianos, so a player piano can join the band.\n\nWhatever you have not connected can still sound: the player hosts up to 8 VSTi and 8 DXi virtual instruments for the remaining parts.",
         media_side: "Image right",
         aspect: "Landscape 4:3",
         image_brief: "Several Decap instruments in a row with a laptop running Virtual Orchestrion in front, workshop, 4:3",

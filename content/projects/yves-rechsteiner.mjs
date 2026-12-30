@@ -96,7 +96,7 @@ export default {
         eyebrow: "Built to travel",
         title: "One van, twelve modules, under two hours",
         body:
-          "From the start, L'Explorateur had two limits: it had to fit in a 20 m³ van and weigh no more than 1,200 kg. Every technical choice followed from that.\n\nThe organ is divided into modules that are carried in, placed and connected. Because smARTvalve makes wind regulators unnecessary, the wind system is only a blower and a distribution box. *“For L'Explorateur it means an easy setup of less than 2 hours from the truck arriving to playing.”*",
+          "From the start, L'Explorateur had two limits: it had to fit in a 20 m³ van and weigh no more than 1,200 kg. Every technical choice followed from that.\n\nThe organ is divided into modules that are carried in, placed and connected. Because smARTvalve makes wind regulators unnecessary, the wind system is only a blower and a distribution box. *“For L'Explorateur it means an easy setup of less than 2 hours from the truck arriving to playing.”* Today, every smARTvalve chest has its own built-in blower.",
         media_side: "Image left",
         aspect: "Landscape 4:3",
         image_brief: "L'Explorateur modules being unloaded from the van or set up in a hall, 4:3",

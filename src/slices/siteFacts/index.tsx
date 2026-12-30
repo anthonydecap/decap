@@ -61,8 +61,9 @@ const SiteFacts: FC<SliceComponentProps<any>> = ({ slice }) => {
             )}
           >
             {facts.map((fact, i) => (
-              // DOM order dt → dd for valid markup; flex-col-reverse puts the value on top.
-              <FadeIn key={i} className="flex flex-col-reverse">
+              // DOM order dt → dd for valid markup; flex-col-reverse puts the value on top, justify-end keeps the
+              // values on one line when a label next to it is longer.
+              <FadeIn key={i} className="flex flex-col-reverse justify-end">
                 <dt className="mt-3 text-base text-ink-muted sm:text-lg">
                   {fact.label}
                   {fact.note && <span className="mt-1 block text-sm opacity-80">{fact.note}</span>}
