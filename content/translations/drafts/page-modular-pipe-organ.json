@@ -434,16 +434,6 @@
          "spans": []
         }
        ]
-      },
-      {
-       "title": "It moves in",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "We deliver and set up the organ where it will play, and show you everything it can do.",
-         "spans": []
-        }
-       ]
       }
      ]
     },
@@ -481,7 +471,7 @@
        "answer": [
         {
          "type": "paragraph",
-         "text": "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest can fill a hall or play at room volume.",
+         "text": "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest plays softly in a room and louder on a stage.",
          "spans": []
         }
        ]
