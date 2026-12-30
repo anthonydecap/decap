@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
@@ -23,6 +24,10 @@ import { pathForHome } from '@/lib/locale-path'
 import type { UrlLocale } from '@/i18n'
 import { CONTACT_LABEL, defaultNavigation, hiddenFromMenus } from '@/lib/site-nav'
 import { useUiCopy } from '@/lib/ui-copy'
+
+// Layout effects do not run on the server; useEffect there avoids React's warning.
+const useIsomorphicLayoutEffect =
+  typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const HeaderContext = createContext<{
   logoHovered: boolean
@@ -82,8 +87,9 @@ function HeaderContent({
         <Link
           href={pathForHome(urlLang)}
           aria-label={a11y.home}
-          // Landing spot for the home hero logo (src/slices/siteHero/LogoDock.tsx).
-          data-site-logo=""
+          // Landing spot for the home hero logo (src/slices/siteHero/LogoDock.tsx), which hides it
+          // until docked. Not on the open menu's own logo: that one is always visible.
+          data-site-logo={invert ? undefined : ''}
           onMouseEnter={() => setLogoHovered(true)}
           onMouseLeave={() => setLogoHovered(false)}
         >
@@ -243,6 +249,8 @@ function HeaderInner({
   const openRef = useRef<React.ElementRef<'button'>>(null)
   const closeRef = useRef<React.ElementRef<'button'>>(null)
   const navRef = useRef<React.ElementRef<'div'>>(null)
+  /** Where the page was scrolled when the menu opened; null when there is nothing to restore. */
+  const scrollBeforeMenu = useRef<number | null>(null)
   const shouldReduceMotion = useReducedMotion()
 
   const copy = useUiCopy()
@@ -251,12 +259,37 @@ function HeaderInner({
     settings?.data?.navigation?.length ? settings.data.navigation : defaultNavigation(urlLang)
   ).filter((item) => !hiddenFromMenus(prismicLinkHref(item.link, '#', urlLang)))
 
+  // The panel unfolds at the very top of the page. When the page is scrolled (even a little, or
+  // with the header pinned on the home hero) the browser's scroll anchoring keeps the content in
+  // place and the menu opens above the window. So: to the top on open, back to the old spot on
+  // close, with scroll anchoring off until the closed page has been laid out.
+  useIsomorphicLayoutEffect(() => {
+    const root = document.documentElement
+    if (expanded) {
+      root.style.setProperty('overflow-anchor', 'none')
+      scrollBeforeMenu.current = window.scrollY
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
+    if (scrollBeforeMenu.current !== null) {
+      window.scrollTo({ top: scrollBeforeMenu.current, behavior: 'instant' })
+      scrollBeforeMenu.current = null
+    }
+    // Also runs on mount: a menu link to another page remounts the header without closing it.
+    let raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'))
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [expanded])
+
   useEffect(() => {
     function onClick(event: MouseEvent) {
       if (
-        event.target instanceof HTMLElement &&
+        event.target instanceof Element &&
         event.target.closest('a')?.href === window.location.href
       ) {
+        // A link to the page we are on: stay at the top instead of going back down.
+        scrollBeforeMenu.current = null
         setIsTransitioning(false)
         setExpanded(false)
       }
