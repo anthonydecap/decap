@@ -34,6 +34,7 @@ const MAP: Array<[string, string]> = [
   ["/decap/instruments", "/instruments"],
   ["/decap/instruments/automatic-accordion-pedestal-cube", "/accordion"],
   ["/decap/instruments/bellow-organ", "/instruments"],
+  // /pipes goes on to /modular-pipe-organ once that page is published (REPLACED_PAGES in src/lib/hidden-pages.ts).
   ["/decap/instruments/pipe-cube", "/pipes"],
   ["/decap/instruments/mallet-percussion", "/mallet-percussion"],
   ["/decap/instruments/percussion-unit", "/percussion-unit"],

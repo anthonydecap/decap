@@ -14,34 +14,36 @@ const NAV: Record<UrlLocale, [string, string][]> = {
   de: [["Orgeln", "/organs"], ["Orgelpfeifen", "/organ-pipes"], ["Instrumente", "/instruments"], ["smARTvalve", "/smartvalve"], ["Modulare Pfeifenorgel", "/modular-pipe-organ"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"]],
 };
 
-const INSTRUMENTS: [string, string][] = [["Accordion Pedestal & Cube", "/accordion"], ["Pipes", "/pipes"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]];
+const instruments = (modularPipeOrgan: string): [string, string][] => [["Accordion Pedestal & Cube", "/accordion"], [modularPipeOrgan, "/modular-pipe-organ"], ["Percussion Unit", "/percussion-unit"], ["Mallet Percussion", "/mallet-percussion"]];
 
 const FOOTER: Record<UrlLocale, [string, [string, string][]][]> = {
   en: [
     ["Organs", [["New organs", "/organs"], ["MIDI conversion", "/midi-conversion"], ["Organ pipes", "/organ-pipes"]]],
-    ["Instruments", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Modular pipe organ", "/modular-pipe-organ"], ["For organ builders", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"], ["Contact", "/contact"]]],
+    ["Instruments", instruments("Modular pipe organ")],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["For organ builders", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Work", "/work"], ["About", "/about"], ["Contact", "/contact"]]],
   ],
   fr: [
     ["Orgues", [["Nouveaux orgues", "/organs"], ["Conversion MIDI", "/midi-conversion"], ["Tuyaux d’orgue", "/organ-pipes"]]],
-    ["Instruments", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Orgue modulaire", "/modular-pipe-organ"], ["Pour les facteurs d’orgues", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"], ["Contact", "/contact"]]],
+    ["Instruments", instruments("Orgue modulaire")],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Pour les facteurs d’orgues", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Logiciels", "/software"], ["Réalisations", "/work"], ["À propos", "/about"], ["Contact", "/contact"]]],
   ],
   nl: [
     ["Orgels", [["Nieuwe orgels", "/organs"], ["MIDI-ombouw", "/midi-conversion"], ["Orgelpijpen", "/organ-pipes"]]],
-    ["Instrumenten", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Modulair pijporgel", "/modular-pipe-organ"], ["Voor orgelbouwers", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"], ["Contact", "/contact"]]],
+    ["Instrumenten", instruments("Modulair pijporgel")],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Voor orgelbouwers", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Realisaties", "/work"], ["Over ons", "/about"], ["Contact", "/contact"]]],
   ],
   de: [
     ["Orgeln", [["Neue Orgeln", "/organs"], ["MIDI-Umbau", "/midi-conversion"], ["Orgelpfeifen", "/organ-pipes"]]],
-    ["Instrumente", INSTRUMENTS],
-    ["Decap", [["smARTvalve", "/smartvalve"], ["Modulare Pfeifenorgel", "/modular-pipe-organ"], ["Für Orgelbauer", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"], ["Kontakt", "/contact"]]],
+    ["Instrumente", instruments("Modulare Pfeifenorgel")],
+    ["Decap", [["smARTvalve", "/smartvalve"], ["Für Orgelbauer", "/smartvalve-for-organ-builders"], ["Brass Core", "/brass-core"], ["Software", "/software"], ["Projekte", "/work"], ["Über uns", "/about"], ["Kontakt", "/contact"]]],
   ],
 };
 
 /**
- * Pages that are temporarily left out of every menu and the footer (the page itself stays online). Checked on the
- * resolved link, so it works for the Prismic menus and the fallback ones. Remove a path to show it again.
+ * Pages that are left out of every menu and the footer. Checked on the resolved link, so it works for the Prismic
+ * menus and the fallback ones. Remove a path to show it again.
+ *
+ * - /pipes: replaced by the modular pipe organ; can go once the settings without it are published in Prismic.
  */
 const HIDDEN_FROM_MENUS = new Set(["/pipes"]);
 

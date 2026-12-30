@@ -42,7 +42,7 @@ export default {
         {
           size: "Wide",
           style: "Light",
-          title: "Pipes",
+          title: "Modular pipe organ",
           body: "Up to seven ranks of wooden or metal pipes with a built-in silent blower.",
           link_label: "Modular pipe organ",
           link: "/modular-pipe-organ",

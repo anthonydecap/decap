@@ -1,16 +1,16 @@
 {
- "basedOn": "2026-10-22T08:15:16+0000",
+ "basedOn": "2026-12-27T20:22:59+0000",
  "doc": {
   "id": "aiHrkBIAACkAnRpK",
   "uid": "accordion",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayfIQREAACwAtkVX&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aiHrkBIAACkAnRpK%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOebhEAACcAMNFC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aiHrkBIAACkAnRpK%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-06-04T21:25:57+0000",
-  "last_publication_date": "2026-10-22T08:15:16+0000",
+  "last_publication_date": "2026-12-27T20:22:59+0000",
   "slugs": [
-   "automatic-accordion"
+   "accordion-pedestal--cube"
   ],
   "linked_documents": [],
   "lang": "en-us",
@@ -32,9 +32,8 @@
    "title": [
     {
      "type": "heading1",
-     "text": "Automatic Accordion",
-     "spans": [],
-     "direction": "ltr"
+     "text": "Accordion Pedestal & Cube",
+     "spans": []
     }
    ],
    "theme": "decap",
@@ -44,389 +43,61 @@
      "version": "initial",
      "items": [],
      "primary": {
-      "mux_hls_url": null,
-      "title": "Automatic Accordion",
-      "subtitle": "An acoustic accordion. Playing automatically.",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "A self-playing acoustic accordion with MIDI-controlled keys and precisely regulated airflow. Designed and built by Decap Herentals.",
-        "spans": [],
-        "direction": "ltr"
-       }
-      ],
-      "primary_button_text": "How it works",
-      "primary_button_link": {
-       "link_type": "Any"
-      },
-      "secondary_button_text": "Watch video",
-      "secondary_button_link": {
-       "link_type": "Any"
-      },
-      "footnote": "Available as Pedestal or Cube.",
-      "overlay_opacity": null,
-      "background_color": "#FFFFFF"
-     },
-     "id": "instrument_header$12cfc3b5-dc74-4c34-920f-e9cddbfd30b4",
-     "slice_type": "instrument_header",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [],
-     "primary": {
-      "title": "Reeds, not samples.",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "This is not a sampled accordion. Air flows through the reeds of an acoustic instrument. Electronic control operates the keys and regulates the airflow normally created by the player, preserving the natural tone and mechanical character of the accordion.",
-        "spans": [],
-        "direction": "ltr"
-       }
-      ],
-      "image": {
-       "dimensions": {
-        "width": 800,
-        "height": 600
-       },
-       "alt": null,
-       "copyright": null,
-       "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-       "id": "jIzlQx2fS49FpDIR",
-       "edit": {
-        "x": 0,
-        "y": 0,
-        "zoom": 1,
-        "background": "transparent"
-       }
-      },
-      "background_color": null
-     },
-     "id": "instrument_showcase$af074f1e-2374-4de2-94ce-c3d5a26cfc63",
-     "slice_type": "instrument_showcase",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [
-      {
-       "item_title": "MIDI control",
-       "item_description": [
-        {
-         "type": "paragraph",
-         "text": "A MIDI file or connected controller provides the notes, timing, registers and expression.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ],
-       "image": {
-        "dimensions": {
-         "width": 800,
-         "height": 600
-        },
-        "alt": null,
-        "copyright": null,
-        "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-        "id": "jIzlQx2fS49FpDIR",
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      },
-      {
-       "item_title": "Electronic key action",
-       "item_description": [
-        {
-         "type": "paragraph",
-         "text": "Fast PWM-controlled actuators operate the keys and registers with precise timing.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ],
-       "image": {
-        "dimensions": {
-         "width": 800,
-         "height": 600
-        },
-        "alt": null,
-        "copyright": null,
-        "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-        "id": "jIzlQx2fS49FpDIR",
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      },
-      {
-       "item_title": "Regulated airflow",
-       "item_description": [
-        {
-         "type": "paragraph",
-         "text": "A quiet blower and closed-loop pressure control supply the air normally created by the bellows.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ],
-       "image": {
-        "dimensions": {
-         "width": 800,
-         "height": 600
-        },
-        "alt": null,
-        "copyright": null,
-        "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-        "id": "jIzlQx2fS49FpDIR",
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      },
-      {
-       "item_title": "Acoustic sound",
-       "item_description": [
-        {
-         "type": "paragraph",
-         "text": "Opening a key sends air across the reeds. The resulting sound comes from the accordion itself.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ],
-       "image": {
-        "dimensions": {
-         "width": 800,
-         "height": 600
-        },
-        "alt": null,
-        "copyright": null,
-        "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-        "id": "jIzlQx2fS49FpDIR",
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      }
-     ],
-     "primary": {
-      "section_title": [
-       {
-        "type": "paragraph",
-        "text": "How it plays itself.",
-        "spans": [],
-        "direction": "ltr"
-       }
-      ],
-      "background_color": null
-     },
-     "id": "instrument_bento$a5367708-273b-4b52-ad7b-b806a5e57e4b",
-     "slice_type": "instrument_bento",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [],
-     "primary": {
-      "title": "Expression comes from air.",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "On an accordion, dynamics are shaped by air pressure. The control system adjusts airflow for soft passages, accents, crescendo, diminuendo and vibrato while keeping the pressure stable.",
-        "spans": [],
-        "direction": "ltr"
-       }
-      ],
-      "media_type": "mux_video",
-      "mux_hls_url": "https://stream.mux.com/jICEIVGWf78011cV6iYuEoJddL6D01nduJkTmi8nFtfl4.m3u8",
-      "image": {
-       "dimensions": {
-        "width": 800,
-        "height": 600
-       },
-       "alt": null,
-       "copyright": null,
-       "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-       "id": "jIzlQx2fS49FpDIR",
-       "edit": {
-        "x": 0,
-        "y": 0,
-        "zoom": 1,
-        "background": "transparent"
-       }
-      },
-      "background_color": null
-     },
-     "id": "instrument_feature$b31d3320-7166-42ce-82a4-1d88665a1c9d",
-     "slice_type": "instrument_feature",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [
-      {
-       "title": "Pedestal",
-       "description": [
-        {
-         "type": "paragraph",
-         "text": "A freestanding presentation model. The base houses the airflow system, electronics, player and sound equipment.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ],
-       "image": {
-        "dimensions": {
-         "width": 800,
-         "height": 600
-        },
-        "alt": null,
-        "copyright": null,
-        "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-        "id": "jIzlQx2fS49FpDIR",
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      },
-      {
-       "title": "Cube",
-       "description": [
-        {
-         "type": "paragraph",
-         "text": "A compact, transport-friendly format for installations where space and mobility matter.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ],
-       "image": {
-        "dimensions": {
-         "width": 800,
-         "height": 600
-        },
-        "alt": null,
-        "copyright": null,
-        "url": "https://images.prismic.io/decap/jIzlQx2fS49FpDIR_shape-800x600.png?auto=format,compress",
-        "id": "jIzlQx2fS49FpDIR",
-        "edit": {
-         "x": 0,
-         "y": 0,
-         "zoom": 1,
-         "background": "transparent"
-        }
-       }
-      }
-     ],
-     "primary": {
-      "footnote": "The same automatic accordion in two formats.",
-      "background_color": null
-     },
-     "id": "instrument_split$4f780faa-79ed-4979-a7b9-4f1c97241af1",
-     "slice_type": "instrument_split",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [
-      {
-       "title": "Automatic playback",
-       "description": [
-        {
-         "type": "paragraph",
-         "text": "Select MIDI or audio files from the integrated touchscreen player. An SD card provides storage for a large music library.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
-      },
-      {
-       "title": "Live MIDI performance",
-       "description": [
-        {
-         "type": "paragraph",
-         "text": "Connect a MIDI keyboard or controller and play the acoustic accordion in real time. Link it with other Decap or Orchestrionix instruments.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
-      }
-     ],
-     "primary": {
-      "section_title": "Play it your way.",
-      "background_color": null
-     },
-     "id": "instrument_applications$69e57a5d-5541-4641-98b2-3fd2aa840e09",
-     "slice_type": "instrument_applications",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [
-      {
-       "title": "MIDI In, Out and Thru",
-       "description": [
-        {
-         "type": "paragraph",
-         "text": "Control the accordion live, send MIDI data onward or integrate it with other automated instruments.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
-      },
-      {
-       "title": "Touchscreen player",
-       "description": [
-        {
-         "type": "paragraph",
-         "text": "Play and manage MIDI and audio files directly from the integrated interface.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
-      },
-      {
-       "title": "Built-in accompaniment",
-       "description": [
-        {
-         "type": "paragraph",
-         "text": "A General MIDI sound module, speaker system and subwoofer can add orchestral backing to the acoustic accordion.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
-      }
-     ],
-     "primary": {
-      "section_title": "Connected from the start.",
+      "layout": "Split",
+      "eyebrow": null,
+      "title": "Accordion Pedestal & Cube",
       "intro": [
        {
         "type": "paragraph",
-        "text": "Designed as a standalone instrument and as part of a larger automated ensemble.",
-        "spans": [],
-        "direction": "ltr"
+        "text": "An acoustic accordion that plays itself, with the dynamics of a player. Freestanding Pedestal or compact Cube.",
+        "spans": []
        }
       ],
-      "background_color": null
+      "primary_cta_label": "Request a quote",
+      "primary_cta_link": {
+       "link_type": "Web",
+       "key": "9f9f6fab-532b-44c8-9308-475ff1157af0",
+       "url": "/contact"
+      },
+      "secondary_cta_label": "Virtual Orchestrion",
+      "secondary_cta_link": {
+       "link_type": "Web",
+       "key": "a62324dd-b34c-4cd5-94a4-d18e0e612024",
+       "url": "/virtual-orchestrion"
+      },
+      "note": null,
+      "image": {
+       "dimensions": {
+        "width": 940,
+        "height": 1672
+       },
+       "alt": null,
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png?auto=format,compress",
+       "id": "rvQzG9KCX_IzN60v",
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
+      },
+      "mux_video": null,
+      "image_brief": "Accordion Pedestal as a cut-out, whole instrument in view, portrait",
+      "image_shape": "Default",
+      "image_fit": "Contain",
+      "image_position": "Center",
+      "image_zoom": "100%",
+      "overlay": "Medium",
+      "blur": "None",
+      "dim": "None",
+      "color_effect": "None",
+      "vignette": false,
+      "slow_zoom": false,
+      "tone": "Default"
      },
-     "id": "instrument_connectivity$a5c9152e-a4c0-4619-8fe8-1f0c3e18b614",
-     "slice_type": "instrument_connectivity",
+     "id": "site_hero$8b425cce-885c-4b81-8ced-d358da2b957e",
+     "slice_type": "site_hero",
      "slice_label": null
     },
     {
@@ -434,10 +105,19 @@
      "version": "initial",
      "items": [],
      "primary": {
-      "background_color": null
+      "eyebrow": "Since 2004",
+      "statement": "With the Accordion Pedestal came a new wind control system. *It lets the accordion play with every nuance of a player.*",
+      "caption": [
+       {
+        "type": "paragraph",
+        "text": "A quiet blower with closed-loop pressure control replaces the bellows. The air pressure shapes every note: crescendo, diminuendo, accents and vibrato. Decap has built self-playing accordions into its organs since 1933; in 2004 the accordion became an instrument of its own.",
+        "spans": []
+       }
+      ],
+      "tone": "Default"
      },
-     "id": "instrument_highlights$d1235386-c6bc-4e8d-8c8d-654529ff7370",
-     "slice_type": "instrument_highlights",
+     "id": "site_statement$751a354e-f58b-4c73-9105-f0ae0f73de17",
+     "slice_type": "site_statement",
      "slice_label": null
     },
     {
@@ -445,45 +125,65 @@
      "version": "initial",
      "items": [
       {
-       "label": "Sound generation",
-       "value": [
-        {
-         "type": "paragraph",
-         "text": "Acoustic free reeds",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
+       "size": "Large",
+       "style": "Dark",
+       "visual": "Wind",
+       "value": null,
+       "value_label": null,
+       "title": "Closed-loop wind control",
+       "body": "A quiet blower and pressure control replace the bellows. Crescendo, diminuendo, accents and LFO vibrato come from the air, as they do for a player.",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image": {},
+       "image_brief": null
       },
       {
-       "label": "Control",
-       "value": [
-        {
-         "type": "paragraph",
-         "text": "MIDI with FPGA-based key and register control",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
+       "size": "Wide",
+       "style": "Light",
+       "visual": "Velocity",
+       "value": null,
+       "value_label": null,
+       "title": "Electronic key action",
+       "body": "Fast PWM-controlled actuators press the keys. An FPGA times every key and register.",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image": {},
+       "image_brief": null
       },
       {
-       "label": "Air system",
-       "value": [
-        {
-         "type": "paragraph",
-         "text": "Electronically regulated airflow with closed-loop pressure control",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
+       "size": "Wide",
+       "style": "Light",
+       "visual": "Ports",
+       "value": null,
+       "value_label": null,
+       "title": "MIDI in, out and thru",
+       "body": "Play it live from a keyboard or DAW, or link it to other Decap instruments.",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image": {},
+       "image_brief": null
       }
      ],
      "primary": {
-      "section_title": "Technical overview",
-      "background_color": null
+      "eyebrow": null,
+      "title": "How it plays itself",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "The keys are moved electronically, the air is regulated and the sound comes from the accordion's own reeds.",
+        "spans": []
+       }
+      ],
+      "tone": "Default"
      },
-     "id": "instrument_specs$cc4f34a9-ebeb-4833-b196-d8e4e3b080e9",
-     "slice_type": "instrument_specs",
+     "id": "site_bento$137aa5c3-75f4-408f-a589-080b791a2773",
+     "slice_type": "site_bento",
      "slice_label": null
     },
     {
@@ -491,77 +191,541 @@
      "version": "initial",
      "items": [
       {
-       "question": "What is an automatic accordion?",
-       "answer": [
-        {
-         "type": "paragraph",
-         "text": "It is an acoustic accordion whose keys, registers and airflow are operated electronically. It can perform MIDI arrangements without a human player.",
-         "spans": [],
-         "direction": "ltr"
+       "size": "Half",
+       "style": "Light",
+       "eyebrow": "Accordion Pedestal",
+       "title": "Freestanding",
+       "tagline": "The base holds the wind system, electronics, player and speakers.",
+       "note": null,
+       "primary_label": "Request a quote",
+       "primary_link": {
+        "link_type": "Web",
+        "key": "61347e1a-3307-4ac6-98cd-934444468c74",
+        "url": "/contact"
+       },
+       "secondary_label": null,
+       "secondary_link": {
+        "link_type": "Any"
+       },
+       "show_buttons": false,
+       "image": {
+        "dimensions": {
+         "width": 940,
+         "height": 1672
+        },
+        "alt": "Accordion Pedestal in gloss black",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png?auto=format,compress",
+        "id": "rvQzG9KCX_IzN60v",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
         }
-       ]
+       },
+       "image_fit": "Contain",
+       "image_position": "Bottom",
+       "image_size": "100%",
+       "overlay": "None",
+       "blur": "None",
+       "dim": "None",
+       "color_effect": "None",
+       "vignette": false,
+       "hover_zoom": false,
+       "slow_zoom": false,
+       "image_brief": "Accordion Pedestal as a cut-out, whole instrument"
       },
       {
-       "question": "Does it use sampled accordion sounds?",
-       "answer": [
-        {
-         "type": "paragraph",
-         "text": "No. The main accordion sound is produced by air moving across the reeds. The built-in sound module and speakers can add electronic accompaniment.",
-         "spans": [],
-         "direction": "ltr"
+       "size": "Half",
+       "style": "Dark",
+       "eyebrow": "Accordion Cube",
+       "title": "Compact",
+       "tagline": "Easy to transport, for events, touring and installations.",
+       "note": null,
+       "primary_label": "Request a quote",
+       "primary_link": {
+        "link_type": "Web",
+        "key": "96b1569b-2b58-428a-a4ac-ee40d08d99e4",
+        "url": "/contact"
+       },
+       "secondary_label": null,
+       "secondary_link": {
+        "link_type": "Any"
+       },
+       "show_buttons": false,
+       "image": {
+        "dimensions": {
+         "width": 1199,
+         "height": 1312
+        },
+        "alt": "Accordion Cube with a black Marzioli accordion",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/JWOBwPS2558u5G6r_f8a9024a-c7eb-4378-877b-a5f34217640b.png?auto=format,compress",
+        "id": "JWOBwPS2558u5G6r",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
         }
-       ]
-      },
-      {
-       "question": "Can it be played live?",
-       "answer": [
-        {
-         "type": "paragraph",
-         "text": "Yes. Connect a MIDI keyboard or controller through MIDI In and play the accordion in real time. MIDI Out and Thru allow integration with other instruments.",
-         "spans": [],
-         "direction": "ltr"
-        }
-       ]
+       },
+       "image_fit": "Contain",
+       "image_position": "Bottom",
+       "image_size": "100%",
+       "overlay": "None",
+       "blur": "None",
+       "dim": "None",
+       "color_effect": "None",
+       "vignette": false,
+       "hover_zoom": false,
+       "slow_zoom": false,
+       "image_brief": "Accordion Cube as a cut-out, whole instrument"
       }
      ],
      "primary": {
-      "title": "Questions. Answered.",
-      "background_color": null
+      "tone": "Default"
      },
-     "id": "instrument_faq$25ede7d1-c821-4c08-813b-24ae31eb4e37",
-     "slice_type": "instrument_faq",
+     "id": "site_tiles$24c5d90d-5e51-4a43-8d1b-c0c98f6de70d",
+     "slice_type": "site_tiles",
      "slice_label": null
     },
     {
      "variation": "default",
      "version": "initial",
-     "items": [],
+     "items": [
+      {
+       "image": {
+        "dimensions": {
+         "width": 943,
+         "height": 1668
+        },
+        "alt": "Accordion Pedestal in high-gloss white with a red accordion",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/oVekfw-sWZn0lJkC_Untitleddesign-14-.png?auto=format,compress",
+        "id": "oVekfw-sWZn0lJkC",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "label": "Pedestal",
+       "title": "High-gloss white, red accordion",
+       "fit": "Whole, light backdrop",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image_brief": "White Accordion Pedestal, cut-out"
+      },
+      {
+       "image": {
+        "dimensions": {
+         "width": 941,
+         "height": 1672
+        },
+        "alt": "Accordion Pedestal in pearl white with gold trim and a red button accordion",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/IAeMe4E93rADMSjq_Untitleddesign-11-.png?auto=format,compress",
+        "id": "IAeMe4E93rADMSjq",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "label": "Pedestal",
+       "title": "Pearl white with gold, button accordion",
+       "fit": "Whole, light backdrop",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image_brief": "Pearl white Accordion Pedestal, cut-out"
+      },
+      {
+       "image": {
+        "dimensions": {
+         "width": 940,
+         "height": 1672
+        },
+        "alt": "Accordion Pedestal in gloss black",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/rvQzG9KCX_IzN60v_Untitleddesign-12-.png?auto=format,compress",
+        "id": "rvQzG9KCX_IzN60v",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "label": "Pedestal",
+       "title": "Gloss black",
+       "fit": "Whole, light backdrop",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image_brief": "Black Accordion Pedestal, cut-out"
+      },
+      {
+       "image": {
+        "dimensions": {
+         "width": 968,
+         "height": 1714
+        },
+        "alt": "Accordion Pedestal in walnut",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png?auto=format,compress",
+        "id": "5jxa1ZXVfVH5paX5",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "label": "Pedestal",
+       "title": "Walnut",
+       "fit": "Whole, light backdrop",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image_brief": "Walnut Accordion Pedestal, cut-out"
+      },
+      {
+       "image": {
+        "dimensions": {
+         "width": 1199,
+         "height": 1312
+        },
+        "alt": "Accordion Cube with a black Marzioli accordion",
+        "copyright": null,
+        "url": "https://images.prismic.io/decap/JWOBwPS2558u5G6r_f8a9024a-c7eb-4378-877b-a5f34217640b.png?auto=format,compress",
+        "id": "JWOBwPS2558u5G6r",
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       },
+       "label": "Cube",
+       "title": "Accordion Cube",
+       "fit": "Whole, light backdrop",
+       "link_label": null,
+       "link": {
+        "link_type": "Any"
+       },
+       "image_brief": "Accordion Cube, cut-out"
+      }
+     ],
      "primary": {
-      "mux_hls_url": "https://stream.mux.com/jICEIVGWf78011cV6iYuEoJddL6D01nduJkTmi8nFtfl4.m3u8",
-      "title": "Hear the accordion play itself.",
+      "eyebrow": null,
+      "title": "Built around the accordion you choose",
+      "intro": [
+       {
+        "type": "paragraph",
+        "text": "Piano or button keyboard, budget or top quality, and the finish of the base. A few we built.",
+        "spans": []
+       }
+      ],
+      "show_filters": true,
+      "tone": "Default"
+     },
+     "id": "site_gallery$ece09ea3-a114-43ef-b9fa-791eccb14341",
+     "slice_type": "site_gallery",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "point": "MIDI in, out and thru"
+      },
+      {
+       "point": "Controlled by Virtual Orchestrion"
+      },
+      {
+       "point": "Live from a keyboard, sequencer or DAW"
+      }
+     ],
+     "primary": {
+      "style": "Standard",
+      "eyebrow": null,
+      "title": "Plays along with every Decap instrument",
       "body": [
        {
         "type": "paragraph",
-        "text": "Use it as a standalone automatic instrument, control it live over MIDI or combine it with a complete Decap ensemble.",
-        "spans": [],
-        "direction": "ltr"
+        "text": "The accordion speaks standard MIDI. Link it to pipes, percussion or a Decap organ and it plays its own part of the same arrangement, in time with the rest.",
+        "spans": []
+       },
+       {
+        "type": "paragraph",
+        "text": "Virtual Orchestrion controls the accordion and the whole ensemble from one screen.",
+        "spans": []
        }
       ],
-      "button_text": "Contact Decap",
-      "button_link": {
-       "link_type": "Any"
+      "image": {
+       "dimensions": {
+        "width": 1536,
+        "height": 1024
+       },
+       "alt": "A pianist on stage with the self-playing red accordion",
+       "copyright": null,
+       "url": "https://images.prismic.io/decap/hHExiFsZ45EZ_u8s_decap-concert-pianist-and-red-accordion.jpg?auto=format,compress",
+       "id": "hHExiFsZ45EZ_u8s",
+       "edit": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1,
+        "background": "transparent"
+       }
       },
-      "footnote": "Available as Pedestal or Cube.",
-      "overlay_opacity": "dark",
-      "background_color": "#334A24"
+      "mux_video": null,
+      "video": {
+       "link_type": "Media"
+      },
+      "image_brief": "A pianist and the self-playing accordion on stage, 4:3",
+      "media_side": "Image right",
+      "aspect": "Landscape 4:3",
+      "media_background": "Card",
+      "cta_label": "Virtual Orchestrion",
+      "cta_link": {
+       "link_type": "Web",
+       "key": "969a64f7-4fce-468b-9776-b339c0549b4b",
+       "url": "/virtual-orchestrion"
+      },
+      "tone": "Tinted"
      },
-     "id": "instrument_cta$bb1ce783-a654-404d-9ee0-0b7810d20f6c",
-     "slice_type": "instrument_cta",
+     "id": "site_text_media$5f59875d-a393-41cf-947d-43c82d7e7355",
+     "slice_type": "site_text_media",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "label": "Sound",
+       "value": "The accordion's own reeds",
+       "note": null
+      },
+      {
+       "label": "Key action",
+       "value": "PWM actuators, FPGA control",
+       "note": null
+      },
+      {
+       "label": "Wind",
+       "value": "Quiet blower, closed-loop pressure",
+       "note": null
+      },
+      {
+       "label": "Expression",
+       "value": "Crescendo, diminuendo, accents and LFO vibrato",
+       "note": null
+      },
+      {
+       "label": "MIDI",
+       "value": "In, out and thru",
+       "note": null
+      },
+      {
+       "label": "Control",
+       "value": "Virtual Orchestrion, keyboard or DAW",
+       "note": null
+      },
+      {
+       "label": "Player",
+       "value": "Touchscreen, MIDI and MP3 on SD card",
+       "note": null
+      },
+      {
+       "label": "Accompaniment",
+       "value": "GM sound module, speakers, subwoofer",
+       "note": null
+      },
+      {
+       "label": "Formats",
+       "value": "Pedestal or Cube",
+       "note": null
+      },
+      {
+       "label": "Price",
+       "value": "On quote",
+       "note": null
+      }
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "At a glance",
+      "intro": [],
+      "layout": "Spec list",
+      "tone": "Default"
+     },
+     "id": "site_facts$376fca4d-224f-47de-be3e-ec2355c1deb2",
+     "slice_type": "site_facts",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [
+      {
+       "question": "Which accordion do you automate?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "The one you choose, from budget to top quality, with a piano or button keyboard. Automating a Chinese accordion costs far less than an Italian one. Tell us what you have in mind and we quote for exactly that instrument.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Pedestal or Cube?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "The Pedestal is a freestanding instrument for a café, a shop window or your home. The Cube is compact and easy to transport, for events and touring.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Can it play together with my other Decap instruments?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes. It speaks standard MIDI, so it can play along with pipes, percussion or a Decap organ, each playing its own part. Virtual Orchestrion controls the whole ensemble.",
+         "spans": [
+          {
+           "start": 56,
+           "end": 61,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/modular-pipe-organ"
+           }
+          },
+          {
+           "start": 63,
+           "end": 73,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/percussion-unit"
+           }
+          },
+          {
+           "start": 79,
+           "end": 90,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/organs"
+           }
+          },
+          {
+           "start": 119,
+           "end": 138,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/virtual-orchestrion"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "question": "Can I play it live?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes. Connect a MIDI keyboard, controller, sequencer or DAW and the accordion responds in real time. MIDI thru passes your playing on to the next instrument.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Does it need a computer to play?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "No. The built-in touchscreen player plays MIDI and MP3 files from an SD card, with accompaniment from the General MIDI sound module, speakers and subwoofer.",
+         "spans": []
+        }
+       ]
+      },
+      {
+       "question": "Do you deliver outside Belgium?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes, we ship worldwide. Decap instruments play in Europe, Japan, the US, Australia and across Asia. Shipping is part of your quote.",
+         "spans": []
+        }
+       ]
+      }
+     ],
+     "primary": {
+      "eyebrow": null,
+      "title": "Questions about the accordion",
+      "intro": [],
+      "tone": "Default"
+     },
+     "id": "site_faq$28bedcc8-7afb-47d1-b790-b076aaec9552",
+     "slice_type": "site_faq",
+     "slice_label": null
+    },
+    {
+     "variation": "default",
+     "version": "initial",
+     "items": [],
+     "primary": {
+      "style": "Standard",
+      "eyebrow": null,
+      "title": "Tell us which accordion you have in mind",
+      "body": [
+       {
+        "type": "paragraph",
+        "text": "Piano or button, Pedestal or Cube, and the finish you like. We send a quote for exactly that instrument.",
+        "spans": []
+       }
+      ],
+      "price": null,
+      "price_note": null,
+      "primary_cta_label": "Request a quote",
+      "primary_cta_link": {
+       "link_type": "Web",
+       "key": "823bfaae-299e-42a9-b8c1-cd33464bd630",
+       "url": "/contact"
+      },
+      "secondary_cta_label": "All instruments",
+      "secondary_cta_link": {
+       "link_type": "Web",
+       "key": "0f5d4297-a19a-441f-80bb-00f7ceb1b247",
+       "url": "/instruments"
+      },
+      "image": {},
+      "image_brief": null,
+      "tone": "Dark band"
+     },
+     "id": "site_cta$83eaf50e-2ec6-41d8-b210-539c931221c9",
+     "slice_type": "site_cta",
      "slice_label": null
     }
    ],
-   "meta_title": "Automatic Accordion | Decap Herentals",
-   "meta_description": "Discover the Decap Automatic Accordion: an acoustic accordion with MIDI-controlled keys, regulated airflow and live performance support.",
+   "meta_title": "Accordion Pedestal & Cube | Decap Herentals",
+   "meta_description": "A self-playing acoustic accordion with closed-loop wind control for crescendo, accents and vibrato. Freestanding Pedestal or compact Cube, played over MIDI.",
    "meta_image": {}
   }
  }

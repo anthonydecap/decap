@@ -61,7 +61,7 @@ export default {
         { value: "2,000×", label: "a second, the pressure at every pipe is measured and corrected" },
         { value: "0–400%", label: "of the voiced pressure, in real time while you play" },
         { value: "10 ms", label: "to full pressure, without overshoot or dip" },
-        { value: "No regulator", label: "or reservoir needed: connect the blower, and smARTvalve does the rest" },
+        { value: "No regulator", label: "or reservoir needed: the blower is built into the chest" },
       ],
     },
     {

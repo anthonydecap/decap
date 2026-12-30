@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-10-26T15:51:57+0000",
+ "basedOn": "2026-12-20T12:21:19+0000",
  "doc": {
   "id": "atc3fREAACkAavPf",
   "uid": "virtual-orchestrion",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayXmpBEAACcAs5pC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3fREAACkAavPf%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOebhEAACcAMNFC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3fREAACkAavPf%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T09:51:02+0000",
-  "last_publication_date": "2026-10-26T15:51:57+0000",
+  "last_publication_date": "2026-12-20T12:21:19+0000",
   "slugs": [
    "virtual-orchestrion"
   ],
@@ -56,13 +56,13 @@
       "primary_cta_label": "Get it in the shop",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "bd33bb6d-8778-4414-859f-7eef3340ca9f",
+       "key": "66ea6651-34b7-44b1-a62a-82745a175c70",
        "url": "/software/virtual-orchestrion"
       },
       "secondary_cta_label": "Self-playing instruments",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "aea1b23b-66d7-429e-b54e-d4a3387c1542",
+       "key": "0a3ca279-1ed8-48ba-acd5-9e280863c60a",
        "url": "/instruments"
       },
       "note": "Included with every new Decap organ.",
@@ -84,16 +84,16 @@
       },
       "mux_video": null,
       "image_brief": "Laptop showing the animated orchestrion view, next to an Accordion Pedestal, plain backdrop, portrait 4:5",
-      "image_shape": null,
-      "image_fit": null,
-      "image_position": null,
-      "image_zoom": null,
-      "overlay": null,
-      "blur": null,
-      "dim": null,
-      "color_effect": null,
-      "vignette": null,
-      "slow_zoom": null,
+      "image_shape": "Default",
+      "image_fit": "Auto",
+      "image_position": "Center",
+      "image_zoom": "100%",
+      "overlay": "Medium",
+      "blur": "None",
+      "dim": "None",
+      "color_effect": "None",
+      "vignette": false,
+      "slow_zoom": false,
       "tone": "Default"
      },
      "id": "site_hero$e7ef0963-828e-42d0-8b78-0370e1854425",
@@ -105,13 +105,13 @@
      "version": "initial",
      "items": [],
      "primary": {
-      "style": null,
+      "style": "Standard",
       "eyebrow": "One ensemble",
       "title": "Every instrument plays its own part",
       "body": [
        {
         "type": "paragraph",
-        "text": "Connect an Accordion Pedestal, a Percussion Unit, Pipes or a complete organ, and Virtual Orchestrion drives them together from one arrangement. It also drives QRS pianos, so a player piano can join the band.",
+        "text": "Connect an Accordion Pedestal, a Percussion Unit, a modular pipe organ or a complete dance organ, and Virtual Orchestrion drives them together from one arrangement. It also drives QRS pianos, so a player piano can join the band.",
         "spans": [
          {
           "start": 11,
@@ -132,12 +132,12 @@
           }
          },
          {
-          "start": 50,
-          "end": 55,
+          "start": 52,
+          "end": 70,
           "type": "hyperlink",
           "data": {
            "link_type": "Web",
-           "url": "/pipes"
+           "url": "/modular-pipe-organ"
           }
          }
         ]
@@ -171,7 +171,7 @@
       "image_brief": "Several Decap instruments in a row with a laptop running Virtual Orchestrion in front, workshop, 4:3",
       "media_side": "Image right",
       "aspect": "Landscape 4:3",
-      "media_background": null,
+      "media_background": "Card",
       "cta_label": null,
       "cta_link": {
        "link_type": "Any"
@@ -187,7 +187,7 @@
      "version": "initial",
      "items": [],
      "primary": {
-      "style": null,
+      "style": "Standard",
       "eyebrow": "Keys are no limit",
       "title": "A smaller organ that plays larger scales",
       "body": [
@@ -225,11 +225,11 @@
       "image_brief": "Screenshot of the book view with real and virtual ranks shown in different colours, 4:3",
       "media_side": "Image left",
       "aspect": "Landscape 4:3",
-      "media_background": null,
+      "media_background": "Card",
       "cta_label": "New organs",
       "cta_link": {
        "link_type": "Web",
-       "key": "f35e9bd7-6ad2-4250-8c8f-213a84bf1b39",
+       "key": "a8b23506-78a2-48f9-bead-f20628cf59df",
        "url": "/organs"
       },
       "tone": "Tinted"
@@ -367,7 +367,7 @@
      "version": "initial",
      "items": [],
      "primary": {
-      "style": null,
+      "style": "Standard",
       "eyebrow": "For arrangers",
       "title": "Selling your arrangements: coming soon",
       "body": [
@@ -390,11 +390,11 @@
       "image_brief": "Arranger at a desk with a DAW on screen and a MIDI keyboard, 4:3",
       "media_side": "Image right",
       "aspect": "Landscape 4:3",
-      "media_background": null,
+      "media_background": "Card",
       "cta_label": "Register your interest",
       "cta_link": {
        "link_type": "Web",
-       "key": "0f9612cd-f970-4b6c-9226-3562d58d74fd",
+       "key": "91d4c427-a8ae-4336-9973-be883561a46b",
        "url": "/contact"
       },
       "tone": "Default"
@@ -493,7 +493,7 @@
      "version": "initial",
      "items": [],
      "primary": {
-      "style": null,
+      "style": "Standard",
       "eyebrow": "Ready to play?",
       "title": "Get Virtual Orchestrion",
       "body": [
@@ -508,13 +508,13 @@
       "primary_cta_label": "Get it in the shop",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "5739ae82-bbf5-427d-9cff-95478eaa15aa",
+       "key": "62ced9f8-85c3-483a-a781-b39bc4ee8673",
        "url": "/software/virtual-orchestrion"
       },
       "secondary_cta_label": "Visit the shop",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "2301beef-e913-44cd-8cc2-7347a6d48dc9",
+       "key": "9b2191ee-855b-4d30-9368-25a842c083fa",
        "url": "/shop"
       },
       "image": {},

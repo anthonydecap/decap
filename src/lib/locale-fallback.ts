@@ -1,7 +1,8 @@
 import "server-only";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { asLink, type PrismicDocument } from "@prismicio/client";
 import { DEFAULT_PRISMIC_LANG, DEFAULT_URL_LANG, LOCALE_PATH_PREFIXES, type UrlLocale } from "@/i18n";
+import { REPLACED_PAGES } from "@/lib/hidden-pages";
 import { prismicGetByUID } from "@/lib/prismic-get-by-uid";
 import { createClient } from "@/prismicio";
 
@@ -16,6 +17,17 @@ export async function fallbackToDefaultLocale(type: string, uid: string, urlLang
     if (path) redirect(path);
   }
   notFound();
+}
+
+/**
+ * A page that was replaced by another one (REPLACED_PAGES): send the visitor to the new page once that is published.
+ * Call it before loading the old page, so it still works after the old document is archived.
+ */
+export async function redirectReplacedPage(uid: string, urlLang: UrlLocale): Promise<void> {
+  const replacement = REPLACED_PAGES.get(uid);
+  if (!replacement) return;
+  const published = await prismicGetByUID<PrismicDocument>(createClient(), "page", replacement, { lang: DEFAULT_PRISMIC_LANG }).catch(() => null);
+  if (published) permanentRedirect(`/${urlLang}/${replacement}`);
 }
 
 /**
