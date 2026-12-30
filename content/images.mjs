@@ -28,15 +28,16 @@ export default {
       "alt": "smARTvalves with their electronics"
     },
     "1.4": { "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png", "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case" },
-    "1.5": {
+    "1.5": { "prismic": "https://images.prismic.io/decap/SevsdCYmKvebqv9Y_decap-smartvalve-chest-configurator-3d-red-velvet.png", "alt": "A smARTvalve chest in 3D with red velvet sides and wooden pipes, next to a person for scale" },
+    "1.6": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/10/TROMBONE-Samenstelling_01_2023-Oct-16_10-42-03PM-000_CustomizedView21586800008.png",
       "alt": "Brass Core on a trombone"
     },
-    "1.6": {
+    "1.7": {
       "file": "content/media/decap-frank-decap-organ-restoration-workshop-in-warm-light.jpg",
       "alt": "Restoration in progress in the workshop"
     },
-    "1.7": {
+    "1.8": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/08/Virtual-Organ-5-1.png",
       "alt": "Virtual Orchestrion on two screens"
     },
