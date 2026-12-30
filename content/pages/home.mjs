@@ -90,21 +90,32 @@ export default {
           "image_brief": "smARTvalves mounted in their wind chest"
         },
         {
-          "size": "Full",
+          "size": "Half",
           "style": "Light",
           "eyebrow": "Modular pipe organ",
           "title": "A pipe organ of your own.",
           "tagline": "The wind synthesizer for home, studio, stage and school.",
           "primary_label": "Learn more",
           "primary_link": "/modular-pipe-organ",
-          "secondary_label": "Configurator",
-          "secondary_link": "/configurator",
-          "show_buttons": true,
           "image_fit": "Contain",
           "image_position": "Bottom",
-          "image_size": "55%",
+          "image_size": "70%",
           "overlay": "None",
           "image_brief": "The modular pipe organ as a cut-out: wooden pipes on a chest in a flight case"
+        },
+        {
+          "size": "Half",
+          "style": "Dark",
+          "eyebrow": "Configurator",
+          "title": "Design your organ in 3D.",
+          "tagline": "Pipes, layout and finish, with a live price estimate.",
+          "primary_label": "Open the configurator",
+          "primary_link": "/configurator",
+          "image_fit": "Contain",
+          "image_position": "Bottom",
+          "image_size": "70%",
+          "overlay": "None",
+          "image_brief": "A chest in the 3D view of the configurator, with a person for scale"
         },
         {
           "size": "Full",

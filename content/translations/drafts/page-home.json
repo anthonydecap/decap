@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-26T22:07:58+0000",
+ "basedOn": "2026-12-30T18:47:01+0000",
  "doc": {
   "id": "aHUKPBEAACcAdSwD",
   "uid": "home",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOebhEAACcAMNFC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aHUKPBEAACcAdSwD%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azVYvRIAACgAMqvN&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22aHUKPBEAACcAdSwD%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2025-07-14T13:46:50+0000",
-  "last_publication_date": "2026-12-26T22:07:58+0000",
+  "last_publication_date": "2026-12-30T18:47:01+0000",
   "slugs": [
    "decap-herentals"
   ],
@@ -182,13 +182,13 @@
       "primary_cta_label": "Discover our organs",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "d834de96-5cef-4358-b75e-bafdee897b11",
+       "key": "97711501-e592-45b5-b9c7-2797ef366dc5",
        "url": "/organs"
       },
       "secondary_cta_label": "Self-playing instruments",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "14d52b6b-94e4-4a6a-b6ee-563c10f8206b",
+       "key": "bb1e179c-eabc-434d-bea1-7f6bb5653ddc",
        "url": "/instruments"
       },
       "note": null,
@@ -225,7 +225,7 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "09b91e8b-9f53-4f2a-8dc4-568ce2b6fe45",
+        "key": "ce20558d-682b-4690-9024-80ee53bd815e",
         "url": "/organs"
        },
        "secondary_label": null,
@@ -271,13 +271,13 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "b100fb3c-a63a-4a31-b6e4-d8a1f53e020d",
+        "key": "d0faf36e-ec5e-49d8-9834-b7f33ebfe496",
         "url": "/instruments"
        },
        "secondary_label": "Accordion Pedestal",
        "secondary_link": {
         "link_type": "Web",
-        "key": "ad68e85a-8efb-43b1-bda8-133c5d4c0040",
+        "key": "f0ebeacb-e531-4a85-8b5b-9af285092fe1",
         "url": "/accordion"
        },
        "show_buttons": false,
@@ -319,13 +319,13 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "836f4abb-d057-4895-b8d0-5fc026cc3c67",
+        "key": "ff66732f-d559-4a2b-b354-0529d202ac8b",
         "url": "/organ-pipes"
        },
        "secondary_label": "Order pipes",
        "secondary_link": {
         "link_type": "Web",
-        "key": "f9c041f8-385d-496c-9cd3-75018a50ccc4",
+        "key": "a2110508-8a81-4d10-85fd-dff894a64ad2",
         "url": "/organ-pipes#contact-form"
        },
        "show_buttons": false,
@@ -367,12 +367,13 @@
        "primary_label": "Discover",
        "primary_link": {
         "link_type": "Web",
-        "key": "71dfc859-9e5c-40f5-97a4-36298c89e8d2",
+        "key": "2332f2d0-f6c2-407f-8890-36b7836067e0",
         "url": "/smartvalve"
        },
        "secondary_label": "For organ builders",
        "secondary_link": {
         "link_type": "Web",
+        "key": "9d075db1-1621-40db-91c3-313177bab3ab",
         "url": "/smartvalve-for-organ-builders"
        },
        "show_buttons": true,
@@ -405,7 +406,7 @@
        "image_brief": "smARTvalves mounted in their wind chest"
       },
       {
-       "size": "Full",
+       "size": "Half",
        "style": "Light",
        "eyebrow": "Modular pipe organ",
        "title": "A pipe organ of your own.",
@@ -414,14 +415,14 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
+        "key": "fd8b6d00-ff1c-4fa4-a61c-0707190fc351",
         "url": "/modular-pipe-organ"
        },
-       "secondary_label": "Configurator",
+       "secondary_label": null,
        "secondary_link": {
-        "link_type": "Web",
-        "url": "/configurator"
+        "link_type": "Any"
        },
-       "show_buttons": true,
+       "show_buttons": false,
        "image": {
         "dimensions": {
          "width": 1280,
@@ -440,7 +441,7 @@
        },
        "image_fit": "Contain",
        "image_position": "Bottom",
-       "image_size": "55%",
+       "image_size": "70%",
        "overlay": "None",
        "blur": "None",
        "dim": "None",
@@ -449,6 +450,52 @@
        "hover_zoom": false,
        "slow_zoom": false,
        "image_brief": "The modular pipe organ as a cut-out: wooden pipes on a chest in a flight case"
+      },
+      {
+       "size": "Half",
+       "style": "Dark",
+       "eyebrow": "Configurator",
+       "title": "Design your organ in 3D.",
+       "tagline": "Pipes, layout and finish, with a live price estimate.",
+       "note": null,
+       "primary_label": "Open the configurator",
+       "primary_link": {
+        "link_type": "Web",
+        "key": "e80716ed-6b41-4c1f-8da4-2438b0b084cd",
+        "url": "/configurator"
+       },
+       "secondary_label": null,
+       "secondary_link": {
+        "link_type": "Any"
+       },
+       "show_buttons": false,
+       "image": {
+        "id": "SevsdCYmKvebqv9Y",
+        "url": "https://images.prismic.io/decap/SevsdCYmKvebqv9Y_decap-smartvalve-chest-configurator-3d-red-velvet.png?auto=format,compress",
+        "copyright": null,
+        "dimensions": {
+         "width": 1184,
+         "height": 1139
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        },
+        "alt": "A smARTvalve chest in 3D with red velvet sides and wooden pipes, next to a person for scale"
+       },
+       "image_fit": "Contain",
+       "image_position": "Bottom",
+       "image_size": "70%",
+       "overlay": "None",
+       "blur": "None",
+       "dim": "None",
+       "color_effect": "None",
+       "vignette": false,
+       "hover_zoom": false,
+       "slow_zoom": false,
+       "image_brief": "A chest in the 3D view of the configurator, with a person for scale"
       },
       {
        "size": "Full",
@@ -460,13 +507,13 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "4e8bd4aa-b2f5-4679-ba7b-9aee5b1eddf0",
+        "key": "1768d8cd-e2f5-4dfb-81e0-65f8138e8fdd",
         "url": "/brass-core"
        },
        "secondary_label": "Order",
        "secondary_link": {
         "link_type": "Web",
-        "key": "8ad2c6ba-3825-44a2-8e8c-9919d9cb11e8",
+        "key": "13e4457d-966c-4216-8bae-572698879888",
         "url": "/brass-core#contact-form"
        },
        "show_buttons": false,
@@ -552,7 +599,7 @@
        "primary_label": "Learn more",
        "primary_link": {
         "link_type": "Web",
-        "key": "ae15e554-7651-452a-a6a7-82967a55e676",
+        "key": "c100cd45-e2b2-43bf-b58c-292bc14d2736",
         "url": "/software"
        },
        "secondary_label": null,
@@ -623,7 +670,7 @@
        "title": "A self-playing accordion in the living room.",
        "link": {
         "link_type": "Web",
-        "key": "60628513-76ff-4213-9134-41eea772eea1",
+        "key": "4628c345-849a-4281-b1de-67327dcc8c5b",
         "url": "/accordion"
        }
       },
@@ -650,7 +697,7 @@
        "title": "Plays all evening, on its own.",
        "link": {
         "link_type": "Web",
-        "key": "0041f531-02cf-4e01-832d-7ce6b47f5f44",
+        "key": "a1aaa0b2-ea63-4204-8788-274daf59fc1b",
         "url": "/organs"
        }
       },
@@ -677,7 +724,7 @@
        "title": "Sized for the room, from café to festival.",
        "link": {
         "link_type": "Web",
-        "key": "483580b5-07ae-45e6-a751-25f02d037b3b",
+        "key": "adb8163d-7fcc-4e08-89ae-69109417b678",
         "url": "/organs"
        }
       },
@@ -704,7 +751,7 @@
        "title": "On tour and on display.",
        "link": {
         "link_type": "Web",
-        "key": "dbd24231-89b7-48ba-a12e-279848724d49",
+        "key": "a4f50724-96bc-4f8f-93cb-a66e138f61f3",
         "url": "/work"
        }
       }
@@ -772,7 +819,7 @@
       "cta_label": "Why a Decap plays differently",
       "cta_link": {
        "link_type": "Web",
-       "key": "cdae413c-3595-490d-bde3-0ec306075205",
+       "key": "4302c7c0-2e2b-4b48-85a4-9df14b3b3532",
        "url": "/organs"
       },
       "tone": "Tinted"
@@ -1113,7 +1160,7 @@
       "primary_cta_label": "Contact the workshop",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "b02d3173-c362-4a3c-b1da-29fd545340c0",
+       "key": "a1310bcb-4dec-4e9a-9833-7d161b9c820d",
        "url": "/contact"
       },
       "secondary_cta_label": null,

@@ -75,11 +75,12 @@ const STYLES: Record<
   },
 };
 
-/** Contain: the image sits in the lower part of the tile (the top is for the text), inset by size. */
+/** Contain: the image sits in the lower part of the tile (the top is for the text), inset by size. It
+ *  starts at 15rem at the earliest: on a phone the title and the line below it both take two lines. */
 const CONTAIN_BOX: Record<string, string> = {
-  "100%": "inset-x-0 bottom-0 top-[40%]",
-  "85%": "inset-x-[7.5%] bottom-[4%] top-[42%]",
-  "70%": "inset-x-[15%] bottom-[6%] top-[46%]",
+  "100%": "inset-x-0 bottom-0 top-[max(40%,15rem)]",
+  "85%": "inset-x-[7.5%] bottom-[4%] top-[max(42%,15rem)]",
+  "70%": "inset-x-[15%] bottom-[6%] top-[max(46%,15rem)]",
   "55%": "inset-x-[22.5%] bottom-[8%] top-[50%]",
 };
 
@@ -125,11 +126,12 @@ function TileBackground({
   return (
     <>
       <div
+        // Contain: no clipping here, or the zooms cut a straight edge off the product. The tile clips.
         className={clsx(
-          "absolute overflow-hidden",
+          "absolute",
           contain
             ? (CONTAIN_BOX[item.image_size] ?? CONTAIN_BOX["100%"])
-            : "inset-0",
+            : "inset-0 overflow-hidden",
         )}
       >
         {/* Three layers, so the zooms don't override each other: hover zoom, slow zoom, blur margin. */}
@@ -246,7 +248,7 @@ function Tile({ item, half }: { item: any; half: boolean }) {
         {item.tagline && (
           <p
             className={clsx(
-              "mx-auto mt-3 max-w-xl text-lg sm:text-xl",
+              "mx-auto mt-3 max-w-xl text-lg text-balance sm:text-xl",
               s.muted,
             )}
           >
@@ -303,7 +305,7 @@ function Tile({ item, half }: { item: any; half: boolean }) {
           field={item.primary_link}
           className={clsx(
             tile,
-            "transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(0,0,0,0.45)] active:translate-y-0 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transform-none",
+            "transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(0,0,0,0.45)] active:translate-y-0 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transform-none",
           )}
         >
           {body}
