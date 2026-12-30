@@ -13,6 +13,8 @@
  * This page replaces /pipes (user, 2026-12-30): wooden or metal pipes, every chest has its own built-in blower.
  * The century of transportable organs is about DANCE organs; a transportable pipe organ as in church is the new part.
  * Never mention delivery or set-up by Decap here: that is only for dance organs (user, 2026-12-30).
+ * Main point (user, 2026-12-30): a chest is a module, made to be combined. It can join a traditional organ and add far more
+ * possibilities, and for a big hall you add modules (a Principal, a Traverse flute). Keep this in the hero, block 3 and the FAQ.
  * The FAQ answer on metal pipes says the configurator shows wooden ranks: change it when metal ranks are added there.
  */
 export default {
@@ -21,7 +23,7 @@ export default {
   title: "The modular pipe organ",
   theme: "decap",
   meta_title: "The Modular Pipe Organ: a Wind Synthesizer | Decap",
-  meta_description: "The smARTvalve chest is a modular pipe organ, a wind synthesizer for home, studio, stage and school. Configure yours in 3D with a live price estimate.",
+  meta_description: "The smARTvalve chest is a modular pipe organ for home, studio, stage and school. Combine several, or add one to an existing organ. Configure yours in 3D.",
   slices: [
     {
       type: "site_hero",
@@ -29,7 +31,7 @@ export default {
         layout: "Split",
         eyebrow: "The wind synthesizer",
         title: "A pipe organ of your own",
-        intro: "The smARTvalve chest is a modular pipe organ: top of the range, sized to your space, played from anything with MIDI.",
+        intro: "The smARTvalve chest is a top-of-the-range modular pipe organ: play one, combine several, or add one to an existing organ.",
         primary_cta_label: "Configure your chest",
         primary_cta_link: "/configurator",
         secondary_cta_label: "How smARTvalve works",
@@ -50,12 +52,33 @@ export default {
       type: "site_text_media",
       primary: {
         title: "One chest is a whole organ",
-        body: "A smARTvalve chest is a complete instrument: your pipes on a made-to-measure chest, one smARTvalve at every pipe, the control electronics and a built-in blower. Connect power and a MIDI source, and it plays.\n\n- **Your pipes:** wooden or metal; you choose the ranks and the notes each rank covers\n- **Your layout:** pipes in a straight row, an arc or any arrangement you draw\n- **Your sound:** the wind at every pipe is controlled individually, 2,000 times a second, with stops defined in software\n\nThat much control has a name: the wind synthesizer. Wind and pipes, played with the freedom of a synthesizer.\n\nAnd when you need more than one chest, they combine into a larger organ. L'Explorateur, the mobile concert organ, is built that way.",
+        body: "A smARTvalve chest is a complete instrument: your pipes on a made-to-measure chest, one smARTvalve at every pipe, the control electronics and a built-in blower. Connect power and a MIDI source, and it plays.\n\n- **Your pipes:** wooden or metal; you choose the ranks and the notes each rank covers\n- **Your layout:** pipes in a straight row, an arc or any arrangement you draw\n- **Your sound:** the wind at every pipe is controlled individually, 2,000 times a second, with stops defined in software\n\nThat much control has a name: the wind synthesizer. Wind and pipes, played with the freedom of a synthesizer.",
         media_side: "Image right",
         aspect: "Square",
         media_background: "Same as section",
         image_brief: "One modular pipe organ as a cut-out: wooden pipes on a chest in a flight case"
       }
+    },
+    {
+      type: "site_card_grid",
+      primary: {
+        title: "Made to be combined, even\u00a0with a traditional organ",
+        columns: "2",
+        card_style: "Case cards",
+        tone: "Tinted"
+      },
+      items: [
+        {
+          title: "New possibilities for an existing organ",
+          body: "Place a chest with a traditional organ and they play together. The chest adds what traditional valves can't do: wind that follows your playing at every pipe, and stops made in software. It has its own blower, so the organ itself does not have to be rebuilt.",
+          image_brief: "Modular chests left and right of the altar in a church, the console in the centre"
+        },
+        {
+          title: "More modules for a bigger hall",
+          body: "One chest can already fill a hall. For a bigger one you add modules: a Principal, a Traverse flute or any other rank. Together they play as one organ, like the twelve modules of L'Explorateur.",
+          image_brief: "An organ console in front of several pipe modules on stage"
+        }
+      ]
     },
     {
       type: "site_text_media",
@@ -87,16 +110,16 @@ export default {
         title: "The organ class, without the church",
         body: "Teaching the pipe organ usually means borrowing one: an instrument in a church, available when the building is free, fixed where it stands.\n\nA smARTvalve chest puts the organ inside the school:\n\n- **Always there:** students practise when the timetable says so, not when the church is free\n- **It moves:** from classroom to rehearsal room to concert hall\n- **It speaks MIDI:** any keyboard in the building can drive it, and what students write in a DAW can play on pipes\n\nFor music schools, academies and conservatories, the organ becomes a school instrument, as available as the piano in the next room.",
         media_side: "Image right",
-        aspect: "Landscape 4:3",
+        aspect: "Wide 16:9",
         tone: "Tinted",
-        image_brief: "A neo-Gothic church interior with an organ console in the choir"
+        image_brief: "A young musician playing smARTvalve from a laptop, beside an organ console"
       }
     },
     {
       type: "site_text_media",
       primary: {
         title: "Design yours in 3D",
-        body: "Choose the ranks and the notes, the chest and its finish, and place every pipe. The configurator shows your organ in 3D, next to a person for scale, with a live price estimate.\n\nSave your configuration as a PDF, or send it to us with your questions. We reply personally, and the final price comes in your quote.",
+        body: "Choose the ranks and the notes, the chest and its finish, and place every pipe. The configurator shows your organ in 3D, next to a person for scale, with a live price estimate.\n\nSave your configuration as a PDF, or send it to us with your questions. Do you want several modules, or a chest for an existing organ? Say so in your request. We reply personally, and the final price comes in your quote.",
         cta_label: "Open the configurator",
         cta_link: "/configurator",
         media_side: "Image left",
@@ -135,12 +158,16 @@ export default {
           answer: "A pipe organ. The blower in the chest makes wind, the wind plays your pipes, and smARTvalve controls that wind at every single pipe. The control is digital; the sound never is."
         },
         {
+          question: "Can I add a chest to an existing organ?",
+          answer: "Yes. A chest can stand next to a traditional organ or be built into it, and they play together. How closely they work as one depends on the control system of that organ, so we look at it with you first."
+        },
+        {
           question: "Can it have metal pipes?",
           answer: "Yes, the pipes can be wooden or metal. The configurator shows our wooden ranks. If you want metal pipes, say so in your request and we include them in your quote."
         },
         {
           question: "Isn't a pipe organ too loud for a room?",
-          answer: "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest plays softly in a room and louder on a stage."
+          answer: "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest can fill a hall or play at room volume. For a big hall, you can add more modules."
         },
         {
           question: "What do I play it from?",
@@ -165,9 +192,9 @@ export default {
       primary: {
         eyebrow: "For musicians and institutions",
         title: "Tell us where it will play",
-        intro: "A home, a studio, a school or a stage: tell us about the place and the music. We reply personally.",
+        intro: "A home, a studio, a school, a stage, or next to an existing organ: tell us about the place and the music. We reply personally.",
         recipient: "decap",
-        topics: "Proposal for a chest, Demonstration, Question about a configuration",
+        topics: "Proposal for a chest, Chest for an existing organ, Demonstration, Question about a configuration",
         default_topic: "Proposal for a chest",
         show_phone: true,
         show_location: false,

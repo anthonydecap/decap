@@ -398,8 +398,8 @@ export default {
       "alt": "Dancers on stage in front of L'Explorateur, an organist at the console"
     },
     "4": {
-      "file": "content/media/decap-smartvalve-samples.jpg",
-      "alt": "smARTvalves with their electronics"
+      "prismic": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png",
+      "alt": "A smARTvalve with its electronics on top"
     },
     "5": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/08/20221008_mohaibalazs_074-1-2-1.png",
@@ -445,8 +445,10 @@ export default {
   "modular-pipe-organ": {
     "0": { "prismic": "https://images.prismic.io/decap/-ZSpWiGWlMAAYL6__20221008_mohaibalazs_074-2-2.jpeg", "alt": "A stage production with L'Explorateur: four dancers in front of the organ" },
     "2": { "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png", "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case" },
-    "3": { "prismic": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg", "alt": "L'Explorateur's modules on stage, with dancers and smoke" },
-    "5": { "prismic": "https://images.prismic.io/decap/aZpCkMFoBIGEgnuG_WhatsAppImage2026-02-21at20.24.06-2-.jpeg", "alt": "A neo-Gothic church interior with an organ console in the choir" },
-    "6": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
+    "3.0": { "prismic": "https://images.prismic.io/decap/d2tRfULhmmdGILON_decap-modular-organ-chests-in-a-church.jpg", "alt": "L'Explorateur's modules left and right of the altar in a church, with the console in the centre" },
+    "3.1": { "prismic": "https://images.prismic.io/decap/aZpC1sFoBIGEgnuJ_WhatsAppImage2026-02-21at20.24.06-6-.jpeg", "alt": "L'Explorateur's console in front of its modules with metal pipes" },
+    "4": { "prismic": "https://images.prismic.io/decap/Noqm3xfDvZ1uZkzk_image-6-1.jpeg", "alt": "L'Explorateur's modules on stage, with dancers and smoke" },
+    "6": { "prismic": "https://images.prismic.io/decap/aZcI8MFoBIGEgjhv_Screenshot2026-02-19at13.57.04.png", "alt": "Playing smARTvalve from a laptop and MIDI controllers beside an organ console" },
+    "7": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" }
   }
 };

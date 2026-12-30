@@ -17,7 +17,7 @@
    ],
    "theme": "decap",
    "meta_title": "The Modular Pipe Organ: a Wind Synthesizer | Decap",
-   "meta_description": "The smARTvalve chest is a modular pipe organ, a wind synthesizer for home, studio, stage and school. Configure yours in 3D with a live price estimate.",
+   "meta_description": "The smARTvalve chest is a modular pipe organ for home, studio, stage and school. Combine several, or add one to an existing organ. Configure yours in 3D.",
    "slices": [
     {
      "slice_type": "site_hero",
@@ -31,7 +31,7 @@
       "intro": [
        {
         "type": "paragraph",
-        "text": "The smARTvalve chest is a modular pipe organ: top of the range, sized to your space, played from anything with MIDI.",
+        "text": "The smARTvalve chest is a top-of-the-range modular pipe organ: play one, combine several, or add one to an existing organ.",
         "spans": []
        }
       ],
@@ -134,11 +134,6 @@
         "type": "paragraph",
         "text": "That much control has a name: the wind synthesizer. Wind and pipes, played with the freedom of a synthesizer.",
         "spans": []
-       },
-       {
-        "type": "paragraph",
-        "text": "And when you need more than one chest, they combine into a larger organ. L'Explorateur, the mobile concert organ, is built that way.",
-        "spans": []
        }
       ],
       "media_side": "Image right",
@@ -163,6 +158,74 @@
       }
      },
      "items": []
+    },
+    {
+     "slice_type": "site_card_grid",
+     "slice_label": null,
+     "variation": "default",
+     "version": "initial",
+     "primary": {
+      "title": "Made to be combined, even with a traditional organ",
+      "columns": "2",
+      "card_style": "Case cards",
+      "tone": "Tinted"
+     },
+     "items": [
+      {
+       "title": "New possibilities for an existing organ",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "Place a chest with a traditional organ and they play together. The chest adds what traditional valves can't do: wind that follows your playing at every pipe, and stops made in software. It has its own blower, so the organ itself does not have to be rebuilt.",
+         "spans": []
+        }
+       ],
+       "image_brief": "Modular chests left and right of the altar in a church, the console in the centre",
+       "image": {
+        "id": "d2tRfULhmmdGILON",
+        "url": "https://images.prismic.io/decap/d2tRfULhmmdGILON_decap-modular-organ-chests-in-a-church.jpg?auto=format,compress",
+        "alt": "L'Explorateur's modules left and right of the altar in a church, with the console in the centre",
+        "copyright": null,
+        "dimensions": {
+         "width": 944,
+         "height": 708
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      },
+      {
+       "title": "More modules for a bigger hall",
+       "body": [
+        {
+         "type": "paragraph",
+         "text": "One chest can already fill a hall. For a bigger one you add modules: a Principal, a Traverse flute or any other rank. Together they play as one organ, like the twelve modules of L'Explorateur.",
+         "spans": []
+        }
+       ],
+       "image_brief": "An organ console in front of several pipe modules on stage",
+       "image": {
+        "id": "aZpC1sFoBIGEgnuJ",
+        "url": "https://images.prismic.io/decap/aZpC1sFoBIGEgnuJ_WhatsAppImage2026-02-21at20.24.06-6-.jpeg?auto=format,compress",
+        "alt": "L'Explorateur's console in front of its modules with metal pipes",
+        "copyright": null,
+        "dimensions": {
+         "width": 1600,
+         "height": 1066
+        },
+        "edit": {
+         "x": 0,
+         "y": 0,
+         "zoom": 1,
+         "background": "transparent"
+        }
+       }
+      }
+     ]
     },
     {
      "slice_type": "site_text_media",
@@ -328,17 +391,17 @@
        }
       ],
       "media_side": "Image right",
-      "aspect": "Landscape 4:3",
+      "aspect": "Wide 16:9",
       "tone": "Tinted",
-      "image_brief": "A neo-Gothic church interior with an organ console in the choir",
+      "image_brief": "A young musician playing smARTvalve from a laptop, beside an organ console",
       "image": {
-       "id": "aZpCkMFoBIGEgnuG",
-       "url": "https://images.prismic.io/decap/aZpCkMFoBIGEgnuG_WhatsAppImage2026-02-21at20.24.06-2-.jpeg?auto=format,compress",
-       "alt": "A neo-Gothic church interior with an organ console in the choir",
+       "id": "aZcI8MFoBIGEgjhv",
+       "url": "https://images.prismic.io/decap/aZcI8MFoBIGEgjhv_Screenshot2026-02-19at13.57.04.png?auto=format,compress",
+       "alt": "Playing smARTvalve from a laptop and MIDI controllers beside an organ console",
        "copyright": null,
        "dimensions": {
-        "width": 1600,
-        "height": 1200
+        "width": 1882,
+        "height": 1016
        },
        "edit": {
         "x": 0,
@@ -365,7 +428,7 @@
        },
        {
         "type": "paragraph",
-        "text": "Save your configuration as a PDF, or send it to us with your questions. We reply personally, and the final price comes in your quote.",
+        "text": "Save your configuration as a PDF, or send it to us with your questions. Do you want several modules, or a chest for an existing organ? Say so in your request. We reply personally, and the final price comes in your quote.",
         "spans": []
        }
       ],
@@ -457,6 +520,16 @@
        ]
       },
       {
+       "question": "Can I add a chest to an existing organ?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes. A chest can stand next to a traditional organ or be built into it, and they play together. How closely they work as one depends on the control system of that organ, so we look at it with you first.",
+         "spans": []
+        }
+       ]
+      },
+      {
        "question": "Can it have metal pipes?",
        "answer": [
         {
@@ -471,7 +544,7 @@
        "answer": [
         {
          "type": "paragraph",
-         "text": "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest plays softly in a room and louder on a stage.",
+         "text": "You decide. smARTvalve sets the wind pressure of every pipe in real time, so the same chest can fill a hall or play at room volume. For a big hall, you can add more modules.",
          "spans": []
         }
        ]
@@ -549,12 +622,12 @@
       "intro": [
        {
         "type": "paragraph",
-        "text": "A home, a studio, a school or a stage: tell us about the place and the music. We reply personally.",
+        "text": "A home, a studio, a school, a stage, or next to an existing organ: tell us about the place and the music. We reply personally.",
         "spans": []
        }
       ],
       "recipient": "decap",
-      "topics": "Proposal for a chest, Demonstration, Question about a configuration",
+      "topics": "Proposal for a chest, Chest for an existing organ, Demonstration, Question about a configuration",
       "default_topic": "Proposal for a chest",
       "show_phone": true,
       "show_location": false,

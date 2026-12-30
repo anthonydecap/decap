@@ -178,6 +178,10 @@ Existing Prismic pages (keep): `accordion`, `pipes`, `percussion-unit`, `mallet-
   smARTvalve chest has its **own built-in blower**. No loose valves, no kits for self-assembly (many DIY
   inquiries; target is professional organ builders). The system is open: chests can be built into any
   façade or existing organ, used together with existing organs, and controlled by anything that sends MIDI.
+- **Modules are made to be combined (user, 2026-12-30), the main point of the modular organ:** a modular chest can be
+  put with an existing traditional organ, which adds a chest with far more capabilities. Modules also combine with each
+  other: for a big hall you add more modules, for example a Principal or a Traverse. One and the same chest can fill a
+  hall and also play at room volume.
 - **Valve panels are fully customizable (user, 2026-12-29):** proprietary is not a limitation. Width and depth
   of the panel are made to measure, and pipe placement can be any visual layout (straight, arc, bent arch, anything).
 - **For organ builders (B2B):** no public prices. Message: the technology is available and goes

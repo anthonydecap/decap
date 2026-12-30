@@ -384,29 +384,29 @@
        }
       ],
       "image": {
-       "dimensions": {
-        "width": 1672,
-        "height": 941
-       },
-       "alt": "smARTvalves with their electronics",
+       "id": "xrM343reak784Vv6",
+       "url": "https://images.prismic.io/decap/xrM343reak784Vv6_cantedvalve.png?auto=format,compress",
        "copyright": null,
-       "url": "https://images.prismic.io/decap/IWKJJma9LmOjjrPe_decap-smartvalve-samples.jpg?auto=format,compress",
-       "id": "IWKJJma9LmOjjrPe",
+       "dimensions": {
+        "width": 2048,
+        "height": 2048
+       },
        "edit": {
         "x": 0,
         "y": 0,
         "zoom": 1,
         "background": "transparent"
-       }
+       },
+       "alt": "A smARTvalve with its electronics on top"
       },
       "mux_video": null,
       "video": {
        "link_type": "Media"
       },
-      "image_brief": "Close-up of the smARTvalves under the pipes inside L'Explorateur, dark background, 4:3",
+      "image_brief": "One smARTvalve with its electronics on top, as a cut-out",
       "media_side": "Image right",
-      "aspect": "Landscape 4:3",
-      "media_background": null,
+      "aspect": "Square",
+      "media_background": "Same as section",
       "cta_label": "How smARTvalve works",
       "cta_link": {
        "link_type": "Web",
