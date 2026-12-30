@@ -100,6 +100,18 @@
             "default_value": "Landscape 4:3"
           }
         },
+        "image_fit": {
+          "type": "Select",
+          "config": {
+            "label": "Image fit (Contain = the whole picture)",
+            "options": [
+              "Auto",
+              "Cover",
+              "Contain"
+            ],
+            "default_value": "Auto"
+          }
+        },
         "media_background": {
           "type": "Select",
           "config": {
