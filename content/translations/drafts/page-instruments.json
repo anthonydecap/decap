@@ -1,14 +1,14 @@
 {
- "basedOn": "2026-12-04T21:26:41+0000",
+ "basedOn": "2026-12-26T22:07:58+0000",
  "doc": {
   "id": "atc3kxEAACcAavQp",
   "uid": "instruments",
   "url": null,
   "type": "page",
-  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=ayXmpBEAACcAs5pC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3kxEAACcAavQp%22%29+%5D%5D",
+  "href": "https://decap.cdn.prismic.io/api/v2/documents/search?ref=azOebhEAACcAMNFC&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atc3kxEAACcAavQp%22%29+%5D%5D",
   "tags": [],
   "first_publication_date": "2026-10-20T09:51:00+0000",
-  "last_publication_date": "2026-12-04T21:26:41+0000",
+  "last_publication_date": "2026-12-26T22:07:58+0000",
   "slugs": [
    "self-playing-instruments"
   ],
@@ -45,24 +45,24 @@
      "primary": {
       "layout": "Split",
       "eyebrow": "Instruments",
-      "title": "Self-playing instruments, built around real acoustic sound",
+      "title": "Self-playing acoustic instruments, built in Herentals",
       "intro": [
        {
         "type": "paragraph",
-        "text": "A real accordion, real pipes, real drums and real wooden bars, played by MIDI. We have put self-playing accordions on our organs since 1933. Today we build these automatic instruments as stand-alone pieces you can use on their own or combine into one ensemble.",
+        "text": "An accordion, pipes and drums, played over MIDI. Use one on its own or combine them.",
         "spans": []
        }
       ],
-      "primary_cta_label": "Ask which instrument fits",
+      "primary_cta_label": "Request a quote",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "3057b7f6-dd55-4591-9340-8a5d79cb4df0",
+       "key": "6a2bc728-9ab2-409c-8171-da959f6bfa29",
        "url": "/contact"
       },
-      "secondary_cta_label": "Virtual Orchestrion player",
+      "secondary_cta_label": "Virtual Orchestrion",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "e2d4370c-f7bc-453c-9ca9-2cfe568c7352",
+       "key": "0d2436f8-f72a-455d-ad4e-721f29ad7c74",
        "url": "/virtual-orchestrion"
       },
       "note": null,
@@ -71,7 +71,7 @@
         "width": 968,
         "height": 1714
        },
-       "alt": "Accordion Pedestal in dark wood with a black accordion",
+       "alt": "Render of the Accordion Pedestal",
        "copyright": null,
        "url": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png?auto=format,compress",
        "id": "5jxa1ZXVfVH5paX5",
@@ -96,7 +96,7 @@
       "slow_zoom": false,
       "tone": "Default"
      },
-     "id": "site_hero$79e65fb0-21d6-4d1f-b79d-02e38df8f930",
+     "id": "site_hero$6571f75b-b7f2-498e-b314-e383e13f287d",
      "slice_type": "site_hero",
      "slice_label": null
     },
@@ -105,12 +105,25 @@
      "version": "initial",
      "items": [
       {
+       "size": "Large",
+       "style": "Light",
+       "visual": "None",
+       "value": null,
+       "value_label": null,
+       "title": "Accordion Pedestal & Cube",
+       "body": "An accordion with electronic key action and regulated airflow. Freestanding Pedestal or compact Cube, with MIDI in, out and thru.",
+       "link_label": "Accordion",
+       "link": {
+        "link_type": "Web",
+        "key": "a578f1d1-d00a-425b-b835-f68aa511f611",
+        "url": "/accordion"
+       },
        "image": {
         "dimensions": {
          "width": 968,
          "height": 1714
         },
-        "alt": "Accordion Pedestal in dark wood with a black accordion",
+        "alt": "Render of the Accordion Pedestal",
         "copyright": null,
         "url": "https://images.prismic.io/decap/5jxa1ZXVfVH5paX5_Untitleddesign-6-.png?auto=format,compress",
         "id": "5jxa1ZXVfVH5paX5",
@@ -121,31 +134,27 @@
          "background": "transparent"
         }
        },
-       "image_brief": "Accordion Pedestal, three-quarter front view, plain light backdrop, 4:3",
-       "tag": "Music included",
-       "title": "Accordion Pedestal & Cube",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "A real Italian accordion with electronic key action and regulated airflow. Touchscreen player, accompaniment speakers and MIDI in, out and thru. Freestanding Pedestal or compact Cube.",
-         "spans": []
-        }
-       ],
-       "price": null,
-       "link_label": "Self-playing accordion",
-       "link": {
-        "link_type": "Web",
-        "key": "3e8b4ea1-4515-412f-8bf7-7f4b8e924d8a",
-        "url": "/accordion"
-       }
+       "image_brief": "Accordion Pedestal as a cut-out or on a plain backdrop, whole instrument in view"
       },
       {
+       "size": "Wide",
+       "style": "Light",
+       "visual": "None",
+       "value": null,
+       "value_label": null,
+       "title": "Pipes",
+       "body": "Up to seven ranks of wooden or metal pipes with a built-in silent blower.",
+       "link_label": "Modular pipe organ",
+       "link": {
+        "link_type": "Web",
+        "url": "/modular-pipe-organ"
+       },
        "image": {
         "dimensions": {
          "width": 1280,
          "height": 1280
         },
-        "alt": "Wooden organ pipes on a black flight case",
+        "alt": "Render of the Pipe Cube",
         "copyright": null,
         "url": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png?auto=format,compress",
         "id": "aZohmMFoBIGEgnqj",
@@ -156,25 +165,22 @@
          "background": "transparent"
         }
        },
-       "image_brief": "Pipe Cube with front panel off so the pipes show, plain backdrop, 4:3",
-       "tag": "Music included",
-       "title": "Pipes",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "Up to seven ranks of wooden or metal pipes with a built-in silent blower. Pressure effects over MIDI, with an upgrade to smARTvalve control per pipe.",
-         "spans": []
-        }
-       ],
-       "price": null,
-       "link_label": "Pipe Cube and Pedestal",
-       "link": {
-        "link_type": "Web",
-        "key": "8ea2f581-ccde-4ee5-9c04-73bc8030d114",
-        "url": "/pipes"
-       }
+       "image_brief": "Pipe Cube as a cut-out or on a plain backdrop, pipes in view"
       },
       {
+       "size": "Wide",
+       "style": "Light",
+       "visual": "None",
+       "value": null,
+       "value_label": null,
+       "title": "Percussion",
+       "body": "Drums plus tambourine, claves, woodblock, cowbell and shaker egg. Xylophone and metallophone too.",
+       "link_label": "Percussion",
+       "link": {
+        "link_type": "Web",
+        "key": "d0efc521-1a70-4f3b-b51c-caa367321672",
+        "url": "/percussion-unit"
+       },
        "image": {
         "dimensions": {
          "width": 678,
@@ -191,34 +197,31 @@
          "background": "transparent"
         }
        },
-       "image_brief": "Percussion Unit front view with stick-tip LEDs lit, dark backdrop, 4:3",
-       "tag": "Music included",
-       "title": "Percussion Unit",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "Drum kit plus tambourine, claves, woodblock, cowbell and shaker egg. Full velocity range and up to 14 hits per second. Plays standard General MIDI drum tracks.",
-         "spans": []
-        }
-       ],
-       "price": null,
-       "link_label": "Percussion Unit",
-       "link": {
-        "link_type": "Web",
-        "key": "73c84470-d45e-4a1f-9423-bf6408d6226e",
-        "url": "/percussion-unit"
-       }
+       "image_brief": "Percussion Unit as a cut-out or on a plain backdrop, landscape"
       },
       {
+       "size": "Full",
+       "style": "Dark",
+       "visual": "None",
+       "value": null,
+       "value_label": null,
+       "title": "Brass Core",
+       "body": "Robotic brass from our Orchestrionix line. Brass Core plays a trumpet or trombone from your own audio.",
+       "link_label": "Brass Core",
+       "link": {
+        "link_type": "Web",
+        "key": "b0a46831-e9b4-4f05-8436-4ee952a11c40",
+        "url": "/brass-core"
+       },
        "image": {
         "dimensions": {
-         "width": 636,
-         "height": 397
+         "width": 1600,
+         "height": 1200
         },
-        "alt": "Render of the automated xylophone",
+        "alt": "Brass Core on a trombone",
         "copyright": null,
-        "url": "https://images.prismic.io/decap/HVNsVtqVyBt4PzNE_Products-AccordionPedestal-02-1-3.png?auto=format,compress",
-        "id": "HVNsVtqVyBt4PzNE",
+        "url": "https://images.prismic.io/decap/aIu906Tt2nPbZn2l_TROMBONE-Samenstelling_01_2023-Oct-16_10-42-03PM-000_CustomizedView21586800008.png?auto=format,compress",
+        "id": "aIu906Tt2nPbZn2l",
         "edit": {
          "x": 0,
          "y": 0,
@@ -226,55 +229,23 @@
          "background": "transparent"
         }
        },
-       "image_brief": "Xylophone with its row of hammers, shot from above at an angle, plain backdrop, 4:3",
-       "tag": "Music included",
-       "title": "Mallet Percussion",
-       "body": [
-        {
-         "type": "paragraph",
-         "text": "Xylophone or metallophone with one spring-loaded hammer per bar. MIDI velocity sets the force of each strike, with a latency of a few milliseconds.",
-         "spans": []
-        }
-       ],
-       "price": null,
-       "link_label": "Mallet Percussion",
-       "link": {
-        "link_type": "Web",
-        "key": "27a6755c-2887-46ea-9fb6-379c557a4173",
-        "url": "/mallet-percussion"
-       }
+       "image_brief": "Brass Core on a trombone, cut-out on a dark backdrop, landscape"
       }
      ],
      "primary": {
-      "eyebrow": "The instruments",
-      "title": "Music included, ready to play",
+      "eyebrow": null,
+      "title": "Choose your instrument",
       "intro": [
        {
         "type": "paragraph",
-        "text": "Every instrument here comes with a player and music: switch it on and it plays. Looking for robotic brass without a music library? That is Brass Core, our Orchestrionix instrument for musicians.",
-        "spans": [
-         {
-          "start": 139,
-          "end": 149,
-          "type": "hyperlink",
-          "data": {
-           "link_type": "Web",
-           "url": "/brass-core"
-          }
-         }
-        ]
+        "text": "Each instrument plays on its own. Connect them over MIDI and they play together as one ensemble.",
+        "spans": []
        }
       ],
-      "columns": "2",
-      "card_style": "Image cards",
-      "cta_label": null,
-      "cta_link": {
-       "link_type": "Any"
-      },
       "tone": "Default"
      },
-     "id": "site_card_grid$dbcc7d68-e197-4f71-a510-a2ad9ee6534e",
-     "slice_type": "site_card_grid",
+     "id": "site_bento$13497b03-27ea-43e3-93be-ae84caebe2db",
+     "slice_type": "site_bento",
      "slice_label": null
     },
     {
@@ -288,12 +259,12 @@
        "point": "Our pipes or your own"
       },
       {
-       "point": "Brass Core: fixed price, shipped from stock"
+       "point": "Brass Core: one fixed price"
       }
      ],
      "primary": {
       "style": "Standard",
-      "eyebrow": "Built to your choice",
+      "eyebrow": null,
       "title": "Why you will not find a price list here",
       "body": [
        {
@@ -334,12 +305,12 @@
       "cta_label": "Request a quote",
       "cta_link": {
        "link_type": "Web",
-       "key": "44911f24-df9d-465c-9ec7-83b8f9c53a67",
+       "key": "9a629086-365f-4984-8594-f405e94b389f",
        "url": "/contact"
       },
       "tone": "Default"
      },
-     "id": "site_text_media$d5715c61-4452-4c5c-a68e-14e40037c925",
+     "id": "site_text_media$9f23d27f-ce24-47fb-9a83-a1a974e34d9f",
      "slice_type": "site_text_media",
      "slice_label": null
     },
@@ -348,28 +319,28 @@
      "version": "initial",
      "items": [
       {
-       "point": "Use one instrument alone or several together"
+       "point": "MIDI in, out and thru on the Accordion Pedestal and Cube"
       },
       {
-       "point": "Standard MIDI: General MIDI drum notes on the percussion"
+       "point": "General MIDI drum notes on the percussion"
       },
       {
-       "point": "Play live from a keyboard, sequencer or DAW"
+       "point": "Live from a keyboard, sequencer or DAW"
       }
      ],
      "primary": {
       "style": "Standard",
-      "eyebrow": "One ensemble",
-      "title": "Every self-playing instrument speaks MIDI",
+      "eyebrow": null,
+      "title": "Play them alone or as one ensemble",
       "body": [
        {
         "type": "paragraph",
-        "text": "Each instrument works on its own. Connect them and they play as one band: an accordion, a percussion unit and a xylophone can follow the same arrangement, each taking its own part.",
+        "text": "Every instrument speaks standard MIDI. Play live from a keyboard, sequencer or DAW, or connect several instruments and let each one take its own part of the same arrangement.",
         "spans": []
        },
        {
         "type": "paragraph",
-        "text": "The Accordion Pedestal and Cube have MIDI in, out and thru. The same instruments can be built into the façade of a new organ.",
+        "text": "Virtual Orchestrion drives the whole ensemble from one screen. The same instruments can also be built into the façade of a new Decap organ.",
         "spans": []
        }
       ],
@@ -393,75 +364,19 @@
       "video": {
        "link_type": "Media"
       },
-      "image_brief": "Three instruments side by side with their MIDI cables visible between them, workshop floor, 4:3",
+      "image_brief": "A pianist and a self-playing accordion performing together on stage, 4:3",
       "media_side": "Image right",
-      "aspect": "Landscape 4:3",
-      "media_background": "Card",
-      "cta_label": "New organs",
-      "cta_link": {
-       "link_type": "Web",
-       "key": "e008fde1-264a-4554-bc2d-09287f3556ad",
-       "url": "/organs"
-      },
-      "tone": "Tinted"
-     },
-     "id": "site_text_media$7dbc81b6-8866-4d86-a9fa-f70aeac6de1d",
-     "slice_type": "site_text_media",
-     "slice_label": null
-    },
-    {
-     "variation": "default",
-     "version": "initial",
-     "items": [],
-     "primary": {
-      "style": "Standard",
-      "eyebrow": "Player and music",
-      "title": "One player for the whole ensemble",
-      "body": [
-       {
-        "type": "paragraph",
-        "text": "Virtual Orchestrion is the player for the whole Decap ensemble. It sends each instrument its part and shows the music as an animated orchestrion or as a book. When an arrangement calls for ranks your instrument does not have, the player adds them with samples we recorded in our own workshop.",
-        "spans": []
-       },
-       {
-        "type": "paragraph",
-        "text": "A music shop with copy-protected arrangements for Decap instruments is coming soon.",
-        "spans": []
-       }
-      ],
-      "image": {
-       "dimensions": {
-        "width": 497,
-        "height": 312
-       },
-       "alt": "Virtual Orchestrion on a laptop",
-       "copyright": null,
-       "url": "https://images.prismic.io/decap/VGZHmKnvMUT6nZvo_VirtualPlayerLaptop1-1.png?auto=format,compress",
-       "id": "VGZHmKnvMUT6nZvo",
-       "edit": {
-        "x": 0,
-        "y": 0,
-        "zoom": 1,
-        "background": "transparent"
-       }
-      },
-      "mux_video": null,
-      "video": {
-       "link_type": "Media"
-      },
-      "image_brief": "Laptop running Virtual Orchestrion in front of an Accordion Pedestal, screen readable, 4:3",
-      "media_side": "Image left",
       "aspect": "Landscape 4:3",
       "media_background": "Card",
       "cta_label": "Virtual Orchestrion",
       "cta_link": {
        "link_type": "Web",
-       "key": "76dae3a7-a2f0-4df2-93d9-904386c6371c",
+       "key": "87d57b0d-492d-4a6b-8e40-de210ff74f5b",
        "url": "/virtual-orchestrion"
       },
-      "tone": "Default"
+      "tone": "Tinted"
      },
-     "id": "site_text_media$f48e36f0-e825-4e71-a73c-46c26c36f256",
+     "id": "site_text_media$d4f9800e-c175-4dff-b81c-37deb4556245",
      "slice_type": "site_text_media",
      "slice_label": null
     },
@@ -556,15 +471,44 @@
        "answer": [
         {
          "type": "paragraph",
-         "text": "The self-playing instruments come with a player and music, ready to play. Brass Core, part of our Orchestrionix line, has no music library: it turns your own audio into real brass sound.",
+         "text": "The self-playing instruments are complete acoustic instruments that play over MIDI. Brass Core, part of our Orchestrionix line, plays a trumpet or trombone from your own audio.",
          "spans": [
           {
-           "start": 98,
-           "end": 111,
+           "start": 84,
+           "end": 94,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/brass-core"
+           }
+          },
+          {
+           "start": 108,
+           "end": 121,
            "type": "hyperlink",
            "data": {
             "link_type": "Web",
             "url": "/orchestrionix"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "question": "Can these instruments be built into an organ?",
+       "answer": [
+        {
+         "type": "paragraph",
+         "text": "Yes. The accordion, pipes and percussion can be built into the façade of a new Decap organ.",
+         "spans": [
+          {
+           "start": 79,
+           "end": 90,
+           "type": "hyperlink",
+           "data": {
+            "link_type": "Web",
+            "url": "/organs"
            }
           }
          ]
@@ -583,12 +527,12 @@
       }
      ],
      "primary": {
-      "eyebrow": "Questions",
+      "eyebrow": null,
       "title": "Choosing a self-playing instrument",
       "intro": [],
       "tone": "Default"
      },
-     "id": "site_faq$88ec9847-f5c6-4a91-8b6d-c5f97c303273",
+     "id": "site_faq$2172d251-1a13-4cbf-a5ff-5e8b91b4ddcc",
      "slice_type": "site_faq",
      "slice_label": null
     },
@@ -612,26 +556,26 @@
       "primary_cta_label": "Request a quote",
       "primary_cta_link": {
        "link_type": "Web",
-       "key": "341daf95-b34f-4e01-bc8f-2bfaa7f59453",
+       "key": "504fc362-1288-4a2f-8afb-84813d6373e6",
        "url": "/contact"
       },
       "secondary_cta_label": "Visit the shop",
       "secondary_cta_link": {
        "link_type": "Web",
-       "key": "3514a3b3-0ba1-421b-ad10-e17dae44ecf7",
+       "key": "c746f2a7-de84-4ab6-98cd-b6b2c135224b",
        "url": "/shop"
       },
       "image": {},
       "image_brief": null,
       "tone": "Dark band"
      },
-     "id": "site_cta$2bad28b9-e92c-4e9e-9abc-97f023ece5f8",
+     "id": "site_cta$283a83a5-9b20-4d88-a043-268a0e11271c",
      "slice_type": "site_cta",
      "slice_label": null
     }
    ],
    "meta_title": "Self-Playing Instruments | Decap Herentals",
-   "meta_description": "Self-playing accordion, pipes, drums, xylophone and a hand-turned organ, all driven by MIDI and built in Herentals. Use one alone or play them together.",
+   "meta_description": "Self-playing accordion, pipes and percussion, played over MIDI and built in Herentals. Use one alone or combine them. Plus Brass Core robotic brass.",
    "meta_image": {}
   }
  }
