@@ -44,8 +44,8 @@ export default {
           style: "Light",
           title: "Pipes",
           body: "Up to seven ranks of wooden or metal pipes with a built-in silent blower.",
-          link_label: "Pipes",
-          link: "/pipes",
+          link_label: "Modular pipe organ",
+          link: "/modular-pipe-organ",
           image_brief: "Pipe Cube as a cut-out or on a plain backdrop, pipes in view",
         },
         {

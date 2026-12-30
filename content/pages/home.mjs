@@ -1,4 +1,9 @@
-/** Home page (Prismic page "home"). Synced to the live documents 2026-12-30 (tile styles, artists before timeline). */
+/**
+ * Home page (Prismic page "home").
+ * NOT in sync with the live page: never run migrate.mjs on "home". On 2026-12-30 the hero (photo collage with film),
+ * the artists, most photos and many tile settings existed only in Prismic; a migrate would wipe them. Change the live
+ * document with a targeted edit instead (pattern: scripts/content/remove-bellow-organ.mjs).
+ */
 export default {
   "type": "page",
   "uid": "home",
@@ -86,19 +91,20 @@ export default {
         },
         {
           "size": "Full",
-          "style": "Dark",
+          "style": "Light",
           "eyebrow": "Modular pipe organ",
           "title": "A pipe organ of your own.",
-          "tagline": "The wind synthesizer: a whole organ in one modular chest. At home, in the studio, on stage or in school.",
+          "tagline": "The wind synthesizer for home, studio, stage and school.",
           "primary_label": "Learn more",
           "primary_link": "/modular-pipe-organ",
-          "secondary_label": "Configure your chest",
+          "secondary_label": "Configurator",
           "secondary_link": "/configurator",
           "show_buttons": true,
-          "image_fit": "Cover",
-          "image_position": "Center",
-          "overlay": "Strong",
-          "image_brief": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale"
+          "image_fit": "Contain",
+          "image_position": "Bottom",
+          "image_size": "55%",
+          "overlay": "None",
+          "image_brief": "The modular pipe organ as a cut-out: wooden pipes on a chest in a flight case"
         },
         {
           "size": "Full",

@@ -27,7 +27,7 @@ export default {
       "file": "content/media/decap-smartvalve-samples.jpg",
       "alt": "smARTvalves with their electronics"
     },
-    "1.4": { "prismic": "https://images.prismic.io/decap/Qv103MQuq0dpr4mv_smartvalve-configurator.jpg", "alt": "A smARTvalve chest in 3D with its pipes in a curved layout, next to a person for scale" },
+    "1.4": { "prismic": "https://images.prismic.io/decap/aZohmMFoBIGEgnqj_make_this_image_photorealistic_N.png", "alt": "Render of a modular pipe organ: wooden pipes on a chest in a black flight case" },
     "1.5": {
       "url": "https://orchestrionix.com/wp-content/uploads/2023/10/TROMBONE-Samenstelling_01_2023-Oct-16_10-42-03PM-000_CustomizedView21586800008.png",
       "alt": "Brass Core on a trombone"
