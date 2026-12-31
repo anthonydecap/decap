@@ -11,14 +11,14 @@ import { issueSignedToken, presignUrl } from "@vercel/blob";
  * Env:
  *  - TRIAL_BLOB_STORE_ID (or TRIAL_BLOB_READ_WRITE_TOKEN_STORE_ID)  the website's private Blob store (Vercel, via OIDC)
  *  - TRIAL_BLOB_READ_WRITE_TOKEN  alternatively a read-write token for that store (local development)
- *  - TRIAL_BLOB_PATHNAME          path in that store (default DecapPlayer-Free-Setup.exe, in the root)
+ *  - TRIAL_BLOB_PATHNAME          path in that store (default DecapPlayer-Free-Setup-1.2.exe, in the root)
  *  - TRIAL_TOKEN_SECRET           random secret that signs the download links (32+ characters)
  */
 
 export const TRIAL_LINK_DAYS = 7;
 const BLOB_URL_SECONDS = 15 * 60;
 
-export const TRIAL_FILE_NAME = "DecapPlayer-Free-Setup.exe";
+export const TRIAL_FILE_NAME = "DecapPlayer-Free-Setup-1.2.exe";
 
 function secret(): string {
   const s = process.env.TRIAL_TOKEN_SECRET;
